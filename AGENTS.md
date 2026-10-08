@@ -2,6 +2,18 @@
 
 Use Korean for user-facing explanations unless requested otherwise.
 
+## Documentation workflow
+
+- Start by reading `00_문서_가이드.md`, then the relevant entries in `99_해야할일..md` and `10_파일_점검_현황.md`.
+- Keep the twelve numbered Korean documents at the repository root, including the exact filename `99_해야할일..md`.
+- Route product scope to 01, requirements to 02, data to 03, API contracts to 04, business state transitions to 05, frontend to 06, backend to 07, operations to 08, risks to 09, evidence to 10, and tasks to 99. The document guide contains links, templates, completion criteria, and Superpowers skill mapping.
+- Apply relevant Superpowers skills for discovery, planning, implementation, debugging, review, and verification. Reuse authorization already given for the task and avoid duplicate workflow execution.
+- Separate confirmed facts, proposals, and unknowns. Do not invent product features or technology choices from the repository name. The development tools are not the product application.
+- Link requirements, flows, entities, APIs, screens, risks, checks, and tasks by their IDs. Update affected documents alongside code or contract changes.
+- Distinguish document approval, implementation progress, and executed verification. Record actual commands and outcomes in 10 before marking tasks complete in 99. Unknown product decisions remain open tasks; never claim unexecuted checks passed.
+- Record user-facing dates in Asia/Seoul. Never write secret values in documentation.
+- After editing the documentation, run `python scripts/check-docs.py` and record the actual result in 10. This checks document structure and links, not product behavior.
+
 ## Setup and checks
 
 - Install pinned development tools: `bash scripts/setup-dev-tools.sh`.
