@@ -1,0 +1,9 @@
+[mcp_servers.codegraph]
+command = "bash"
+args = ["scripts/dev-tools.sh", "codegraph", "serve", "--mcp"]
+startup_timeout_sec = 60
+
+[mcp_servers.headroom]
+command = "bash"
+args = ["scripts/dev-tools.sh", "headroom", "mcp", "serve"]
+startup_timeout_sec = 60

@@ -1,0 +1,9 @@
+{
+  "name": "dugout-development-tools",
+  "private": true,
+  "dependencies": {
+    "@colbymchenry/codegraph": "1.6.2",
+    "omniroute": "3.8.51",
+    "oh-my-openagent": "5.1.24"
+  }
+}

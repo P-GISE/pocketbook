@@ -1,0 +1,153 @@
+[
+  {
+    "repository": "https://github.com/usestrix/strix.git",
+    "commit": "4695290682900eeedf4819a0336976d56dc028e0",
+    "skills": [
+      "api-security-testing",
+      "application-security-testing",
+      "ci-security-scanning-with-strix",
+      "find-security-vulnerabilities-in-code",
+      "fix-security-vulnerabilities-with-strix",
+      "managed-pentesting-with-strix",
+      "owasp-top-10-testing",
+      "penetration-testing-with-strix",
+      "web-app-penetration-testing"
+    ]
+  },
+  {
+    "repository": "https://github.com/diegosouzapw/OmniRoute.git",
+    "commit": "f8a8131af63d98d34f70030cc244fa62b2a4d368",
+    "skills": []
+  },
+  {
+    "repository": "https://github.com/phuryn/pm-skills.git",
+    "commit": "8607e3b077817f89bf4a9b623246219734ac3be0",
+    "skills": [
+      "ab-test-analysis",
+      "analyze-feature-requests",
+      "ansoff-matrix",
+      "beachhead-segment",
+      "brainstorm-experiments-existing",
+      "brainstorm-experiments-new",
+      "brainstorm-ideas-existing",
+      "brainstorm-ideas-new",
+      "brainstorm-okrs",
+      "business-model",
+      "code-review",
+      "cohort-analysis",
+      "competitive-battlecard",
+      "competitor-analysis",
+      "create-prd",
+      "customer-journey-map",
+      "draft-nda",
+      "dummy-dataset",
+      "grammar-check",
+      "growth-loops",
+      "gtm-motions",
+      "gtm-strategy",
+      "ideal-customer-profile",
+      "identify-assumptions-existing",
+      "identify-assumptions-new",
+      "intended-vs-implemented",
+      "interview-script",
+      "job-stories",
+      "lean-canvas",
+      "market-segments",
+      "market-sizing",
+      "marketing-ideas",
+      "metrics-dashboard",
+      "monetization-strategy",
+      "north-star-metric",
+      "opportunity-solution-tree",
+      "outcome-roadmap",
+      "pestle-analysis",
+      "porters-five-forces",
+      "positioning-ideas",
+      "pre-mortem",
+      "pricing-strategy",
+      "prioritization-frameworks",
+      "prioritize-assumptions",
+      "prioritize-features",
+      "privacy-policy",
+      "product-name",
+      "product-strategy",
+      "product-vision",
+      "release-notes",
+      "retro",
+      "review-resume",
+      "sentiment-analysis",
+      "shipping-artifacts",
+      "sprint-plan",
+      "sql-queries",
+      "stakeholder-map",
+      "startup-canvas",
+      "strategy-red-team",
+      "summarize-interview",
+      "summarize-meeting",
+      "swot-analysis",
+      "test-scenarios",
+      "user-personas",
+      "user-segmentation",
+      "user-stories",
+      "value-prop-statements",
+      "value-proposition",
+      "wwas"
+    ]
+  },
+  {
+    "repository": "https://github.com/DietrichGebert/ponytail.git",
+    "commit": "b088b2df6e08d4306c6a3c3d575fe38c2d2d2989",
+    "skills": [
+      "ponytail",
+      "ponytail-audit",
+      "ponytail-debt",
+      "ponytail-gain",
+      "ponytail-help",
+      "ponytail-review"
+    ]
+  },
+  {
+    "repository": "https://github.com/colbymchenry/codegraph.git",
+    "commit": "b635dd467f0578926a9c01a37b9d28d2b26689f1",
+    "skills": []
+  },
+  {
+    "repository": "https://github.com/code-yeongyu/lazycodex.git",
+    "commit": "6f08c77347a68eaa87f4e7656147e8d793c9a069",
+    "skills": [
+      "init-deep",
+      "ulw-plan",
+      "review-work"
+    ],
+    "skill_distribution": {
+      "package": "oh-my-openagent",
+      "version": "5.1.24"
+    }
+  },
+  {
+    "repository": "https://github.com/obra/superpowers.git",
+    "commit": "8ca22dba9a94f28898bbce59f2537ff4d87c747d",
+    "skills": [
+      "brainstorming",
+      "diagnosing-superpowers",
+      "dispatching-parallel-agents",
+      "executing-plans",
+      "finishing-a-development-branch",
+      "receiving-code-review",
+      "requesting-code-review",
+      "subagent-driven-development",
+      "systematic-debugging",
+      "test-driven-development",
+      "using-git-worktrees",
+      "using-superpowers",
+      "verification-before-completion",
+      "writing-plans",
+      "writing-skills"
+    ]
+  },
+  {
+    "repository": "https://github.com/headroomlabs-ai/headroom.git",
+    "commit": "3c418f6f0b190ad1060413c0eadd77f20ab3cf46",
+    "skills": []
+  }
+]

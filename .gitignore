@@ -1,0 +1,9 @@
+.tools/
+node_modules/
+.codegraph/
+.codegraph-*/
+strix_runs/
+.env
+.env.*
+!.env.example
+__pycache__/

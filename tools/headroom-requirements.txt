@@ -1,0 +1,1 @@
+headroom-ai[mcp]==0.40.0
