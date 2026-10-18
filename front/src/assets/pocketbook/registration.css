@@ -1,0 +1,276 @@
+dialog {
+    width: 980px;
+    max-height: 92vh;
+    overflow: auto;
+    padding: 28px;
+}
+
+dialog h3 {
+    font-size: 14px;
+    margin: 5px 0 17px;
+}
+
+h3 em {
+    font-style: normal;
+    color: #8da27c;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-right: 9px;
+}
+
+.scan-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.scan-grid section + section {
+    border-left: 1px solid var(--line);
+    padding-left: 30px;
+}
+
+.capturebar {
+    display: flex;
+    gap: 9px;
+}
+
+.filebutton {
+    position: relative;
+    padding: 11px 15px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin: 0;
+    cursor: pointer;
+    background: #f1f4ed;
+    font-size: 12px;
+}
+
+.filebutton input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+}
+
+.capturebar button {
+    font-size: 12px;
+}
+
+.cameraView {
+    position: relative;
+    background: #142018;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.cameraView video {
+    width: 100%;
+    display: block;
+    max-height: 270px;
+    object-fit: contain;
+}
+
+.cameraGuide {
+    position: absolute;
+    width: 42%;
+    aspect-ratio: 0.715;
+    max-height: 90%;
+    border: 2px dashed #f1ffd0;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+#crop {
+    max-height: 290px;
+    border-radius: 10px;
+    min-height: 100px;
+}
+
+#crop:empty {
+    background: #edefe7;
+}
+
+.wide {
+    width: 100%;
+}
+
+.sampleRecognition {
+    font-size: 10px;
+    margin-top: 10px;
+    background: transparent;
+    color: #8b9686;
+}
+
+.register-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.register-bottom label {
+    display: inline-block;
+    width: 48%;
+    vertical-align: top;
+}
+
+.register-bottom label + label {
+    margin-left: 3%;
+}
+
+label small {
+    font-size: 10px;
+    color: #9ba28e;
+}
+
+.searchStatus {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #536d48;
+    background: #f0f4e9;
+    padding: 10px 13px;
+    border-radius: 8px;
+    min-height: 40px;
+}
+
+.searchStatus:empty {
+    display: none;
+}
+
+#externalSearch {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+#externalSearch a {
+    color: #65785b;
+    font-size: 11px;
+}
+
+#candidates {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    max-height: 400px;
+    overflow: auto;
+}
+
+.candidate {
+    padding: 6px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    font-size: 9px;
+}
+
+.candidate img {
+    width: 100%;
+    height: 145px;
+    object-fit: contain;
+    background: #f3f3ec;
+    border-radius: 5px;
+}
+
+.candidate span {
+    line-height: 1.5;
+    margin-top: 5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.candidate b {
+    color: #668158;
+    font-size: 9px;
+    padding-top: 5px;
+}
+
+.candidate.active {
+    border: 2px solid #61845a;
+    background: #f1f5ea;
+}
+
+.candidate a {
+    color: #879478;
+    padding-top: 5px;
+}
+
+.candidate:disabled {
+    opacity: 0.5;
+}
+
+.chosen {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid #d9e5ce;
+    border-radius: 8px;
+    margin-top: 12px;
+    background: #f3f7ee;
+}
+
+.chosen img {
+    width: 55px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.chosen div {
+    flex: 1;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.chosen button {
+    font-size: 10px;
+}
+
+.scan-grid label {
+    font-size: 12px;
+}
+
+#cameraStatus:empty,
+#visionStatus:empty {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    dialog {
+        padding: 20px;
+        width: 95vw;
+    }
+    .scan-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .scan-grid section + section {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+    }
+    .register-bottom label {
+        display: block;
+        width: 100%;
+    }
+    .register-bottom label + label {
+        margin-left: 0;
+    }
+    .candidate img {
+        height: 115px;
+    }
+    .cropactions button {
+        font-size: 11px;
+    }
+    #candidates {
+        max-height: 360px;
+    }
+}

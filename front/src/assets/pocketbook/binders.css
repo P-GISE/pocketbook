@@ -1,0 +1,185 @@
+.binder-shelf {
+    margin-bottom: 25px;
+}
+
+.shelf-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.shelf-heading .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.8px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.shelf-heading h2 {
+    font-size: 15px;
+}
+
+.shelf-heading small {
+    font-size: 10px;
+    color: #8b9785;
+    margin-left: 5px;
+    font-weight: 400;
+}
+
+.shelf-heading button {
+    font-size: 12px;
+    color: #315b47;
+    background: #eef2e8;
+    border-color: #d8e2d0;
+}
+
+#binderTabs {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 3px 2px 7px;
+}
+
+.binder-tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 175px;
+    max-width: 250px;
+    text-align: left;
+    padding: 12px 18px;
+    background: #fffefb;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+}
+
+.binder-tab.active {
+    border-color: #6b8c66;
+    background: #f0f4e9;
+    box-shadow: 0 0 0 1px #6b8c6644;
+}
+
+.binder-icon {
+    font-size: 24px;
+    color: #88a277;
+}
+
+.binder-tab strong {
+    font-size: 12px;
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 180px;
+}
+
+.binder-tab small {
+    font-size: 10px;
+    display: block;
+    color: #8b9682;
+    margin-top: 5px;
+}
+
+#renameBinder {
+    font-size: 10px;
+    white-space: nowrap;
+    margin-left: 8px;
+    padding: 8px;
+}
+
+#binderEditor {
+    width: 420px;
+    max-width: 92vw;
+}
+
+#binderEditor select {
+    margin-top: 9px;
+}
+
+.toolbar > div {
+    flex: 1;
+    min-width: 0;
+    padding-right: 8px;
+}
+
+.toolbar b {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.toolbar span {
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    .binder-tab {
+        min-width: 145px;
+        padding: 10px 13px;
+    }
+    .binder-tab strong {
+        max-width: 145px;
+    }
+    .binder-shelf {
+        margin-bottom: 18px;
+    }
+    .toolbar span {
+        font-size: 9px;
+    }
+    .toolbar select {
+        padding: 8px;
+        font-size: 10px;
+    }
+    #renameBinder {
+        padding: 7px;
+        font-size: 9px;
+    }
+    .toolbar b {
+        font-size: 12px;
+    }
+}
+
+.detail button.danger {
+    color: #a54442;
+    background: #fff4f1;
+    border-color: #efd3cc;
+    margin-top: 16px;
+}
+
+.detail button.danger:hover {
+    background: #fae7e2;
+}
+
+.collection {
+    position: relative;
+    transition: background 0.15s, outline 0.15s;
+    border-radius: 10px;
+}
+
+.collection.drag-receive {
+    outline: 2px dashed #92a785;
+    outline-offset: 8px;
+}
+
+.collection.drop-hover {
+    background: #e8f0df;
+    outline: 3px solid #668458;
+}
+
+.drawer-drop-cue {
+    display: none;
+    background: #315b47;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 11px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.collection.drag-receive .drawer-drop-cue {
+    display: block;
+}
