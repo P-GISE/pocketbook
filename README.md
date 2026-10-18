@@ -19,4 +19,4 @@ Strix, OmniRoute, PM Skills, Ponytail, CodeGraph, LazyCodex, Superpowers, Headro
 
 [프로젝트 가이드 규칙](docs/AGENTS.md)과 번호 문서는 모두 `docs/`에 있습니다. [시스템 개요](docs/01_시스템_개요.md)에 브랜치별 구현 상태를, [파일 점검 목록](docs/file-inventory.md)에 조사 범위를 기록했습니다.
 
-카드 바인더 앱은 [feature/cardbook](https://github.com/P-GISE/DUGOUT/tree/feature/cardbook)에 있습니다. 현재 문서 작업 기준 브랜치는 개발 도구 브랜치이며 앱 코드 병합·배포는 별도 작업입니다.
+카드 바인더 앱은 [feature/cardbook](https://github.com/P-GISE/DUGOUT/tree/feature/cardbook)에 있습니다. 프로젝트 가이드와 개발 도구는 `main`에 통합했습니다. 앱 코드 병합·배포는 별도 작업입니다.
