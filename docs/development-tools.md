@@ -1,4 +1,4 @@
-# DUGOUT 개발 도구
+# Pocketbook 개발 도구
 
 2026-10-08 기준으로 요청한 8개 저장소의 README, 설치 안내, 패키지 정의 및 Codex 연동 방식을 확인했다. 당시 개발 도구 브랜치에는 애플리케이션 코드가 없었으며, 개발 도구와 프로젝트 스킬을 사용할 기반을 구성했다. API 키 없이 사용할 로컬 기능이 이번 설정 범위다.
 
@@ -32,7 +32,7 @@ Node 의존성은 `tools/node/package-lock.json`, Python 의존성은 `tools/hea
 
 ## Codex MCP
 
-`.codex/config.toml`에 CodeGraph와 Headroom을 등록했다. DUGOUT 루트에서 Codex를 실행하고 프로젝트를 신뢰한 새 세션에서 적용된다. 이 대화에 실행 중인 에이전트의 도구 목록은 자동 변경되지 않는다.
+`.codex/config.toml`에 CodeGraph와 Headroom을 등록했다. pocketbook 저장소 루트에서 Codex를 실행하고 프로젝트를 신뢰한 새 세션에서 적용된다. 이 대화에 실행 중인 에이전트의 도구 목록은 자동 변경되지 않는다.
 
 Headroom은 `headroom_compress`, `headroom_retrieve`, `headroom_stats`를 제공한다. 큰 출력을 명시적으로 압축하는 MCP 방식이며, 모든 모델 트래픽을 자동 압축하는 프록시는 이번에 설치하지 않았다. ONNX/ML 모델 없이 Python 압축 기능을 사용한다. 토큰 수는 MCP 서버의 측정치다.
 

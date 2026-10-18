@@ -18,11 +18,13 @@
 
 ## 최근 작업 기록
 
+- 저장소 이름 확인·문서 갱신(2026-10-18): GitHub API에서 P-GISE/pocketbook과 기본 브랜치 main을 확인했다. origin·README·현재 문서 URL과 브랜치 상태를 갱신했다. TASK-017 완료, 다음은 TASK-013 동작 검증과 TASK-015 앱 통합 검토다.
+
 - main 통합(2026-10-18): 사용자 승인에 따라 개발 도구와 가이드 변경 7baca6f를 main에 fast-forward로 통합했다. 앱 브랜치 병합·배포는 별도다. 검증 기록은 10 참조.
 
 - 대화·가이드 갱신 원칙(2026-10-18): 저장소 도구 구성을 먼저 확인·활용하고, 가이드 업데이트를 폴더 조사에 근거한 방향성·우선순위 갱신으로 정의했다. 사용자 지시를 00의 DEC-005와 TASK-018에 연결했다.
 
-- 이름 변경 작업(2026-10-18): 프로젝트 표기를 Pocketbook, README 제목을 `Pocketbook · 나의 카드 바인더`로 변경했다. GitHub 저장소 목표 이름은 `P-GISE/pocketbook`이지만 GitHub API PATCH가 Forbidden으로 거부되어 실제 원격과 origin은 `P-GISE/DUGOUT`을 유지한다. 후속 작업은 TASK-017, 검증 기록은 10 참조.
+- 이전 이름 변경 시도 기록(이후 완료 확인, 2026-10-18): 프로젝트 표기를 Pocketbook, README 제목을 `Pocketbook · 나의 카드 바인더`로 변경했다. GitHub 저장소 목표 이름은 `P-GISE/pocketbook`이지만 GitHub API PATCH가 Forbidden으로 거부되어 당시 원격과 origin은 `P-GISE/DUGOUT`을 유지했다. 후속 작업은 TASK-017, 검증 기록은 10 참조.
 
 - 날짜: 2026-10-18 (한국 시간).
 - 원격 `main@0fcb68d`, `codex/development-tools@06df3b8`, `feature/cardbook@bd6eb02`를 확인했다.
