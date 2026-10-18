@@ -5,6 +5,7 @@ import re
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
 DOCUMENTS = [
     "00_문서_가이드.md", "01_시스템_개요.md", "02_기능_설계.md",
     "03_데이터베이스_설계.md", "04_API_명세.md", "05_업무_플로우.md",
@@ -17,7 +18,7 @@ def check():
     errors = []
     bodies = {}
     for name in DOCUMENTS:
-        path = ROOT / name
+        path = DOCS / name
         if not path.is_file():
             errors.append(f"Missing document: {name}")
             continue
@@ -28,7 +29,7 @@ def check():
             errors.append(f"Missing completion criteria: {name}")
 
     links = 0
-    for path in [*(ROOT / name for name in bodies), ROOT / "README.md", ROOT / "AGENTS.md"]:
+    for path in [*(DOCS / name for name in bodies), ROOT / "README.md", DOCS / "AGENTS.md", DOCS / "development-tools.md", DOCS / "file-inventory.md"]:
         for target in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
             if "://" in target or target.startswith("mailto:"):
                 continue
@@ -51,7 +52,7 @@ def check():
     for name in DOCUMENTS[1:]:
         if f"]({name})" not in guide:
             errors.append(f"Guide has no link to {name}")
-    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    agents = (DOCS / "AGENTS.md").read_text(encoding="utf-8")
     for name in [DOCUMENTS[0], DOCUMENTS[-1], DOCUMENTS[-2]]:
         if name not in agents:
             errors.append(f"AGENTS has no entry point for {name}")

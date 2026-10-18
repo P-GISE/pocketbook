@@ -1,0 +1,69 @@
+# Pocketbook 프로젝트 가이드
+
+## 작업 시작·종료 규칙
+
+- `docs/AGENTS.md`와 같은 폴더의 `00`~`10`, `99_해야할일..md` 전체를 **프로젝트 가이드**라고 지칭한다. 사용자 요청에 따라 모두 `docs/`에 둔다.
+- 모든 작업을 시작하기 전에 `docs/AGENTS.md`와 프로젝트 가이드를 읽고 현재 규칙, 작업 상태, 관련 문서를 확인한다. 하위 디렉터리의 `AGENTS.md`가 있으면 해당 작업 범위의 규칙도 읽는다.
+- 작업을 끝내기 전에 프로젝트 가이드를 업데이트한다. 이번 작업에서 확정된 결정, 작업 방식·구조의 변경, 검증 결과와 미완료 사항, 다음 작업에 필요한 정보를 반영한다.
+- 상세 설계는 해당 번호 문서, 검증 근거는 `10_파일_점검_현황.md`, 작업 상태는 `99_해야할일..md`에 기록하고 프로젝트 가이드에서는 연결한다. 변경할 상시 규칙이 없는 작업도 아래 최근 작업 기록을 갱신한다.
+- 프로젝트 가이드와 관련 문서의 내용이 실제 작업 결과와 일치하는지 확인한 뒤 작업 종료 결과를 보고한다.
+
+## 대화와 프로젝트 가이드 업데이트의 기본 의미
+
+- 일반 대화·기획·개발에서도 저장소에 있는 MCP, 스킬, 플러그인, 에이전트 구성과 MVP 관련 기획 자료를 먼저 확인하고 작업에 맞는 기능을 활용한다. 사용자가 매번 도구 사용을 재요청할 필요는 없다.
+- 시작점은 `.agents/skills/`, `.codex/config.toml`, `tools/sources.json`, `docs/development-tools.md`다. 관련 스킬의 실제 지침을 읽고 적용하며, 호스트가 같은 스킬을 제공하면 중복 실행하지 않는다.
+- 설치·설정 파일의 존재와 현재 세션의 실행 가능 여부를 구분한다. 사용할 수 없는 MCP·플러그인·에이전트는 실행했다고 표현하지 않고 제한과 대체 방법을 기록한다. 모든 도구를 매 대화마다 일괄 실행하는 의미는 아니다.
+- “프로젝트 가이드 업데이트”는 대상 GitHub 저장소의 폴더·문서·코드·도구 구성을 읽고 현재 상태와 사용자 결정에 맞춰 방향성, 우선순위, 다음 작업을 갱신하라는 요청이다. 문서 위치를 다시 묻기 전에 현재 체크아웃과 저장소에서 대상을 찾는다. 여러 후보가 있어 식별할 수 없을 때만 질문한다.
+- 원격 브랜치와 로컬 변경을 구분하고 기존 작업을 보존한다. 조사한 경로·리비전과 확인하지 못한 범위를 10에 남기며, 확정된 방향은 해당 번호 문서에, 다음 행동은 99에 반영한다. 이 요청만으로 미확정 MVP 범위를 확정하거나 도구 설치·앱 병합·배포가 완료되었다고 처리하지 않는다.
+
+## 최근 작업 기록
+
+- 대화·가이드 갱신 원칙(2026-10-18): 저장소 도구 구성을 먼저 확인·활용하고, 가이드 업데이트를 폴더 조사에 근거한 방향성·우선순위 갱신으로 정의했다. 사용자 지시를 00의 DEC-005와 TASK-018에 연결했다.
+
+- 이름 변경 작업(2026-10-18): 프로젝트 표기를 Pocketbook, README 제목을 `Pocketbook · 나의 카드 바인더`로 변경했다. GitHub 저장소 목표 이름은 `P-GISE/pocketbook`이지만 GitHub API PATCH가 Forbidden으로 거부되어 실제 원격과 origin은 `P-GISE/DUGOUT`을 유지한다. 후속 작업은 TASK-017, 검증 기록은 10 참조.
+
+- 날짜: 2026-10-18 (한국 시간).
+- 원격 `main@0fcb68d`, `codex/development-tools@06df3b8`, `feature/cardbook@bd6eb02`를 확인했다.
+- 카드 앱의 화면·저장·이미지 처리·API·실행 설정을 읽고 01~09를 코드 현황으로 갱신했다. 개발 도구 설치와 제품 구현을 구분한다.
+- 프로젝트 가이드를 docs로 이동하고 README·문서 검사기의 경로를 맞췄다. 파일별 근거는 `file-inventory.md`, 검증은 `10_파일_점검_현황.md` 참조.
+- 앱 코드는 문서 작업 브랜치에 병합하지 않았다. 제품 동작·빌드·외부 연동·도구 재설치는 이번에 실행하지 않았다.
+- 다음 작업: `99_해야할일..md`의 TASK-013~016과 제품 범위 확인. 최신 검증 결과는 10을 원본으로 사용한다.
+
+Use Korean for user-facing explanations unless requested otherwise.
+
+## Documentation workflow
+
+- Start by reading `00_문서_가이드.md`, then the relevant entries in `99_해야할일..md` and `10_파일_점검_현황.md`.
+- Keep AGENTS.md and the twelve numbered Korean documents in docs/, including the exact filename `99_해야할일..md`.
+- Route product scope to 01, requirements to 02, data to 03, API contracts to 04, business state transitions to 05, frontend to 06, backend to 07, operations to 08, risks to 09, evidence to 10, and tasks to 99. The document guide contains links, templates, completion criteria, and Superpowers skill mapping.
+- Apply relevant Superpowers skills for discovery, planning, implementation, debugging, review, and verification. Reuse authorization already given for the task and avoid duplicate workflow execution.
+- Separate confirmed facts, proposals, and unknowns. Do not invent product features or technology choices from the repository name. The development tools are not the product application.
+- Link requirements, flows, entities, APIs, screens, risks, checks, and tasks by their IDs. Update affected documents alongside code or contract changes.
+- Distinguish document approval, implementation progress, and executed verification. Record actual commands and outcomes in 10 before marking tasks complete in 99. Unknown product decisions remain open tasks; never claim unexecuted checks passed.
+- Record user-facing dates in Asia/Seoul. Never write secret values in documentation.
+- After editing the documentation, run `python scripts/check-docs.py` and record the actual result in 10. This checks document structure and links, not product behavior.
+
+## Setup and checks
+
+- Install pinned development tools: `bash scripts/setup-dev-tools.sh`.
+- Check CLI versions: `bash scripts/dev-tools.sh check`.
+- Verify the MCP tools: `.tools/headroom/bin/python scripts/verify-dev-tools.py`.
+- Initialize code navigation: `bash scripts/dev-tools.sh codegraph init`.
+- The cloud task already has an isolated checkout. Use it; create a worktree only when the user requests one.
+
+## Tool selection
+
+- Product discovery, strategy, PRDs, roadmaps: use the relevant PM skill in `.agents/skills/`.
+- Development planning, debugging, and verification: use Superpowers. When already supplied by the host, use that installation and avoid duplicate workflow execution.
+- Small changes and simplification: use Ponytail skills when relevant. Task requirements and correctness take priority over reducing code.
+- Code navigation: prefer CodeGraph for indexed source; use normal file search when the graph is empty or incomplete.
+- Large repetitive tool output: use Headroom compression and retrieve originals before relying on omitted details. MCP mode compresses explicit calls; it does not automatically proxy all model traffic.
+- OmniRoute: run `bash scripts/dev-tools.sh omniroute serve --no-open`; data stays under `.tools/omniroute/`. Select and authenticate a provider before relying on remote inference.
+- Strix: installed CLI and security skills are available. A live scan needs a selected LLM provider/key and Docker. Use a scoped project target and a budget chosen for the task.
+- LazyCodex: `init-deep`, `ulw-plan`, and `review-work` are installed as project skills; the pinned CLI is available via `bash scripts/dev-tools.sh lazycodex`. Full integration uses `install --no-tui --no-codex-autonomous` in a writable local Codex installation. This cloud host protects its Codex home, so full hooks and agent roles are not installed here.
+
+Read `docs/development-tools.md` (repository-root relative) for tool roles and limitations. Versions and upstream revisions are recorded in `tools/`.
+
+## 브랜치와 문서 경로
+
+앱 파일 경로는 feature/cardbook 리비전 기준이며 현재 도구 브랜치에 존재한다고 가정하지 않는다. 모든 명령은 별도 표시가 없으면 저장소 루트 기준이다. 이 파일을 이동한 이후 루트 AGENTS 자동 탐색은 보장하지 않으므로 작업 시작 시 명시적으로 읽는다.

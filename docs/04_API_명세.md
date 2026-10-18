@@ -1,0 +1,41 @@
+# 04 API 명세
+
+문서 상태: 코드 기준 현황 정리 · 기준일: 2026-10-18 (한국 시간) · 앱 동작 검증: 미실행
+
+[문서 가이드](00_문서_가이드.md) · [점검 현황](10_파일_점검_현황.md) · [할 일](99_해야할일..md)
+
+## 공통 계약
+
+`backend/app.js`, `routes/cards.js`, `lib/card-search.js` 기준. 로그인·인증·API 버전 접두사·속도 제한은 없다. 프런트 Axios baseURL은 `/api`이며 개발 프록시가 3000 포트로 전달한다. 오류는 `{ "error": "한국어 메시지" }`. 카드 CRUD API는 없다.
+
+| ID | 방식·경로 | 요청·성공 | 오류·제한 |
+| --- | --- | --- | --- |
+| API-001 | GET `/`, `/api/health` | 200 `{"service":"Pocketbook API","status":"ok"}` | 외부 검색·DB 준비 상태를 검사하지 않음 |
+| API-002 | GET `/api/cards/search?q=...` | q는 문자열, trim 후 2~180자. 200 `{results,provider,message}`, provider는 `Bing 이미지 검색` | 잘못된 q 400, 외부 요청 실패 502. 검색 타임아웃 15초. Cache-Control no-store |
+| API-003 | GET `/api/cards/image?url=...` | 허용 썸네일의 이미지 바이너리 | URL 위반 400, fetch·콘텐츠 실패 502. 타임아웃 10초·리다이렉트 차단 |
+
+## 검색 결과 항목
+
+```json
+{"title":"이미지 검색 후보","source":"https://example.com/card","original":"https://example.com/card.jpg","thumb":"/api/cards/image?url=인코딩한_허용_URL"}
+```
+
+`title` 최대 180자, source/original은 HTTP 또는 HTTPS. 원본 URL 중복 제거, 최대 16개. 정상 검색이라도 빈 results 배열이면 200과 안내 문구를 반환한다. 클라이언트가 추가하는 score는 API 필드가 아니다.
+
+## 이미지 프록시 제한
+
+- HTTPS, `ts1`~`ts4.mm.bing.net` 또는 `tse1`~`tse4.mm.bing.net`, 경로 `/th`만 허용한다.
+- 포트·사용자명·비밀번호가 있으면 거부한다. 쿼리는 허용한다.
+- 콘텐츠 타입은 jpeg/png/webp 접두사 검사, 실제 응답이 정상이어야 한다.
+- 전체 arrayBuffer 수신 후 3MiB 초과를 거부한다. 수신 중 메모리 상한은 보장하지 않는다(RISK-008).
+- 성공 시 원격 Content-Type, `private, max-age=3600`, `nosniff`를 설정한다.
+
+## 기타 응답과 검증 상태
+
+미등록 경로는 404 한국어 JSON, 공통 오류 처리기는 error.status 또는 500을 반환한다. JSON 파서 오류도 공통 처리 대상이다. API 런타임·실제 Bing 연동은 이번 문서 작업에서 실행하지 않았다(TASK-006, TASK-013).
+
+## 완료 기준
+
+- [x] 확인한 코드와 브랜치 출처를 기준으로 현재 구현을 기록했다.
+- [x] 구현, 제안, 미확정 사항과 동작 검증을 구분했다.
+- [ ] 연결된 후속 작업의 검증 결과를 확인한다.
