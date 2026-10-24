@@ -1,5 +1,7 @@
 var express = require('express')
 var logger = require('morgan')
+var path = require('path')
+var fs = require('fs')
 var cardsRouter = require('./routes/cards')
 
 var app = express()
@@ -7,11 +9,24 @@ var app = express()
 app.use(logger('dev'))
 app.use(express.json())
 
-app.get(['/', '/api/health'], function (req, res) {
+app.get('/api/health', function (req, res) {
     res.json({ service: 'Pocketbook API', status: 'ok' })
 })
 
 app.use('/api/cards', cardsRouter)
+
+if (process.env.NODE_ENV === 'production') {
+    var publicDir = path.join(__dirname, '../front/dist')
+    fs.accessSync(path.join(publicDir, 'index.html'))
+    app.use(express.static(publicDir))
+    app.get(['/', '/cards'], function (req, res) {
+        res.sendFile(path.join(publicDir, 'index.html'))
+    })
+} else {
+    app.get('/', function (req, res) {
+        res.json({ service: 'Pocketbook API', status: 'ok' })
+    })
+}
 
 app.use(function (req, res) {
     res.status(404).json({ error: '찾을 수 없는 API입니다.' })

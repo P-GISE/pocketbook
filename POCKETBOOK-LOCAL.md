@@ -26,6 +26,7 @@ npm run serve
 - 카드 바인더만 남기고 기존 운세·이미지 생성·얼굴 분석 예제는 제거했습니다.
 - 카드 등록·바인더·웹 이미지 검색은 OpenAI API를 호출하지 않으며, 실행에 `OPENAI_API_KEY`가 필요하지 않습니다.
 - 다른 PC에서 시작할 때는 `front`, `backend` 폴더에서 각각 `npm install`이 필요합니다. `nodemon`은 백엔드 개발 의존성으로 설치됩니다.
+- `npm start`는 Node로 실행합니다. 파일 변경 시 자동 재시작하려면 `npm run dev`를 사용합니다. 운영 설치는 `docs/deployment.md`를 참고하세요.
 - 프론트의 `.npmrc`는 기존 Vue CLI·Vuetify 플러그인 조합을 유지하기 위한 설정입니다.
 
 ## 파일 구성

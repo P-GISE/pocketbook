@@ -1,0 +1,23 @@
+name: pocketbook
+services:
+  app:
+    image: pocketbook:${IMAGE_TAG:?Set an immutable IMAGE_TAG}
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    ports:
+      - "127.0.0.1:${POCKETBOOK_PORT:?Set an unused loopback port}:3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - pocketbook
+networks:
+  pocketbook:
