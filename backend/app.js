@@ -18,7 +18,7 @@ app.use('/api/cards', cardsRouter)
 if (process.env.NODE_ENV === 'production') {
     var publicDir = path.join(__dirname, '../front/dist')
     fs.accessSync(path.join(publicDir, 'index.html'))
-    app.use(express.static(publicDir))
+    app.use(express.static(publicDir, { redirect: false }))
     app.get(['/', '/cards'], function (req, res) {
         res.sendFile(path.join(publicDir, 'index.html'))
     })

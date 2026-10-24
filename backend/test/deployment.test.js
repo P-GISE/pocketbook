@@ -13,7 +13,7 @@ test('production serves Vue history routes and keeps API failures JSON', async (
     const base = `http://127.0.0.1:${server.address().port}`
     try {
         for (const route of ['/', '/cards']) {
-            const response = await fetch(base + route)
+            const response = await fetch(base + route, { redirect: 'manual' })
             assert.equal(response.status, 200)
             assert.match(response.headers.get('content-type'), /text\/html/)
             assert.match(await response.text(), /id="app"/)
