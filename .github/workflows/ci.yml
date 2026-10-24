@@ -1,0 +1,79 @@
+name: Pocketbook application CI
+on:
+  pull_request:
+    branches: [feature/cardbook]
+  push:
+    branches: [feature/cardbook, codex/deployment-prep-20261024]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            front/package-lock.json
+            backend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: front
+      - run: npm run build
+        working-directory: front
+      - run: npm ci --omit=dev --no-audit --no-fund
+        working-directory: backend
+      - run: npm test
+        working-directory: backend
+      - name: Build image and verify same-origin serving
+        env:
+          IMAGE_TAG: ci
+          POCKETBOOK_PORT: '18085'
+        run: |
+          docker compose -f compose.production.yaml config --quiet
+          docker compose -f compose.production.yaml build --build-arg REVISION_SHA="$GITHUB_SHA"
+          docker compose -f compose.production.yaml up --wait --wait-timeout 120
+          curl --fail http://127.0.0.1:18085/api/health
+          curl --fail http://127.0.0.1:18085/cards | grep 'id="app"'
+          docker compose -f compose.production.yaml restart app
+          for attempt in $(seq 1 30); do
+            if curl --fail http://127.0.0.1:18085/api/health; then break; fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:18085/api/health
+      - name: Capture container logs
+        if: always()
+        env:
+          IMAGE_TAG: ci
+          POCKETBOOK_PORT: '18085'
+        run: |
+          mkdir -p ci-evidence
+          docker compose -f compose.production.yaml ps -a > ci-evidence/containers.txt
+          docker compose -f compose.production.yaml logs --no-color > ci-evidence/runtime.log
+          docker compose -f compose.production.yaml down
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pocketbook-runtime-evidence
+          path: ci-evidence/
+      - name: Package verified immutable image
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          test "$(docker image inspect pocketbook:ci --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')" = "$GITHUB_SHA"
+          docker tag pocketbook:ci pocketbook:$GITHUB_SHA
+          mkdir -p release
+          docker save pocketbook:$GITHUB_SHA | gzip > release/image.tar.gz
+          (cd release && sha256sum image.tar.gz > image.sha256)
+          echo "$GITHUB_SHA" > release/revision.txt
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: five-sites-app-${{ github.sha }}
+          path: release/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
