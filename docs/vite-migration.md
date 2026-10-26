@@ -10,20 +10,25 @@ Production output is still front/dist and base/. Existing /, /cards, /cards/refe
 
 Vite's Node requirement is ^20.19 or>=22.12; the project's build image and CI use Node22. Linux CI must confirm the resolved version and fresh install/build. Runtime application behavior continues to depend on the existing Node22 backend image contract.
 
-## Verified before browser QA
+## Verification
 
 - Baseline frontend full npm audit:22 entries (High6/Moderate16), scanner exit1.
 - New frontend clean install:143 packages installed/144 audited, full npm audit0. Backend audit0 unchanged.
 - Cached Trivy0.76.1 --include-dev-deps:0 in both package locks.
 - Production build succeeds with retained lazy TensorFlow/font chunks. The existing large TensorFlow chunk warning remains; thresholds were not raised to hide it.
 - Backend9 synthetic regressions pass. They retrieve the real generated module entry, lazy chunks, CSS, sample reference image and exact OpenCV SHA384 bytes over HTTP. They preserve / and/cards routing, JSON API failures, proxy/cap gates and old collection records.
-- A legacy single-binder record under the actual pocketbook-v1 key retains card identity, image/memo, binder identity and placement after serialization/reload through the real storage reader. The actual browser UI save/reload and OpenCV initialization are still pending and must be recorded before release.
+- A legacy single-binder record under the actual pocketbook-v1 key retains card identity, image/memo, binder identity and placement after serialization/reload through the real storage reader.
+- Linux Actions40268121536 passes fresh install/build and all9 synthetic backend/asset/storage regressions.
 
 No production service, DNS, access policy, DB, .github workflow or existing source PR6 is changed by this branch. Local test HTTP servers bind only to127.0.0.1 and hold no production database.
 
-## Required browser QA
+## Aside browser QA
 
-Compare the prior VueCLI build and the Vite build at1440x900 and390x844 using synthetic local data. Check Vuetify rendering, scoped layout, root/cards navigation, legacy-card display, UI card/binder save and reload, and horizontal overflow. Upload a synthetic PNG and initialize actual OpenCV through the straighten action; check SRI/network/console errors and cv.Mat. No real camera, private photo, provider search or production data is needed. Browser QA is pending; build/HTTP tests alone do not certify it.
+Aside rendered the actual prior VueCLI and new Vite production builds in separate loopback QA iframes with real content viewports390x844 and1440x900. Both retained the expected default18-card UI. The Vite app displayed the synthetic existing card/binder fixture; actual upload, straighten action and form submission added a second card. Actual OpenCV returned successful border extraction and cv.Mat initialized from the pinned self-hosted /vendor/opencv-4.13.0.js. No error/unhandled-rejection events were captured during the instrumented action period.
+
+Reloading the390px wrapper retained both cards, existing card ID/memo, existing binder/active ID and placement. At1440px the same data and placement remained; document widths375 and1425 respectively include the15px vertical scrollbar and show no horizontal overflow. The desktop registration dialog opened within the iframe bounds. The /cards route rendered and its actual logo link navigated to /.
+
+This is real CSS viewport/layout and UI-action evidence, not mobile-UA or physical-device certification. Aside clipped/fullPage/viewport screenshots all failed with CDP timeouts, so pixel-level visual comparison remains unverified. Native camera, provider search, external inference and real mobile devices were not tested. Baseline/new rendering was checked through accessibility snapshots and DOM geometry; the old build's seeded data differs from the synthetic Vite fixture.
 
 ## Rollback
 
