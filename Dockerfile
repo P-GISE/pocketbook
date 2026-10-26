@@ -1,17 +1,21 @@
-FROM node:22-bookworm-slim AS frontend
+FROM node:24-alpine3.24@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS frontend
+RUN apk upgrade --no-cache && apk add --no-cache openssl ca-certificates
 WORKDIR /app/front
 COPY front/package.json front/package-lock.json front/.npmrc ./
 RUN npm ci --no-audit --no-fund
 COPY front/ ./
 RUN npm run build
 
-FROM node:22-bookworm-slim AS runtime
+FROM node:24-alpine3.24@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS runtime
+RUN apk upgrade --no-cache && apk add --no-cache openssl ca-certificates
 ARG REVISION_SHA
 LABEL org.opencontainers.image.revision=$REVISION_SHA
 ENV NODE_ENV=production PORT=3000
 WORKDIR /app/backend
 COPY backend/package.json backend/package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+RUN rm -rf /usr/local/lib/node_modules /opt/yarn-* /root/.npm \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg /usr/local/bin/corepack
 COPY backend/app.js ./
 COPY backend/bin/ ./bin/
 COPY backend/routes/ ./routes/
