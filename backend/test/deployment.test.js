@@ -28,8 +28,17 @@ test('production serves Vue history routes and keeps API failures JSON', async (
         }
         const index = await (await fetch(base)).text()
         const script = index.match(/src="([^"]+\.js)"/)[1]
-        assert.equal((await fetch(base + script)).status, 200)
-        assert.equal((await fetch(base + '/cards/reference.png')).status, 200)
+        const scriptResponse = await fetch(base + script)
+        assert.equal(scriptResponse.status, 200)
+        assert.ok((await scriptResponse.arrayBuffer()).byteLength > 0)
+        const reference = await fetch(base + '/cards/reference.png')
+        assert.equal(reference.status, 200)
+        assert.ok((await reference.arrayBuffer()).byteLength > 0)
+        const vision = require('../../front/src/lib/vision-assets.json').opencv
+        const opencv = await fetch(base + vision.src)
+        assert.equal(opencv.status, 200)
+        const hash = require('node:crypto').createHash('sha384').update(Buffer.from(await opencv.arrayBuffer())).digest('base64')
+        assert.equal('sha384-' + hash, vision.integrity)
     } finally {
         await new Promise(resolve => server.close(resolve))
     }

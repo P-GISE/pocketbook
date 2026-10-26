@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build"
+    "build": "node scripts/prepare-vision.cjs && vue-cli-service build"
   },
   "dependencies": {
     "@mdi/font": "5.9.55",

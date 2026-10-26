@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node ./bin/www",
     "dev": "nodemon ./bin/www",
-    "test": "node --test test/*.test.js"
+    "test": "node --test --test-timeout=10000 test/*.test.js"
   },
   "dependencies": {
     "debug": "~2.6.9",

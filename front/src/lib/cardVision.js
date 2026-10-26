@@ -1,37 +1,8 @@
+import { loadScript } from './vision-loader'
+import visionAssets from './vision-assets.json'
+
 // TensorFlow는 기존 npm 패키지를 재사용하고, 무거운 모델은 필요할 때만 읽습니다.
 let mobileModel, cvPromise
-
-function loadScript(url, ready) {
-    return new Promise((resolve, reject) => {
-        if (ready()) return resolve()
-        let script = document.querySelector(`script[src="${url}"]`)
-        if (!script) {
-            script = document.createElement('script')
-            script.src = url
-            document.head.append(script)
-        }
-        const interval = setInterval(() => {
-            if (ready()) {
-                clearInterval(interval)
-                clearTimeout(timer)
-                resolve()
-            }
-        }, 150)
-        const timer = setTimeout(() => {
-            clearInterval(interval)
-            reject(Error('분석 도구 로딩 시간이 초과되었습니다.'))
-        }, 45000)
-        script.addEventListener(
-            'error',
-            () => {
-                clearInterval(interval)
-                clearTimeout(timer)
-                reject(Error('분석 도구를 불러오지 못했습니다.'))
-            },
-            { once: true }
-        )
-    })
-}
 
 export async function rankImages(photo, items, isCurrent = () => true) {
     const tf = await import('@tensorflow/tfjs')
@@ -41,7 +12,7 @@ export async function rankImages(photo, items, isCurrent = () => true) {
         mobileModel = (async () => {
             window.tf = tf
             await loadScript(
-                'https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js',
+                visionAssets.mobilenet,
                 () => !!window.mobilenet
             )
             return window.mobilenet.load({ version: 2, alpha: 0.5 })
@@ -81,9 +52,9 @@ export async function rankImages(photo, items, isCurrent = () => true) {
 export async function straightenCard(input) {
     if (!cvPromise)
         cvPromise = (async () => {
-            await loadScript('https://docs.opencv.org/4.x/opencv.js', () => !!window.cv)
+            await loadScript(visionAssets.opencv, () => !!window.cv)
             if (window.cv instanceof Promise) window.cv = await window.cv
-            await loadScript('https://docs.opencv.org/4.x/opencv.js', () => !!window.cv?.Mat)
+            await loadScript(visionAssets.opencv, () => !!window.cv?.Mat)
             return { cv: window.cv } // Emscripten의 thenable 객체를 직접 반환하지 않습니다.
         })().catch(e => {
             cvPromise = null

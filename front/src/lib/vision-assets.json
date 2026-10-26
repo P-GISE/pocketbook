@@ -1,0 +1,11 @@
+{
+  "opencv": {
+    "src": "/vendor/opencv-4.13.0.js",
+    "source": "https://docs.opencv.org/4.13.0/opencv.js",
+    "integrity": "sha384-1KM63bsvCUMGwTMpW6JIj5DDmOCgA1sk07hrRbBXue3sNQWU1SCKLiAVdxiRBB8d"
+  },
+  "mobilenet": {
+    "src": "https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js",
+    "integrity": "sha384-oBAqwJ0tv9zzKlbIZyBhhXlEvU/PMrSMqDyOHlEZVC8xWHx4yPySuS7vRikRcYFq"
+  }
+}
