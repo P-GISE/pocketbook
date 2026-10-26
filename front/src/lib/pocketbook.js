@@ -116,7 +116,7 @@ export function readCollection() {
 
 export async function sampleCards() {
     const im = new Image()
-    im.src = process.env.BASE_URL + 'cards/reference.png'
+    im.src = import.meta.env.BASE_URL + 'cards/reference.png'
     await im.decode()
     const xs = [140, 338, 537, 783, 981, 1180],
         ys = [190, 470, 753]
