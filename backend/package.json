@@ -5,12 +5,12 @@
   "scripts": {
     "start": "node ./bin/www",
     "dev": "nodemon ./bin/www",
-    "test": "node --test test/*.test.js"
+    "test": "node --test --test-timeout=10000 test/*.test.js"
   },
   "dependencies": {
     "debug": "~2.6.9",
-    "express": "~4.16.1",
-    "morgan": "~1.9.1"
+    "express": "~4.22.3",
+    "morgan": "~1.12.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

@@ -39,19 +39,20 @@ function parseImages(html) {
     return results
 }
 
-async function findImages(query) {
-    var response = await fetch(
+async function findImages(query, signal) {
+    var response = await require('./upstream').fetchBounded(
         'https://www.bing.com/images/search?' + new URLSearchParams({ q: query, form: 'HDRSC3' }),
         {
             headers: {
                 'User-Agent': 'Mozilla/5.0 Pocketbook/1.0',
                 'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.8'
             },
-            signal: AbortSignal.timeout(15000)
+            timeoutMs: 15000,
+            maxBytes: 2 * 1024 * 1024,
+            signal: signal
         }
     )
-    if (!response.ok) throw Error('Search unavailable')
-    return parseImages(await response.text())
+    return parseImages(response.bytes.toString('utf8'))
 }
 
 module.exports = { findImages: findImages, parseImages: parseImages }

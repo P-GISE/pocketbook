@@ -27,9 +27,37 @@ test('production serves Vue history routes and keeps API failures JSON', async (
             assert.match(response.headers.get('content-type'), /application\/json/)
         }
         const index = await (await fetch(base)).text()
+        assert.match(index, /<script[^>]+type="module"/)
+        assert.doesNotMatch(index, /<%=|htmlWebpackPlugin/)
         const script = index.match(/src="([^"]+\.js)"/)[1]
-        assert.equal((await fetch(base + script)).status, 200)
-        assert.equal((await fetch(base + '/cards/reference.png')).status, 200)
+        const scriptResponse = await fetch(base + script)
+        assert.equal(scriptResponse.status, 200)
+        assert.match(scriptResponse.headers.get('content-type'), /javascript/)
+        const entry = await scriptResponse.text()
+        const chunks = new Set([...entry.matchAll(/\bimport\s*\(["'`]([^"'`]+\.js)["'`]/g)].map(match => match[1]))
+        assert.ok(chunks.size >= 2, 'font and image analysis remain lazy-loadable')
+        for (const chunk of chunks) {
+            const response = await fetch(new URL(chunk, base + script))
+            assert.equal(response.status, 200)
+            assert.match(response.headers.get('content-type'), /javascript/)
+            assert.ok((await response.arrayBuffer()).byteLength > 0)
+        }
+        const styles = [...index.matchAll(/href="([^"]+\.css)"/g)].map(match => match[1])
+        assert.ok(styles.length > 0)
+        for (const style of styles) {
+            const response = await fetch(base + style)
+            assert.equal(response.status, 200)
+            assert.match(response.headers.get('content-type'), /text\/css/)
+            assert.ok((await response.arrayBuffer()).byteLength > 0)
+        }
+        const reference = await fetch(base + '/cards/reference.png')
+        assert.equal(reference.status, 200)
+        assert.ok((await reference.arrayBuffer()).byteLength > 0)
+        const vision = require('../../front/src/lib/vision-assets.json').opencv
+        const opencv = await fetch(base + vision.src)
+        assert.equal(opencv.status, 200)
+        const hash = require('node:crypto').createHash('sha384').update(Buffer.from(await opencv.arrayBuffer())).digest('base64')
+        assert.equal('sha384-' + hash, vision.integrity)
     } finally {
         await new Promise(resolve => server.close(resolve))
     }
@@ -106,4 +134,27 @@ test('existing collection survives module reload without migration or overwrite'
     } finally {
         delete global.localStorage
     }
+})
+
+test('legacy single-binder data keeps card identity and placement through a save/reload', async () => {
+    const source = await fs.readFile(path.join(__dirname, '../../front/src/lib/pocketbook.js'), 'utf8')
+    const card = { id: 'legacy-synthetic', name: '합성 보존 카드', person: 'Synthetic', memo: '보존 확인', image: 'data:image/png;base64,c3ludGhldGlj' }
+    let stored = JSON.stringify({ cards: [card], cols: 2, rows: 2, pages: [['legacy-synthetic']] })
+    global.localStorage = {
+        getItem(key) { assert.equal(key, 'pocketbook-v1'); return stored },
+        setItem(key, value) { assert.equal(key, 'pocketbook-v1'); stored = value }
+    }
+    try {
+        const url = 'data:text/javascript;base64,' + Buffer.from(source).toString('base64')
+        const original = await import(url + '#legacy-before-save')
+        const collection = original.readCollection()
+        assert.deepEqual(collection.cards, [card])
+        assert.equal(collection.binders[0].pages[0][0], card.id)
+        localStorage.setItem(original.STORAGE_KEY, JSON.stringify({ version: 2, ...collection }))
+        const reloaded = (await import(url + '#legacy-after-save')).readCollection()
+        assert.deepEqual(reloaded.cards, [card])
+        assert.equal(reloaded.binders[0].id, collection.binders[0].id)
+        assert.equal(reloaded.activeBinderId, collection.activeBinderId)
+        assert.equal(reloaded.binders[0].pages[0][0], card.id)
+    } finally { delete global.localStorage }
 })

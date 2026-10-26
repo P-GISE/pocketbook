@@ -3,6 +3,7 @@ var logger = require('morgan')
 var path = require('path')
 var fs = require('fs')
 var cardsRouter = require('./routes/cards')
+var apiRateLimit = require('./lib/api-rate-limit')
 
 var app = express()
 
@@ -13,7 +14,7 @@ app.get('/api/health', function (req, res) {
     res.json({ service: 'Pocketbook API', status: 'ok' })
 })
 
-app.use('/api/cards', cardsRouter)
+app.use('/api/cards', apiRateLimit(), cardsRouter)
 
 if (process.env.NODE_ENV === 'production') {
     var publicDir = path.join(__dirname, '../front/dist')
