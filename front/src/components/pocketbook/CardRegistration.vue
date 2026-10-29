@@ -2,6 +2,7 @@
     <dialog
         ref="dialog"
         id="modal"
+        :class="{ 'info-dialog': step === 2 }"
         @close="
             stopCamera();
             invalidate();
@@ -14,7 +15,7 @@
             <div class="sectiontitle">
                 <div>
                     <p class="eyebrow">SCAN · FIND · COLLECT</p>
-                    <h2>사진에서 나의 카드로</h2>
+                    <h2>나의 카드 등록하기</h2>
                 </div>
                 <button
                     type="button"
@@ -24,13 +25,28 @@
                     ✕
                 </button>
             </div>
-            <div class="scan-grid">
-                <section>
+            <ol class="scan-progress" aria-label="등록 단계">
+                <li v-for="(label, index) in ['촬영', '이미지 편집', '정보 입력']" :key="label" :class="{ active: step === index, complete: step > index }" :aria-current="step === index ? 'step' : undefined">
+                    <span>{{ index + 1 }}</span>{{ label }}
+                </li>
+            </ol>
+            <div class="scan-viewport">
+            <div class="scan-track" :style="{ transform: `translateX(-${step * 100}%)` }">
+                <section class="scan-step capture-step" :class="{ current: step === 0 }" :inert="step !== 0 ? '' : null">
+
                     <h3>
                         <em>01</em>
-                        사진 준비
+                        카드를 촬영해주세요
                     </h3>
                     <div class="capturebar">
+                        <button
+                            id="cameraStart"
+                            type="button"
+                            class="primary"
+                            @click="startCamera"
+                        >
+                            ◎ 카메라 촬영
+                        </button>
                         <label class="filebutton">
                             사진 업로드
                             <input
@@ -41,13 +57,6 @@
                                 @change="upload"
                             />
                         </label>
-                        <button
-                            id="cameraStart"
-                            type="button"
-                            @click="startCamera"
-                        >
-                            ◎ 카메라 촬영
-                        </button>
                     </div>
                     <div
                         v-show="cameraActive"
@@ -61,16 +70,11 @@
                                 muted
                                 playsinline
                             ></video>
-                            <div class="cameraGuide"></div>
+                            <div class="cameraGuide" :class="{ detected: autoProgress > 0 }"></div>
+                            <div v-if="autoProgress > 0" class="auto-capture-progress" :style="{ width: `${autoProgress * 100}%` }"></div>
                         </div>
-                        <p class="hint">가이드 안에 카드 한 장을 놓고 촬영하세요.</p>
-                        <button
-                            type="button"
-                            class="primary"
-                            @click="capture"
-                        >
-                            촬영하기
-                        </button>
+                        <p class="hint">가이드 안에 카드를 맞추고 잠시 멈추면 자동으로 촬영해요.</p>
+                        <div class="camera-controls">
                         <button
                             id="cameraStop"
                             type="button"
@@ -78,13 +82,28 @@
                         >
                             카메라 끄기
                         </button>
+                        </div>
                     </div>
                     <p
+                        v-if="cameraStatus"
                         class="hint"
                         role="status"
                     >
                         {{ cameraStatus }}
                     </p>
+                    <div v-if="!cameraActive" class="capture-placeholder">
+                        <span>◎</span><strong>포토카드 한 장을 준비해주세요</strong>
+                        <p>카메라를 켜거나 사진을 업로드하세요.</p>
+                    </div>
+                    <button v-if="photo" type="button" class="primary wide" @click="goStep(1)">이 사진 편집하기 →</button>
+                </section>
+                <section class="scan-step edit-step" :class="{ current: step === 1 }" :inert="step !== 1 ? '' : null">
+                    <h3><em>02</em>이미지를 다듬어주세요</h3>
+                    <div class="edit-toolbar">
+                        <p class="hint">{{ cornerPoints ? '노란 점 네 개를 카드의 바깥 꼭짓점으로 옮긴 뒤 적용하세요.' : '자동 추출하거나 모서리 조절로 카드의 네 꼭짓점을 맞춰주세요.' }}</p>
+                        <button type="button" :disabled="visionBusy" @click="restoreOriginal">원본 되돌리기</button>
+                    </div>
+                    <div ref="cropFrame" class="edit-preview">
                     <canvas
                         ref="crop"
                         id="crop"
@@ -93,213 +112,66 @@
                         @pointerup="cropEnd"
                         @pointercancel="cropEnd"
                     ></canvas>
-                    <p class="hint">
-                        드래그로 카드 영역을 선택할 수 있어요. OpenCV 보정은 기울기를 펼치는
-                        기능이며, AI 이미지 복원은 미연동입니다.
-                    </p>
+                    </div>
                     <div class="cropactions">
+                        <button type="button" :class="{ 'corners-active': !!cornerPoints }" :aria-pressed="!!cornerPoints" :disabled="visionBusy" @click="cornerPoints ? applyCorners() : editCorners()">{{ cornerPoints ? '모서리 적용' : '모서리 사용' }}</button>
                         <button
                             id="straighten"
                             type="button"
                             :disabled="visionBusy"
                             @click="straighten"
                         >
-                            자동 카드 추출 · 기울기 보정
-                        </button>
-                        <button
-                            type="button"
-                            @click="
-                                box = null;
-                                invalidate();
-                                draw();
-                            "
-                        >
-                            전체 이미지
+                            자동 편집
                         </button>
                     </div>
                     <p
-                        class="hint"
+                        class="hint edit-status"
                         role="status"
                     >
                         {{ visionStatus }}
                     </p>
-                    <button
-                        type="button"
-                        class="sampleRecognition"
-                        :disabled="sampleBusy"
-                        @click="recognizeSample"
-                    >
-                        첨부 샘플 카드에서 이름 찾기
-                    </button>
-                    <p class="hint">
-                        {{ recognition || '첨부 포켓몬 18장에 한정된 간단한 비교입니다.' }}
-                    </p>
                 </section>
-                <section>
-                    <h3>
-                        <em>02</em>
-                        아는 정보를 알려주세요
-                    </h3>
-                    <label>
-                        인물·그룹 또는 카드 캐릭터
-                        <input
-                            id="person"
-                            v-model="form.person"
-                            maxlength="80"
-                            placeholder="예: 아이브 장원영 / 피카츄"
-                            @input="invalidate"
-                        />
-                    </label>
-                    <label>
-                        앨범·특전·세트 등 추가 단서
-                        <small>선택</small>
-                        <input
-                            id="clue"
-                            v-model="form.clue"
-                            maxlength="80"
-                            @input="invalidate"
-                        />
-                    </label>
-                    <button
-                        id="webSearch"
-                        type="button"
-                        class="primary wide"
-                        :disabled="searchBusy"
-                        @click="webSearch"
-                    >
-                        {{ searchBusy ? '검색·비교 중…' : '✦ 웹에서 깨끗한 이미지 찾기' }}
-                    </button>
-                    <p class="hint">
-                        입력한 이름으로 검색하고 TensorFlow로 시각적 특징을 비교합니다. 동일 카드
-                        여부는 직접 확인하세요.
-                    </p>
-                    <p
-                        v-if="webStatus"
-                        id="webStatus"
-                        class="searchStatus"
-                        role="status"
-                    >
-                        {{ webStatus }}
-                    </p>
-                    <div
-                        v-if="query"
-                        id="externalSearch"
-                    >
-                        <a
-                            :href="
-                                'https://www.google.com/search?tbm=isch&q=' +
-                                encodeURIComponent(query)
-                            "
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            Google 이미지 ↗
-                        </a>
-                        <a
-                            :href="
-                                'https://www.bing.com/images/search?q=' + encodeURIComponent(query)
-                            "
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            Bing 이미지 ↗
-                        </a>
-                    </div>
-                    <div id="candidates">
-                        <article
-                            v-for="item in candidates"
-                            :key="item.original"
-                            class="candidate"
-                            :class="{ active: chosen?.original === item.original }"
-                        >
-                            <button
-                                type="button"
-                                class="candidate-pick"
-                                :disabled="imageBusy"
-                                @click="choose(item)"
-                            >
-                                <img
-                                    :src="item.thumb"
-                                    :alt="item.title"
-                                />
-                                <span>{{ item.title }}</span>
-                                <b>
-                                    {{
-                                        Number.isFinite(item.score)
-                                            ? '시각적 유사도 ' +
-                                              Math.round(item.score * 100) +
-                                              ' · 참고용'
-                                            : '웹 검색 후보'
-                                    }}
-                                </b>
-                            </button>
-                            <a
-                                :href="item.source"
-                                target="_blank"
-                                rel="noopener"
-                            >
-                                출처 ↗
-                            </a>
-                        </article>
-                    </div>
-                    <div
-                        v-if="chosen"
-                        id="selectedImage"
-                        class="chosen"
-                    >
-                        <img
-                            :src="chosen.image"
-                            alt="등록할 검색 이미지"
-                        />
-                        <div>
-                            선택한 이미지로 등록합니다. 검색 미리보기 해상도이며 동일 카드인지
-                            확인하세요.
-                        </div>
-                        <button
-                            type="button"
-                            @click="chosen = null"
-                        >
-                            선택 해제
+                <section class="scan-step info-step" :class="{ current: step === 2 }" :inert="step !== 2 ? '' : null">
+                    <div class="image-options" aria-label="등록할 이미지 선택">
+                        <button type="button" class="image-option" :class="{ selected: selectedImage === 'scan' }" :aria-pressed="selectedImage === 'scan'" @click="selectedImage = 'scan'">
+                            <img v-if="scanPreview" :src="scanPreview" alt="이미지 편집에서 보정한 카드" />
+                            <b>편집한 사진</b>
+                            <span>{{ selectedImage === 'scan' ? '선택됨' : '이 이미지 사용' }}</span>
+                        </button>
+                        <button type="button" class="image-option" :class="{ selected: selectedImage === 'reference' }" :aria-pressed="selectedImage === 'reference'" :disabled="!catalogMatch" @click="selectedImage = 'reference'">
+                            <img v-if="catalogMatch" :src="catalogMatch.image" :alt="catalogMatch.name + ' 찾은 이미지'" />
+                            <span v-else class="reference-empty">{{ catalogBusy ? 'DB 카드 비교 중…' : '일치하는 DB 이미지 없음' }}</span>
+                            <b>찾은 이미지</b>
+                            <span>{{ selectedImage === 'reference' ? '선택됨' : '이 이미지 사용' }}</span>
                         </button>
                     </div>
+                    <p class="hint catalog-status" role="status">{{ catalogStatus }}</p>
+                    <div class="manual-toggle">
+                        <button type="button" :aria-expanded="manualInfo" :class="{ primary: manualInfo }" @click="toggleManualInfo">카드 정보 수동 입력</button>
+                        <span class="hint">{{ manualInfo ? '찾은 정보를 수정하거나 직접 입력하세요.' : '수정하지 않으면 선택한 DB 카드 정보를 사용해요.' }}</span>
+                    </div>
+                    <div v-if="manualInfo" class="manual-fields">
+                        <label>카드 이름<input id="cardname" v-model="form.name" required maxlength="100" /></label>
+                        <label>인물·그룹·캐릭터<input id="person" v-model="form.person" maxlength="80" /></label>
+                        <label>앨범·특전·세트<input id="clue" v-model="form.clue" maxlength="80" /></label>
+                        <label>메모<input id="memo" v-model="form.memo" maxlength="200" /></label>
+                    </div>
+                    <dl v-else-if="catalogMatch" class="catalog-info">
+                        <div><dt>카드 이름</dt><dd>{{ catalogMatch.name }}</dd></div>
+                        <div><dt>인물·그룹</dt><dd>{{ catalogMatch.person || '등록 정보 없음' }}</dd></div>
+                        <div><dt>앨범·세트</dt><dd>{{ catalogMatch.clue || '등록 정보 없음' }}</dd></div>
+                        <div><dt>메모</dt><dd>{{ catalogMatch.memo || '등록 정보 없음' }}</dd></div>
+                    </dl>
+                    <p v-if="catalogMatch" class="hint price-info">{{ priceSummary(catalogMatch) }}</p>
+                    <p v-else class="hint">DB에서 카드를 찾지 못했다면 수동 입력으로 등록할 수 있어요.</p>
                 </section>
             </div>
-            <div class="register-bottom">
-                <h3>
-                    <em>03</em>
-                    확인하고 등록
-                </h3>
-                <label>
-                    저장할 카드 이름
-                    <input
-                        id="cardname"
-                        v-model="form.name"
-                        required
-                        maxlength="100"
-                    />
-                </label>
-                <label>
-                    메모
-                    <input
-                        id="memo"
-                        v-model="form.memo"
-                        maxlength="200"
-                    />
-                </label>
-                <p class="hint">
-                    {{
-                        chosen
-                            ? '선택한 웹 이미지와 촬영 원본·출처를 함께 저장해요.'
-                            : '웹 후보를 선택하지 않으면 촬영·업로드한 사진으로 등록됩니다.'
-                    }}
-                </p>
-                <button
-                    type="submit"
-                    class="primary wide"
-                    :disabled="imageBusy || visionBusy"
-                >
-                    내 카드 서랍에 등록
-                </button>
+            </div>
+            <div class="step-navigation">
+                <button v-if="step > 0" type="button" :disabled="visionBusy || imageBusy" @click="goStep(step - 1)">← 이전</button>
+                <span>{{ step + 1 }} / 3</span>
+                <button v-if="step === 1" type="button" class="primary" :disabled="!photo || visionBusy" @click="goStep(2)">편집 완료 · 다음 →</button>
+                <button v-if="step === 2" type="submit" class="primary" :disabled="catalogBusy || imageBusy || (!manualInfo && !catalogMatch)">바인더에 등록</button>
             </div>
         </form>
     </dialog>
@@ -307,24 +179,42 @@
 
 <script>
 import { markRaw } from 'vue'
-import { fileImage, imageCanvas, loadImage, searchQuery, sampleCards } from '@/lib/pocketbook'
-import { rankImages, straightenCard } from '@/lib/cardVision'
+import { fileImage, imageCanvas, loadImage, searchQuery } from '@/lib/pocketbook'
+import { rankImages, straightenCard, correctCardCorners, prepareCardDetection, detectCameraCard } from '@/lib/cardVision'
+import { createCaptureTracker } from '@/lib/cardCapture'
+import { matchCatalog, registrationRecord, priceSummary } from '@/lib/cardCatalog'
 export default {
     emits: ['register', 'notice'],
     data() {
         return {
+            step: 0,
+            cameraRequest: 0,
+            autoTimer: null,
+            autoProgress: 0,
+            capturing: false,
             form: { name: '', person: '', clue: '', memo: '' },
             photo: null,
+            sourcePhoto: null,
             original: null,
             box: null,
             point: null,
+            cornerPoints: null,
+            activeCorner: null,
+            catalogMatch: null,
+            catalogMatches: [],
+            catalogBusy: false,
+            catalogStatus: '',
+            catalogJob: 0,
+            catalogAbort: null,
+            selectedImage: 'scan',
+            scanPreview: '',
+            manualInfo: false,
             cameraStream: null,
             cameraActive: false,
             cameraStatus: '',
             visionBusy: false,
+            scanJob: 0,
             visionStatus: '',
-            sampleBusy: false,
-            recognition: '',
             searchBusy: false,
             webStatus: '',
             query: '',
@@ -335,27 +225,66 @@ export default {
             abort: null
         }
     },
+    mounted() {
+        this.cropResizeObserver = new ResizeObserver(() => this.fitCrop())
+        this.cropResizeObserver.observe(this.$refs.cropFrame)
+    },
     beforeUnmount() {
+        this.cropResizeObserver?.disconnect()
         this.stopCamera()
         this.invalidate()
     },
     methods: {
         open() {
+            this.step = 0
             this.$refs.dialog.showModal()
+            this.startCamera()
+        },
+        goStep(step) {
+            if (step > 0 && !this.photo) return
+            if (step !== 0) this.stopCamera()
+            if (step === 0) {
+                this.invalidate()
+                this.scanJob++
+                this.visionBusy = false
+                this.$refs.file.value = ''
+            }
+            this.step = step
+            if (step === 2) this.findCatalogCard()
+            else this.cancelCatalog()
+            this.$refs.dialog.scrollTop = 0
+            this.$nextTick(() => {
+                this.draw()
+                const heading = this.$refs.dialog.querySelector('.scan-step.current h3')
+                heading?.setAttribute('tabindex', '-1')
+                heading?.focus({ preventScroll: true })
+                if (step === 0) this.startCamera()
+            })
         },
         finish() {
+            this.cancelCatalog()
             this.$refs.dialog.close()
+            this.step = 0
             this.form = { name: '', person: '', clue: '', memo: '' }
             this.photo = null
+            this.sourcePhoto = null
             this.box = null
+            this.cornerPoints = null
             this.original = null
             this.cameraStatus = ''
             this.visionStatus = ''
-            this.recognition = ''
+            this.catalogJob++
+            this.catalogMatch = null
+            this.catalogMatches = []
+            this.catalogBusy = false
+            this.manualInfo = false
+            this.scanPreview = ''
+            this.selectedImage = 'scan'
             this.$refs.file.value = ''
             this.draw()
         },
         invalidate() {
+            this.cancelCatalog()
             this.run++
             this.abort?.abort()
             this.chosen = null
@@ -368,19 +297,35 @@ export default {
         setPhoto(image, keepOriginal = false) {
             this.photo = markRaw(image)
             this.box = null
+            this.cornerPoints = null
+            this.catalogJob++
+            this.catalogMatch = null
+            this.catalogMatches = []
+            this.selectedImage = 'scan'
             this.invalidate()
-            if (!keepOriginal) this.original = image.toDataURL('image/jpeg', 0.82)
+            if (!keepOriginal) {
+                this.sourcePhoto = markRaw(image)
+                this.original = image.toDataURL('image/jpeg', 0.92)
+            }
             this.draw()
         },
         async upload(e) {
             try {
-                const image = await fileImage(e.target.files[0])
+                if (!e.target.files[0]) return
+                const image = await fileImage(e.target.files[0], 2400, 3300)
                 if (!this.$refs.dialog.open) return
                 this.stopCamera()
                 this.setPhoto(image)
+                this.goStep(1)
+                await this.straighten()
             } catch (error) {
                 this.$emit('notice', error.message)
             }
+        },
+        restoreOriginal() {
+            if (!this.sourcePhoto) return
+            this.setPhoto(this.sourcePhoto, true)
+            this.visionStatus = '업로드·촬영한 원본입니다. 다시 자동 추출하거나 카드 영역을 직접 선택할 수 있어요.'
         },
         draw() {
             const canvas = this.$refs.crop
@@ -393,6 +338,13 @@ export default {
             canvas.width = this.photo.width
             canvas.height = this.photo.height
             ctx.drawImage(this.photo, 0, 0)
+            if (this.cornerPoints) {
+                const points=this.cornerPoints.map(p=>({x:p.x*canvas.width,y:p.y*canvas.height}))
+                const size=Math.max(canvas.width/60,8)
+                ctx.strokeStyle='#f8ff8b';ctx.fillStyle='#f8ff8b';ctx.lineWidth=size/4
+                ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke()
+                points.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,size,0,Math.PI*2);ctx.fill();ctx.fillStyle='#24382b';ctx.font=`bold ${size*1.3}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),p.x,p.y);ctx.fillStyle='#f8ff8b'})
+            }
             if (this.box) {
                 const b = this.box
                 ctx.fillStyle = '#23382c70'
@@ -404,6 +356,16 @@ export default {
                 ctx.lineWidth = 2
                 ctx.strokeRect(b.x, b.y, b.w, b.h)
             }
+            this.fitCrop()
+        },
+        fitCrop() {
+            const canvas = this.$refs.crop, frame = this.$refs.cropFrame
+            if (!canvas || !frame || !this.photo) return
+            const bounds = frame.getBoundingClientRect()
+            if (!bounds.width || !bounds.height) return
+            const scale = Math.min(bounds.width / canvas.width, bounds.height / canvas.height)
+            canvas.style.width = `${Math.floor(canvas.width * scale)}px`
+            canvas.style.height = `${Math.floor(canvas.height * scale)}px`
         },
         coordinates(e) {
             const c = this.$refs.crop,
@@ -415,11 +377,25 @@ export default {
         },
         cropStart(e) {
             if (!this.photo) return
+            if (this.visionBusy) return
             this.invalidate()
+            if (this.cornerPoints) {
+                const p=this.coordinates(e)
+                this.activeCorner=this.cornerPoints.reduce((best,q,i)=>Math.hypot(q.x*this.photo.width-p.x,q.y*this.photo.height-p.y)<Math.hypot(this.cornerPoints[best].x*this.photo.width-p.x,this.cornerPoints[best].y*this.photo.height-p.y)?i:best,0)
+                e.currentTarget.setPointerCapture(e.pointerId)
+                this.cropMove(e)
+                return
+            }
             this.point = this.coordinates(e)
             e.currentTarget.setPointerCapture(e.pointerId)
         },
         cropMove(e) {
+            if (this.cornerPoints && this.activeCorner !== null) {
+                const p=this.coordinates(e)
+                this.cornerPoints[this.activeCorner]={x:p.x/this.photo.width,y:p.y/this.photo.height}
+                this.draw()
+                return
+            }
             if (!this.point) return
             const p = this.coordinates(e)
             this.box = {
@@ -431,15 +407,16 @@ export default {
             this.draw()
         },
         cropEnd() {
+            this.activeCorner=null
             this.point = null
             if (this.box && (this.box.w < 10 || this.box.h < 10)) this.box = null
             this.draw()
         },
-        cropped() {
+        cropped(maxWidth = 450, maxHeight = 600) {
             if (!this.photo) throw Error('사진을 먼저 준비하세요.')
             const b = this.box || { x: 0, y: 0, w: this.photo.width, h: this.photo.height },
                 out = document.createElement('canvas'),
-                s = Math.min(1, 450 / b.w, 600 / b.h)
+                s = Math.min(1, maxWidth / b.w, maxHeight / b.h)
             out.width = Math.max(1, Math.round(b.w * s))
             out.height = Math.max(1, Math.round(b.h * s))
             out.getContext('2d').drawImage(
@@ -457,13 +434,14 @@ export default {
         },
         async startCamera() {
             this.stopCamera()
+            const request = this.cameraRequest
             this.cameraStatus = '카메라 권한을 허용해주세요.'
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } },
+                    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1080 }, height: { ideal: 1440 }, aspectRatio: { ideal: 0.75 } },
                     audio: false
                 })
-                if (!this.$refs.dialog.open) {
+                if (!this.$refs.dialog.open || request !== this.cameraRequest || this.step !== 0) {
                     stream.getTracks().forEach(t => t.stop())
                     return
                 }
@@ -472,95 +450,174 @@ export default {
                 await this.$nextTick()
                 this.$refs.video.srcObject = stream
                 await this.$refs.video.play()
-                this.cameraStatus = '카드 한 장을 가이드 안에 놓아주세요.'
+                if (request !== this.cameraRequest) return
+                this.startAutoCapture(request)
             } catch {
+                if (request !== this.cameraRequest) return
                 this.stopCamera()
                 this.cameraStatus = '카메라 권한을 확인하거나 사진 업로드를 이용하세요.'
             }
         },
         stopCamera() {
+            this.cameraRequest++
+            clearTimeout(this.autoTimer)
+            this.autoTimer = null
+            this.autoProgress = 0
             this.cameraStream?.getTracks().forEach(t => t.stop())
             this.cameraStream = null
             this.cameraActive = false
             if (this.$refs.video) this.$refs.video.srcObject = null
         },
+        async startAutoCapture(request) {
+            this.cameraStatus = '자동 인식을 준비하고 있어요. 카드 한 장을 가이드 안에 맞춰주세요.'
+            try {
+                const { cv } = await prepareCardDetection()
+                if (request !== this.cameraRequest || !this.cameraActive) return
+                const frame = document.createElement('canvas')
+                frame.width = 360
+                frame.height = 480
+                let tracker = createCaptureTracker()
+                const reset = () => {
+                    tracker = createCaptureTracker()
+                    this.autoProgress = 0
+                }
+                const inspect = () => {
+                    if (request !== this.cameraRequest || !this.cameraActive || this.step !== 0 || !this.$refs.dialog.open) return
+                    try {
+                        if (document.hidden || this.$refs.video.readyState < 2) {
+                            reset()
+                        } else {
+                            this.drawCameraFrame(frame)
+                            const points = detectCameraCard(cv, frame)
+                            const now = performance.now()
+                            const state = tracker.update(points, now)
+                            this.autoProgress = state.progress
+                            if (!points) {
+                                if (!state.progress) {
+                                    this.cameraStatus = '카드 테두리가 보이도록 가이드에 맞춰주세요. 반사나 손가락이 테두리를 가리면 인식이 어려워요.'
+                                }
+                            } else {
+                                this.cameraStatus = '카드를 찾았어요. 잠시 그대로 유지해주세요…'
+                                if (state.capture) {
+                                    this.capture()
+                                    return
+                                }
+                            }
+                        }
+                        this.autoTimer = setTimeout(inspect, 120)
+                    } catch {
+                        reset()
+                        this.cameraStatus = '자동 인식을 사용할 수 없어요. 카메라를 다시 켜거나 사진을 업로드해주세요.'
+                    }
+                }
+                inspect()
+            } catch {
+                if (request === this.cameraRequest)
+                    this.cameraStatus = '자동 인식을 불러오지 못했어요. 카메라를 다시 켜거나 사진을 업로드해주세요.'
+            }
+        },
+        drawCameraFrame(frame) {
+            const video = this.$refs.video
+            const width = Math.min(video.videoWidth, video.videoHeight * 3 / 4)
+            const height = width * 4 / 3
+            frame.getContext('2d').drawImage(video, (video.videoWidth - width) / 2, (video.videoHeight - height) / 2, width, height, 0, 0, frame.width, frame.height)
+        },
         async capture() {
-            if (!this.$refs.video.videoWidth) return
-            this.setPhoto(imageCanvas(this.$refs.video, 900, 600))
-            this.stopCamera()
+            if (this.capturing || !this.cameraActive || !this.$refs.video.videoWidth || this.step !== 0 || !this.$refs.dialog.open) return
+            this.capturing = true
+            try {
+            const frame = document.createElement('canvas')
+            frame.width = Math.max(1, Math.round(Math.min(1800, this.$refs.video.videoWidth, this.$refs.video.videoHeight * 3 / 4)))
+            frame.height = Math.max(1, Math.round(frame.width * 4 / 3))
+            this.drawCameraFrame(frame)
+            this.setPhoto(frame)
+            this.goStep(1)
+            this.cameraStatus = ''
             await this.straighten()
+            } finally {
+                this.capturing = false
+            }
         },
         async straighten() {
+            this.cornerPoints = null
+            this.activeCorner = null
+            this.draw()
             let image
             try {
-                image = this.cropped()
+                image = this.box ? this.cropped(2400, 3300) : (this.sourcePhoto || this.photo)
+                if (!image) throw Error('사진을 먼저 준비하세요.')
+                this.box = null
+                this.draw()
             } catch (error) {
                 this.$emit('notice', error.message)
                 return
             }
             const run = this.run
+            const job = ++this.scanJob
             this.visionBusy = true
             this.visionStatus = '테두리 검출 도구를 준비하는 중…'
             try {
                 const output = await straightenCard(image)
-                if (run !== this.run || !this.$refs.dialog.open) return
+                if (run !== this.run || job !== this.scanJob || !this.$refs.dialog.open) return
                 this.setPhoto(output, true)
                 this.visionStatus =
                     '테두리를 추출해 기울기를 보정했습니다. 구김·반사는 남을 수 있어요.'
             } catch (error) {
-                this.visionStatus = error.message
+                if (run === this.run && job === this.scanJob) this.visionStatus = error.message
             } finally {
-                this.visionBusy = false
+                if (job === this.scanJob) this.visionBusy = false
             }
         },
-        async recognizeSample() {
-            this.sampleBusy = true
+        editCorners() {
+            this.restoreOriginal()
+            this.cornerPoints=[{x:.15,y:.1},{x:.85,y:.1},{x:.85,y:.9},{x:.15,y:.9}]
+            this.visionStatus='사진을 자르는 기준은 인물의 얼굴이 아니라 카드 바깥쪽 네 꼭짓점이에요.'
+            this.draw()
+        },
+        async applyCorners() {
+            const run=this.run,job=++this.scanJob
+            this.visionBusy=true
             try {
-                const photo = this.cropped(),
-                    tf = await import('@tensorflow/tfjs'),
-                    samples = await sampleCards()
-                await tf.ready()
-                const input = tf.tidy(() =>
-                    tf.image
-                        .resizeBilinear(tf.browser.fromPixels(photo), [32, 24])
-                        .toFloat()
-                        .div(255)
-                )
-                const scores = []
-                try {
-                    for (const card of samples) {
-                        const im = await loadImage(card.image)
-                        const score = tf.tidy(() => {
-                            const v = tf.image
-                                .resizeBilinear(tf.browser.fromPixels(im), [32, 24])
-                                .toFloat()
-                                .div(255)
-                            return tf.mean(tf.square(tf.sub(input, v))).dataSync()[0]
-                        })
-                        scores.push({ name: card.name, score })
-                    }
-                } finally {
-                    input.dispose()
-                }
-                scores.sort((a, b) => a.score - b.score)
-                if (!this.$refs.dialog.open) return
-                if (scores[0].score > 0.1)
-                    this.recognition = '가까운 샘플을 찾지 못했습니다. 이름을 직접 입력하세요.'
-                else {
-                    this.form.name = scores[0].name
-                    this.recognition =
-                        '샘플 후보: ' +
-                        scores
-                            .slice(0, 3)
-                            .map(c => c.name)
-                            .join(' · ') +
-                        ' · 공식 식별 결과는 아닙니다.'
-                }
-            } catch (error) {
-                this.recognition = error.message
-            } finally {
-                this.sampleBusy = false
-            }
+                const output=await correctCardCorners(this.photo,this.cornerPoints.map(p=>({...p})))
+                if(run!==this.run||job!==this.scanJob||!this.$refs.dialog.open)return
+                this.setPhoto(output,true)
+                this.visionStatus='지정한 네 꼭짓점으로 배경 제거·기울기 보정을 적용했어요.'
+            } catch(error) {if(job===this.scanJob)this.visionStatus=error.message}
+            finally {if(job===this.scanJob)this.visionBusy=false}
+        },
+        priceSummary(card) { return priceSummary(card) },
+        cancelCatalog() {
+            this.catalogJob++
+            this.catalogAbort?.abort()
+            this.catalogAbort=null
+            this.catalogBusy=false
+        },
+        async findCatalogCard() {
+            this.cancelCatalog()
+            const job=++this.catalogJob
+            const controller=new AbortController()
+            this.catalogAbort=controller
+            const current=()=>job===this.catalogJob&&this.step===2&&this.$refs.dialog.open
+            this.scanPreview=this.cropped(1800,2400).toDataURL('image/jpeg',.94)
+            this.catalogBusy=true
+            this.catalogStatus='내 DB의 포켓몬 이미지와 비교하는 중…'
+            this.catalogMatch=null;this.catalogMatches=[];this.selectedImage='scan'
+            try {
+                const candidates=await matchCatalog(this.cropped(900,1260),this.$axios,rankImages,current,controller.signal)
+                if(!current())return
+                this.catalogMatches=candidates
+                if(candidates.length)this.selectCatalogCard(candidates[0])
+                this.catalogStatus=candidates.length?`${candidates[0].name} · ${candidates[0].recognition?.method==='ocr+edges'?'OCR 글자 검색':'MobileNet 이미지'} 비교에서 가장 가까운 카드의 이미지와 정보를 불러왔어요. 같은 카드인지 확인해주세요.`:'가까운 후보가 없습니다. 수동으로 카드 정보를 입력해주세요.'
+            } catch(error) {if(current()&&!controller.signal.aborted)this.catalogStatus=error.message}
+            finally {if(current()){this.catalogBusy=false;this.catalogAbort=null}}
+        },
+        selectCatalogCard(card) {
+            this.catalogMatch=card
+            if(!this.manualInfo)this.form={name:card.name,person:card.person,clue:card.clue,memo:card.memo}
+        },
+        toggleManualInfo() {
+            if(!this.manualInfo&&this.catalogMatch)this.form={name:this.catalogMatch.name,person:this.catalogMatch.person,clue:this.catalogMatch.clue,memo:this.catalogMatch.memo}
+            this.manualInfo=!this.manualInfo
         },
         async webSearch() {
             let photo
@@ -643,20 +700,9 @@ export default {
             }
         },
         submit() {
+            if (this.step !== 2 || this.visionBusy || this.imageBusy) return
             try {
-                const image = this.cropped().toDataURL('image/jpeg', 0.86)
-                this.$emit('register', {
-                    id: crypto.randomUUID(),
-                    name: this.form.name.trim(),
-                    memo: this.form.memo.trim(),
-                    person: this.form.person.trim(),
-                    clue: this.form.clue.trim(),
-                    image: this.chosen?.image || image,
-                    originalImage: this.chosen ? this.original : null,
-                    source: this.chosen?.source || null,
-                    sourceImage: this.chosen?.original || null,
-                    sample: false
-                })
+                this.$emit('register', registrationRecord({form:this.form,manual:this.manualInfo,match:this.catalogMatch,selectedImage:this.selectedImage,scan:this.scanPreview,original:this.original,id:crypto.randomUUID()}))
             } catch (error) {
                 this.$emit('notice', error.message)
             }

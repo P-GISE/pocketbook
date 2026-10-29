@@ -1,0 +1,66 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+const source=await readFile(new URL('../src/lib/cardCatalog.js',import.meta.url),'utf8')
+const {matchCatalog,registrationRecord,normalizeCatalog,priceSummary}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
+const card={id:1,name:'Alakazam',image:'/api/cards/catalog/1/image',visualScore:.99,person:'Pokémon',clue:'Base Set · 1 · en',prices:[{amount:47.99,currency:'EUR',provider:'cardmarket',type:'trend',variant:'unspecified',observedAt:'2026-10-19T10:00:00Z'}]}
+
+test('cancelled catalog HTTP requests preserve cancellation and never rank results',async()=>{
+    const controller=new AbortController()
+    const pending=matchCatalog({toDataURL:()=> 'image'},{post:(url,body,config)=>new Promise((resolve,reject)=>{
+        assert.equal(config?.signal,controller.signal)
+        config.signal.addEventListener('abort',()=>reject(Object.assign(Error('cancelled'),{name:'CanceledError',code:'ERR_CANCELED'})),{once:true})
+    })},()=>{throw Error('must not rank')},()=>true,controller.signal)
+    controller.abort()
+    await assert.rejects(pending,{code:'ERR_CANCELED'})
+})
+test('comparison uses the internal DB API, then ranks local image candidates',async()=>{
+    const matches=await matchCatalog({toDataURL:()=> 'data:image/jpeg;base64,test'},{post:async(url,body)=>{assert.equal(url,'/cards/catalog/match');assert.ok(body.image);return {data:{cards:[card]}}}},async(image,cards)=>cards.map(c=>({...c,score:.98})))
+    assert.equal(matches[0].id,'1');assert.equal(matches[0].prices[0].currency,'EUR')
+    const cancelled=await matchCatalog({toDataURL:()=> ''},{post:async()=>({data:{cards:[card]}})},()=>{throw Error('must not rank')},()=>false)
+    assert.deepEqual(cancelled,[])
+})
+test('registration keeps DB identity and original/edited photos when choosing a reference image',()=>{
+    const record=registrationRecord({form:{name:'내 이름',memo:'메모'},manual:true,match:card,selectedImage:'reference',scan:'scan',original:'raw',id:'owned1'})
+    assert.equal(record.name,'내 이름');assert.equal(record.image,card.image);assert.equal(record.scannedImage,'scan');assert.equal(record.catalogId,1)
+    assert.equal(registrationRecord({manual:false,match:card,selectedImage:'scan',scan:'scan',id:'owned2'}).name,'Alakazam')
+    assert.throws(()=>registrationRecord({manual:false,match:null,selectedImage:'reference'}))
+    assert.equal(normalizeCatalog({cards:[{...card,image:'javascript:bad'}]}).length,0)
+    assert.match(priceSummary(card),/EUR/)
+})
+
+test('low neural confidence retains close DB candidates for explicit manual review',async()=>{
+    const client={post:async()=>({data:{cards:[{...card,name:'Charizard',visualScore:.828}]}})}
+    const result=await matchCatalog({toDataURL:()=> 'image'},client,async(image,cards)=>cards.map(c=>({...c,score:.5})))
+    assert.equal(result[0].name,'Charizard');assert.equal(result[0].needsReview,true)
+    client.post=async()=>({data:{cards:[{...card,visualScore:.5}]}})
+    assert.deepEqual(await matchCatalog({toDataURL:()=> 'image'},client,async(image,cards)=>cards.map(c=>({...c,score:.5}))),[])
+})
+
+test('OCR and edge results retain server order without being discarded by MobileNet',async()=>{
+    const recognition={method:'ocr+edges',ocr:{title:'Charizard'},queryEdge:'png'}
+    const result=await matchCatalog({toDataURL:()=> 'image'},{post:async()=>({data:{cards:[{...card,name:'Charizard',visualScore:.8,edgeScore:.6,ocrScore:.8,matchScore:.8}],recognition}})},()=>{throw Error('OCR ordering must not be overwritten')})
+    assert.equal(result[0].name,'Charizard');assert.equal(result[0].recognition.ocr.title,'Charizard');assert.equal(result[0].needsReview,false)
+})
+
+test('unreadable text uses MobileNet scores rather than server edge ordering',async()=>{
+    const recognition={method:'image-candidates',ocr:{title:'',footer:'',confidence:0},indexedCards:15617}
+    const first={...card,id:1,name:'Edge winner',visualScore:.95,edgeScore:.9,ocrScore:0}
+    const second={...card,id:2,name:'Neural winner',visualScore:.55,edgeScore:.2,ocrScore:0}
+    const result=await matchCatalog({toDataURL:()=> 'image'},{post:async()=>({data:{cards:[first,second],recognition}})},async(photo,items)=>items.map(c=>({...c,score:c.id==='2'?.94:.79})))
+    assert.equal(result[0].id,'2')
+    assert.equal(result[0].recognition.method,'mobilenet')
+    assert.equal(result[0].matchScore,.94)
+})
+test('OCR candidates without enough text evidence also invoke MobileNet',async()=>{
+    let ranked=false
+    const result=await matchCatalog({toDataURL:()=> 'image'},{post:async()=>({data:{cards:[{...card,edgeScore:.9,ocrScore:0}],recognition:{method:'ocr+edges',ocr:{title:'noise'}}}})},async(photo,items)=>{ranked=true;return items.map(c=>({...c,score:.92}))})
+    assert.equal(ranked,true);assert.equal(result[0].recognition.method,'mobilenet')
+})
+test('leaving during MobileNet comparison discards its result',async()=>{
+    const controller=new AbortController()
+    let compared=false
+    const result=await matchCatalog({toDataURL:()=> 'image'},{post:async()=>({data:{cards:[card],recognition:{method:'image-candidates'}}})},async(photo,items,current,signal)=>{compared=true;assert.equal(signal,controller.signal);controller.abort();return items.map(c=>({...c,score:.99}))},()=>true,controller.signal)
+    assert.equal(compared,true)
+    assert.deepEqual(result,[])
+})
