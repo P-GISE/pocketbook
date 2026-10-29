@@ -8,11 +8,12 @@ const routes = [
     component: PocketbookView
   },
   { path: '/cards', name: 'cards', component: PocketbookView },
+  { path: '/catalog', name: 'catalog', component: () => import('../views/CatalogView.vue') },
   { path: '/:pathMatch(.*)*', redirect: '/' }
 ]
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(process.env.BASE_URL),
   routes
 })
 

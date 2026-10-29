@@ -1,0 +1,114 @@
+const {getPool}=require('./db')
+const {edgeDescriptor,edgeSimilarity,VERSION}=require('./card-edges')
+const {fingerprint,similarity}=require('./image-features')
+const {readCardText}=require('./card-ocr')
+const {checkAbort,query:dbQuery}=require('./request-abort')
+const descriptorCache=require('./recognition-cache')
+const parse=value=>typeof value==='string'?JSON.parse(value):value
+const normalize=text=>String(text||'').toLowerCase().replace(/[^a-z0-9]/g,'')
+function editDistance(a,b){let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next}return row[b.length]}
+function textEvidence(ocr,card){
+    const name=normalize(card.name),title=normalize(ocr.title)
+    const exactLine=String(ocr.title||'').split('\n').some(line=>normalize(line.replace(/\b\d+\s*HP\b/gi,''))===name)
+    let nameScore=name.length>=4&&title.includes(name)?(exactLine?1:.85):0
+    const words=String(ocr.title||'').toLowerCase().match(/[a-z]+/g)||[]
+    if(name.length>=5)for(const word of words)if(word!==name&&Math.abs(word.length-name.length)<=2)nameScore=Math.max(nameScore,(1-editDistance(name,word)/Math.max(name.length,word.length))*.95)
+    if(nameScore<.78)nameScore=0
+    const fractions=Array.from(String(ocr.footer||'').matchAll(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/g))
+    const numberMatch=fractions.some(m=>Number(m[1])===Number(card.number)&&Number(m[2])===Number(card.total))
+    const numberConflict=fractions.length>0&&!numberMatch
+    return {nameScore,numberMatch,numberConflict,score:Math.max(0,Math.min(1,Math.max(nameScore*.8+(numberMatch ? .2 : 0),numberMatch ? .75 : 0)-(numberConflict ? .35 : 0)))}
+}
+async function storeRecognition(connection,id,image,imageHash){
+    const edges=await edgeDescriptor(image)
+    await connection.execute('INSERT INTO card_recognition_features(card_id,image_hash,feature_version,edge_bits,edge_png,generated_at) VALUES(?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE image_hash=VALUES(image_hash),feature_version=VALUES(feature_version),edge_bits=VALUES(edge_bits),edge_png=VALUES(edge_png),generated_at=UTC_TIMESTAMP()',[id,imageHash,VERSION,edges.bits,edges.png])
+}
+async function rebuildFeatures(){
+    const [images]=await getPool().execute('SELECT i.card_id,i.image_data,i.content_hash FROM card_images i LEFT JOIN card_recognition_features f ON f.card_id=i.card_id WHERE f.card_id IS NULL OR f.image_hash<>i.content_hash OR f.feature_version<>?',[VERSION])
+    let completed=0
+    for(const image of images){await storeRecognition(getPool(),image.card_id,image.image_data,image.content_hash);completed++;console.log(`Indexed edges ${image.card_id}`)}
+    return completed
+}
+function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
+    const query=(sql,args,signal)=>dbQuery(pool||getPool(),sql,args,signal)
+    const select=`SELECT c.id,c.official_name AS name,c.card_number AS number,i.fingerprint,JSON_EXTRACT(l.raw_payload,'$.set.cardCount.official') AS total FROM catalog_cards c JOIN card_images i ON i.card_id=c.id JOIN card_recognition_features f ON f.card_id=c.id AND f.image_hash=i.content_hash AND f.feature_version=? LEFT JOIN card_source_links l ON l.card_id=c.id`
+    const prepare=rows=>Array.from(new Map(rows.map(card=>[card.id,{...card,fingerprint:compact(parse(card.fingerprint))}])).values())
+    const descriptors=descriptorCache(async signal=>{
+        // One sequential read, without repeatedly sorting all remaining JSON descriptors.
+        const [rows]=await query(`${select} /* full catalog */`,[VERSION],signal)
+        checkAbort(signal)
+        return prepare(rows)
+    },now)
+    return async function recognizeCard(buffer,{skipOcr=false,signal}={}){
+        checkAbort(signal)
+        let ocr={title:'',footer:'',confidence:0},ocrError=null
+        if(!skipOcr)try{ocr=await readText(buffer,{signal})}catch(error){checkAbort(signal);ocrError='글자를 읽지 못해 MobileNet 이미지 비교용 후보를 찾았습니다.'}
+        checkAbort(signal)
+        const [query,edges]=await Promise.all([fingerprint(buffer),edgeDescriptor(buffer)])
+        checkAbort(signal)
+        const hints=ocrHints(ocr)
+        let rows=[]
+        if(hints.names.length||hints.numbers.length){
+            const where=[],args=[VERSION]
+            if(hints.names.length){where.push('c.official_name IN (?)');args.push(hints.names)}
+            if(hints.numbers.length){where.push('c.card_number IN (?)');args.push(hints.numbers)}
+            const [candidates]=await dbQuery(pool||getPool(),`${select} WHERE (${where.join(' OR ')})`,args,signal)
+            rows=prepare(candidates)
+        }
+        let scored=await score(rows)
+        // Require visual corroboration; unreliable OCR must retain the full visual fallback.
+        if(!scored.some(confidentOcrCandidate)){
+            rows=await descriptors(signal)
+            scored=await score(rows)
+        }
+        const useText=scored.some(confidentOcrCandidate)
+        for(const c of scored)c.matchScore=useText?c.ocrScore*.65+c.edgeScore*.22+c.visualScore*.13:c.edgeScore*.75+c.visualScore*.25
+        scored.sort((a,b)=>b.matchScore-a.matchScore||a.id-b.id)
+        checkAbort(signal)
+        // Non-OCR results are only a shortlist; MobileNet determines their final order.
+        const candidates=useText?scored.filter(confidentOcrCandidate).slice(0,5):scored.slice(0,32)
+        return {candidates,ocr,method:useText?'ocr+edges':'image-candidates',ocrError,queryEdge:edges.png.toString('base64'),indexedCards:rows.length}
+
+        async function score(cards){
+            const batch=[]
+            for(let i=0;i<cards.length;i++){
+                if(i%256===0){await new Promise(resolve=>setImmediate(resolve));checkAbort(signal)}
+                const card=cards[i],evidence=textEvidence(ocr,card)
+                batch.push({id:card.id,visualScore:similarity(query,card.fingerprint),ocrScore:evidence.score,evidence})
+            }
+            const visual=[...batch].sort((a,b)=>b.visualScore-a.visualScore||a.id-b.id).slice(0,128)
+            const text=batch.filter(c=>c.ocrScore>0).sort((a,b)=>b.ocrScore-a.ocrScore||b.visualScore-a.visualScore||a.id-b.id).slice(0,128)
+            const scored=Array.from(new Map(visual.concat(text).map(c=>[c.id,c])).values())
+            if(scored.length){
+                const [features]=await dbQuery(pool||getPool(),'SELECT card_id,edge_bits FROM card_recognition_features WHERE card_id IN (?)',[scored.map(c=>c.id)],signal)
+                const bits=new Map(features.map(f=>[f.card_id,f.edge_bits]))
+                for(const c of scored){await new Promise(resolve=>setImmediate(resolve));checkAbort(signal);c.edgeScore=bits.has(c.id)?edgeSimilarity(edges.bits,bits.get(c.id)):0}
+            }
+            return scored
+        }
+    }
+}
+function confidentOcrCandidate(card){
+    const {nameScore,numberMatch,numberConflict}=card.evidence
+    if(numberConflict)return false
+    if(nameScore>=.78&&numberMatch)return card.visualScore>=.6&&card.edgeScore>=.3
+    if(nameScore>=.78)return card.visualScore>=.75&&card.edgeScore>=.5
+    return numberMatch&&card.visualScore>=.9&&card.edgeScore>=.75
+}
+function compact(feature){return {rgb:Uint8Array.from(feature.rgb),hash:Uint8Array.from(feature.hash)}}
+function ocrHints(ocr){
+    const names=new Set(),numbers=new Set()
+    for(const line of String(ocr.title||'').split('\n')){
+        const words=line.replace(/\b\d+\s*HP\b|\bHP\s*\d+\b/gi,'').match(/[a-z][a-z'’.-]*/gi)||[]
+        for(let start=0;start<words.length;start++)for(let size=1;size<=4&&start+size<=words.length;size++){
+            const name=words.slice(start,start+size).join(' ')
+            if(name.length>=4)names.add(name)
+        }
+    }
+    for(const fraction of String(ocr.footer||'').matchAll(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/g)){
+        const value=String(Number(fraction[1]));numbers.add(value);numbers.add(value.padStart(2,'0'));numbers.add(value.padStart(3,'0'))
+    }
+    return {names:[...names].slice(0,128),numbers:[...numbers]}
+}
+const recognizeCard=createRecognizer()
+module.exports={textEvidence,recognizeCard,createRecognizer,rebuildFeatures,storeRecognition}
