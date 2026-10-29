@@ -23,3 +23,6 @@ pnpm-debug.log*
 *.sw?
 
 /public/vendor/opencv-4.13.0.js
+/.camera-model-qa/
+/public/onnx/*.wasm
+/public/onnx/*.mjs

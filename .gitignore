@@ -5,3 +5,4 @@ dist/
 !.env.example
 *.log
 .omo/evidence/
+backend/.catalog-qa/
