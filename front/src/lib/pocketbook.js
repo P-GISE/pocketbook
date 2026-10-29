@@ -48,8 +48,7 @@ export function readCollection() {
     try {
         const s = JSON.parse(localStorage.getItem(STORAGE_KEY))
         if (!Array.isArray(s?.cards)) return null
-        // Remove only records explicitly marked as old demo cards.
-        const cards = s.cards.filter(c => c.sample !== true)
+        const cards = s.cards
         const rawBinders = s.binders?.length
             ? s.binders
             : [{ ...s, id: crypto.randomUUID(), name: '첫 번째 컬렉션' }]

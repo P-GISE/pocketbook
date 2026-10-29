@@ -2,6 +2,7 @@ const fs = require('node:fs/promises')
 const path = require('node:path')
 const db = require('../lib/db')
 async function initialize() {
+    db.validateDatabase()
     const connection = await db.mysql.createConnection(db.options)
     try {
         await connection.query(`CREATE DATABASE IF NOT EXISTS \`${db.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`)

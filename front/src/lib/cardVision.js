@@ -1,47 +1,8 @@
-const scriptIntegrity = {
-    '/opencv/opencv.js': 'sha384-1KM63bsvCUMGwTMpW6JIj5DDmOCgA1sk07hrRbBXue3sNQWU1SCKLiAVdxiRBB8d',
-    'https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js': 'sha384-oBAqwJ0tv9zzKlbIZyBhhXlEvU/PMrSMqDyOHlEZVC8xWHx4yPySuS7vRikRcYFq'
-}
+import { loadScript } from './vision-loader.js'
+import visionAssets from './vision-assets.json'
 
 // TensorFlow는 기존 npm 패키지를 재사용하고, 무거운 모델은 필요할 때만 읽습니다.
 let mobileModel, cvPromise
-
-function loadScript(url, ready) {
-    return new Promise((resolve, reject) => {
-        const integrity = scriptIntegrity[url]
-        if (!integrity) return reject(Error('분석 도구 무결성 정보가 없습니다.'))
-        if (ready()) return resolve()
-        let script = document.querySelector(`script[src="${url}"]`)
-        if (script && (script.integrity !== integrity || script.crossOrigin !== 'anonymous')) return reject(Error('분석 도구 무결성을 확인하지 못했습니다.'))
-        if (!script) {
-            script = document.createElement('script')
-            script.src = url
-            script.integrity = integrity
-            script.crossOrigin = 'anonymous'
-            document.head.append(script)
-        }
-        const interval = setInterval(() => {
-            if (ready()) {
-                clearInterval(interval)
-                clearTimeout(timer)
-                resolve()
-            }
-        }, 150)
-        const timer = setTimeout(() => {
-            clearInterval(interval)
-            reject(Error('분석 도구 로딩 시간이 초과되었습니다.'))
-        }, 45000)
-        script.addEventListener(
-            'error',
-            () => {
-                clearInterval(interval)
-                clearTimeout(timer)
-                reject(Error('분석 도구를 불러오지 못했습니다.'))
-            },
-            { once: true }
-        )
-    })
-}
 
 export async function rankImages(photo, items, isCurrent = () => true, signal) {
     const current=()=>!signal?.aborted&&isCurrent()
@@ -54,7 +15,7 @@ export async function rankImages(photo, items, isCurrent = () => true, signal) {
         mobileModel = (async () => {
             window.tf = tf
             await loadScript(
-                'https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js',
+                visionAssets.mobilenet,
                 () => !!window.mobilenet
             )
             return window.mobilenet.load({ version: 2, alpha: 0.5 })
@@ -102,7 +63,7 @@ export async function rankImages(photo, items, isCurrent = () => true, signal) {
 export async function prepareCardDetection() {
     if (!cvPromise)
         cvPromise = (async () => {
-            const source = `${process.env.BASE_URL}opencv/opencv.js`
+            const source = visionAssets.opencv
             await loadScript(source, () => !!window.cv)
             if (window.cv instanceof Promise) window.cv = await window.cv
             await loadScript(source, () => !!window.cv?.Mat)
@@ -270,4 +231,3 @@ export async function correctCardCorners(input, corners) {
     warpCardRegion(cv,input,output,corners,{ enhance: true })
     return output
 }
-

@@ -1,10 +1,11 @@
+import {visionSource} from './vision-source.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 
 const moduleText = await readFile(new URL('../src/lib/cardCapture.js', import.meta.url), 'utf8')
 const { createCaptureTracker, drawCameraFrame, cropCardFrame } = await import(`data:text/javascript;base64,${Buffer.from(moduleText).toString('base64')}`)
-const visionText = await readFile(new URL('../src/lib/cardVision.js', import.meta.url), 'utf8')
+const visionText = await visionSource()
 const { detectCameraCard, cardFromLineSegments } = await import(`data:text/javascript;base64,${Buffer.from(visionText).toString('base64')}`)
 const card = [{ x: .11, y: .09 }, { x: .89, y: .09 }, { x: .89, y: .91 }, { x: .11, y: .91 }]
 

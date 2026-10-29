@@ -1,14 +1,17 @@
 require('dotenv').config({ path: require('node:path').join(__dirname, '../.env'), quiet: true })
 const mysql = require('mysql2/promise')
 const database = process.env.DB_NAME || 'cardbook'
-if (!/^[A-Za-z0-9_]+$/.test(database)) throw Error('DB_NAME은 영문·숫자·밑줄만 사용할 수 있습니다.')
 const options = {
     host: process.env.DB_HOST || '127.0.0.1', port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || 'root', password: process.env.DB_PASSWORD || '',
     charset: 'utf8mb4', timezone: 'Z', connectTimeout: 5000
 }
 let pool
+function validateDatabase() {
+    if (!/^[A-Za-z0-9_]+$/.test(database)) throw Object.assign(Error('Invalid database configuration'), { code: 'DB_INVALID_CONFIG' })
+}
 function getPool() {
+    validateDatabase()
     if (process.env.NODE_ENV === 'production' && !process.env.DB_HOST) {
         const error = Error('운영 카드 DB 연결 설정이 필요합니다.')
         error.code = 'DB_NOT_CONFIGURED'
@@ -21,4 +24,4 @@ function getPool() {
     return pool
 }
 async function close() { if (pool) { await pool.end(); pool = null } }
-module.exports = { getPool, close, options, database, mysql }
+module.exports = { getPool, close, options, database, mysql, validateDatabase }

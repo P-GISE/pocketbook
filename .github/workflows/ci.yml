@@ -34,6 +34,9 @@ jobs:
         working-directory: front
       - run: npm run build
         working-directory: front
+      - name: Verify integrated card and binder flows
+        run: node --test tests/*.test.mjs
+        working-directory: front
       - run: npm ci --omit=dev --no-audit --no-fund
         working-directory: backend
       - run: npm test
@@ -48,6 +51,23 @@ jobs:
           docker compose -f compose.production.yaml up --wait --wait-timeout 120
           curl --fail http://127.0.0.1:18085/api/health
           curl --fail http://127.0.0.1:18085/cards | grep 'id="app"'
+          curl --fail http://127.0.0.1:18085/catalog | grep 'id="app"'
+          timeout 90 docker compose -f compose.production.yaml exec -T app node <<'NODE'
+          const assert = require('node:assert/strict');
+          (async () => {
+            const image = await require('sharp')({create:{width:256,height:360,channels:3,background:'#fff'}}).png().toBuffer();
+            const edge = await require('./lib/card-edges').edgeDescriptor(image);
+            assert.equal(edge.bits.length, 2880);
+            const ocr = require('./lib/card-ocr');
+            try {
+              const text = await ocr.readCardText(image);
+              assert.equal(text.title, '');
+              assert.equal(text.footer, '');
+            } finally { await ocr.closeOcr(); }
+            const response = await fetch('http://127.0.0.1:3000/api/cards/catalog/status');
+            assert.equal(response.status, 503);
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
           docker compose -f compose.production.yaml restart app
           for attempt in $(seq 1 30); do
             if curl --fail http://127.0.0.1:18085/api/health; then break; fi

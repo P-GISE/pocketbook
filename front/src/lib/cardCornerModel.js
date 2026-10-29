@@ -28,8 +28,8 @@ export async function prepareCardCornerModel() {
     if (!modelPromise) modelPromise=(async()=>{
         const ort=await import('onnxruntime-web/wasm')
         ort.env.wasm.numThreads=1
-        ort.env.wasm.wasmPaths=new URL(`${process.env.BASE_URL}onnx/`,window.location.origin).href
-        const session=await ort.InferenceSession.create(`${process.env.BASE_URL}models/tcg-card-detector/card_pose_480.onnx`,{executionProviders:['wasm']})
+        ort.env.wasm.wasmPaths=new URL(`${import.meta.env.BASE_URL}onnx/`,window.location.origin).href
+        const session=await ort.InferenceSession.create(`${import.meta.env.BASE_URL}models/tcg-card-detector/card_pose_480.onnx`,{executionProviders:['wasm']})
         // Each inference owns its input canvas so overlapping uploads cannot mix pixels.
         return { async detect(frame) {
             const canvas=document.createElement('canvas')

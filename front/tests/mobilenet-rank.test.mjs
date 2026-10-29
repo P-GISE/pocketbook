@@ -1,3 +1,4 @@
+import {visionSource} from './vision-source.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
@@ -5,7 +6,7 @@ import {createRequire} from 'node:module'
 import {pathToFileURL} from 'node:url'
 const require=createRequire(import.meta.url)
 const tf=require('@tensorflow/tfjs')
-const source=(await readFile(new URL('../src/lib/cardVision.js',import.meta.url),'utf8')).replace("'@tensorflow/tfjs'",JSON.stringify(pathToFileURL(require.resolve('@tensorflow/tfjs')).href))
+const source=(await visionSource()).replace("'@tensorflow/tfjs'",JSON.stringify(pathToFileURL(require.resolve('@tensorflow/tfjs')).href))
 const {rankImages}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 await tf.setBackend('cpu')
 

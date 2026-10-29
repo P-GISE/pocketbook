@@ -13,7 +13,7 @@ export function normalizeCatalog(payload) {
 }
 
 export async function matchCatalog(photo, client, rank, isCurrent=()=>true, signal) {
-    const endpoint=process.env.VUE_APP_CARD_CATALOG_URL || '/cards/catalog'
+    const endpoint=import.meta.env?.VITE_CARD_CATALOG_URL || '/cards/catalog'
     let response
     try { response=await client.post(`${endpoint}/match`,{image:photo.toDataURL('image/jpeg',.9)},{signal}) }
     catch(error){if(signal?.aborted||error.code==='ERR_CANCELED')throw error;throw Error(error.response?.data?.error||'카탈로그 DB 검색에 연결하지 못했습니다.')}
