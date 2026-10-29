@@ -20,6 +20,8 @@ COPY backend/app.js ./
 COPY backend/bin/ ./bin/
 COPY backend/routes/ ./routes/
 COPY backend/lib/ ./lib/
+COPY backend/scripts/ ./scripts/
+COPY backend/sql/ ./sql/
 COPY --from=frontend /app/front/dist /app/front/dist
 USER node
 EXPOSE 3000

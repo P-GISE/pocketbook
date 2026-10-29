@@ -42,9 +42,9 @@ export async function preparePhotocardModel() {
     if (!detectorPromise) detectorPromise = (async () => {
         const ort = await import('onnxruntime-web/wasm')
         ort.env.wasm.numThreads = 1
-        ort.env.wasm.wasmPaths = new URL(`${process.env.BASE_URL}onnx/`, window.location.origin).href
+        ort.env.wasm.wasmPaths = new URL(`${import.meta.env.BASE_URL}onnx/`, window.location.origin).href
         const session = await ort.InferenceSession.create(
-            `${process.env.BASE_URL}models/photocard-detector/riftbound_regions.onnx`,
+            `${import.meta.env.BASE_URL}models/photocard-detector/riftbound_regions.onnx`,
             { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }
         )
         const input = document.createElement('canvas')

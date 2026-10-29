@@ -10,6 +10,10 @@
 !backend/routes/**
 !backend/lib/
 !backend/lib/**
+!backend/scripts/
+!backend/scripts/**
+!backend/sql/
+!backend/sql/**
 !front/
 !front/package.json
 !front/package-lock.json

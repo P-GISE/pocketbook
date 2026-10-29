@@ -4,8 +4,7 @@ const WIDTH=128,HEIGHT=180,VERSION='opencv-canny-128x180-v1'
 let cvPromise
 function loadCv(){
     if(!cvPromise)cvPromise=new Promise((resolve,reject)=>{
-        const cv=require(path.join(__dirname, process.env.NODE_ENV === 'production'
-            ? '../../front/dist/opencv/opencv.js' : '../../front/public/opencv/opencv.js'))
+        const cv=require(path.join(__dirname, '../../front', process.env.NODE_ENV === 'production' ? 'dist' : 'public', 'vendor/opencv-4.13.0.js'))
         const start=Date.now()
         const check=()=>{if(cv.Mat)return resolve({cv});if(Date.now()-start>30000)return reject(Error('OpenCV initialization timed out'));setTimeout(check,25)}
         check()
