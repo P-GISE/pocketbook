@@ -1,0 +1,105 @@
+name: Pocketbook application CI
+on:
+  pull_request:
+    branches: [feature/cardbook]
+  push:
+    branches: [feature/cardbook, codex/deployment-prep-20261024]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  security:
+    uses: ./.github/workflows/security-gate.yml
+  verify:
+    needs: ["security"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            front/package-lock.json
+            backend/package-lock.json
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Runtime image security gate regressions
+        run: python -m unittest discover -s scripts/security -p test_image_gate.py -v
+      - run: npm ci --no-audit --no-fund
+        working-directory: front
+      - run: npm run build
+        working-directory: front
+      - name: Verify integrated card and binder flows
+        run: node --test tests/*.test.mjs
+        working-directory: front
+      - run: npm ci --omit=dev --no-audit --no-fund
+        working-directory: backend
+      - run: npm test
+        working-directory: backend
+      - name: Build image and verify same-origin serving
+        env:
+          IMAGE_TAG: ci
+          POCKETBOOK_PORT: '18085'
+        run: |
+          docker compose -f compose.production.yaml config --quiet
+          docker compose -f compose.production.yaml build --build-arg REVISION_SHA="$GITHUB_SHA"
+          docker compose -f compose.production.yaml up --wait --wait-timeout 120
+          curl --fail http://127.0.0.1:18085/api/health
+          curl --fail http://127.0.0.1:18085/cards | grep 'id="app"'
+          curl --fail http://127.0.0.1:18085/catalog | grep 'id="app"'
+          timeout 90 docker compose -f compose.production.yaml exec -T app node <<'NODE'
+          const assert = require('node:assert/strict');
+          (async () => {
+            const image = await require('sharp')({create:{width:256,height:360,channels:3,background:'#fff'}}).png().toBuffer();
+            const edge = await require('./lib/card-edges').edgeDescriptor(image);
+            assert.equal(edge.bits.length, 2880);
+            const ocr = require('./lib/card-ocr');
+            try {
+              const text = await ocr.readCardText(image);
+              assert.equal(text.title, '');
+              assert.equal(text.footer, '');
+            } finally { await ocr.closeOcr(); }
+            const response = await fetch('http://127.0.0.1:3000/api/cards/catalog/status');
+            assert.equal(response.status, 503);
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
+          docker compose -f compose.production.yaml restart app
+          for attempt in $(seq 1 30); do
+            if curl --fail http://127.0.0.1:18085/api/health; then break; fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:18085/api/health
+      - name: Gate the exact app runtime OS and Node libraries
+        run: |
+          docker run --rm --network none --entrypoint sh pocketbook:ci -ec 'test -s /etc/alpine-release; for tool in npm npx yarn yarnpkg; do test -z "$(command -v "$tool")"; done; node --version >/dev/null'
+          image_id=$(docker image inspect pocketbook:ci --format '{{.Id}}')
+          bash scripts/security/scan-image.sh "$image_id"
+      - name: Stop only disposable CI containers
+        if: always()
+        env:
+          IMAGE_TAG: ci
+          POCKETBOOK_PORT: '18085'
+        run: docker compose -f compose.production.yaml down
+      - name: Package verified immutable image
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          test "$(docker image inspect pocketbook:ci --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')" = "$GITHUB_SHA"
+          docker tag pocketbook:ci pocketbook:$GITHUB_SHA
+          mkdir -p release
+          docker save pocketbook:$GITHUB_SHA | gzip > release/image.tar.gz
+          (cd release && sha256sum image.tar.gz > image.sha256)
+          echo "$GITHUB_SHA" > release/revision.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name == 'push'
+        with:
+          name: five-sites-app-${{ github.sha }}
+          path: release/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

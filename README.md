@@ -19,7 +19,7 @@ Strix, OmniRoute, PM Skills, Ponytail, CodeGraph, LazyCodex, Superpowers, Headro
 
 [프로젝트 가이드 규칙](docs/AGENTS.md)과 번호 문서는 모두 `docs/`에 있습니다. [시스템 개요](docs/01_시스템_개요.md)에 브랜치별 구현 상태를, [파일 점검 목록](docs/file-inventory.md)에 조사 범위를 기록했습니다.
 
-카드 바인더 앱은 [feature/cardbook](https://github.com/P-GISE/pocketbook/tree/feature/cardbook)에 있습니다. 프로젝트 가이드와 개발 도구는 `main`에 통합했습니다. 앱 코드 병합·배포는 별도 작업입니다.
+카드 바인더 최종 통합본은 `main`의 `front/`와 `backend/`에 있습니다. 실행 방법은 [로컬 실행 안내](POCKETBOOK-LOCAL.md)를 참고하세요. 공개 사이트의 운영 브랜치는 `feature/cardbook`이며, main 병합만으로 사이트가 배포되지는 않습니다. 배포 절차는 [운영 안내](docs/deployment.md)를 따릅니다.
 
 ## 저장소 기준 작업 방식
 

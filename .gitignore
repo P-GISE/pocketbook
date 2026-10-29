@@ -7,3 +7,7 @@ strix_runs/
 .env.*
 !.env.example
 __pycache__/
+dist/
+*.log
+.omo/evidence/
+backend/.catalog-qa/

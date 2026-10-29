@@ -1,0 +1,168 @@
+export const STORAGE_KEY = 'pocketbook-v1'
+export const STICKERS = ['⭐', '💗', '🌸', '🎀', '🦋', '🍀', '✨', '🌙']
+
+export function normalizeTheme(value = {}) {
+    return {
+        cover: /^#[0-9a-f]{6}$/i.test(value.cover) ? value.cover : '#bc8f94',
+        page: /^#[0-9a-f]{6}$/i.test(value.page) ? value.page : '#fcfbf7',
+        pattern: ['plain', 'dots', 'grid', 'stripes'].includes(value.pattern)
+            ? value.pattern
+            : 'plain',
+        font: value.font === 'serif' ? 'serif' : 'sans',
+        shape:['classic','rounded','slim','custom'].includes(value.shape)?value.shape:'classic',
+        material:['matte','leather','quilt','holographic'].includes(value.material)?value.material:'matte',
+        closure:['none','snap','zipper'].includes(value.closure)?value.closure:'none',
+        cornerRadius:Math.max(4,Math.min(48,Number(value.cornerRadius)||12)),
+        spineWidth:Math.max(6,Math.min(36,Number(value.spineWidth)||14)),
+        imageLayers:(Array.isArray(value.imageLayers)?value.imageLayers:[]).filter(layer=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(layer?.src||'')&&layer.src.length<350000).slice(0,6).map(layer=>({src:layer.src,x:Math.max(5,Math.min(95,Number(layer.x)||50)),y:Math.max(5,Math.min(95,Number(layer.y)||50)),width:Math.max(12,Math.min(90,Number(layer.width)||40)),rotation:Math.max(-180,Math.min(180,Number(layer.rotation)||0)),frame:['plain','round','circle','heart'].includes(layer.frame)?layer.frame:'plain'})),
+        image:
+            /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value.image || '') &&
+            value.image.length < 1500000
+                ? value.image
+                : null,
+        stickers: (Array.isArray(value.stickers) ? value.stickers : [])
+            .filter(s => STICKERS.includes(s.symbol))
+            .slice(0, 12)
+            .map(s => ({
+                symbol: s.symbol,
+                x: Math.max(4, Math.min(96, Number(s.x) || 50)),
+                y: Math.max(4, Math.min(96, Number(s.y) || 50))
+            }))
+    }
+}
+
+export function newBinder(name = '첫 번째 컬렉션', layout = '3,3', theme) {
+    const [cols, rows] = layout.split(',').map(Number)
+    return {
+        id: crypto.randomUUID(),
+        name,
+        cols,
+        rows,
+        spread: 0,
+        theme: normalizeTheme(theme),
+        pages: Array.from({ length: 6 }, () => Array(9).fill(null))
+    }
+}
+
+export function readCollection() {
+    try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY))
+        if (!Array.isArray(s?.cards)) return null
+        const cards = s.cards
+        const rawBinders = s.binders?.length
+            ? s.binders
+            : [{ ...s, id: crypto.randomUUID(), name: '첫 번째 컬렉션' }]
+        const binders = rawBinders.map(b => {
+            const result = newBinder(
+                String(b.name || '나의 바인더').slice(0, 60),
+                ['2,2', '3,2', '3,3'].includes(b.cols + ',' + b.rows)
+                    ? b.cols + ',' + b.rows
+                    : '3,3',
+                b.theme
+            )
+            result.id = b.id || result.id
+            const pageCount=Math.max(2,Math.min(60,Math.ceil((Array.isArray(b.pages)?b.pages.length:6)/2)*2))
+            result.spread = Math.max(0, Math.min(pageCount/2-1, Number(b.spread) || 0))
+            result.pages = Array.from({length:pageCount},()=>Array(9).fill(null)).map((a, p) =>
+                a.map((_, i) =>
+                    cards.some(c => c.id === b.pages?.[p]?.[i]) ? b.pages[p][i] : null
+                )
+            )
+            return result
+        })
+        return {
+            cards,
+            binders,
+            activeBinderId: binders.some(b => b.id === s.activeBinderId)
+                ? s.activeBinderId
+                : binders[0].id
+        }
+    } catch {
+        return null
+    }
+}
+
+export function searchQuery(card) {
+    const text = [card.name, card.person, card.memo].filter(Boolean).join(' ')
+    const pokemon =
+        /포켓몬|pok[eé]mon/i.test(text)
+    if (pokemon)
+        return (
+            card.name.replace(/포카|포토카드/g, '카드') +
+            (/포켓몬|pok[eé]mon/i.test(card.name)
+                ? /카드|card/i.test(card.name)
+                    ? ''
+                    : ' 카드'
+                : ' 포켓몬 카드')
+        )
+    return /포카|포토카드|photocard/i.test(card.name)
+        ? card.name
+        : card.name + (card.person ? ' 포카' : ' 카드')
+}
+
+export function patternBackground(pattern) {
+    return (
+        {
+            plain: 'none',
+            dots: 'radial-gradient(#ffffff77 1.5px,transparent 1.5px)',
+            grid: 'linear-gradient(#ffffff44 1px,transparent 1px),linear-gradient(90deg,#ffffff44 1px,transparent 1px)',
+            stripes:
+                'repeating-linear-gradient(45deg,transparent,transparent 9px,#ffffff33 9px,#ffffff33 16px)'
+        }[pattern] || 'none'
+    )
+}
+export function contrastColor(hex) {
+    const n = hex
+        .slice(1)
+        .match(/../g)
+        .map(x => parseInt(x, 16))
+    return n[0] * 0.299 + n[1] * 0.587 + n[2] * 0.114 > 155 ? '#293d36' : '#fffdf5'
+}
+export function coverStyle(theme) {
+    return {
+        '--cover-radius':(theme.shape==='rounded'?32:theme.shape==='slim'?10:theme.shape==='custom'?theme.cornerRadius:12)+'px',
+        '--cover-spine':(theme.spineWidth||14)+'px',
+        '--cover-finish':({matte:'linear-gradient(130deg,#ffffff12,transparent)',leather:'repeating-radial-gradient(ellipse at 20% 30%,#ffffff12 0 1px,#00000008 1px 3px)',quilt:'repeating-linear-gradient(45deg,transparent 0 30px,#ffffff60 30px 32px,transparent 32px 60px),repeating-linear-gradient(-45deg,transparent 0 30px,#ffffff60 30px 32px,transparent 32px 60px)',holographic:'linear-gradient(120deg,#96e7ff55,#ffb6e855 28%,#ffe9a955 52%,#a7fff055 76%,#c9aeff55)'})[theme.material||'matte'],
+        borderRadius:'var(--cover-radius)',
+        backgroundColor: theme.cover,
+        backgroundImage: theme.image ? `url("${theme.image}")` : patternBackground(theme.pattern),
+        backgroundSize: theme.image
+            ? 'cover'
+            : theme.pattern === 'dots'
+            ? '12px 12px'
+            : theme.pattern === 'grid'
+            ? '14px 14px'
+            : 'auto',
+        color: contrastColor(theme.cover)
+    }
+}
+
+export function imageLayerStyle(layer){return {left:layer.x+'%',top:layer.y+'%',width:layer.width+'%',aspectRatio:['circle','heart'].includes(layer.frame)?'1':undefined,objectFit:['circle','heart'].includes(layer.frame)?'cover':'contain',transform:`translate(-50%,-50%) rotate(${layer.rotation}deg)`,borderRadius:layer.frame==='circle'?'50%':layer.frame==='round'?'14px':'0',clipPath:layer.frame==='heart'?'polygon(50% 95%,7% 50%,0 28%,8% 10%,28% 5%,50% 24%,72% 5%,92% 10%,100% 28%,93% 50%)':undefined}}
+
+export function binderStacks(pageCount,position){const spreads=Math.ceil(pageCount/2);if(spreads<=1)return {left:1,right:1};const total=Math.min(42,8+pageCount*1.2),fraction=Math.max(0,Math.min(1,position/(spreads-1)));return {left:Math.max(1,total*fraction),right:Math.max(1,total*(1-fraction))}}
+export function imageCanvas(image, maxWidth = 600, maxHeight = 800) {
+    const width = image.naturalWidth || image.videoWidth || image.width,
+        height = image.naturalHeight || image.videoHeight || image.height
+    const canvas = document.createElement('canvas'),
+        scale = Math.min(1, maxWidth / width, maxHeight / height)
+    canvas.width = Math.max(1, Math.round(width * scale))
+    canvas.height = Math.max(1, Math.round(height * scale))
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height)
+    return canvas
+}
+export async function loadImage(url) {
+    const image = new Image()
+    image.src = url
+    await image.decode()
+    return image
+}
+export async function fileImage(file, maxWidth = 900, maxHeight = 600) {
+    if (!file || !/^image\//.test(file.type) || file.size > 15 * 1024 * 1024)
+        throw Error('15MB 이하 이미지 파일을 선택하세요.')
+    const url = URL.createObjectURL(file)
+    try {
+        return imageCanvas(await loadImage(url), maxWidth, maxHeight)
+    } finally {
+        URL.revokeObjectURL(url)
+    }
+}
