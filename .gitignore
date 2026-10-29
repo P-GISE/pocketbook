@@ -7,3 +7,8 @@ strix_runs/
 .env.*
 !.env.example
 __pycache__/
+front/dist/
+front/.camera-model-qa/
+backend/.catalog-qa/
+*.log
+*.pid

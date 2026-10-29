@@ -1,0 +1,728 @@
+<template>
+    <dialog
+        ref="dialog"
+        id="modal"
+        :class="{ 'info-dialog': step === 2 }"
+        @close="
+            stopCamera();
+            invalidate();
+        "
+    >
+        <form
+            id="register"
+            @submit.prevent="submit"
+        >
+            <div class="sectiontitle">
+                <div>
+                    <p class="eyebrow">SCAN · FIND · COLLECT</p>
+                    <h2>나의 카드 등록하기</h2>
+                </div>
+                <button
+                    type="button"
+                    aria-label="닫기"
+                    @click="$refs.dialog.close()"
+                >
+                    ✕
+                </button>
+            </div>
+            <ol class="scan-progress" aria-label="등록 단계">
+                <li v-for="(label, index) in ['촬영', '이미지 편집', '정보 입력']" :key="label" :class="{ active: step === index, complete: step > index }" :aria-current="step === index ? 'step' : undefined">
+                    <span>{{ index + 1 }}</span>{{ label }}
+                </li>
+            </ol>
+            <div class="scan-viewport">
+            <div class="scan-track" :style="{ transform: `translateX(-${step * 100}%)` }">
+                <section class="scan-step capture-step" :class="{ current: step === 0 }" :inert="step !== 0 ? '' : null">
+
+                    <h3>
+                        <em>01</em>
+                        카드를 촬영해주세요
+                    </h3>
+                    <div class="capturebar">
+                        <button
+                            id="cameraStart"
+                            type="button"
+                            class="primary"
+                            @click="startCamera"
+                        >
+                            ◎ 카메라 촬영
+                        </button>
+                        <label class="filebutton">
+                            사진 업로드
+                            <input
+                                id="file"
+                                ref="file"
+                                type="file"
+                                accept="image/*"
+                                @change="upload"
+                            />
+                        </label>
+                    </div>
+                    <div
+                        v-show="cameraActive"
+                        id="cameraPanel"
+                    >
+                        <div class="cameraView">
+                            <video
+                                ref="video"
+                                id="cameraVideo"
+                                autoplay
+                                muted
+                                playsinline
+                            ></video>
+                            <div class="cameraGuide" :class="{ detected: autoProgress > 0 }"></div>
+                            <div v-if="autoProgress > 0" class="auto-capture-progress" :style="{ width: `${autoProgress * 100}%` }"></div>
+                        </div>
+                        <p class="hint">가이드 안에 카드를 맞추고 잠시 멈추면 자동으로 촬영해요.</p>
+                        <div class="camera-controls">
+                        <button
+                            id="cameraStop"
+                            type="button"
+                            @click="stopCamera"
+                        >
+                            카메라 끄기
+                        </button>
+                        </div>
+                    </div>
+                    <p
+                        v-if="cameraStatus"
+                        class="hint"
+                        role="status"
+                    >
+                        {{ cameraStatus }}
+                    </p>
+                    <div v-if="!cameraActive" class="capture-placeholder">
+                        <span>◎</span><strong>포토카드 한 장을 준비해주세요</strong>
+                        <p>카메라를 켜거나 사진을 업로드하세요.</p>
+                    </div>
+                    <button v-if="photo" type="button" class="primary wide" @click="goStep(1)">이 사진 편집하기 →</button>
+                </section>
+                <section class="scan-step edit-step" :class="{ current: step === 1 }" :inert="step !== 1 ? '' : null">
+                    <h3><em>02</em>이미지를 다듬어주세요</h3>
+                    <div class="edit-toolbar">
+                        <p class="hint">{{ cornerPoints ? '노란 점 네 개를 카드의 바깥 꼭짓점으로 옮긴 뒤 적용하세요.' : '자동 추출하거나 모서리 조절로 카드의 네 꼭짓점을 맞춰주세요.' }}</p>
+                        <button type="button" :disabled="visionBusy" @click="restoreOriginal">원본 되돌리기</button>
+                    </div>
+                    <div ref="cropFrame" class="edit-preview">
+                    <canvas
+                        ref="crop"
+                        id="crop"
+                        @pointerdown="cropStart"
+                        @pointermove="cropMove"
+                        @pointerup="cropEnd"
+                        @pointercancel="cropEnd"
+                    ></canvas>
+                    </div>
+                    <div class="cropactions">
+                        <button type="button" :class="{ 'corners-active': !!cornerPoints }" :aria-pressed="!!cornerPoints" :disabled="visionBusy" @click="cornerPoints ? applyCorners() : editCorners()">{{ cornerPoints ? '모서리 적용' : '모서리 사용' }}</button>
+                        <button
+                            id="straighten"
+                            type="button"
+                            :disabled="visionBusy"
+                            @click="straighten"
+                        >
+                            자동 편집
+                        </button>
+                    </div>
+                    <p
+                        class="hint edit-status"
+                        role="status"
+                    >
+                        {{ visionStatus }}
+                    </p>
+                </section>
+                <section class="scan-step info-step" :class="{ current: step === 2 }" :inert="step !== 2 ? '' : null">
+                    <div class="image-options" aria-label="등록할 이미지 선택">
+                        <button type="button" class="image-option" :class="{ selected: selectedImage === 'scan' }" :aria-pressed="selectedImage === 'scan'" @click="selectedImage = 'scan'">
+                            <img v-if="scanPreview" :src="scanPreview" alt="이미지 편집에서 보정한 카드" />
+                            <b>편집한 사진</b>
+                            <span>{{ selectedImage === 'scan' ? '선택됨' : '이 이미지 사용' }}</span>
+                        </button>
+                        <button type="button" class="image-option" :class="{ selected: selectedImage === 'reference' }" :aria-pressed="selectedImage === 'reference'" :disabled="!catalogMatch" @click="selectedImage = 'reference'">
+                            <img v-if="catalogMatch" :src="catalogMatch.image" :alt="catalogMatch.name + ' 찾은 이미지'" />
+                            <span v-else class="reference-empty">{{ catalogBusy ? 'DB 카드 비교 중…' : '일치하는 DB 이미지 없음' }}</span>
+                            <b>찾은 이미지</b>
+                            <span>{{ selectedImage === 'reference' ? '선택됨' : '이 이미지 사용' }}</span>
+                        </button>
+                    </div>
+                    <p class="hint catalog-status" role="status">{{ catalogStatus }}</p>
+                    <div class="manual-toggle">
+                        <button type="button" :aria-expanded="manualInfo" :class="{ primary: manualInfo }" @click="toggleManualInfo">카드 정보 수동 입력</button>
+                        <span class="hint">{{ manualInfo ? '찾은 정보를 수정하거나 직접 입력하세요.' : '수정하지 않으면 선택한 DB 카드 정보를 사용해요.' }}</span>
+                    </div>
+                    <div v-if="manualInfo" class="manual-fields">
+                        <label>카드 이름<input id="cardname" v-model="form.name" required maxlength="100" /></label>
+                        <label>인물·그룹·캐릭터<input id="person" v-model="form.person" maxlength="80" /></label>
+                        <label>앨범·특전·세트<input id="clue" v-model="form.clue" maxlength="80" /></label>
+                        <label>메모<input id="memo" v-model="form.memo" maxlength="200" /></label>
+                    </div>
+                    <dl v-else-if="catalogMatch" class="catalog-info">
+                        <div><dt>카드 이름</dt><dd>{{ catalogMatch.name }}</dd></div>
+                        <div><dt>인물·그룹</dt><dd>{{ catalogMatch.person || '등록 정보 없음' }}</dd></div>
+                        <div><dt>앨범·세트</dt><dd>{{ catalogMatch.clue || '등록 정보 없음' }}</dd></div>
+                        <div><dt>메모</dt><dd>{{ catalogMatch.memo || '등록 정보 없음' }}</dd></div>
+                    </dl>
+                    <p v-if="catalogMatch" class="hint price-info">{{ priceSummary(catalogMatch) }}</p>
+                    <p v-else class="hint">DB에서 카드를 찾지 못했다면 수동 입력으로 등록할 수 있어요.</p>
+                </section>
+            </div>
+            </div>
+            <div class="step-navigation">
+                <button v-if="step > 0" type="button" :disabled="visionBusy || imageBusy" @click="goStep(step - 1)">← 이전</button>
+                <span>{{ step + 1 }} / 3</span>
+                <button v-if="step === 1" type="button" class="primary" :disabled="!photo || visionBusy" @click="goStep(2)">편집 완료 · 다음 →</button>
+                <button v-if="step === 2" type="submit" class="primary" :disabled="catalogBusy || imageBusy || (!manualInfo && !catalogMatch)">바인더에 등록</button>
+            </div>
+        </form>
+    </dialog>
+</template>
+
+<script>
+import { markRaw } from 'vue'
+import { fileImage, imageCanvas, loadImage, searchQuery } from '@/lib/pocketbook'
+import { rankImages, straightenCard, correctCardCorners, prepareCardDetection, detectCameraCard } from '@/lib/cardVision'
+import { createCaptureTracker } from '@/lib/cardCapture'
+import { matchCatalog, registrationRecord, priceSummary } from '@/lib/cardCatalog'
+export default {
+    emits: ['register', 'notice'],
+    data() {
+        return {
+            step: 0,
+            cameraRequest: 0,
+            autoTimer: null,
+            autoProgress: 0,
+            capturing: false,
+            form: { name: '', person: '', clue: '', memo: '' },
+            photo: null,
+            sourcePhoto: null,
+            original: null,
+            box: null,
+            point: null,
+            cornerPoints: null,
+            activeCorner: null,
+            catalogMatch: null,
+            catalogMatches: [],
+            catalogBusy: false,
+            catalogStatus: '',
+            catalogJob: 0,
+            catalogAbort: null,
+            selectedImage: 'scan',
+            scanPreview: '',
+            manualInfo: false,
+            cameraStream: null,
+            cameraActive: false,
+            cameraStatus: '',
+            visionBusy: false,
+            scanJob: 0,
+            visionStatus: '',
+            searchBusy: false,
+            webStatus: '',
+            query: '',
+            candidates: [],
+            chosen: null,
+            imageBusy: false,
+            run: 0,
+            abort: null
+        }
+    },
+    mounted() {
+        this.cropResizeObserver = new ResizeObserver(() => this.fitCrop())
+        this.cropResizeObserver.observe(this.$refs.cropFrame)
+    },
+    beforeUnmount() {
+        this.cropResizeObserver?.disconnect()
+        this.stopCamera()
+        this.invalidate()
+    },
+    methods: {
+        open() {
+            this.step = 0
+            this.$refs.dialog.showModal()
+            this.startCamera()
+        },
+        goStep(step) {
+            if (step > 0 && !this.photo) return
+            if (step !== 0) this.stopCamera()
+            if (step === 0) {
+                this.invalidate()
+                this.scanJob++
+                this.visionBusy = false
+                this.$refs.file.value = ''
+            }
+            this.step = step
+            if (step === 2) this.findCatalogCard()
+            else this.cancelCatalog()
+            this.$refs.dialog.scrollTop = 0
+            this.$nextTick(() => {
+                this.draw()
+                const heading = this.$refs.dialog.querySelector('.scan-step.current h3')
+                heading?.setAttribute('tabindex', '-1')
+                heading?.focus({ preventScroll: true })
+                if (step === 0) this.startCamera()
+            })
+        },
+        finish() {
+            this.cancelCatalog()
+            this.$refs.dialog.close()
+            this.step = 0
+            this.form = { name: '', person: '', clue: '', memo: '' }
+            this.photo = null
+            this.sourcePhoto = null
+            this.box = null
+            this.cornerPoints = null
+            this.original = null
+            this.cameraStatus = ''
+            this.visionStatus = ''
+            this.catalogJob++
+            this.catalogMatch = null
+            this.catalogMatches = []
+            this.catalogBusy = false
+            this.manualInfo = false
+            this.scanPreview = ''
+            this.selectedImage = 'scan'
+            this.$refs.file.value = ''
+            this.draw()
+        },
+        invalidate() {
+            this.cancelCatalog()
+            this.run++
+            this.abort?.abort()
+            this.chosen = null
+            this.candidates = []
+            this.query = ''
+            this.webStatus = ''
+            this.searchBusy = false
+            this.imageBusy = false
+        },
+        setPhoto(image, keepOriginal = false) {
+            this.photo = markRaw(image)
+            this.box = null
+            this.cornerPoints = null
+            this.catalogJob++
+            this.catalogMatch = null
+            this.catalogMatches = []
+            this.selectedImage = 'scan'
+            this.invalidate()
+            if (!keepOriginal) {
+                this.sourcePhoto = markRaw(image)
+                this.original = image.toDataURL('image/jpeg', 0.92)
+            }
+            this.draw()
+        },
+        async upload(e) {
+            try {
+                if (!e.target.files[0]) return
+                const image = await fileImage(e.target.files[0], 2400, 3300)
+                if (!this.$refs.dialog.open) return
+                this.stopCamera()
+                this.setPhoto(image)
+                this.goStep(1)
+                await this.straighten()
+            } catch (error) {
+                this.$emit('notice', error.message)
+            }
+        },
+        restoreOriginal() {
+            if (!this.sourcePhoto) return
+            this.setPhoto(this.sourcePhoto, true)
+            this.visionStatus = '업로드·촬영한 원본입니다. 다시 자동 추출하거나 카드 영역을 직접 선택할 수 있어요.'
+        },
+        draw() {
+            const canvas = this.$refs.crop
+            if (!canvas) return
+            const ctx = canvas.getContext('2d')
+            if (!this.photo) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height)
+                return
+            }
+            canvas.width = this.photo.width
+            canvas.height = this.photo.height
+            ctx.drawImage(this.photo, 0, 0)
+            if (this.cornerPoints) {
+                const points=this.cornerPoints.map(p=>({x:p.x*canvas.width,y:p.y*canvas.height}))
+                const size=Math.max(canvas.width/60,8)
+                ctx.strokeStyle='#f8ff8b';ctx.fillStyle='#f8ff8b';ctx.lineWidth=size/4
+                ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke()
+                points.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,size,0,Math.PI*2);ctx.fill();ctx.fillStyle='#24382b';ctx.font=`bold ${size*1.3}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),p.x,p.y);ctx.fillStyle='#f8ff8b'})
+            }
+            if (this.box) {
+                const b = this.box
+                ctx.fillStyle = '#23382c70'
+                ctx.fillRect(0, 0, canvas.width, b.y)
+                ctx.fillRect(0, b.y + b.h, canvas.width, canvas.height - b.y - b.h)
+                ctx.fillRect(0, b.y, b.x, b.h)
+                ctx.fillRect(b.x + b.w, b.y, canvas.width - b.x - b.w, b.h)
+                ctx.strokeStyle = '#f8ffbb'
+                ctx.lineWidth = 2
+                ctx.strokeRect(b.x, b.y, b.w, b.h)
+            }
+            this.fitCrop()
+        },
+        fitCrop() {
+            const canvas = this.$refs.crop, frame = this.$refs.cropFrame
+            if (!canvas || !frame || !this.photo) return
+            const bounds = frame.getBoundingClientRect()
+            if (!bounds.width || !bounds.height) return
+            const scale = Math.min(bounds.width / canvas.width, bounds.height / canvas.height)
+            canvas.style.width = `${Math.floor(canvas.width * scale)}px`
+            canvas.style.height = `${Math.floor(canvas.height * scale)}px`
+        },
+        coordinates(e) {
+            const c = this.$refs.crop,
+                r = c.getBoundingClientRect()
+            return {
+                x: Math.max(0, Math.min(c.width, ((e.clientX - r.left) * c.width) / r.width)),
+                y: Math.max(0, Math.min(c.height, ((e.clientY - r.top) * c.height) / r.height))
+            }
+        },
+        cropStart(e) {
+            if (!this.photo) return
+            if (this.visionBusy) return
+            this.invalidate()
+            if (this.cornerPoints) {
+                const p=this.coordinates(e)
+                this.activeCorner=this.cornerPoints.reduce((best,q,i)=>Math.hypot(q.x*this.photo.width-p.x,q.y*this.photo.height-p.y)<Math.hypot(this.cornerPoints[best].x*this.photo.width-p.x,this.cornerPoints[best].y*this.photo.height-p.y)?i:best,0)
+                e.currentTarget.setPointerCapture(e.pointerId)
+                this.cropMove(e)
+                return
+            }
+            this.point = this.coordinates(e)
+            e.currentTarget.setPointerCapture(e.pointerId)
+        },
+        cropMove(e) {
+            if (this.cornerPoints && this.activeCorner !== null) {
+                const p=this.coordinates(e)
+                this.cornerPoints[this.activeCorner]={x:p.x/this.photo.width,y:p.y/this.photo.height}
+                this.draw()
+                return
+            }
+            if (!this.point) return
+            const p = this.coordinates(e)
+            this.box = {
+                x: Math.min(this.point.x, p.x),
+                y: Math.min(this.point.y, p.y),
+                w: Math.abs(this.point.x - p.x),
+                h: Math.abs(this.point.y - p.y)
+            }
+            this.draw()
+        },
+        cropEnd() {
+            this.activeCorner=null
+            this.point = null
+            if (this.box && (this.box.w < 10 || this.box.h < 10)) this.box = null
+            this.draw()
+        },
+        cropped(maxWidth = 450, maxHeight = 600) {
+            if (!this.photo) throw Error('사진을 먼저 준비하세요.')
+            const b = this.box || { x: 0, y: 0, w: this.photo.width, h: this.photo.height },
+                out = document.createElement('canvas'),
+                s = Math.min(1, maxWidth / b.w, maxHeight / b.h)
+            out.width = Math.max(1, Math.round(b.w * s))
+            out.height = Math.max(1, Math.round(b.h * s))
+            out.getContext('2d').drawImage(
+                this.photo,
+                b.x,
+                b.y,
+                b.w,
+                b.h,
+                0,
+                0,
+                out.width,
+                out.height
+            )
+            return out
+        },
+        async startCamera() {
+            this.stopCamera()
+            const request = this.cameraRequest
+            this.cameraStatus = '카메라 권한을 허용해주세요.'
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1080 }, height: { ideal: 1440 }, aspectRatio: { ideal: 0.75 } },
+                    audio: false
+                })
+                if (!this.$refs.dialog.open || request !== this.cameraRequest || this.step !== 0) {
+                    stream.getTracks().forEach(t => t.stop())
+                    return
+                }
+                this.cameraStream = markRaw(stream)
+                this.cameraActive = true
+                await this.$nextTick()
+                this.$refs.video.srcObject = stream
+                await this.$refs.video.play()
+                if (request !== this.cameraRequest) return
+                this.startAutoCapture(request)
+            } catch {
+                if (request !== this.cameraRequest) return
+                this.stopCamera()
+                this.cameraStatus = '카메라 권한을 확인하거나 사진 업로드를 이용하세요.'
+            }
+        },
+        stopCamera() {
+            this.cameraRequest++
+            clearTimeout(this.autoTimer)
+            this.autoTimer = null
+            this.autoProgress = 0
+            this.cameraStream?.getTracks().forEach(t => t.stop())
+            this.cameraStream = null
+            this.cameraActive = false
+            if (this.$refs.video) this.$refs.video.srcObject = null
+        },
+        async startAutoCapture(request) {
+            this.cameraStatus = '자동 인식을 준비하고 있어요. 카드 한 장을 가이드 안에 맞춰주세요.'
+            try {
+                const { cv } = await prepareCardDetection()
+                if (request !== this.cameraRequest || !this.cameraActive) return
+                const frame = document.createElement('canvas')
+                frame.width = 360
+                frame.height = 480
+                let tracker = createCaptureTracker()
+                const reset = () => {
+                    tracker = createCaptureTracker()
+                    this.autoProgress = 0
+                }
+                const inspect = () => {
+                    if (request !== this.cameraRequest || !this.cameraActive || this.step !== 0 || !this.$refs.dialog.open) return
+                    try {
+                        if (document.hidden || this.$refs.video.readyState < 2) {
+                            reset()
+                        } else {
+                            this.drawCameraFrame(frame)
+                            const points = detectCameraCard(cv, frame)
+                            const now = performance.now()
+                            const state = tracker.update(points, now)
+                            this.autoProgress = state.progress
+                            if (!points) {
+                                if (!state.progress) {
+                                    this.cameraStatus = '카드 테두리가 보이도록 가이드에 맞춰주세요. 반사나 손가락이 테두리를 가리면 인식이 어려워요.'
+                                }
+                            } else {
+                                this.cameraStatus = '카드를 찾았어요. 잠시 그대로 유지해주세요…'
+                                if (state.capture) {
+                                    this.capture()
+                                    return
+                                }
+                            }
+                        }
+                        this.autoTimer = setTimeout(inspect, 120)
+                    } catch {
+                        reset()
+                        this.cameraStatus = '자동 인식을 사용할 수 없어요. 카메라를 다시 켜거나 사진을 업로드해주세요.'
+                    }
+                }
+                inspect()
+            } catch {
+                if (request === this.cameraRequest)
+                    this.cameraStatus = '자동 인식을 불러오지 못했어요. 카메라를 다시 켜거나 사진을 업로드해주세요.'
+            }
+        },
+        drawCameraFrame(frame) {
+            const video = this.$refs.video
+            const width = Math.min(video.videoWidth, video.videoHeight * 3 / 4)
+            const height = width * 4 / 3
+            frame.getContext('2d').drawImage(video, (video.videoWidth - width) / 2, (video.videoHeight - height) / 2, width, height, 0, 0, frame.width, frame.height)
+        },
+        async capture() {
+            if (this.capturing || !this.cameraActive || !this.$refs.video.videoWidth || this.step !== 0 || !this.$refs.dialog.open) return
+            this.capturing = true
+            try {
+            const frame = document.createElement('canvas')
+            frame.width = Math.max(1, Math.round(Math.min(1800, this.$refs.video.videoWidth, this.$refs.video.videoHeight * 3 / 4)))
+            frame.height = Math.max(1, Math.round(frame.width * 4 / 3))
+            this.drawCameraFrame(frame)
+            this.setPhoto(frame)
+            this.goStep(1)
+            this.cameraStatus = ''
+            await this.straighten()
+            } finally {
+                this.capturing = false
+            }
+        },
+        async straighten() {
+            this.cornerPoints = null
+            this.activeCorner = null
+            this.draw()
+            let image
+            try {
+                image = this.box ? this.cropped(2400, 3300) : (this.sourcePhoto || this.photo)
+                if (!image) throw Error('사진을 먼저 준비하세요.')
+                this.box = null
+                this.draw()
+            } catch (error) {
+                this.$emit('notice', error.message)
+                return
+            }
+            const run = this.run
+            const job = ++this.scanJob
+            this.visionBusy = true
+            this.visionStatus = '테두리 검출 도구를 준비하는 중…'
+            try {
+                const output = await straightenCard(image)
+                if (run !== this.run || job !== this.scanJob || !this.$refs.dialog.open) return
+                this.setPhoto(output, true)
+                this.visionStatus =
+                    '테두리를 추출해 기울기를 보정했습니다. 구김·반사는 남을 수 있어요.'
+            } catch (error) {
+                if (run === this.run && job === this.scanJob) this.visionStatus = error.message
+            } finally {
+                if (job === this.scanJob) this.visionBusy = false
+            }
+        },
+        editCorners() {
+            this.restoreOriginal()
+            this.cornerPoints=[{x:.15,y:.1},{x:.85,y:.1},{x:.85,y:.9},{x:.15,y:.9}]
+            this.visionStatus='사진을 자르는 기준은 인물의 얼굴이 아니라 카드 바깥쪽 네 꼭짓점이에요.'
+            this.draw()
+        },
+        async applyCorners() {
+            const run=this.run,job=++this.scanJob
+            this.visionBusy=true
+            try {
+                const output=await correctCardCorners(this.photo,this.cornerPoints.map(p=>({...p})))
+                if(run!==this.run||job!==this.scanJob||!this.$refs.dialog.open)return
+                this.setPhoto(output,true)
+                this.visionStatus='지정한 네 꼭짓점으로 배경 제거·기울기 보정을 적용했어요.'
+            } catch(error) {if(job===this.scanJob)this.visionStatus=error.message}
+            finally {if(job===this.scanJob)this.visionBusy=false}
+        },
+        priceSummary(card) { return priceSummary(card) },
+        cancelCatalog() {
+            this.catalogJob++
+            this.catalogAbort?.abort()
+            this.catalogAbort=null
+            this.catalogBusy=false
+        },
+        async findCatalogCard() {
+            this.cancelCatalog()
+            const job=++this.catalogJob
+            const controller=new AbortController()
+            this.catalogAbort=controller
+            const current=()=>job===this.catalogJob&&this.step===2&&this.$refs.dialog.open
+            this.scanPreview=this.cropped(1800,2400).toDataURL('image/jpeg',.94)
+            this.catalogBusy=true
+            this.catalogStatus='내 DB의 포켓몬 이미지와 비교하는 중…'
+            this.catalogMatch=null;this.catalogMatches=[];this.selectedImage='scan'
+            try {
+                const candidates=await matchCatalog(this.cropped(900,1260),this.$axios,rankImages,current,controller.signal)
+                if(!current())return
+                this.catalogMatches=candidates
+                if(candidates.length)this.selectCatalogCard(candidates[0])
+                this.catalogStatus=candidates.length?`${candidates[0].name} · ${candidates[0].recognition?.method==='ocr+edges'?'OCR 글자 검색':'MobileNet 이미지'} 비교에서 가장 가까운 카드의 이미지와 정보를 불러왔어요. 같은 카드인지 확인해주세요.`:'가까운 후보가 없습니다. 수동으로 카드 정보를 입력해주세요.'
+            } catch(error) {if(current()&&!controller.signal.aborted)this.catalogStatus=error.message}
+            finally {if(current()){this.catalogBusy=false;this.catalogAbort=null}}
+        },
+        selectCatalogCard(card) {
+            this.catalogMatch=card
+            if(!this.manualInfo)this.form={name:card.name,person:card.person,clue:card.clue,memo:card.memo}
+        },
+        toggleManualInfo() {
+            if(!this.manualInfo&&this.catalogMatch)this.form={name:this.catalogMatch.name,person:this.catalogMatch.person,clue:this.catalogMatch.clue,memo:this.catalogMatch.memo}
+            this.manualInfo=!this.manualInfo
+        },
+        async webSearch() {
+            let photo
+            try {
+                photo = this.cropped()
+            } catch (error) {
+                this.$emit('notice', error.message)
+                return
+            }
+            if (!this.form.person.trim()) {
+                this.$emit('notice', '인물·그룹 또는 카드 캐릭터 이름을 입력하세요.')
+                return
+            }
+            this.invalidate()
+            const run = this.run
+            this.abort = markRaw(new AbortController())
+            this.query =
+                searchQuery({ name: this.form.person, person: this.form.person }) +
+                ' ' +
+                this.form.clue
+            this.searchBusy = true
+            this.webStatus = '웹 이미지 검색 중…'
+            try {
+                const response = await this.$axios.get('/cards/search', {
+                    params: { q: this.query },
+                    signal: this.abort.signal
+                })
+                if (run !== this.run) return
+                const items = response.data.results || []
+                this.candidates = items
+                if (!items.length) {
+                    this.webStatus = response.data.message
+                    return
+                }
+                this.webStatus = items.length + '장 검색 · TensorFlow 이미지 비교 준비 중…'
+                try {
+                    const ranked = await rankImages(photo, items, () => run === this.run)
+                    if (run === this.run) {
+                        this.candidates = ranked
+                        this.webStatus =
+                            '시각적 특징이 가까운 순서입니다. 동일 카드 확률이 아니므로 직접 확인하세요.'
+                    }
+                } catch {
+                    if (run === this.run)
+                        this.webStatus = '비교 모델을 불러오지 못해 웹 검색 순서로 표시합니다.'
+                }
+            } catch (error) {
+                if (run === this.run && !this.abort.signal.aborted)
+                    this.webStatus = error.response?.data?.error || '검색 서버 연결을 확인하세요.'
+            } finally {
+                if (run === this.run) this.searchBusy = false
+            }
+        },
+        async choose(item) {
+            const run = this.run
+            this.imageBusy = true
+            try {
+                const response = await this.$axios.get(item.thumb.replace(/^\/api/, ''), {
+                        responseType: 'blob'
+                    }),
+                    url = URL.createObjectURL(response.data)
+                let image
+                try {
+                    image = imageCanvas(await loadImage(url)).toDataURL('image/jpeg', 0.92)
+                } finally {
+                    URL.revokeObjectURL(url)
+                }
+                if (run !== this.run || !this.$refs.dialog.open) return
+                this.chosen = { ...item, image }
+                if (!this.form.name.trim())
+                    this.form.name = [this.form.person, this.form.clue]
+                        .filter(Boolean)
+                        .join(' · ')
+                        .slice(0, 100)
+            } catch {
+                if (run === this.run)
+                    this.webStatus = '이 후보를 불러오지 못했습니다. 다른 이미지를 선택하세요.'
+            } finally {
+                if (run === this.run) this.imageBusy = false
+            }
+        },
+        submit() {
+            if (this.step !== 2 || this.visionBusy || this.imageBusy) return
+            try {
+                this.$emit('register', registrationRecord({form:this.form,manual:this.manualInfo,match:this.catalogMatch,selectedImage:this.selectedImage,scan:this.scanPreview,original:this.original,id:crypto.randomUUID()}))
+            } catch (error) {
+                this.$emit('notice', error.message)
+            }
+        }
+    }
+}
+</script>
+<style scoped src="@/assets/pocketbook/style.css"></style>
+<style scoped src="@/assets/pocketbook/registration.css"></style>
+<style scoped src="@/assets/pocketbook/modal.css"></style>
+<style scoped>
+.candidate-pick {
+    border: 0;
+    padding: 0;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+}
+.candidate-pick span,
+.candidate-pick b {
+    display: block;
+}
+</style>

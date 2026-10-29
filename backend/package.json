@@ -1,0 +1,30 @@
+{
+  "name": "backend",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "nodemon ./bin/www",
+    "db:init": "node scripts/init-db.cjs",
+    "catalog:index": "node scripts/index-recognition.cjs",
+    "sync:pokemon": "node scripts/sync-pokemon.cjs",
+    "import:pokemon:all": "node scripts/import-all-pokemon.cjs",
+    "sync:watch": "node scripts/sync-pokemon.cjs --watch",
+    "test": "node --test tests/*.test.cjs",
+    "test:integration": "node scripts/check-catalog.cjs",
+    "test:recognition": "node scripts/check-recognition.cjs",
+    "test:import": "node scripts/check-import.cjs"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "debug": "~2.6.9",
+    "dotenv": "^18.0.8",
+    "express": "~4.16.1",
+    "morgan": "~1.9.1",
+    "mysql2": "^3.24.6",
+    "sharp": "^0.35.5",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
