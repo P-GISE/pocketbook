@@ -17,10 +17,6 @@
 !front/.browserslistrc
 !front/babel.config.js
 !front/jsconfig.json
-!front/index.html
-!front/vite.config.mjs
-!front/scripts/
-!front/scripts/**
 !front/vue.config.js
 !front/src/
 !front/src/**

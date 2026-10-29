@@ -4,26 +4,23 @@ var path = require('path')
 var fs = require('fs')
 var cardsRouter = require('./routes/cards')
 var apiRateLimit = require('./lib/api-rate-limit')
-var catalogRouter = require('./routes/catalog')
 
 var app = express()
 
 app.use(logger('dev'))
-app.use(express.json({ limit: '3mb' }))
+app.use(express.json())
 
 app.get('/api/health', function (req, res) {
     res.json({ service: 'Pocketbook API', status: 'ok' })
 })
 
-app.use('/api/cards', apiRateLimit())
-app.use('/api/cards/catalog', catalogRouter)
-app.use('/api/cards', cardsRouter)
+app.use('/api/cards', apiRateLimit(), cardsRouter)
 
 if (process.env.NODE_ENV === 'production') {
     var publicDir = path.join(__dirname, '../front/dist')
     fs.accessSync(path.join(publicDir, 'index.html'))
     app.use(express.static(publicDir, { redirect: false }))
-    app.get(['/', '/cards', '/catalog'], function (req, res) {
+    app.get(['/', '/cards'], function (req, res) {
         res.sendFile(path.join(publicDir, 'index.html'))
     })
 } else {

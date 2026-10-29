@@ -5,22 +5,12 @@
   "scripts": {
     "start": "node ./bin/www",
     "dev": "nodemon ./bin/www",
-    "test": "node --test --test-timeout=15000 test/*.test.js tests/*.test.cjs",
-    "db:init": "node scripts/init-db.cjs",
-    "catalog:index": "node scripts/index-recognition.cjs",
-    "sync:pokemon": "node scripts/sync-pokemon.cjs",
-    "import:pokemon:all": "node scripts/import-all-pokemon.cjs",
-    "sync:watch": "node scripts/sync-pokemon.cjs --watch"
+    "test": "node --test --test-timeout=10000 test/*.test.js"
   },
   "dependencies": {
     "debug": "~2.6.9",
     "express": "~4.22.3",
-    "morgan": "~1.12.1",
-    "@tesseract.js-data/eng": "^1.0.0",
-    "dotenv": "^18.0.8",
-    "mysql2": "^3.24.6",
-    "sharp": "^0.35.5",
-    "tesseract.js": "^7.0.0"
+    "morgan": "~1.12.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

@@ -8,17 +8,7 @@
                 ▦ pocketbook
                 <span>COLLECT LITTLE JOYS</span>
             </router-link>
-            <section class="header-intro">
-                <h1>좋아하는 카드를, 한 장씩.</h1>
-                <p>모으고, 배치하고, 오래 들여다보는 나만의 카드북.</p>
-            </section>
-            <div class="header-actions">
-            <button
-                id="addBinder"
-                @click="$refs.editor.open()"
-            >
-                ＋ 새 바인더
-            </button>
+            <nav>나의 바인더 / {{ activeBinder?.name }}</nav>
             <button
                 id="upload"
                 class="primary"
@@ -26,9 +16,16 @@
             >
                 ＋ 카드 등록
             </button>
-            </div>
         </header>
         <main>
+            <section class="heading">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL CARD ARCHIVE</p>
+                    <h1>좋아하는 순간을, 한 장씩.</h1>
+                    <p>모으고, 배치하고, 오래 들여다보는 나만의 카드북.</p>
+                </div>
+                <span class="pill">✦ LOCAL DEMO</span>
+            </section>
             <p
                 v-if="loading"
                 role="status"
@@ -36,7 +33,6 @@
                 카드 서랍을 준비하는 중…
             </p>
             <template v-if="activeBinder">
-                <div class="workspace">
                 <section class="binder-shelf">
                     <div class="shelf-heading">
                         <div>
@@ -46,6 +42,12 @@
                                 <small>{{ binders.length }}개</small>
                             </h2>
                         </div>
+                        <button
+                            id="addBinder"
+                            @click="$refs.editor.open()"
+                        >
+                            ＋ 새 바인더
+                        </button>
                     </div>
                     <div
                         id="binderTabs"
@@ -84,6 +86,7 @@
                         </button>
                     </div>
                 </section>
+                <div class="workspace">
                     <aside
                         class="collection"
                         :class="{
@@ -115,7 +118,7 @@
                             <br />
                             북에서 이 서랍으로 끌어오면 꺼낼 수 있어요.
                             <br />
-                            or 터치하고 카드 선택 → 빈 포켓 선택
+                            터치에서는 카드 선택 → 빈 포켓 선택
                         </p>
                         <div id="library">
                             <button
@@ -135,7 +138,7 @@
                                 />
                                 <strong>{{ c.name }}</strong>
                                 <small>
-                                    나의 등록 카드
+                                    {{ c.sample ? '참고 이미지 · 샘플' : '나의 등록 카드' }}
                                 </small>
                             </button>
                         </div>
@@ -149,6 +152,17 @@
                                     : '사진을 등록해 컬렉션을 시작하세요.'
                             }}
                         </p>
+                        <div class="note">
+                            내 사진으로 시작하기
+                            <br />
+                            <small>사진 업로드 → 이름 확인 → 등록</small>
+                            <button
+                                id="upload2"
+                                @click="$refs.registration.open()"
+                            >
+                                사진 올리기 ↗
+                            </button>
+                        </div>
                     </aside>
                     <section class="binderarea">
                         <div class="toolbar">
@@ -170,40 +184,21 @@
                                 id="renameBinder"
                                 @click="$refs.editor.open(activeBinder)"
                             >
-                                바인더 수정
+                                바인더 꾸미기
                             </button>
                         </div>
-                        <div class="book-stage" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
                         <div
                             class="book custom-book"
-                            :class="{ 'is-turning': !!pageTurn, 'closed-front': bookPosition === -1 && !pageTurn, 'closed-back': bookPosition === spreadCount && !pageTurn }"
                             :style="bookStyle"
-                            :data-shape="activeBinder.theme.shape"
-                            :data-closure="activeBinder.theme.closure"
-                            :aria-busy="!!pageTurn"
                         >
-                            <div class="book-board" aria-hidden="true"></div>
-                            <div v-if="showPaperStacks" class="paper-stack paper-stack-left" aria-hidden="true"></div>
-                            <div v-if="showPaperStacks" class="paper-stack paper-stack-right" aria-hidden="true"></div>
-                            <div v-if="bookPosition >= 0 && bookPosition < spreadCount || pageTurn" class="binder-rings" aria-hidden="true"><i></i><i></i><i></i></div>
                             <div
                                 v-for="(page, j) in visiblePages"
                                 :key="j"
                                 class="page"
-                                :class="{ 'cover-page': visibleSheets[j].kind === 'cover', 'blank-page': visibleSheets[j].kind === 'blank', 'page-left':j===0, 'page-right':j===1 }"
-                                :style="visibleSheets[j].kind === 'cover' ? coverStyle(activeBinder.theme) : null"
                             >
-                                <button v-if="visibleSheets[j].kind === 'cover'" class="cover-content" :class="{'serif-cover':activeBinder.theme.font==='serif'}" @click="turnPage(bookPosition===-1?1:-1)" :disabled="!!pageTurn" :aria-label="visibleSheets[j].back ? '뒤표지 열기' : '앞표지 열기'">
-                                    <span class="cover-kicker">{{ visibleSheets[j].back ? 'COLLECT LITTLE JOYS' : 'MY COLLECTION' }}</span>
-                                    <strong>{{ activeBinder.name }}</strong>
-                                    <span class="cover-caption">{{ visibleSheets[j].back ? '다시 펼쳐보기 ←' : '표지를 눌러 펼치기 →' }}</span>
-                                    <img v-for="(layer,i) in activeBinder.theme.imageLayers" :key="'photo'+i" class="cover-photo-layer" :src="layer.src" alt="" :style="layerStyle(layer)" />
-                                    <span v-if="activeBinder.theme.closure!=='none'" class="cover-closure" :class="activeBinder.theme.closure" aria-hidden="true"></span>
-                                    <span v-for="(sticker,i) in activeBinder.theme.stickers" :key="i" class="book-sticker" :style="{left:sticker.x+'%',top:sticker.y+'%'}">{{ sticker.symbol }}</span>
-                                </button>
-                                <div v-if="visibleSheets[j].kind === 'page'" class="pagetop">
+                                <div class="pagetop">
                                     page
-                                    {{ String(displayPageNumbers[j]).padStart(2, '0') }}
+                                    {{ String(activeBinder.spread * 2 + j + 1).padStart(2, '0') }}
                                     <span class="completion">
                                         {{
                                             page.slice(0, pocketCount).filter(Boolean).length ===
@@ -215,7 +210,6 @@
                                 </div>
                                 <div
                                     class="pockets"
-                                    v-if="visibleSheets[j].kind === 'page'"
                                     :style="{
                                         gridTemplateColumns: 'repeat(' + activeBinder.cols + ',1fr)'
                                     }"
@@ -265,7 +259,7 @@
                                         />
                                     </button>
                                 </div>
-                                <div v-if="visibleSheets[j].kind === 'page'" class="pagebottom">
+                                <div class="pagebottom">
                                     <span>
                                         {{ page.slice(0, pocketCount).filter(Boolean).length }} of
                                         {{ pocketCount }}
@@ -273,31 +267,20 @@
                                     <span>✧</span>
                                 </div>
                             </div>
-                            <div v-if="pageTurn" class="turn-leaf" :class="[pageTurn.direction > 0 ? 'turn-forward' : 'turn-backward',{'turn-preparing':!pageTurn.started}]" aria-hidden="true" @animationend.self="finishPageTurn">
-                                <div v-for="(face,k) in turnFaces" :key="k" class="turn-face page" :class="{ 'turn-face-back': k===1, 'cover-page': face.kind==='cover', 'blank-page':face.kind==='blank' }" :style="face.kind==='cover'?coverStyle(activeBinder.theme):null">
-                                    <div v-if="face.kind==='cover'" class="cover-content" :class="{'serif-cover':activeBinder.theme.font==='serif'}"><span class="cover-kicker">{{face.back?'COLLECT LITTLE JOYS':'MY COLLECTION'}}</span><strong>{{activeBinder.name}}</strong><span class="cover-caption">{{face.back?'다시 펼쳐보기 ←':'표지를 눌러 펼치기 →'}}</span><img v-for="(layer,i) in activeBinder.theme.imageLayers" :key="'photo'+i" class="cover-photo-layer" :src="layer.src" alt="" :style="layerStyle(layer)" /><span v-if="activeBinder.theme.closure!=='none'" class="cover-closure" :class="activeBinder.theme.closure" aria-hidden="true"></span><span v-for="(sticker,i) in activeBinder.theme.stickers" :key="i" class="book-sticker" :style="{left:sticker.x+'%',top:sticker.y+'%'}">{{sticker.symbol}}</span></div>
-                                    <div v-if="face.kind==='page'" class="pagetop">page {{ String(face.number).padStart(2,'0') }}</div>
-                                    <div v-if="face.kind==='page'" class="pockets" :style="{gridTemplateColumns:'repeat('+activeBinder.cols+',1fr)'}">
-                                        <div v-for="(id,i) in face.cards.slice(0,pocketCount)" :key="i" class="pocket" :class="{empty:!cardById[id]}"><img v-if="cardById[id]" :src="cardById[id].image" alt="" /></div>
-                                    </div>
-                                    <div v-if="face.kind==='page'" class="pagebottom"><span>{{ face.cards.slice(0,pocketCount).filter(Boolean).length }} of {{ pocketCount }}</span><span>✧</span></div>
-                                </div>
-                            </div>
-                        </div>
                         </div>
                         <div class="bookfooter">
                             <button
                                 id="prev"
-                                :disabled="bookPosition === -1 || !!pageTurn"
+                                :disabled="activeBinder.spread === 0"
                                 aria-label="이전 페이지"
                                 @click="turnPage(-1)"
                             >
                                 ←
                             </button>
-                            <span>{{ bookPosition === -1 ? '앞표지' : bookPosition === spreadCount ? '뒤표지' : (bookPosition+1)+' / '+spreadCount+' 펼침' }} · 속지 {{activeBinder.pages.length}}쪽</span>
+                            <span>{{ activeBinder.spread + 1 }} / 3 펼침</span>
                             <button
                                 id="next"
-                                :disabled="bookPosition === spreadCount || !!pageTurn"
+                                :disabled="activeBinder.spread === 2"
                                 aria-label="다음 페이지"
                                 @click="turnPage(1)"
                             >
@@ -318,35 +301,31 @@
                                 <h2>카드 들여다보기</h2>
                                 <span>↗</span>
                             </div>
-                            <button type="button" class="preview-button" :aria-label="selectedCard.name + ' 이미지 확대'" @click="openImageZoom">
-                                <img class="preview" :src="selectedCard.image" :alt="selectedCard.name" />
-                                <span>눌러서 크게 보기 ⤢</span>
-                            </button>
+                            <img
+                                class="preview"
+                                :src="selectedCard.image"
+                                :alt="selectedCard.name"
+                            />
                             <span class="tag">
-                                MY COLLECTION
+                                {{ selectedCard.sample ? 'REFERENCE SAMPLE' : 'MY COLLECTION' }}
                             </span>
                             <h3>{{ selectedCard.name }}</h3>
-                            <dl class="detail-fields">
-                                <div><dt>인물·그룹·캐릭터</dt><dd>{{ selectedCard.person || '미입력' }}</dd></div>
-                                <div><dt>앨범·특전·세트</dt><dd>{{ selectedCard.clue || '미입력' }}</dd></div>
-                                <div><dt>메모</dt><dd>{{ selectedCard.memo || '미입력' }}</dd></div>
-                            </dl>
+                            <p>{{ selectedCard.memo || '카드 번호와 세트를 기록해 보세요.' }}</p>
                             <div class="pricebox">
-                                <div class="price-heading"><span>해외 시세</span><span>{{ providerLabel(currentQuote?.provider) }}</span></div>
-                                <strong>{{ currentQuote ? formatQuote(currentQuote) : priceBusy ? '가격 조회 중…' : '가격 정보 없음' }}</strong>
-                                <template v-if="currentQuote">
-                                    <div class="quote-controls">
-                                        <label v-if="quoteProviders.length>1" class="price-selector provider-selector">거래처<select :value="currentQuote.provider" aria-label="시세 거래처" @change="selectQuote('provider',$event.target.value)"><option v-for="provider in quoteProviders" :key="provider" :value="provider">{{ providerLabel(provider) }}</option></select></label>
-                                        <label class="price-selector">카드 버전<select :value="currentQuote.variant" aria-label="카드 버전" @change="selectQuote('variant',$event.target.value)"><option v-for="variant in quoteVariants" :key="variant" :value="variant">{{ variantLabel(variant) }}</option></select></label>
-                                        <label class="price-selector">가격 기준<select :value="currentQuote.type" aria-label="가격 기준" @change="selectQuote('type',$event.target.value)"><option v-for="type in quoteTypes" :key="type" :value="type">{{ priceTypeLabel(type) }}</option></select></label>
-                                    </div>
-                                    <a v-if="currentQuote.purchaseUrl" class="purchase-link" :href="currentQuote.purchaseUrl" target="_blank" rel="noopener noreferrer">해외에서 구매하기 ↗</a>
-                                    <small class="price-note">참고가 · 실제 판매가·배송비는 구매처에서 확인</small>
-                                </template>
-                                <p v-if="!currentQuote || priceStale" class="price-status" role="status">{{ priceMessage }}</p>
-                                <small v-if="priceCheckedAt" class="price-updated" :title="'최근 확인: '+formatPriceTime(priceCheckedAt)">{{ compactPriceTime(currentQuote?.observedAt || priceCheckedAt) }} 기준 · 1분 자동 갱신</small>
+                                <small>시세 화면 예시 · 실시간 데이터 아님</small>
+                                <strong>
+                                    {{
+                                        selectedCard.sample
+                                            ? currency(selectedCard.price)
+                                            : '시세 미연동'
+                                    }}
+                                </strong>
+                                <small>예시 가격입니다. 거래처에서 직접 확인하세요.</small>
                             </div>
-                            <h2>국내에서 찾아보기</h2>
+                            <h2>거래처에서 찾아보기</h2>
+                            <p>
+                                매물·판매완료 가격은 미수집 상태입니다. 세트·언어·상태를 확인하세요.
+                            </p>
                             <div
                                 v-for="market in marketLinks"
                                 :key="market.name"
@@ -358,9 +337,12 @@
                                     target="_blank"
                                     rel="noopener"
                                 >
-                                    {{ market.action || '검색' }} ↗
+                                    검색 ↗
                                 </a>
                             </div>
+                            <p v-if="selectedCard.sample">
+                                TCGplayer는 거래 플랫폼이며 공식 발행사 가격이 아닙니다.
+                            </p>
                             <p v-if="selectedCard.source">
                                 <a
                                     :href="selectedCard.source"
@@ -400,7 +382,7 @@
             <footer>
                 POCKETBOOK
                 <span>작은 수집이 만드는 큰 즐거움.</span>
-                <span>내 컬렉션은 이 브라우저에 저장 · 카드 정보·시세는 DB 카탈로그 기준</span>
+                <span>이 브라우저에 저장되는 로컬 데모 · 시세는 예시 데이터</span>
             </footer>
         </main>
         <BinderEditor
@@ -413,11 +395,6 @@
             @register="registerCard"
             @notice="notify"
         />
-        <dialog ref="imageZoom" class="image-zoom" aria-labelledby="zoom-title" @click="onZoomBackdrop" @close="zoomOpen = false">
-            <div class="zoom-heading"><h2 id="zoom-title">{{ selectedCard?.name }}</h2><button type="button" aria-label="확대 이미지 닫기" @click="$refs.imageZoom.close()">✕</button></div>
-            <img v-if="zoomOpen" :src="selectedCard?.image" :alt="selectedCard?.name" />
-            <p>ESC 또는 바깥 영역을 누르면 닫힙니다.</p>
-        </dialog>
         <div
             id="toast"
             role="status"
@@ -431,16 +408,15 @@
 <script>
 import BinderEditor from '@/components/pocketbook/BinderEditor.vue'
 import CardRegistration from '@/components/pocketbook/CardRegistration.vue'
-import { catalogIdFor, priceKey, preferredPrice } from '@/lib/cardDetail'
 import {
     STORAGE_KEY,
     newBinder,
     readCollection,
+    sampleCards,
     searchQuery,
     coverStyle,
     contrastColor,
     patternBackground
-    ,imageLayerStyle,binderStacks
 } from '@/lib/pocketbook'
 export default {
     name: 'PocketbookView',
@@ -448,20 +424,16 @@ export default {
     data() {
         return {
             cards: [],
-            pageTurn:null, pageTurnTimer:null, pageTurnFrame:null, bookPosition:-1,
             binders: [],
             activeBinderId: null,
             selectedId: null,
             search: '',
             drag: null,
-            dragScrollCleanup:null,
             drawerHover: false,
             hoverPocket: null,
             toast: '',
             toastTimer: null,
-            loading: true,
-            livePrices: [], selectedPriceKey: '', priceBusy: false, priceMessage: '', priceStale:false,
-            priceCheckedAt: null, priceJob: 0, priceTimer: null, zoomOpen: false
+            loading: true
         }
     },
     computed: {
@@ -471,11 +443,6 @@ export default {
         selectedCard() {
             return this.cards.find(c => c.id === this.selectedId)
         },
-        selectedCatalogId() { return catalogIdFor(this.selectedCard) },
-        currentQuote() { return this.livePrices.find(p=>priceKey(p)===this.selectedPriceKey)||preferredPrice(this.livePrices) },
-        quoteProviders(){return [...new Set(this.livePrices.map(p=>p.provider))]},
-        quoteVariants(){return [...new Set(this.livePrices.filter(p=>p.provider===this.currentQuote?.provider).map(p=>p.variant))]},
-        quoteTypes(){return [...new Set(this.livePrices.filter(p=>p.provider===this.currentQuote?.provider&&p.variant===this.currentQuote?.variant).map(p=>p.type))]},
         filteredCards() {
             return this.cards.filter(c => c.name.includes(this.search.trim()))
         },
@@ -485,27 +452,18 @@ export default {
         pocketCount() {
             return this.activeBinder ? this.activeBinder.cols * this.activeBinder.rows : 9
         },
-        spreadCount(){return Math.ceil((this.activeBinder?.pages.length||0)/2)},
-        showPaperStacks(){return this.pageTurn?((this.pageTurn.from>=0&&this.pageTurn.from<this.spreadCount)||(this.pageTurn.to>=0&&this.pageTurn.to<this.spreadCount)):(this.bookPosition>=0&&this.bookPosition<this.spreadCount)},
-        visibleSheets(){const t=this.pageTurn;if(!t)return this.sheetsAt(this.bookPosition);const from=this.sheetsAt(t.from),to=this.sheetsAt(t.to);return t.direction>0?[from[0],to[1]]:[to[0],from[1]]},
-        visiblePages(){return this.visibleSheets.map(sheet=>sheet.cards||[])},
-        displayPageNumbers(){return this.visibleSheets.map(sheet=>sheet.number||0)},
-        turnFaces(){const t=this.pageTurn;if(!t)return [];const from=this.sheetsAt(t.from),to=this.sheetsAt(t.to);return t.direction>0?[from[1],to[0]]:[from[0],to[1]]},
+        visiblePages() {
+            return (
+                this.activeBinder?.pages.slice(
+                    this.activeBinder.spread * 2,
+                    this.activeBinder.spread * 2 + 2
+                ) || []
+            )
+        },
         bookStyle() {
             const t = this.activeBinder.theme
-            const stack=binderStacks(this.activeBinder.pages.length,this.pageTurn?this.pageTurn.from+this.pageTurn.direction*.5:this.bookPosition)
-            const visualPosition=this.pageTurn?(this.pageTurn.started?this.pageTurn.to:this.pageTurn.from):this.bookPosition
             return {
                 '--binder-page': t.page,
-                '--binder-cover': t.cover,
-                '--book-depth': Math.min(42,5+this.activeBinder.pages.length*.65)+'px',
-                '--book-ratio': 2*this.activeBinder.cols/(this.activeBinder.rows/0.715+.55)*(t.shape==='slim'?.82:1),
-                '--book-rows':this.activeBinder.rows,
-                '--left-depth':stack.left+'px',
-                '--right-depth':stack.right+'px',
-                '--stack-space':binderStacks(this.activeBinder.pages.length,0).right+'px',
-                '--book-offset':visualPosition<0?'-25%':visualPosition>=Math.ceil(this.activeBinder.pages.length/2)?'25%':'0%',
-                '--book-open':visualPosition>=0&&visualPosition<Math.ceil(this.activeBinder.pages.length/2)?1:0,
                 '--binder-page-ink': contrastColor(t.page),
                 backgroundColor: t.cover,
                 backgroundImage: patternBackground(t.pattern),
@@ -519,26 +477,18 @@ export default {
                 q = encodeURIComponent(searchQuery(c)),
                 links = [
                     { name: '🥕 당근', url: 'https://www.daangn.com/search/' + q + '/' },
-                    { name: '⚡ 번개장터', url: 'https://m.bunjang.co.kr/search/products?q=' + q }
+                    { name: '⚡ 번개장터', url: 'https://m.bunjang.co.kr/search/products?q=' + q },
+                    { name: '𝕏 X', url: 'https://x.com/search?q=' + q + '&f=live' }
                 ]
-            if (!/포켓몬|pok[eé]mon/i.test(searchQuery(c))) {
-                links.push({name:'𝕏 X',url:'https://x.com/search?q='+q+'&f=live'})
-                if(c.person||/포카|포토카드|photocard/i.test(c.name))links.push({name:'포카마켓',url:'https://phocamarket.com/',action:'열기'})
-            }
+            if (c.sample || /포켓몬|pok[eé]mon/i.test(searchQuery(c)))
+                links.push({
+                    name: 'TCGplayer',
+                    url:
+                        'https://www.tcgplayer.com/search/pokemon/product?productLineName=pokemon&q=' +
+                        encodeURIComponent(c.english || c.name) +
+                        '&view=grid'
+                })
             return links
-        }
-    },
-    watch: {
-        activeBinderId(){this.cancelPageTurn();this.bookPosition=-1},
-        selectedId() {
-            this.$refs.imageZoom?.close()
-            this.zoomOpen=false
-            this.priceJob++
-            this.priceCheckedAt=null
-            this.priceStale=false
-            this.livePrices=this.selectedCard?.prices||[]
-            this.selectedPriceKey=''
-            this.loadSelectedPrices()
         }
     },
     async mounted() {
@@ -547,59 +497,34 @@ export default {
         if (saved) {
             Object.assign(this, saved)
         } else {
+            try {
+                this.cards = await sampleCards()
+            } catch {
+                this.notify('샘플을 읽지 못했습니다. 사진을 등록해 시작하세요.')
+            }
+            if (!this.$el?.isConnected) return
             const binder = newBinder()
+            binder.pages[0] = this.cards
+                .slice(0, 9)
+                .map(c => c.id)
+                .concat(Array(9).fill(null))
+                .slice(0, 9)
+            binder.pages[1] = this.cards
+                .slice(9, 15)
+                .map(c => c.id)
+                .concat(Array(9).fill(null))
+                .slice(0, 9)
             this.binders = [binder]
             this.activeBinderId = binder.id
         }
         this.selectedId = this.cards[10]?.id || this.cards[0]?.id || null
         this.loading = false
-        this.save()
-        this.priceTimer=setInterval(()=>{if(!document.hidden)this.loadSelectedPrices()},60000)
     },
     beforeUnmount() {
-        this.cancelPageTurn()
         clearTimeout(this.toastTimer)
-        clearInterval(this.priceTimer)
-        this.priceJob++
         this.endDrag()
     },
     methods: {
-        layerStyle(layer){return imageLayerStyle(layer)},
-        sheetsAt(position){const blank={kind:'blank',cards:[]};if(position<0)return [blank,{kind:'cover',back:false,cards:[]}];if(position>=Math.ceil(this.activeBinder.pages.length/2))return [{kind:'cover',back:true,cards:[]},blank];return [0,1].map(side=>({kind:'page',cards:this.activeBinder.pages[position*2+side]||[],number:position*2+side+1}))},
-        providerLabel(value){return ({cardmarket:'Cardmarket',tcgplayer:'TCGplayer'})[value]||''},
-        compactPriceTime(value){return new Date(value).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})},
-        selectQuote(field,value){
-            const current=this.currentQuote||{}
-            const candidates=this.livePrices.filter(p=>p[field]===value&&(field==='provider'||p.provider===current.provider)&&(field!=='type'||p.variant===current.variant))
-            const quote=candidates.find(p=>(field==='variant'||p.variant===current.variant)&&(field==='type'||p.type===current.type))||preferredPrice(candidates,current.variant)
-            if(quote)this.selectedPriceKey=priceKey(quote)
-        },
-        quoteKey(price) { return priceKey(price) },
-        variantLabel(value) { return ({unspecified:'미지정',holo:'홀로',holofoil:'홀로',normal:'일반','reverse-holofoil':'리버스 홀로',reverse:'리버스 홀로'})[value]||value },
-        priceTypeLabel(value) { return ({trend:'추세가',marketPrice:'시장가',low:'최저가',avg:'평균가',avg1:'1일 평균',avg7:'7일 평균',avg30:'30일 평균'})[value]||value },
-        formatQuote(quote) { return new Intl.NumberFormat('ko-KR',{style:'currency',currency:quote.currency}).format(quote.amount) },
-        formatPriceTime(value) { const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('ko-KR'):'기준 시각 없음' },
-        async loadSelectedPrices(force=false) {
-            const id=this.selectedCatalogId,selected=this.selectedId,job=++this.priceJob
-            if(!id){this.priceBusy=false;this.priceMessage='DB 기준 카드가 연결되면 가격을 조회할 수 있어요.';return}
-            this.priceBusy=true
-            this.priceMessage=this.livePrices.length?'저장된 가격을 표시하며 최신 정보를 확인 중입니다.':'최신 가격을 확인하고 있어요.'
-            try {
-                const {data}=await this.$axios.get(`/cards/catalog/${id}/prices`,{params:{refresh:force?'1':'0'},timeout:90000})
-                if(job!==this.priceJob||selected!==this.selectedId)return
-                this.livePrices=data.prices||[]
-                this.priceCheckedAt=data.checkedAt
-                this.priceStale=!!data.stale
-                if(!this.livePrices.some(p=>priceKey(p)===this.selectedPriceKey)){
-                    const quote=preferredPrice(this.livePrices,data.preferredVariant)
-                    this.selectedPriceKey=quote?priceKey(quote):''
-                }
-                this.priceMessage=data.stale?'최신 조회에 실패해 마지막 저장 가격을 표시합니다.':this.livePrices.length?'제공처의 최신 응답입니다. 가격 기준 시각을 확인해주세요.':'제공처에 이 카드의 가격 정보가 없습니다.'
-            }catch(error){if(job===this.priceJob){this.priceStale=true;this.priceMessage=this.livePrices.length?'연결 오류로 저장된 가격을 표시합니다.':error.response?.data?.error||'가격을 불러오지 못했습니다.'}}
-            finally{if(job===this.priceJob)this.priceBusy=false}
-        },
-        openImageZoom() { this.zoomOpen=true;this.$refs.imageZoom.showModal() },
-        onZoomBackdrop(event) { if(event.target===this.$refs.imageZoom){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close()} },
         coverStyle,
         currency(n) {
             return '₩' + Number(n || 0).toLocaleString('ko-KR')
@@ -648,20 +573,13 @@ export default {
             this.transaction(() => (this.activeBinderId = id))
         },
         saveBinder(value) {
-            const pageCount=Math.max(2,Math.min(60,Math.ceil(Number(value.pageCount||6)/2)*2))
-            const existing=this.binders.find(b=>b.id===value.id)
-            if(existing?.pages.slice(pageCount).some(page=>page.some(Boolean))){this.notify('줄일 페이지에 카드가 있어요. 카드를 먼저 서랍으로 옮겨주세요.');return}
-            this.cancelPageTurn();this.bookPosition=-1
             const success = this.transaction(() => {
                 if (value.id) {
                     const b = this.binders.find(b => b.id === value.id)
                     b.name = value.name
                     b.theme = value.theme
-                    b.pages=Array.from({length:pageCount},(_,i)=>b.pages[i]||Array(9).fill(null))
-                    b.spread=0
                 } else {
                     const b = newBinder(value.name, value.layout, value.theme)
-                    b.pages=Array.from({length:pageCount},()=>Array(9).fill(null))
                     this.binders.push(b)
                     this.activeBinderId = b.id
                 }
@@ -745,19 +663,8 @@ export default {
                 this.notify('카드를 서랍으로 꺼냈어요.')
         },
         turnPage(n) {
-            const b=this.activeBinder,to=this.bookPosition+n
-            if(this.pageTurn||![-1,1].includes(n)||to< -1||to>Math.ceil(b.pages.length/2))return
-            this.endDrag()
-            if(typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){this.bookPosition=to;if(to>=0&&to<Math.ceil(b.pages.length/2))this.transaction(()=>{b.spread=to});return}
-            const turn={binderId:b.id,from:this.bookPosition,to,direction:n,started:false,token:Symbol('page-turn')}
-            this.pageTurn=turn
-            const start=()=>{if(this.pageTurn?.token!==turn.token)return;this.pageTurn.started=true;this.pageTurnTimer=setTimeout(()=>this.finishPageTurn(),1000)}
-            // Mount both faces at the current position before starting the turn.
-            if(typeof requestAnimationFrame==='function'&&this.$nextTick)this.$nextTick(()=>{if(this.pageTurn?.token!==turn.token)return;this.pageTurnFrame=requestAnimationFrame(()=>{this.pageTurnFrame=requestAnimationFrame(start)})})
-            else start()
+            this.transaction(() => (this.activeBinder.spread += n))
         },
-        cancelPageTurn(){clearTimeout(this.pageTurnTimer);if(typeof cancelAnimationFrame==='function')cancelAnimationFrame(this.pageTurnFrame);this.pageTurnFrame=null;this.pageTurnTimer=null;this.pageTurn=null},
-        finishPageTurn(){const turn=this.pageTurn;if(turn&&this.activeBinder?.id===turn.binderId){this.bookPosition=turn.to;if(turn.to>=0&&turn.to<Math.ceil(this.activeBinder.pages.length/2))this.transaction(()=>{this.activeBinder.spread=turn.to})}this.cancelPageTurn()},
         changeLayout(e) {
             const [c, r] = e.target.value.split(',').map(Number),
                 b = this.activeBinder
@@ -775,29 +682,11 @@ export default {
             })
         },
         startDrag(e, data) {
-            e.stopPropagation()
-            this.endDrag()
             this.drag = data
             e.dataTransfer.effectAllowed = 'move'
             e.dataTransfer.setData('text/plain', data.id)
-            const image=e.currentTarget.querySelector('img')
-            if(image){const rect=image.getBoundingClientRect();e.dataTransfer.setDragImage(image,Math.max(0,Math.min(rect.width,e.clientX-rect.left)),Math.max(0,Math.min(rect.height,e.clientY-rect.top)))}
-            // Native drag auto-scroll and an in-flow drop hint must not move the book.
-            const x=window.scrollX,y=window.scrollY
-            const hold=()=>{if(window.scrollX!==x||window.scrollY!==y)window.scrollTo({left:x,top:y,behavior:'instant'})}
-            const block=event=>event.preventDefault()
-            window.addEventListener('scroll',hold,{passive:true})
-            window.addEventListener('wheel',block,{passive:false})
-            window.addEventListener('touchmove',block,{passive:false})
-            const cleanup=()=>{window.removeEventListener('scroll',hold);window.removeEventListener('wheel',block);window.removeEventListener('touchmove',block);window.removeEventListener('drop',cleanup);window.removeEventListener('dragend',cleanup);window.removeEventListener('blur',cleanup)}
-            this.dragScrollCleanup=cleanup
-            window.addEventListener('drop',cleanup)
-            window.addEventListener('dragend',cleanup)
-            window.addEventListener('blur',cleanup)
         },
         endDrag() {
-            this.dragScrollCleanup?.()
-            this.dragScrollCleanup=null
             this.drag = null
             this.drawerHover = false
             this.hoverPocket = null
@@ -824,38 +713,7 @@ export default {
 <style scoped src="@/assets/pocketbook/style.css"></style>
 <style scoped src="@/assets/pocketbook/binders.css"></style>
 <style scoped src="@/assets/pocketbook/binder-customize.css"></style>
-<style scoped src="@/assets/pocketbook/book-motion.css"></style>
 <style scoped>
-.detail .preview-button { display:block; border:0; background:transparent; padding:0; margin:0; cursor:zoom-in; }
-.detail .preview-button .preview { width:min(100%,180px); max-height:280px; object-fit:contain; transition:transform 160ms ease; }
-.detail .preview-button:hover .preview { transform:scale(1.035); }
-.detail .preview-button span { display:block; font-size:13px; color:#536951; }
-.detail-fields { margin:16px 0; display:grid; gap:14px; }
-.detail-fields dt { font-size:13px; color:#64725f; margin-bottom:4px; }
-.detail-fields dd { margin:0; font-size:15px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
-.price-heading { display:flex; justify-content:space-between; gap:8px; font-size:13px; color:#657464; }
-.quote-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin:14px 0; }
-.provider-selector { grid-column:1/-1; }
-.price-selector { display:block; min-width:0; margin:0; font-size:12px; color:#657464; }
-.price-selector select { box-sizing:border-box; display:block; width:100%; min-width:0; height:42px; padding:6px 8px; margin-top:5px; border:1px solid #bdc8b7; border-radius:8px; background:white; font-size:14px; color:#293d36; }
-.detail .price-status { color:#435b43; font-size:13px; }
-.pricebox small { display:block; line-height:1.6; }
-.pricebox .purchase-link { box-sizing:border-box; display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; padding:10px 12px; margin:14px 0 10px; border:0; border-radius:10px; background:#3e5a49; color:#fff; font-size:14px; line-height:1.5; font-weight:700; text-align:center; text-decoration:none; }
-.pricebox .price-note,.pricebox .price-updated { font-size:11px; line-height:1.6; color:#71806f; }
-.pricebox .price-updated { margin-top:8px; }
-.purchase-link:hover { background:#2c4435; }
-.purchase-link:focus-visible { outline:3px solid #8b9f72; outline-offset:3px; }
-dialog.image-zoom { position:fixed; inset:0; margin:auto; width:min(900px,calc(100vw - 32px)); height:min(900px,calc(100dvh - 32px)); max-width:calc(100vw - 32px); max-height:calc(100dvh - 32px); padding:20px; background:#17241e; color:white; border:0; border-radius:18px; overflow:hidden; }
-dialog.image-zoom[open] { display:flex; flex-direction:column; gap:12px; }
-.image-zoom::backdrop { background:#0b130fc9; }
-.image-zoom .zoom-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; }
-.zoom-heading h2 { font-size:20px; margin:0; }
-.zoom-heading button { color:white; background:#ffffff18; border:1px solid #ffffff44; padding:8px 14px; border-radius:8px; }
-.image-zoom > img { width:100%; flex:1; min-height:0; object-fit:contain; animation:card-enlarge 180ms ease-out; }
-.image-zoom > p { margin:0; text-align:center; font-size:13px; color:#d3ded1; flex-shrink:0; }
-:global(html:has(dialog.image-zoom[open])), :global(body:has(dialog.image-zoom[open])) { overflow:hidden !important; }
-@keyframes card-enlarge { from { opacity:0; transform:scale(.95); } to { opacity:1; transform:scale(1); } }
-@media(prefers-reduced-motion:reduce) { .image-zoom > img { animation:none; } .detail .preview-button .preview { transition:none; } }
 .pocketbook {
     --ink: #293d36;
     --muted: #89928a;
@@ -869,15 +727,7 @@ dialog.image-zoom[open] { display:flex; flex-direction:column; gap:12px; }
 }
 .drawer-drop-cue {
     display: block;
-    position:absolute;
-    top:0;
-    left:0;
-    right:0;
-    z-index:15;
-    margin:0;
-    pointer-events:none;
 }
-.pocket,.librarycard { user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none; }
 header a.logo {
     text-decoration: none;
 }
