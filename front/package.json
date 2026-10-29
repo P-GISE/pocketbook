@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "serve": "node scripts/prepare-vision.cjs && vite",
-    "build": "node scripts/prepare-vision.cjs && vite build"
+    "serve": "node scripts/prepare-vision.cjs && node scripts/copy-onnx-runtime.cjs && vite",
+    "build": "node scripts/prepare-vision.cjs && node scripts/copy-onnx-runtime.cjs && vite build"
   },
   "dependencies": {
     "@mdi/font": "5.9.55",
@@ -16,7 +16,8 @@
     "vue-router": "^4.0.3",
     "vuetify": "^3.0.0-beta.0",
     "vuex": "^4.0.0",
-    "webfontloader": "^1.0.0"
+    "webfontloader": "^1.0.0",
+    "onnxruntime-web": "1.23.2"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.0.10",

@@ -1,12 +1,15 @@
-import { loadScript } from './vision-loader'
+import { loadScript } from './vision-loader.js'
 import visionAssets from './vision-assets.json'
 
 // TensorFlow는 기존 npm 패키지를 재사용하고, 무거운 모델은 필요할 때만 읽습니다.
 let mobileModel, cvPromise
 
-export async function rankImages(photo, items, isCurrent = () => true) {
+export async function rankImages(photo, items, isCurrent = () => true, signal) {
+    const current=()=>!signal?.aborted&&isCurrent()
+    if(!current())return []
     const tf = await import('@tensorflow/tfjs')
     await tf.ready()
+    if(!current())return []
 
     if (!mobileModel)
         mobileModel = (async () => {
@@ -22,16 +25,23 @@ export async function rankImages(photo, items, isCurrent = () => true) {
         })
 
     const model = await mobileModel
-    if (!isCurrent()) return []
+    if (!current()) return []
     const vector = tf.tidy(() => model.infer(photo, true).squeeze())
 
     try {
         for (const item of items) {
-            if (!isCurrent()) return []
+            if (!current()) return []
+            let url
             try {
+                const response=await fetch(item.thumb,{signal})
+                if(!response.ok)throw Error('후보 이미지를 읽지 못했습니다.')
+                const blob=await response.blob()
+                if(!current())return []
+                url=URL.createObjectURL(blob)
                 const image = new Image()
-                image.src = item.thumb
+                image.src = url
                 await image.decode()
+                if(!current())return []
                 item.score = tf.tidy(() => {
                     const v = model.infer(image, true).squeeze()
                     return tf
@@ -40,8 +50,9 @@ export async function rankImages(photo, items, isCurrent = () => true) {
                         .dataSync()[0]
                 })
             } catch {
+                if(!current())return []
                 item.score = null
-            }
+            } finally {if(url)URL.revokeObjectURL(url)}
         }
         return items.sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
     } finally {
@@ -49,85 +60,174 @@ export async function rankImages(photo, items, isCurrent = () => true) {
     }
 }
 
-export async function straightenCard(input) {
+export async function prepareCardDetection() {
     if (!cvPromise)
         cvPromise = (async () => {
-            await loadScript(visionAssets.opencv, () => !!window.cv)
+            const source = visionAssets.opencv
+            await loadScript(source, () => !!window.cv)
             if (window.cv instanceof Promise) window.cv = await window.cv
-            await loadScript(visionAssets.opencv, () => !!window.cv?.Mat)
+            await loadScript(source, () => !!window.cv?.Mat)
             return { cv: window.cv } // Emscripten의 thenable 객체를 직접 반환하지 않습니다.
         })().catch(e => {
             cvPromise = null
             throw e
         })
-    const { cv } = await cvPromise,
-        mats = []
+    return cvPromise
+}
+
+// Recover a rectangular outline from four separate border segments. A finger
+// or reflection can break a contour without removing all evidence of a side.
+export function cardFromLineSegments(segments, width, height) {
+    const vertical = [], horizontal = []
+    for (const [x1, y1, x2, y2] of segments) {
+        const dx = Math.abs(x2 - x1), dy = Math.abs(y2 - y1)
+        const line = { x1, y1, x2, y2, length: Math.hypot(dx, dy) }
+        if (dy >= height * 0.18 && dx <= dy * 0.25) vertical.push(line)
+        if (dx >= width * 0.18 && dy <= dx * 0.25) horizontal.push(line)
+    }
+    // Limit pair combinations and keep the strongest border evidence.
+    const strongest = list => list.sort((a, b) => b.length - a.length).slice(0, 12)
+    const vs = strongest(vertical), hs = strongest(horizontal)
+    const overlap = (a, b, low, high) => Math.max(0, Math.min(Math.max(a, b), high) - Math.max(Math.min(a, b), low))
+    let best = null, largest = 0
+    for (let i = 0; i < vs.length; i++) for (let j = i + 1; j < vs.length; j++) {
+        const a = vs[i], b = vs[j]
+        const left = Math.min((a.x1 + a.x2) / 2, (b.x1 + b.x2) / 2)
+        const right = Math.max((a.x1 + a.x2) / 2, (b.x1 + b.x2) / 2)
+        if (right - left < width * 0.35) continue
+        for (let k = 0; k < hs.length; k++) for (let l = k + 1; l < hs.length; l++) {
+            const c = hs[k], d = hs[l]
+            const top = Math.min((c.y1 + c.y2) / 2, (d.y1 + d.y2) / 2)
+            const bottom = Math.max((c.y1 + c.y2) / 2, (d.y1 + d.y2) / 2)
+            const w = right - left, h = bottom - top, area = w * h / (width * height)
+            if (area < 0.22 || area > 0.9 || area <= largest || w / h < 0.45 || w / h > 2.2) continue
+            if (left < width * 0.02 || right > width * 0.98 || top < height * 0.02 || bottom > height * 0.98) continue
+            if (Math.abs((left + right) / 2 / width - 0.5) > 0.18 || Math.abs((top + bottom) / 2 / height - 0.5) > 0.18) continue
+            if ([a, b].some(line => overlap(line.y1, line.y2, top, bottom) < h * 0.35)) continue
+            if ([c, d].some(line => overlap(line.x1, line.x2, left, right) < w * 0.35)) continue
+            largest = area
+            best = [{ x: left / width, y: top / height }, { x: right / width, y: top / height }, { x: right / width, y: bottom / height }, { x: left / width, y: bottom / height }]
+        }
+    }
+    return best
+}
+
+// Coordinates are normalized to the visible 3:4 camera frame.
+export function detectCameraCard(cv, input, diagnostics = null) {
+    if (diagnostics) {
+        diagnostics.contours = 0
+        diagnostics.quadrilaterals = 0
+        diagnostics.rejected = { size: 0, ratio: 0, bounds: 0, center: 0, shape: 0 }
+    }
+    const mats = []
     try {
-        const src = cv.imread(input),
-            gray = new cv.Mat(),
-            edge = new cv.Mat(),
-            contours = new cv.MatVector(),
-            hierarchy = new cv.Mat()
-        mats.push(src, gray, edge, contours, hierarchy)
+        const src = cv.imread(input)
+        mats.push(src)
+        const gray = new cv.Mat(), edge = new cv.Mat()
+        const contours = new cv.MatVector(), hierarchy = new cv.Mat()
+        mats.push(gray, edge, contours, hierarchy)
         cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY)
         cv.GaussianBlur(gray, gray, new cv.Size(5, 5), 0)
         cv.Canny(gray, edge, 45, 140)
+        // Join small breaks caused by reflections and rounded card corners.
+        const kernel = cv.Mat.ones(3, 3, cv.CV_8U)
+        mats.push(kernel)
+        cv.morphologyEx(edge, edge, cv.MORPH_CLOSE, kernel)
+        if (diagnostics?.edgeCanvas) cv.imshow(diagnostics.edgeCanvas, edge)
+        // Ignore nested contours such as faces, clothes and text inside a card.
         cv.findContours(edge, contours, hierarchy, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)
-        let best = null,
-            area = 0
+        if (diagnostics) diagnostics.contours = contours.size()
+        let best = null, largest = 0
         for (let i = 0; i < contours.size(); i++) {
-            const c = contours.get(i),
-                a = new cv.Mat()
+            const contour = contours.get(i), polygon = new cv.Mat()
             try {
-                cv.approxPolyDP(c, a, 0.025 * cv.arcLength(c, true), true)
-                const size = Math.abs(cv.contourArea(a)),
-                    r = cv.boundingRect(a)
-                if (
-                    a.rows === 4 &&
-                    cv.isContourConvex(a) &&
-                    size > input.width * input.height * 0.12 &&
-                    size > area &&
-                    r.width / r.height > 0.35 &&
-                    r.width / r.height < 1.7
-                ) {
-                    area = size
-                    best = Array.from({ length: 4 }, (_, k) => ({
-                        x: a.data32S[k * 2],
-                        y: a.data32S[k * 2 + 1]
-                    }))
-                }
+                // Require an actual four-sided contour, rather than constructing
+                // a convex hull around unrelated image details.
+                cv.approxPolyDP(contour, polygon, 0.025 * cv.arcLength(contour, true), true)
+                if (polygon.rows !== 4 || !cv.isContourConvex(polygon)) continue
+                if (diagnostics) diagnostics.quadrilaterals++
+                const points = Array.from({ length: 4 }, (_, k) => ({
+                    x: polygon.data32S[k * 2] / input.width,
+                    y: polygon.data32S[k * 2 + 1] / input.height
+                }))
+                const area = Math.abs(cv.contourArea(polygon)) / (input.width * input.height)
+                const xs = points.map(p => p.x), ys = points.map(p => p.y)
+                const left = Math.min(...xs), right = Math.max(...xs)
+                const top = Math.min(...ys), bottom = Math.max(...ys)
+                const ratio = ((right - left) * input.width) / ((bottom - top) * input.height)
+                // Guide: width 78%, card aspect 0.715, centered in a 3:4 view.
+                const reject = reason => { if (diagnostics) diagnostics.rejected[reason]++ }
+                if (area < 0.15 || area > 0.9) { reject('size'); continue }
+                if (ratio < 0.4 || ratio > 2.5) { reject('ratio'); continue }
+                if (left < 0.02 || right > 0.98 || top < 0.02 || bottom > 0.98) { reject('bounds'); continue }
+                if (Math.abs((left + right) / 2 - 0.5) > 0.22 || Math.abs((top + bottom) / 2 - 0.5) > 0.22) { reject('center'); continue }
+                if (area / ((right - left) * (bottom - top)) < 0.7) { reject('shape'); continue }
+                if (area <= largest) continue
+                largest = area
+                // A bounding box has stable ordering even when corner heights swap.
+                best = [{ x: left, y: top }, { x: right, y: top }, { x: right, y: bottom }, { x: left, y: bottom }]
             } finally {
-                c.delete()
-                a.delete()
+                contour.delete()
+                polygon.delete()
             }
         }
-        if (!best) throw Error('뚜렷한 카드 테두리를 찾지 못했습니다. 직접 영역을 선택해 주세요.')
-        const cx = best.reduce((s, p) => s + p.x, 0) / 4,
-            cy = best.reduce((s, p) => s + p.y, 0) / 4
-        best.sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx))
-        const first = best.reduce((n, p, i) => (p.x + p.y < best[n].x + best[n].y ? i : n), 0)
-        best = best.slice(first).concat(best.slice(0, first))
-        const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
-        let w = Math.max(dist(best[0], best[1]), dist(best[2], best[3])),
-            h = Math.max(dist(best[1], best[2]), dist(best[3], best[0]))
-        const scale = Math.min(1, 450 / w, 600 / h)
-        w = Math.round(w * scale)
-        h = Math.round(h * scale)
-        const from = cv.matFromArray(
-                4,
-                1,
-                cv.CV_32FC2,
-                best.flatMap(p => [p.x, p.y])
-            ),
-            to = cv.matFromArray(4, 1, cv.CV_32FC2, [0, 0, w - 1, 0, w - 1, h - 1, 0, h - 1]),
-            transform = cv.getPerspectiveTransform(from, to),
-            out = new cv.Mat()
-        mats.push(from, to, transform, out)
-        cv.warpPerspective(src, out, transform, new cv.Size(w, h))
-        const canvas = document.createElement('canvas')
-        cv.imshow(canvas, out)
-        return canvas
+        if (!best && cv.HoughLinesP) {
+            const lines = new cv.Mat()
+            mats.push(lines)
+            cv.HoughLinesP(edge, lines, 1, Math.PI / 180, 28, input.width * 0.18, input.width * 0.08)
+            const segments = []
+            for (let i = 0; i < lines.rows; i++) segments.push(Array.from(lines.data32S.slice(i * 4, i * 4 + 4)))
+            best = cardFromLineSegments(segments, input.width, input.height)
+        }
+        return best
     } finally {
-        mats.forEach(m => m.delete())
+        mats.forEach(mat => mat.delete())
     }
+}
+
+export function cropModelCard(cv, frame, output, points) {
+    const left = Math.max(0, Math.floor(Math.min(...points.map(p => p.x)) * frame.width))
+    const top = Math.max(0, Math.floor(Math.min(...points.map(p => p.y)) * frame.height))
+    const right = Math.min(frame.width, Math.ceil(Math.max(...points.map(p => p.x)) * frame.width))
+    const bottom = Math.min(frame.height, Math.ceil(Math.max(...points.map(p => p.y)) * frame.height))
+    if (right <= left || bottom <= top) throw Error('검출된 카드 영역이 올바르지 않습니다.')
+    const image = cv.imread(frame)
+    let region
+    try {
+        region = image.roi(new cv.Rect(left, top, right - left, bottom - top))
+        cv.imshow(output, region)
+    } finally {
+        region?.delete()
+        image.delete()
+    }
+}
+
+export async function straightenCard(input) {
+    const [{ cv }, { findUploadCardOutline, warpCardRegion, hasCardBorderEvidence }, { prepareCardCornerModel }] = await Promise.all([
+        prepareCardDetection(),
+        import('./cardScan'),
+        import('./cardCornerModel')
+    ])
+    let corners = null
+    try {
+        const model = await prepareCardCornerModel()
+        const detection = await model.detect(input)
+        corners = detection?.points || null
+    } catch { /* A model load failure may still permit classical extraction. */ }
+    if (!corners) corners = findUploadCardOutline(cv, input)
+    if (corners) {
+        const context=input.getContext('2d',{willReadFrequently:true})
+        if (!hasCardBorderEvidence(context.getImageData(0,0,input.width,input.height).data,input.width,input.height,corners)) corners=null
+    }
+    if (!corners) throw Error('카드 바깥의 네 테두리를 확인하지 못했어요. 전체 이미지에서 「모서리 조절」로 네 꼭짓점을 맞춰주세요. 카드가 가려졌거나 사진 밖으로 잘렸다면 다시 촬영해주세요.')
+    const output = document.createElement('canvas')
+    warpCardRegion(cv, input, output, corners, { enhance: true })
+    return output
+}
+
+export async function correctCardCorners(input, corners) {
+    const [{cv},{warpCardRegion}]=await Promise.all([prepareCardDetection(),import('./cardScan')])
+    const output=document.createElement('canvas')
+    warpCardRegion(cv,input,output,corners,{ enhance: true })
+    return output
 }

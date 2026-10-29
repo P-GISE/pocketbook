@@ -1,4 +1,3 @@
-// Pocketbook 검색 전용 라우터. 기존 /api/image 생성·수정 API와 분리합니다.
 var express = require('express')
 var router = express.Router()
 var search = require('../lib/card-search')

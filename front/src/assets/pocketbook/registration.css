@@ -1,5 +1,5 @@
 dialog {
-    width: 980px;
+    width: 680px;
     max-height: 92vh;
     overflow: auto;
     padding: 28px;
@@ -68,13 +68,13 @@ h3 em {
 .cameraView video {
     width: 100%;
     display: block;
-    max-height: 270px;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
 }
 
 .cameraGuide {
     position: absolute;
-    width: 42%;
+    width: 78%;
     aspect-ratio: 0.715;
     max-height: 90%;
     border: 2px dashed #f1ffd0;
@@ -97,13 +97,6 @@ h3 em {
 
 .wide {
     width: 100%;
-}
-
-.sampleRecognition {
-    font-size: 10px;
-    margin-top: 10px;
-    background: transparent;
-    color: #8b9686;
 }
 
 .register-bottom {
@@ -273,4 +266,154 @@ label small {
     #candidates {
         max-height: 360px;
     }
+}
+
+.scan-progress { display:flex; list-style:none; padding:0; margin:24px 0; gap:12px; }
+.scan-progress li { flex:1; display:flex; align-items:center; gap:7px; color:#8b9686; font-size:12px; }
+.scan-progress span { display:grid; place-items:center; width:25px; height:25px; border-radius:50%; background:#edefe7; }
+.scan-progress .active { color:#3d5b47; font-weight:700; }
+.scan-progress .active span,.scan-progress .complete span { background:#3d5b47; color:white; }
+.scan-viewport { overflow:hidden; }
+.scan-track { display:flex; align-items:flex-start; transition:transform 320ms ease; }
+.scan-step { flex:0 0 100%; min-width:0; visibility:hidden; height:0; overflow:hidden; }
+.scan-step.current { visibility:visible; height:auto; overflow:visible; }
+.capturebar { justify-content:center; }
+.cameraView { margin:15px auto 0; width:min(100%,360px); aspect-ratio:3 / 4; }
+.capture-placeholder { width:min(100%,360px); aspect-ratio:3 / 4; margin:15px auto; border:1px dashed #a5b29b; border-radius:14px; background:#f1f4ed; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:18px; gap:12px; }
+.capture-placeholder span { font-size:48px; color:#71866a; }
+.capture-placeholder p { color:#879478; font-size:12px; }
+#crop { display:block; width:auto; max-width:100%; height:auto; max-height:480px; margin:18px auto; touch-action:none; cursor:crosshair; }
+.cropactions { display:flex; gap:8px; flex-wrap:wrap; }
+.step-navigation { display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid var(--line); margin-top:20px; padding-top:16px; }
+.step-navigation span { color:#879478; font-size:12px; margin-left:auto; }
+.scan-step label { font-size:12px; }
+@media (prefers-reduced-motion:reduce) { .scan-track { transition:none; } }
+@media (max-width:480px) { .scan-progress { gap:5px; } .scan-progress li { font-size:11px; gap:4px; } .cameraView,.capture-placeholder { width:min(100%,300px); } }
+
+.cameraGuide.detected { border-color: #9ff0a7; border-style: solid; box-shadow: 0 0 0 200px #14201844; }
+.auto-capture-progress { position: absolute; bottom: 0; left: 0; height: 5px; background: #9ff0a7; transition: width 120ms linear; }
+
+/* Keep the portrait preview and its controls within the available viewport. */
+dialog#modal {
+    height: min(860px, calc(100dvh - 32px));
+    overflow: hidden;
+    padding: clamp(12px, 2.5vh, 24px);
+}
+
+#register {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#register > .sectiontitle { flex-shrink: 0; margin-bottom: 8px; }
+.scan-progress { flex-shrink: 0; margin: 8px 0 16px; }
+.scan-viewport { flex: 1; min-height: 0; }
+.scan-track { height: 100%; }
+.scan-step.current { height: 100%; overflow: auto; }
+.capture-step.current { display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.capture-step h3 { flex-shrink: 0; margin: 0; }
+.capture-step .capturebar { flex-shrink: 0; }
+.capture-step .hint { flex-shrink: 0; margin: 0; text-align: center; line-height: 1.5; }
+
+#cameraPanel {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    justify-items: center;
+    gap: 8px;
+}
+
+.cameraView {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    max-height: 480px;
+    aspect-ratio: 3 / 4;
+    margin: 0;
+    align-self: center;
+}
+
+.cameraView video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.camera-controls { display: flex; justify-content: center; gap: 8px; }
+.capture-placeholder { flex: 1; min-height: 0; width: auto; max-width: 100%; max-height: 480px; align-self: center; margin: 0; }
+.step-navigation { flex-shrink: 0; margin-top: 10px; padding-top: 10px; }
+
+dialog#modal[open] { overflow: hidden; }
+:global(html:has(dialog#modal[open])), :global(body:has(dialog#modal[open])) { overflow: hidden !important; }
+.scan-step.edit-step.current { display:flex; flex-direction:column; overflow:hidden; min-height:0; gap:8px; }
+.edit-step h3, .edit-step > .hint, .edit-step .cropactions { flex-shrink:0; margin:0; }
+.edit-step .edit-preview { flex:1; min-height:0; min-width:0; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:10px; background:#f2f4ed; }
+.edit-step #crop { margin:0; min-height:0; min-width:0; max-width:100%; max-height:100%; flex-shrink:0; }
+.edit-step .cropactions { display:flex; flex-wrap:nowrap; gap:8px; }
+.edit-step .cropactions button { flex:1 1 0; min-width:0; min-height:40px; font-size:12px; padding:9px 12px; margin:0; }
+.edit-step .cropactions .corners-active { background:#3d5b47; border-color:#3d5b47; color:#fff; }
+.edit-step .edit-toolbar { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+.edit-step .edit-toolbar .hint { flex:1; min-width:0; margin:0; }
+.edit-step .edit-toolbar button { flex-shrink:0; min-height:40px; font-size:12px; padding:9px 12px; margin:0; }
+.edit-step .edit-status { min-height:2.8em; font-size:11px; line-height:1.4; }
+.info-step.current { display:flex; flex-direction:column; gap:8px; overflow:hidden; min-height:0; }
+.info-step .image-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; flex:1; min-height:70px; }
+.info-step .image-option { display:flex; flex-direction:column; align-items:center; min-height:0; padding:8px; gap:4px; margin:0; }
+.info-step .image-option img { flex:1; min-height:0; width:100%; object-fit:contain; }
+.info-step .image-option b,.info-step .image-option span { flex-shrink:0; font-size:11px; }
+.info-step .image-option.selected { border:2px solid #3d5b47; background:#f2f5ee; }
+.info-step .reference-empty { display:grid; place-items:center; flex:1; }
+.info-step .hint { margin:0; font-size:10px; line-height:1.4; }
+.info-step .catalog-choices { display:flex; gap:5px; flex-wrap:wrap; }
+.info-step .catalog-choices button,.info-step .manual-toggle button { font-size:11px; padding:6px 10px; margin:0; }
+.info-step .catalog-choices .active { background:#3d5b47; color:white; }
+.info-step .manual-toggle { display:flex; align-items:center; gap:8px; }
+.info-step .manual-fields { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.info-step .manual-fields label { margin:0; font-size:10px; }
+.info-step .manual-fields input { padding:6px; margin-top:3px; font-size:12px; }
+.info-step .catalog-info { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin:0; font-size:11px; }
+.info-step .catalog-info div { display:flex; gap:5px; }
+.info-step .catalog-info dt { color:#7c8879; }
+.info-step .catalog-info dd { margin:0; }
+
+/* Give the information step its own wider layout instead of shrinking text. */
+dialog#modal.info-dialog { width:min(1120px,calc(100vw - 32px)); }
+.info-step .hint { font-size:14px; line-height:1.5; color:#63715f; }
+.info-step .image-option b { font-size:16px; }
+.info-step .image-option span { font-size:14px; }
+.info-step .manual-toggle button { font-size:15px; padding:10px 14px; }
+.info-step .manual-fields label { font-size:14px; }
+.info-step .manual-fields input { font-size:16px; padding:10px; }
+.info-step .catalog-info { font-size:16px; gap:14px; }
+.info-step .catalog-info div { flex-direction:column; gap:5px; min-width:0; }
+.info-step .catalog-info dt { font-size:14px; color:#63715f; }
+.info-step .catalog-info dd { font-weight:600; overflow-wrap:anywhere; }
+.info-step .price-info { background:#edf2e8; padding:12px 14px; border-radius:10px; color:#314a38; }
+@media (min-width:900px) {
+    .info-step.current { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr); grid-template-rows:auto auto minmax(0,1fr) auto auto; column-gap:28px; row-gap:16px; }
+    .info-step .image-options { grid-column:1; grid-row:1 / 6; min-height:0; gap:14px; }
+    .info-step.current > :not(.image-options) { grid-column:2; min-width:0; }
+    .info-step .manual-toggle { flex-direction:column; align-items:flex-start; gap:8px; }
+    .info-step .catalog-info,.info-step .manual-fields { align-self:start; align-content:start; }
+    .info-step .manual-fields { gap:16px 12px; }
+    .info-dialog .step-navigation button { font-size:16px; padding:12px 20px; }
+    .info-dialog .step-navigation span { font-size:15px; }
+    .info-dialog .scan-progress li { font-size:15px; }
+}
+@media (max-width:899px) {
+    .info-step.current { gap:6px; }
+    .info-step .hint { font-size:12px; line-height:1.4; }
+    .info-step .manual-toggle button { font-size:13px; padding:8px 10px; }
+    .info-step .manual-fields label,.info-step .catalog-info dt { font-size:12px; }
+    .info-step .manual-fields input { font-size:14px; padding:7px; }
+    .info-step .catalog-info { font-size:14px; gap:6px; }
+    .info-step .catalog-info div { flex-direction:row; }
+    .info-step .price-info { padding:6px 8px; }
+}
+
+@media (max-height: 600px) {
+    #register .eyebrow { display: none; }
+    .scan-progress { margin: 4px 0 8px; }
+    .capture-step.current, #cameraPanel { gap: 5px; }
+    .capture-step button, .capture-step .filebutton { padding: 6px 10px; }
+    .capture-step .hint { font-size: 10px; }
+    .step-navigation { margin-top: 6px; padding-top: 6px; }
 }
