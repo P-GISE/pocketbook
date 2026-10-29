@@ -38,4 +38,5 @@ Strix, OmniRoute, PM Skills, Ponytail, CodeGraph, LazyCodex, Superpowers, Headro
 - 원하는 북마크에 정렬 기능 (등록순, 가격순, 이름순) 추가하기
 - 전반적인 UI/UX 깔끔하게 처리하기
 - 최종으로 만든 후, 금융 결제 가능할 경우 기능 추가해보기 (필수는 아님, 선택)
+- 언어 한국어 지원 필요 + 일본어도 인식 가능하도록
 ..
