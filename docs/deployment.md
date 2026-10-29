@@ -1,6 +1,8 @@
 # Pocketbook 배포와 운영
 
-공개 주소는 [pocketbook.pigs0516.com](https://pocketbook.pigs0516.com/)이다. 운영 브랜치는 `feature/cardbook`이며 `main`은 기획 자료다. 운영 변경 PR과 배포 검증은 `feature/cardbook`을 대상으로 한다.
+공개 주소는 [pocketbook.pigs0516.com](https://pocketbook.pigs0516.com/)이다. 운영 브랜치는 `feature/cardbook`이다. `main`에 업로드한 앱 변경은 자동 배포되지 않으며 운영 변경 PR과 배포 검증은 `feature/cardbook`을 대상으로 한다. 2026-10-29 eunji913 변경 통합 범위와 검증은 [통합 기록](integration-20261029.md)을 참고한다.
+
+카탈로그 기능은 별도 MySQL 연결·스키마·수집 데이터가 필요하다. 운영 Compose는 root 전용 `.env`의 `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`을 앱에 전달한다. 기본 구성은 MySQL을 새로 만들지 않는다. 컨테이너 안의 `127.0.0.1`은 호스트 DB 주소가 아니다. DB 미설정 시 카탈로그는 503을 반환하며 기존 카드·바인더 화면과 health는 동작한다. DB 준비와 초기화는 `backend/CATALOG.md`를 따르며 개발 PC의 DB는 GitHub 업로드로 이전되지 않는다.
 
 ## 현재 상태
 

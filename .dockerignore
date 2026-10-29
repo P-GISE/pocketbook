@@ -10,6 +10,10 @@
 !backend/routes/**
 !backend/lib/
 !backend/lib/**
+!backend/scripts/
+!backend/scripts/**
+!backend/sql/
+!backend/sql/**
 !front/
 !front/package.json
 !front/package-lock.json
@@ -18,6 +22,10 @@
 !front/babel.config.js
 !front/jsconfig.json
 !front/vue.config.js
+!front/index.html
+!front/vite.config.mjs
+!front/scripts/
+!front/scripts/**
 !front/src/
 !front/src/**
 !front/public/

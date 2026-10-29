@@ -1,0 +1,9 @@
+{
+  "repository": "https://huggingface.co/duclvQ/tcg-card-detector",
+  "revision": "419633c3986296bf2e3df93ce94d28b1a3fb965d",
+  "file": "card_pose_480.onnx",
+  "sha256": "a4137d6bec9c6f791345a3a39c887fced194ab7027d69bc453cf075caa3c01b2",
+  "bytes": 12548433,
+  "license": "AGPL-3.0",
+  "inputSize": 480
+}
