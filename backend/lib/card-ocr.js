@@ -1,10 +1,18 @@
 const path=require('node:path')
+const fs=require('node:fs')
 const sharp=require('sharp')
 const {createWorker,PSM}=require('tesseract.js')
 const {checkAbort,abortable}=require('./request-abort')
 let workerPromise,queue=Promise.resolve()
 async function worker(){
-    if(!workerPromise)workerPromise=createWorker('eng',1,{langPath:path.join(__dirname,'../node_modules/@tesseract.js-data/eng/4.0.0_best_int'),cacheMethod:'none',logger:()=>{}}).catch(error=>{workerPromise=null;throw error})
+    if(!workerPromise){
+        const languages=process.env.OCR_LANGUAGES||'eng',localPath=process.env.OCR_LANG_PATH
+        if(!/^(?:eng|kor|jpn)(?:\+(?:eng|kor|jpn)){0,2}$/.test(languages)||new Set(languages.split('+')).size!==languages.split('+').length)throw Error('Invalid OCR languages')
+        if((localPath&&!path.isAbsolute(localPath))||(languages!=='eng'&&!localPath))throw Error('OCR models require an absolute local path')
+        const langPath=localPath||path.join(__dirname,'../node_modules/@tesseract.js-data/eng/4.0.0_best_int')
+        if(localPath)for(const language of languages.split('+'))fs.accessSync(path.join(langPath,language+'.traineddata'),fs.constants.R_OK)
+        workerPromise=createWorker(languages,1,{langPath,...(localPath?{gzip:false}:{}),cacheMethod:'none',logger:()=>{}}).catch(error=>{workerPromise=null;throw error})
+    }
     return workerPromise
 }
 async function readCardText(buffer,{signal}={}){
