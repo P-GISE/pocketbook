@@ -162,6 +162,7 @@
                         <div><dt>앨범·세트</dt><dd>{{ catalogMatch.clue || '등록 정보 없음' }}</dd></div>
                         <div><dt>메모</dt><dd>{{ catalogMatch.memo || '등록 정보 없음' }}</dd></div>
                     </dl>
+                    <p v-if="catalogMatch?.badgeEvidence" class="hint">ex 배지 영역이 기준 이미지와 유사합니다. 카드명과 번호도 함께 확인하세요.</p>
                     <p v-if="catalogMatch" class="hint price-info">{{ priceSummary(catalogMatch) }}</p>
                     <p v-else class="hint">DB에서 카드를 찾지 못했다면 수동 입력으로 등록할 수 있어요.</p>
                 </section>
@@ -310,16 +311,20 @@ export default {
             this.draw()
         },
         async upload(e) {
+            if (!e.target.files[0]) return
+            this.stopCamera()
+            const request = this.cameraRequest
+            let accepted = false
             try {
-                if (!e.target.files[0]) return
                 const image = await fileImage(e.target.files[0], 2400, 3300)
-                if (!this.$refs.dialog.open) return
-                this.stopCamera()
+                if (request !== this.cameraRequest || !this.$refs.dialog.open) return
+                accepted = true
                 this.setPhoto(image)
                 this.goStep(1)
                 await this.straighten()
             } catch (error) {
-                this.$emit('notice', error.message)
+                if (accepted || (request === this.cameraRequest && this.$refs.dialog?.open))
+                    this.$emit('notice', error.message)
             }
         },
         restoreOriginal() {
