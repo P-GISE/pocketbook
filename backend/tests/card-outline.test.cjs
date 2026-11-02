@@ -10,13 +10,13 @@ test('outline cleanup erases boundary-connected black while preserving enclosed 
  const white=new Uint8Array(12).fill(255);assert.equal(eraseBoundaryBlack(white,4,3),0);assert(white.every(x=>x===255))
 })
 
-function fixture(responses){
+function fixture(responses,{bright=false}={}){
  const calls=[],parameters=[],terminations=[],module={exports:{}}
  let workerId=0
  const sharp=()=>{let raw=false;const chain={}
   for(const method of ['rotate','flatten','resize','grayscale','normalize','sharpen','png','extract','threshold'])chain[method]=()=>chain
   chain.raw=()=>{raw=true;return chain}
-  chain.toBuffer=async()=>{if(!raw)return Buffer.from('image');const data=Buffer.alloc(25);for(const i of [6,7,8,11,13,16,17,18])data[i]=255;return {data,info:{width:5,height:5,channels:1}}}
+  chain.toBuffer=async()=>{if(!raw)return Buffer.from('image');const data=Buffer.alloc(25,bright?255:0);if(bright)data[12]=0;else for(const i of [6,7,8,11,13,16,17,18])data[i]=255;return {data,info:{width:5,height:5,channels:1}}}
   return chain
  }
  const requireMock=name=>name==='sharp'?sharp:name==='tesseract.js'?{PSM:{SPARSE_TEXT:11,SINGLE_LINE:7},createWorker:async()=>{
@@ -44,4 +44,14 @@ test('an uncertain outline retry does not append guessed text',async()=>{
 test('cancelling the outline retry terminates its worker and allows the next request',async()=>{
  const controller=new AbortController(),ocr=fixture([{text:'unreadable',confidence:45},()=>new Promise(()=>setImmediate(()=>controller.abort())),{text:'Charizard',confidence:90},{text:'4/102',confidence:90}])
  try{await assert.rejects(ocr.readCardText(Buffer.from('input'),{signal:controller.signal}),{name:'AbortError'});assert.equal(ocr.calls[1].length,1);assert.deepEqual(ocr.parameters,[11,7]);const next=await ocr.readCardText(Buffer.from('input'));assert.equal(next.title,'Charizard');assert.deepEqual(ocr.terminations,[1]);assert.equal(ocr.calls.length,4)}finally{await ocr.closeOcr()}
+})
+
+test('low-confidence bright titles get one narrow raw read without inventing an ex badge',async()=>{
+ const ocr=fixture([{text:'unreadable',confidence:45},{text:'タケ ル ラ イコ',confidence:88},{text:'100/071',confidence:90}],{bright:true})
+ try{const result=await ocr.readCardText(Buffer.from('input'));assert.match(result.title,/タケ ル ラ イコ/);assert.ok(!result.title.includes('ex'));assert.equal(result.footer,'100/071');assert.equal(ocr.calls.length,3);assert.deepEqual(ocr.parameters,[11,7,11])}finally{await ocr.closeOcr()}
+})
+
+test('cancelling the narrow title retry restores the next worker without mixing modes',async()=>{
+ const controller=new AbortController(),ocr=fixture([{text:'unreadable',confidence:45},()=>new Promise(()=>setImmediate(()=>controller.abort())),{text:'Charizard',confidence:90},{text:'4/102',confidence:90}],{bright:true})
+ try{await assert.rejects(ocr.readCardText(Buffer.from('input'),{signal:controller.signal}),{name:'AbortError'});assert.equal(ocr.calls[1].length,1);assert.deepEqual(ocr.parameters,[11,7]);assert.equal((await ocr.readCardText(Buffer.from('input'))).title,'Charizard');assert.deepEqual(ocr.terminations,[1])}finally{await ocr.closeOcr()}
 })

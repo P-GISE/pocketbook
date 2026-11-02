@@ -8,7 +8,9 @@ export function normalizeCatalog(payload) {
         person:String(c.person||'').slice(0,80),clue:String(c.clue||'').slice(0,80),memo:String(c.memo||'').slice(0,200),
         source:typeof c.source==='string'&&/^https?:\/\//.test(c.source)?c.source:null
         ,prices:Array.isArray(c.prices)?c.prices:[],language:c.language||'',visualScore:Number(c.visualScore)||0,
-        edgeScore:Number(c.edgeScore)||0,ocrScore:Number(c.ocrScore)||0,matchScore:Number(c.matchScore)||0,edgeImage:c.edgeImage||null
+        edgeScore:Number(c.edgeScore)||0,ocrScore:Number(c.ocrScore)||0,matchScore:Number(c.matchScore)||0,edgeImage:c.edgeImage||null,
+        badgeEvidence:c.badgeEvidence?.label==='ex'&&c.badgeEvidence.method==='reference-region'&&Number.isFinite(c.badgeEvidence.visualScore)&&c.badgeEvidence.visualScore>=.95&&c.badgeEvidence.visualScore<=1&&Number.isFinite(c.badgeEvidence.edgeScore)&&c.badgeEvidence.edgeScore>=.9&&c.badgeEvidence.edgeScore<=1
+            ?{label:'ex',method:'reference-region',visualScore:c.badgeEvidence.visualScore,edgeScore:c.badgeEvidence.edgeScore}:undefined
     }))
 }
 

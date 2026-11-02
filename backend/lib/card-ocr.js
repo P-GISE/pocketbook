@@ -50,13 +50,18 @@ async function readCardText(buffer,{signal}={}){
                 const {data,info}=await sharp(resized).extract({left:150,top:40,width:450,height:80}).resize(1350,240,{fit:'fill'}).grayscale().threshold(120).raw().toBuffer({resolveWithObject:true})
                 checkAbort(signal)
                 const black=data.reduce((count,value)=>count+(value===0),0),erased=eraseBoundaryBlack(data,info.width,info.height)
+                let retryImage
                 if(black&&erased/black>=.25&&erased/black<=.95){
-                    const outlined=await sharp(data,{raw:{width:info.width,height:info.height,channels:1}}).png().toBuffer()
+                    retryImage=await sharp(data,{raw:{width:info.width,height:info.height,channels:1}}).png().toBuffer()
+                }else if(black&&erased/black<.25){
+                    retryImage=await sharp(resized).extract({left:155,top:50,width:310,height:58}).resize(930,174,{fit:'fill'}).grayscale().normalize().sharpen().png().toBuffer()
+                }
+                if(retryImage){
                     checkAbort(signal)
                     await w.setParameters({tessedit_pageseg_mode:PSM.SINGLE_LINE})
                     checkAbort(signal)
                     try{
-                        const retry=await abortable(w.recognize(outlined),signal)
+                        const retry=await abortable(w.recognize(retryImage),signal)
                         if(retry.data.confidence>=80)outlineText=retry.data.text.trim().slice(0,250)
                     }finally{if(!signal?.aborted)await w.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT})}
                 }

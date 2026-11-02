@@ -46,12 +46,17 @@ export function newBinder(name = '첫 번째 컬렉션', layout = '3,3', theme) 
 
 export function readCollection() {
     try {
-        const s = JSON.parse(localStorage.getItem(STORAGE_KEY))
-        if (!Array.isArray(s?.cards)) return null
+        const raw = localStorage.getItem(STORAGE_KEY)
+        if (raw === null) return null
+        const s = JSON.parse(raw)
+        if (!Array.isArray(s?.cards) || s.cards.some(c => !c || typeof c !== 'object' || Array.isArray(c))) throw Error('Invalid cards')
+        if (s.binders != null && !Array.isArray(s.binders)) throw Error('Invalid binders')
         const cards = s.cards
         const rawBinders = s.binders?.length
             ? s.binders
             : [{ ...s, id: crypto.randomUUID(), name: '첫 번째 컬렉션' }]
+        if (rawBinders.some(b => !b || typeof b !== 'object' || Array.isArray(b))) throw Error('Invalid binder')
+        if (rawBinders.some(b => Object.hasOwn(b, 'pages') && (!Array.isArray(b.pages) || b.pages.some(page => !Array.isArray(page))))) throw Error('Invalid pages')
         const binders = rawBinders.map(b => {
             const result = newBinder(
                 String(b.name || '나의 바인더').slice(0, 60),
@@ -78,7 +83,7 @@ export function readCollection() {
                 : binders[0].id
         }
     } catch {
-        return null
+        throw Error('기존 컬렉션을 읽지 못했습니다. 기존 데이터를 보존하며 저장을 중단합니다. 데이터를 복구한 뒤 새로고침해 주세요.')
     }
 }
 
