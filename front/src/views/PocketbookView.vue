@@ -15,6 +15,7 @@
             <div class="header-actions">
             <button
                 id="addBinder"
+                :disabled="Boolean(storageError)"
                 @click="$refs.editor.open()"
             >
                 ＋ 새 바인더
@@ -22,6 +23,7 @@
             <button
                 id="upload"
                 class="primary"
+                :disabled="Boolean(storageError)"
                 @click="$refs.registration.open()"
             >
                 ＋ 카드 등록
@@ -29,6 +31,7 @@
             </div>
         </header>
         <main>
+            <p v-if="storageError" role="alert">{{ storageError }}</p>
             <p
                 v-if="loading"
                 role="status"
@@ -460,6 +463,7 @@ export default {
             toast: '',
             toastTimer: null,
             loading: true,
+            storageError: '',
             livePrices: [], selectedPriceKey: '', priceBusy: false, priceMessage: '', priceStale:false,
             priceCheckedAt: null, priceJob: 0, priceTimer: null, zoomOpen: false
         }
@@ -543,7 +547,8 @@ export default {
     },
     async mounted() {
         document.title = 'Pocketbook · 나의 카드 바인더'
-        const saved = readCollection()
+        let saved
+        try { saved = readCollection() } catch (error) { this.storageError = error.message }
         if (saved) {
             Object.assign(this, saved)
         } else {
@@ -553,7 +558,7 @@ export default {
         }
         this.selectedId = this.cards[10]?.id || this.cards[0]?.id || null
         this.loading = false
-        this.save()
+        if (!this.storageError) this.save()
         this.priceTimer=setInterval(()=>{if(!document.hidden)this.loadSelectedPrices()},60000)
     },
     beforeUnmount() {
@@ -610,6 +615,10 @@ export default {
             this.toastTimer = setTimeout(() => (this.toast = ''), 2800)
         },
         save() {
+            if (this.storageError) {
+                this.notify(this.storageError)
+                return false
+            }
             try {
                 const b = this.activeBinder
                 localStorage.setItem(
