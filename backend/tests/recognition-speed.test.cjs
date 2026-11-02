@@ -24,6 +24,23 @@ test('confident OCR shortlist avoids the full catalog scan',async()=>{
     assert.ok(calls.some(sql=>sql.includes('official_name IN')))
     assert.ok(!calls.some(sql=>sql.includes('/* full catalog */')))
 })
+
+test('Korean and Japanese OCR names reach the indexed shortlist without a full scan',async()=>{
+    const {image,card,edges}=await fixture()
+    for(const [name,title] of [['로젤리아','로 젤 리 아 HP70'],['タケルライコex','タケルライコ ex 240 HP'],['뮤','뮤 HP70']]){
+        const saved={...card,name},calls=[]
+        const pool={getConnection:async()=>({async query(sql,args){
+            calls.push(sql)
+            if(sql.includes('edge_bits'))return [[{card_id:4,edge_bits:edges.bits}]]
+            if(sql.includes('/* full catalog */'))return [[saved]]
+            return [args.slice(1).some(values=>values.includes(name))?[saved]:[]]
+        },release(){},destroy(){}})}
+        const result=await createRecognizer({pool,readText:async()=>({title,footer:'',confidence:90})})(image)
+        assert.equal(result.candidates[0].id,4,name)
+        assert.equal(result.method,'ocr+edges',name)
+        assert.ok(!calls.some(sql=>sql.includes('/* full catalog */')),name)
+    }
+})
 test('OCR failure falls back to cached full descriptors and refreshes after expiry',async()=>{
     const {image,card,edges}=await fixture(),{pool,calls}=database(card,edges)
     let now=0

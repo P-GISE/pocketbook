@@ -14,6 +14,9 @@ ENV NODE_ENV=production PORT=3000
 WORKDIR /app/backend
 COPY backend/package.json backend/package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+COPY backend/scripts/prepare-ocr-data.cjs ./scripts/prepare-ocr-data.cjs
+RUN node scripts/prepare-ocr-data.cjs
+ENV OCR_LANGUAGES=eng+kor+jpn OCR_LANG_PATH=/app/backend/ocr-data
 RUN rm -rf /usr/local/lib/node_modules /opt/yarn-* /root/.npm \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg /usr/local/bin/corepack
 COPY backend/app.js ./

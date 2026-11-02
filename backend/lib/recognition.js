@@ -5,16 +5,18 @@ const {readCardText}=require('./card-ocr')
 const {checkAbort,query:dbQuery}=require('./request-abort')
 const descriptorCache=require('./recognition-cache')
 const parse=value=>typeof value==='string'?JSON.parse(value):value
-const normalize=text=>String(text||'').toLowerCase().replace(/[^a-z0-9]/g,'')
+const normalize=text=>String(text||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'')
+const eastAsian=text=>/[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(text)
+const withoutHp=text=>text.replace(/\b\d+\s*HP\b|\bHP\s*\d+\b/gi,'')
 function editDistance(a,b){let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next}return row[b.length]}
 function textEvidence(ocr,card){
-    const name=normalize(card.name),title=normalize(ocr.title)
-    const exactLine=String(ocr.title||'').split('\n').some(line=>normalize(line.replace(/\b\d+\s*HP\b/gi,''))===name)
-    let nameScore=name.length>=4&&title.includes(name)?(exactLine?1:.85):0
-    const words=String(ocr.title||'').toLowerCase().match(/[a-z]+/g)||[]
-    if(name.length>=5)for(const word of words)if(word!==name&&Math.abs(word.length-name.length)<=2)nameScore=Math.max(nameScore,(1-editDistance(name,word)/Math.max(name.length,word.length))*.95)
+    const name=normalize(card.name),title=normalize(ocr.title),titleText=String(ocr.title||'').normalize('NFKC'),cjk=eastAsian(name)
+    const exactLine=titleText.split('\n').some(line=>normalize(withoutHp(line))===name)
+    let nameScore=(cjk&&name.length>0&&exactLine)?1:name.length>=(cjk?2:4)&&title.includes(name)?(exactLine?1:.85):0
+    const words=titleText.toLowerCase().match(/[a-z]+/g)||[]
+    if(!cjk&&name.length>=5)for(const word of words)if(word!==name&&Math.abs(word.length-name.length)<=2)nameScore=Math.max(nameScore,(1-editDistance(name,word)/Math.max(name.length,word.length))*.95)
     if(nameScore<.78)nameScore=0
-    const fractions=Array.from(String(ocr.footer||'').matchAll(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/g))
+    const fractions=Array.from(String(ocr.footer||'').normalize('NFKC').matchAll(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/g))
     const numberMatch=fractions.some(m=>Number(m[1])===Number(card.number)&&Number(m[2])===Number(card.total))
     const numberConflict=fractions.length>0&&!numberMatch
     return {nameScore,numberMatch,numberConflict,score:Math.max(0,Math.min(1,Math.max(nameScore*.8+(numberMatch ? .2 : 0),numberMatch ? .75 : 0)-(numberConflict ? .35 : 0)))}
@@ -98,14 +100,15 @@ function confidentOcrCandidate(card){
 function compact(feature){return {rgb:Uint8Array.from(feature.rgb),hash:Uint8Array.from(feature.hash)}}
 function ocrHints(ocr){
     const names=new Set(),numbers=new Set()
-    for(const line of String(ocr.title||'').split('\n')){
-        const words=line.replace(/\b\d+\s*HP\b|\bHP\s*\d+\b/gi,'').match(/[a-z][a-z'’.-]*/gi)||[]
+    for(const line of String(ocr.title||'').normalize('NFKC').split('\n')){
+        const words=withoutHp(line).match(/\p{L}[\p{L}\p{M}'’.-]*/gu)||[]
         for(let start=0;start<words.length;start++)for(let size=1;size<=4&&start+size<=words.length;size++){
             const name=words.slice(start,start+size).join(' ')
-            if(name.length>=4)names.add(name)
+            if(eastAsian(name)){names.add(name);names.add(name.replace(/\s/g,''))}
+            else if(name.length>=4)names.add(name)
         }
     }
-    for(const fraction of String(ocr.footer||'').matchAll(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/g)){
+    for(const fraction of String(ocr.footer||'').normalize('NFKC').matchAll(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/g)){
         const value=String(Number(fraction[1]));numbers.add(value);numbers.add(value.padStart(2,'0'));numbers.add(value.padStart(3,'0'))
     }
     return {names:[...names].slice(0,128),numbers:[...numbers]}
