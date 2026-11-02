@@ -3,8 +3,8 @@
 export function normalizeCatalog(payload) {
     const records=Array.isArray(payload)?payload:payload?.cards
     if(!Array.isArray(records))throw Error('카드 API 응답에 cards 배열이 필요합니다.')
-    return records.filter(c=>c&&c.id!=null&&typeof c.name==='string'&&typeof c.image==='string'&&/^(https?:\/\/|\/(?!\/)|data:image\/(png|jpeg|webp);base64,)/i.test(c.image)).map(c=>({
-        id:String(c.id),name:c.name.slice(0,100),image:c.image,
+    return records.filter(c=>c&&c.id!=null&&typeof c.name==='string'&&(c.image==null||(typeof c.image==='string'&&/^(https?:\/\/|\/(?!\/)|data:image\/(png|jpeg|webp);base64,)/i.test(c.image)))).map(c=>({
+        id:String(c.id),name:c.name.slice(0,100),image:c.image??null,
         person:String(c.person||'').slice(0,80),clue:String(c.clue||'').slice(0,80),memo:String(c.memo||'').slice(0,200),
         source:typeof c.source==='string'&&/^https?:\/\//.test(c.source)?c.source:null
         ,prices:Array.isArray(c.prices)?c.prices:[],language:c.language||'',visualScore:Number(c.visualScore)||0,
@@ -18,7 +18,7 @@ export async function matchCatalog(photo, client, rank, isCurrent=()=>true, sign
     try { response=await client.post(`${endpoint}/match`,{image:photo.toDataURL('image/jpeg',.9)},{signal}) }
     catch(error){if(signal?.aborted||error.code==='ERR_CANCELED')throw error;throw Error(error.response?.data?.error||'카탈로그 DB 검색에 연결하지 못했습니다.')}
     if(signal?.aborted||!isCurrent())return []
-    const records=normalizeCatalog(response.data)
+    const records=normalizeCatalog(response.data).filter(c=>c.image)
     if(!records.length)return []
     const recognition=response.data.recognition
     if(recognition?.method==='ocr+edges'){
@@ -43,7 +43,7 @@ export async function matchCatalog(photo, client, rank, isCurrent=()=>true, sign
 export function registrationRecord({form,manual,match,selectedImage,scan,original,id}) {
     const info=manual?form:match
     if(!info?.name?.trim())throw Error('카드를 선택하거나 카드 정보 수동 입력에서 이름을 입력하세요.')
-    if(selectedImage==='reference'&&!match)throw Error('DB 기준 이미지가 없습니다.')
+    if(selectedImage==='reference'&&!match?.image)throw Error('DB 기준 이미지가 없습니다.')
     return {id,name:info.name.trim(),person:(info.person||'').trim(),clue:(info.clue||'').trim(),memo:(info.memo||'').trim(),
         image:selectedImage==='reference'?match.image:scan,
         scannedImage:scan,originalImage:original,referenceImage:match?.image||null,catalogId:match?.id||null,
