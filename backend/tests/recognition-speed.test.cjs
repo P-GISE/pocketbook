@@ -25,6 +25,16 @@ test('confident OCR shortlist avoids the full catalog scan',async()=>{
     assert.ok(!calls.some(sql=>sql.includes('/* full catalog */')))
 })
 
+test('a fuzzy Japanese title requires near-identical visual and edge evidence with no number conflict',async()=>{
+ const {image,card,edges}=await fixture(),saved={...card,name:'トドロクツキ',number:'51',total:71}
+ for(const [weakVisual,weakEdges,footer,method] of [[false,false,'','ocr+edges'],[true,false,'','image-candidates'],[false,true,'','image-candidates'],[false,false,'52/71','image-candidates']]){
+  const candidate=weakVisual?{...saved,fingerprint:{...saved.fingerprint,hash:saved.fingerprint.hash.map(v=>1-v)}}:saved
+  const pool={getConnection:async()=>({async query(sql){if(sql.includes('edge_bits'))return [[{card_id:4,edge_bits:weakEdges?Buffer.alloc(2880):edges.bits}]];return [[candidate]]},release(){},destroy(){}})}
+  const result=await createRecognizer({pool,readText:async()=>({title:'トド 回 クツ キ',footer,confidence:91})})(image)
+  assert.equal(result.method,method);assert.equal(result.candidates[0].id,4)
+ }
+})
+
 test('Korean and Japanese OCR names reach the indexed shortlist without a full scan',async()=>{
     const {image,card,edges}=await fixture()
     for(const [name,title] of [['로젤리아','로 젤 리 아 HP70'],['タケルライコex','タケルライコ ex 240 HP'],['뮤','뮤 HP70']]){

@@ -15,11 +15,16 @@ function textEvidence(ocr,card){
     let nameScore=(cjk&&name.length>0&&exactLine)?1:name.length>=(cjk?2:4)&&title.includes(name)?(exactLine?1:.85):0
     const words=titleText.toLowerCase().match(/[a-z]+/g)||[]
     if(!cjk&&name.length>=5)for(const word of words)if(word!==name&&Math.abs(word.length-name.length)<=2)nameScore=Math.max(nameScore,(1-editDistance(name,word)/Math.max(name.length,word.length))*.95)
+    let fuzzyName=false
+    if(nameScore<.78&&/^[\p{Script=Katakana}ー]{5,}$/u.test(name))for(const line of titleText.split('\n')){
+        const candidate=normalize(withoutHp(line))
+        if(/^[\p{Script=Katakana}\p{Script=Han}ー]+$/u.test(candidate)&&Math.abs(candidate.length-name.length)<=1&&editDistance(name,candidate)===1){nameScore=.8;fuzzyName=true;break}
+    }
     if(nameScore<.78)nameScore=0
     const fractions=Array.from(String(ocr.footer||'').normalize('NFKC').matchAll(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/g))
     const numberMatch=fractions.some(m=>Number(m[1])===Number(card.number)&&Number(m[2])===Number(card.total))
     const numberConflict=fractions.length>0&&!numberMatch
-    return {nameScore,numberMatch,numberConflict,score:Math.max(0,Math.min(1,Math.max(nameScore*.8+(numberMatch ? .2 : 0),numberMatch ? .75 : 0)-(numberConflict ? .35 : 0)))}
+    return {nameScore,fuzzyName,numberMatch,numberConflict,score:Math.max(0,Math.min(1,Math.max(nameScore*.8+(numberMatch ? .2 : 0),numberMatch ? .75 : 0)-(numberConflict ? .35 : 0)))}
 }
 async function storeRecognition(connection,id,image,imageHash){
     const edges=await edgeDescriptor(image)
@@ -91,8 +96,9 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
     }
 }
 function confidentOcrCandidate(card){
-    const {nameScore,numberMatch,numberConflict}=card.evidence
+    const {nameScore,fuzzyName,numberMatch,numberConflict}=card.evidence
     if(numberConflict)return false
+    if(fuzzyName)return card.visualScore>=.95&&card.edgeScore>=.9
     if(nameScore>=.78&&numberMatch)return card.visualScore>=.6&&card.edgeScore>=.3
     if(nameScore>=.78)return card.visualScore>=.75&&card.edgeScore>=.5
     return numberMatch&&card.visualScore>=.9&&card.edgeScore>=.75

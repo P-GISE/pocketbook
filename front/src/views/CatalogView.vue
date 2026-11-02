@@ -2,7 +2,7 @@
     <main class="catalog-page">
         <router-link to="/">← 바인더로 돌아가기</router-link>
         <h1>포켓몬 카드 DB · 비교 테스트</h1>
-        <p>TCGdex에서 수집한 카드 정보입니다. 카드 그림·세트·번호·언어를 함께 확인하세요. 기준 이미지가 없는 카드도 검색할 수 있지만 사진 비교는 지원하지 않습니다.</p>
+        <p>TCGdex 카드 정보와 TCGdex·포켓몬코리아 기준 이미지를 사용합니다. 카드 그림·세트·번호·언어를 함께 확인하세요. 기준 이미지가 없는 카드도 검색할 수 있지만 사진 비교는 지원하지 않습니다.</p>
         <p role="status">{{ status }}</p>
         <section v-if="fullImport" class="import-progress" aria-label="전체 카드 수집 진행 상황">
             <h2>전체 카드 수집</h2>
@@ -32,7 +32,7 @@
             <button :disabled="busy || !card.image" @click="compareReference(card)">이 기준 이미지로 비교 테스트</button>
         </article></div>
         <button v-if="cards.length && hasMore" @click="load(false)">다음 카드 더 보기</button>
-        <p>TCGdex · Pokémon 이미지의 권리는 각 권리자에게 있습니다. 해외 참고 가격이며 국내 한국어판 시세가 아닙니다.</p>
+        <p>자료 출처: <a href="https://tcgdex.net" target="_blank" rel="noopener noreferrer">TCGdex</a> · <a href="https://pokemoncard.co.kr/cards" target="_blank" rel="noopener noreferrer">포켓몬코리아</a>. Pokémon 이미지의 권리는 각 권리자에게 있습니다. 해외 참고 가격이며 국내 한국어판 시세가 아닙니다.</p>
     </main>
 </template>
 <script>

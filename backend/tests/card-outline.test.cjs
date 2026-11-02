@@ -1,0 +1,47 @@
+const {test}=require('node:test'),assert=require('node:assert/strict')
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
+const {eraseBoundaryBlack}=require('../lib/card-ocr')
+
+test('outline cleanup erases boundary-connected black while preserving enclosed glyphs',()=>{
+ const pixels=new Uint8Array(25)
+ for(const i of [6,7,8,11,13,16,17,18])pixels[i]=255
+ assert.equal(eraseBoundaryBlack(pixels,5,5),16);assert.equal(pixels[12],0)
+ const black=new Uint8Array(12);assert.equal(eraseBoundaryBlack(black,4,3),12);assert(black.every(x=>x===255))
+ const white=new Uint8Array(12).fill(255);assert.equal(eraseBoundaryBlack(white,4,3),0);assert(white.every(x=>x===255))
+})
+
+function fixture(responses){
+ const calls=[],parameters=[],terminations=[],module={exports:{}}
+ let workerId=0
+ const sharp=()=>{let raw=false;const chain={}
+  for(const method of ['rotate','flatten','resize','grayscale','normalize','sharpen','png','extract','threshold'])chain[method]=()=>chain
+  chain.raw=()=>{raw=true;return chain}
+  chain.toBuffer=async()=>{if(!raw)return Buffer.from('image');const data=Buffer.alloc(25);for(const i of [6,7,8,11,13,16,17,18])data[i]=255;return {data,info:{width:5,height:5,channels:1}}}
+  return chain
+ }
+ const requireMock=name=>name==='sharp'?sharp:name==='tesseract.js'?{PSM:{SPARSE_TEXT:11,SINGLE_LINE:7},createWorker:async()=>{
+  const id=++workerId;return {setParameters:async p=>parameters.push(p.tessedit_pageseg_mode),terminate:async()=>terminations.push(id),recognize:async(...args)=>{calls.push(args);const response=responses.shift();return typeof response==='function'?response():{data:response}}}
+ }}:require(name==='./request-abort'?'../lib/request-abort':name)
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/card-ocr.js'),'utf8'),{require:requireMock,module,exports:module.exports,Buffer,Uint32Array,process:{env:{}},__dirname:path.join(__dirname,'../lib')})
+ return {...module.exports,calls,parameters,terminations}
+}
+
+test('low-confidence outlined title gets one raw retry and restores sparse footer mode',async()=>{
+ const ocr=fixture([{text:'unreadable',confidence:45},{text:'トド 回 クツ キ',confidence:91},{text:'051/071',confidence:90}])
+ try{const result=await ocr.readCardText(Buffer.from('input'));assert.match(result.title,/unreadable/);assert.match(result.title,/トド 回 クツ キ/);assert.equal(result.footer,'051/071');assert.equal(ocr.calls.length,3);assert.deepEqual(ocr.parameters,[11,7,11])}finally{await ocr.closeOcr()}
+})
+
+test('confident titles skip the extra OCR pass',async()=>{
+ const ocr=fixture([{text:'Charizard',confidence:90},{text:'4/102',confidence:90}])
+ try{const result=await ocr.readCardText(Buffer.from('input'));assert.equal(result.title,'Charizard');assert.equal(ocr.calls.length,2);assert.deepEqual(ocr.parameters,[11])}finally{await ocr.closeOcr()}
+})
+
+test('an uncertain outline retry does not append guessed text',async()=>{
+ const ocr=fixture([{text:'original',confidence:45},{text:'uncertain',confidence:70},{text:'051/071',confidence:90}])
+ try{const result=await ocr.readCardText(Buffer.from('input'));assert.equal(result.title,'original');assert.equal(ocr.calls.length,3);assert.deepEqual(ocr.parameters,[11,7,11])}finally{await ocr.closeOcr()}
+})
+
+test('cancelling the outline retry terminates its worker and allows the next request',async()=>{
+ const controller=new AbortController(),ocr=fixture([{text:'unreadable',confidence:45},()=>new Promise(()=>setImmediate(()=>controller.abort())),{text:'Charizard',confidence:90},{text:'4/102',confidence:90}])
+ try{await assert.rejects(ocr.readCardText(Buffer.from('input'),{signal:controller.signal}),{name:'AbortError'});assert.equal(ocr.calls[1].length,1);assert.deepEqual(ocr.parameters,[11,7]);const next=await ocr.readCardText(Buffer.from('input'));assert.equal(next.title,'Charizard');assert.deepEqual(ocr.terminations,[1]);assert.equal(ocr.calls.length,4)}finally{await ocr.closeOcr()}
+})
