@@ -12,6 +12,23 @@ test('OCR uses the name and collector fraction, never treating arbitrary HP as c
     assert.ok(textEvidence({title:'Charizard',footer:''},{...card,name:'Charmeleon'}).score<exact.score)
     assert.equal(textEvidence({title:'',footer:''},card).score,0)
 })
+
+test('OCR preserves Korean and Japanese names, including split text and composed Hangul',()=>{
+    for(const [name,title] of [['로젤리아','로 젤 리 아 HP 70'],['タケルライコex','タケルライコ ex 240 HP'],['날뛰는우레 ex','날뛰는우레 ex HP240']]){
+        const evidence=textEvidence({title,footer:'001/071'},{name,number:'1',total:71})
+        assert.equal(evidence.nameScore,1,name)
+        assert.equal(evidence.score,1,name)
+    }
+    assert.equal(textEvidence({title:'로젤리아'.normalize('NFD'),footer:''},{name:'로젤리아',number:'1',total:71}).nameScore,1)
+    assert.equal(textEvidence({title:'タケルライコex',footer:''},{name:'날뛰는우레 ex',number:'1',total:71}).nameScore,0)
+    assert.equal(textEvidence({title:'HP 70',footer:''},{name:'로젤리아',number:'1',total:71}).nameScore,0)
+})
+
+test('single-syllable Korean names require an exact title rather than a substring',()=>{
+    const card={name:'뮤',number:'1',total:71}
+    assert.equal(textEvidence({title:'뮤 HP70',footer:''},card).nameScore,1)
+    assert.equal(textEvidence({title:'뮤츠 HP70',footer:''},card).nameScore,0)
+})
 test('OpenCV Canny features match identical outlines and blank frames provide no evidence',async()=>{
     const input=await sharp(Buffer.from('<svg width="256" height="360"><rect width="256" height="360" fill="white"/><circle cx="100" cy="120" r="60" fill="black"/><path d="M40 220 L200 260 L50 300 Z" fill="black"/></svg>')).png().toBuffer()
     const a=await edgeDescriptor(input)
