@@ -4,6 +4,20 @@ const sharp=require('sharp')
 const {createWorker,PSM}=require('tesseract.js')
 const {checkAbort,abortable}=require('./request-abort')
 let workerPromise,queue=Promise.resolve()
+function eraseBoundaryBlack(pixels,width,height){
+    const queue=new Uint32Array(pixels.length);let head=0,tail=0
+    const add=i=>{if(pixels[i]===0){pixels[i]=255;queue[tail++]=i}}
+    for(let x=0;x<width;x++){add(x);add((height-1)*width+x)}
+    for(let y=0;y<height;y++){add(y*width);add(y*width+width-1)}
+    while(head<tail){
+        const i=queue[head++],x=i%width
+        if(x>0)add(i-1)
+        if(x<width-1)add(i+1)
+        if(i>=width)add(i-width)
+        if(i+width<pixels.length)add(i+width)
+    }
+    return tail
+}
 async function worker(){
     if(!workerPromise){
         const languages=process.env.OCR_LANGUAGES||'eng',localPath=process.env.OCR_LANG_PATH
@@ -29,8 +43,27 @@ async function readCardText(buffer,{signal}={}){
             checkAbort(signal)
             const title=await abortable(w.recognize(normalized,{rectangle:{left:30,top:15,width:840,height:240}}),signal)
             checkAbort(signal)
+            let outlineText=''
+            if(title.data.confidence<70){
+                // shortcut: this title crop covers the verified card layouts; evaluate new layouts before widening it.
+                const resized=await sharp(buffer,{limitInputPixels:20000000}).rotate().flatten({background:'#fff'}).resize(900,1260,{fit:'fill'}).png().toBuffer()
+                const {data,info}=await sharp(resized).extract({left:150,top:40,width:450,height:80}).resize(1350,240,{fit:'fill'}).grayscale().threshold(120).raw().toBuffer({resolveWithObject:true})
+                checkAbort(signal)
+                const black=data.reduce((count,value)=>count+(value===0),0),erased=eraseBoundaryBlack(data,info.width,info.height)
+                if(black&&erased/black>=.25&&erased/black<=.95){
+                    const outlined=await sharp(data,{raw:{width:info.width,height:info.height,channels:1}}).png().toBuffer()
+                    checkAbort(signal)
+                    await w.setParameters({tessedit_pageseg_mode:PSM.SINGLE_LINE})
+                    checkAbort(signal)
+                    try{
+                        const retry=await abortable(w.recognize(outlined),signal)
+                        if(retry.data.confidence>=80)outlineText=retry.data.text.trim().slice(0,250)
+                    }finally{if(!signal?.aborted)await w.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT})}
+                }
+            }
+            checkAbort(signal)
             const footer=await abortable(w.recognize(normalized,{rectangle:{left:20,top:1080,width:860,height:175}}),signal)
-            return {title:title.data.text.trim().slice(0,500),footer:footer.data.text.trim().slice(0,500),confidence:title.data.confidence}
+            return {title:outlineText?[title.data.text.trim().slice(0,249),outlineText].join('\n'):title.data.text.trim().slice(0,500),footer:footer.data.text.trim().slice(0,500),confidence:title.data.confidence}
         }catch(error){
             if(signal?.aborted){workerPromise=null;await w.terminate()}
             throw error
@@ -40,4 +73,4 @@ async function readCardText(buffer,{signal}={}){
     return abortable(job,signal)
 }
 async function closeOcr(){await queue;if(workerPromise){const w=await workerPromise;await w.terminate();workerPromise=null}}
-module.exports={readCardText,closeOcr}
+module.exports={readCardText,closeOcr,eraseBoundaryBlack}
