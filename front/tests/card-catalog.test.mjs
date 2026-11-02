@@ -5,6 +5,20 @@ const source=await readFile(new URL('../src/lib/cardCatalog.js',import.meta.url)
 const {matchCatalog,registrationRecord,normalizeCatalog,priceSummary}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 const card={id:1,name:'Alakazam',image:'/api/cards/catalog/1/image',visualScore:.99,person:'Pokémon',clue:'Base Set · 1 · en',prices:[{amount:47.99,currency:'EUR',provider:'cardmarket',type:'trend',variant:'unspecified',observedAt:'2026-10-19T10:00:00Z'}]}
 
+test('metadata-only Korean cards remain browseable but never enter image recognition',async()=>{
+    const metadata={...card,id:2,name:'로젤리아',language:'ko',image:null,edgeImage:null}
+    const records=normalizeCatalog({cards:[metadata,card,{...metadata,id:3,image:'javascript:bad'}]})
+    assert.deepEqual(records.map(c=>[c.id,c.name,c.image]),[['2','로젤리아',null],['1','Alakazam',card.image]])
+    const client={post:async()=>({data:{cards:[metadata,card]}})}
+    await matchCatalog({toDataURL:()=> 'photo'},client,async(photo,items)=>{
+        assert.deepEqual(items.map(c=>c.id),['1'])
+        return items.map(c=>({...c,score:.99}))
+    })
+    client.post=async()=>({data:{cards:[metadata]}})
+    assert.deepEqual(await matchCatalog({toDataURL:()=> 'photo'},client,()=>{throw Error('No image to rank')}),[])
+    assert.throws(()=>registrationRecord({manual:false,match:metadata,selectedImage:'reference'}),/DB 기준 이미지/)
+})
+
 test('cancelled catalog HTTP requests preserve cancellation and never rank results',async()=>{
     const controller=new AbortController()
     const pending=matchCatalog({toDataURL:()=> 'image'},{post:(url,body,config)=>new Promise((resolve,reject)=>{

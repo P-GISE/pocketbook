@@ -5,8 +5,8 @@ const {recognizeCard}=require('../lib/recognition')
 const {getCardPrices}=require('../lib/card-prices')
 const {query:abortableQuery,checkAbort}=require('../lib/request-abort')
 const router=express.Router()
-const baseSelect=`SELECT c.id,c.official_name AS name,c.language_code AS language,c.set_name,c.set_code,c.card_number,c.rarity,i.content_hash FROM catalog_cards c JOIN card_images i ON i.card_id=c.id`
-function present(c){return {id:String(c.id),name:c.name,image:`/api/cards/catalog/${c.id}/image?v=${c.content_hash}`,edgeImage:`/api/cards/catalog/${c.id}/edges?v=${c.content_hash}`,person:'Pokémon',clue:`${c.set_name} · ${c.card_number} · ${c.language}`,memo:c.rarity||'',language:c.language,setCode:c.set_code,number:c.card_number,source:'https://tcgdex.net',prices:c.prices||[],...(c.visualScore==null?{}:{visualScore:c.visualScore,edgeScore:c.edgeScore,ocrScore:c.ocrScore,matchScore:c.matchScore})}}
+const baseSelect=`SELECT c.id,c.official_name AS name,c.language_code AS language,c.set_name,c.set_code,c.card_number,c.rarity,i.content_hash FROM catalog_cards c LEFT JOIN card_images i ON i.card_id=c.id`
+function present(c){return {id:String(c.id),name:c.name,image:c.content_hash?`/api/cards/catalog/${c.id}/image?v=${c.content_hash}`:null,edgeImage:c.content_hash?`/api/cards/catalog/${c.id}/edges?v=${c.content_hash}`:null,person:'Pokémon',clue:`${c.set_name} · ${c.card_number} · ${c.language}`,memo:c.rarity||'',language:c.language,setCode:c.set_code,number:c.card_number,source:'https://tcgdex.net',prices:c.prices||[],...(c.visualScore==null?{}:{visualScore:c.visualScore,edgeScore:c.edgeScore,ocrScore:c.ocrScore,matchScore:c.matchScore})}}
 async function withPrices(cards,signal){
     if(!cards.length)return cards
     const ids=cards.map(c=>c.id)
@@ -67,7 +67,7 @@ router.post('/match',handle(async(req,res)=>{
         const result=await recognizeCard(image,{signal})
         const candidates=result.candidates
         if(!candidates.length)return res.json({cards:[],message:'DB에 수집된 카드가 없습니다. 포켓몬 동기화를 먼저 실행해주세요.'})
-        const [rows]=await abortableQuery(getPool(),`${baseSelect} WHERE c.id IN (?)`,[candidates.map(c=>c.id)],signal)
+        const [rows]=await abortableQuery(getPool(),`${baseSelect} WHERE c.id IN (?) AND i.card_id IS NOT NULL`,[candidates.map(c=>c.id)],signal)
         const scores=new Map(candidates.map(c=>[String(c.id),c]))
         const cards=await withPrices(rows.map(c=>({...c,...scores.get(String(c.id))})),signal)
         cards.sort((a,b)=>b.matchScore-a.matchScore)
