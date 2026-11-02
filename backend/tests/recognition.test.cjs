@@ -2,6 +2,13 @@ const {test}=require('node:test')
 const assert=require('node:assert/strict')
 const sharp=require('sharp')
 const {textEvidence}=require('../lib/recognition')
+
+test('long Katakana OCR allows one raw glyph error without rewriting the text',()=>{
+ const ocr={title:'unreadable\nトド 回 クツ キ',footer:''},card={name:'トドロクツキ',number:'51',total:71}
+ const evidence=textEvidence(ocr,card);assert.equal(evidence.nameScore,.8);assert.equal(evidence.fuzzyName,true);assert.equal(ocr.title,'unreadable\nトド 回 クツ キ')
+ assert.equal(textEvidence({...ocr,title:'トドロクツキ'},card).fuzzyName,false)
+ for(const [name,title] of [['トドロクツキ','トド回クシキ'],['ロゼリア','ロセリア'],['로젤리아','로젤리야'],['タケルライコex','タケルライコる']])assert.equal(textEvidence({title,footer:''},{...card,name}).nameScore,0)
+})
 const {edgeDescriptor,edgeSimilarity}=require('../lib/card-edges')
 test('OCR uses the name and collector fraction, never treating arbitrary HP as card number',()=>{
     const card={name:'Charizard',number:'4',total:102}
