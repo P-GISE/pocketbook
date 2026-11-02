@@ -27,7 +27,7 @@ Strix, OmniRoute, PM Skills, Ponytail, CodeGraph, LazyCodex, Superpowers, Headro
 
 “프로젝트 가이드 업데이트”는 저장소 폴더와 파일을 조사해 현재 상태·방향성·우선순위·다음 작업을 문서에 반영하는 요청입니다. 세부 규칙은 [프로젝트 가이드](docs/AGENTS.md)를 따릅니다.
 
-한·일·영 카드 데이터는 [소스 선정과 실행 순서](docs/catalog-sources.md)를 따릅니다. TCGdex를 기본 소스로 사용하며 이미지 없는 카드도 정보 조회에 포함합니다. [전용 DB·백업·9개 표본 운영 반영](docs/pocketbook-catalog-operations.md)(TASK-022)을 완료했습니다. 다음은 더 넓은 실물/Pocket·이미지·시세 누락 측정(TASK-021), 실제 촬영·저장/복원 수용 시험(TASK-013), 외부 백업 대안(TASK-025)입니다. 앱 통합(TASK-015)은 완료됐으며 카탈로그 앱 수정은 운영 PR #30의 6cdc68c로 반영됐으며 가이드 PR #29와 구분합니다. 제품 전체 MVP 범위는 별도 확정이 필요합니다.
+한·일·영 카드 데이터는 [소스 선정과 실행 순서](docs/catalog-sources.md)를 따릅니다. TCGdex를 기본 소스로 사용하며 이미지 없는 카드도 정보 조회에 포함합니다. [전용 DB·백업·9개 표본 운영 반영](docs/pocketbook-catalog-operations.md)(TASK-022)을 완료했습니다. 다음은 더 넓은 실물/Pocket·이미지·시세 누락 측정(TASK-021), 실제 촬영·저장/복원 수용 시험(TASK-013), 외부 백업 대안(TASK-025)입니다. 앱 통합(TASK-015)과 새 커밋 이벤트 자동배포 검증(TASK-024)은 완료했습니다. 최신 운영 문서는 PR #31/3888bab의 DB 보존·백업·복구 기준을 따르며 main 가이드와 운영 배포를 구분합니다. 제품 전체 MVP 범위는 별도 확정이 필요합니다.
 
 
 # [수정사항] 최신 날짜가 위로 오게 
