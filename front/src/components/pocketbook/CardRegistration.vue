@@ -140,7 +140,7 @@
                         </button>
                         <button type="button" class="image-option" :class="{ selected: selectedImage === 'reference' }" :aria-pressed="selectedImage === 'reference'" :disabled="!catalogMatch" @click="selectedImage = 'reference'">
                             <img v-if="catalogMatch" :src="catalogMatch.image" :alt="catalogMatch.name + ' 찾은 이미지'" />
-                            <span v-else class="reference-empty">{{ catalogBusy ? 'DB 카드 비교 중…' : '일치하는 DB 이미지 없음' }}</span>
+                            <span v-else class="reference-empty">{{ catalogBusy ? 'DB 카드 비교 중…' : '비교할 기준 이미지 없음' }}</span>
                             <b>찾은 이미지</b>
                             <span>{{ selectedImage === 'reference' ? '선택됨' : '이 이미지 사용' }}</span>
                         </button>
@@ -148,7 +148,7 @@
                     <p class="hint catalog-status" role="status">{{ catalogStatus }}</p>
                     <div class="manual-toggle">
                         <button type="button" :aria-expanded="manualInfo" :class="{ primary: manualInfo }" @click="toggleManualInfo">카드 정보 수동 입력</button>
-                        <span class="hint">{{ manualInfo ? '찾은 정보를 수정하거나 직접 입력하세요.' : '수정하지 않으면 선택한 DB 카드 정보를 사용해요.' }}</span>
+                        <span class="hint">{{ manualInfo ? '찾은 정보를 수정하거나 직접 입력하세요.' : '수정하지 않으면 선택한 카드 정보를 사용해요.' }}</span>
                     </div>
                     <div v-if="manualInfo" class="manual-fields">
                         <label>카드 이름<input id="cardname" v-model="form.name" required maxlength="100" /></label>
@@ -164,7 +164,7 @@
                     </dl>
                     <p v-if="catalogMatch?.badgeEvidence" class="hint">ex 배지 영역이 기준 이미지와 유사합니다. 카드명과 번호도 함께 확인하세요.</p>
                     <p v-if="catalogMatch" class="hint price-info">{{ priceSummary(catalogMatch) }}</p>
-                    <p v-else class="hint">DB에서 카드를 찾지 못했다면 수동 입력으로 등록할 수 있어요.</p>
+                    <p v-else class="hint">API에서 카드를 찾지 못했다면 수동 입력으로 등록할 수 있어요.</p>
                 </section>
             </div>
             </div>

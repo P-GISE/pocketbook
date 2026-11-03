@@ -1,0 +1,164 @@
+const crypto = require('node:crypto')
+const sharp = require('sharp')
+const {getPool} = require('./db')
+const {fetchBounded} = require('./upstream')
+const {parseKey,present,getRemoteCard,validateImageUrl} = require('./live-catalog')
+const {fingerprint,FEATURE_VERSION} = require('./image-features')
+const {VERSION:EDGE_VERSION} = require('./card-edges')
+const {query,checkAbort} = require('./request-abort')
+
+const failure = (status,message)=>Object.assign(new Error(message),{status})
+const hash = bytes=>crypto.createHash('sha256').update(bytes).digest('hex')
+const cachedSQL = `SELECT c.id,c.official_name AS name,c.set_code,c.set_name,c.card_number,
+    i.source_url,JSON_EXTRACT(l.raw_payload,'$.set.cardCount.official') AS total
+    FROM card_source_links l JOIN data_sources s ON s.id=l.source_id
+    JOIN catalog_cards c ON c.id=l.card_id
+    JOIN card_images i ON i.card_id=c.id AND i.feature_version=?
+    JOIN card_recognition_features f ON f.card_id=c.id AND f.image_hash=i.content_hash AND f.feature_version=?
+    WHERE s.code=? AND l.language_code=? AND l.external_card_id=? LIMIT 1`
+
+function savedCard(row,{provider,language,externalId}) {
+    if (!row) return null
+    const imageProvider=provider==='tcgdex' && language==='ko' && row.source_url?.startsWith('https://pokemoncard.co.kr/') ? 'pokemon-korea' : provider
+    const raw = {id:externalId,name:row.name,localId:row.card_number,
+        set:{id:row.set_code,name:row.set_name,cardCount:{official:row.total}},
+        image:imageProvider==='tcgdex'? row.source_url.replace(/\/high\.webp$/,'') : row.source_url}
+    return {id:Number(row.id),card:present(provider,language,raw,imageProvider)}
+}
+
+async function getCachedImage(key,{signal}={}) {
+    const {provider,language,externalId}=parseKey(key)
+    const [[row]]=await query(getPool(),`SELECT i.image_data AS bytes,i.mime_type AS mime,i.content_hash AS hash
+        FROM card_source_links l JOIN data_sources s ON s.id=l.source_id JOIN card_images i ON i.card_id=l.card_id
+        WHERE s.code=? AND l.language_code=? AND l.external_card_id=? LIMIT 1`,[provider,language,externalId],signal)
+    return row || null
+}
+
+async function resolveCachedKey(id,{signal}={}) {
+    if (!/^[1-9]\d{0,15}$/.test(String(id))) return null
+    const [rows] = await query(getPool(),`SELECT s.code,l.language_code,l.external_card_id
+        FROM card_source_links l JOIN data_sources s ON s.id=l.source_id
+        WHERE l.card_id=? AND s.code IN ('tcgdex','pokemon-korea') ORDER BY l.id LIMIT 1`,[id],signal)
+    return rows.length ? [rows[0].code,rows[0].language_code,rows[0].external_card_id].join(':') : null
+}
+
+async function downloadReference(card,{signal}={}) {
+    const {provider,language} = parseKey(card.id)
+    if (!card.sourceImageUrl) throw failure(404,'이 카드에는 원본 이미지가 없습니다.')
+    const imageProvider=provider==='tcgdex' && language==='ko' && card.imageProvider==='pokemon-korea' ? 'pokemon-korea' : provider
+    const url = validateImageUrl(card.sourceImageUrl,imageProvider)
+    let result,metadata
+    try {
+        result = await fetchBounded(url,{signal,timeoutMs:12000,maxBytes:8*1024*1024,contentType:/^image\/(png|webp|jpeg)(?:\s*;|$)/i})
+        metadata = await sharp(result.bytes,{limitInputPixels:20000000}).metadata()
+    } catch(error) {
+        checkAbort(signal)
+        throw error.status ? error : failure(502,'원본 이미지를 읽을 수 없습니다.')
+    }
+    const mime = 'image/'+metadata.format
+    if (!['image/png','image/webp','image/jpeg'].includes(mime) ||
+        result.type.split(';')[0].trim().toLowerCase()!==mime ||
+        !metadata.width || !metadata.height || (metadata.pages||1)!==1)
+        throw failure(502,'지원하지 않는 원본 이미지입니다.')
+    return {bytes:result.bytes,mime,width:metadata.width,height:metadata.height}
+}
+
+const CACHE_LIMIT = 128
+const legacyIds = Object.keys(require('./legacy-catalog-keys.json')).map(Number)
+const legacySet = new Set(legacyIds)
+const cacheCandidatesSQL = `SELECT l.card_id FROM card_source_links l
+    JOIN data_sources s ON s.id=l.source_id
+    JOIN card_images i ON i.card_id=l.card_id
+    JOIN card_recognition_features f ON f.card_id=l.card_id AND f.image_hash=i.content_hash
+    WHERE l.card_id NOT IN (${legacyIds.map(()=>'?').join(',')})
+      AND s.code IN ('tcgdex','pokemon-korea')
+      AND JSON_TYPE(l.raw_payload)='OBJECT'
+      AND (JSON_LENGTH(l.raw_payload)=0 OR
+          (JSON_LENGTH(l.raw_payload)=1 AND JSON_LENGTH(l.raw_payload,'$.set')=1
+           AND JSON_LENGTH(l.raw_payload,'$.set.cardCount')=1
+           AND JSON_TYPE(JSON_EXTRACT(l.raw_payload,'$.set.cardCount.official'))='INTEGER'))
+      AND NOT EXISTS (SELECT 1 FROM card_source_links other WHERE other.card_id=l.card_id AND other.id<>l.id)
+    ORDER BY i.checked_at,l.card_id LIMIT ${CACHE_LIMIT} FOR UPDATE`
+
+async function makeCacheRoom(conn, signal) {
+    const [candidates] = await conn.execute(cacheCandidatesSQL,legacyIds)
+    if(candidates.length < CACHE_LIMIT)return
+    const id = Number(candidates[0].card_id)
+    if(!Number.isSafeInteger(id) || id<=0 || legacySet.has(id))throw failure(503,'캐시 정리 대상을 확인할 수 없습니다.')
+    // Every deletion shares the replacement image's transaction. A failed
+    // download or index must never evict a previously useful reference.
+    for(const table of ['card_recognition_features','card_images','card_source_links','card_price_status','price_quotes']) {
+        checkAbort(signal)
+        await conn.execute('DELETE FROM '+table+' WHERE card_id=?',[id])
+    }
+    await conn.execute('DELETE FROM catalog_cards WHERE id=?',[id])
+}
+
+let preparing = 0
+async function ensureReference(key,{signal}={}) {
+    const identity = parseKey(key)
+    const {provider,language,externalId} = identity
+    const match = [FEATURE_VERSION,EDGE_VERSION,provider,language,externalId]
+    const pool = getPool()
+    const [[hit]] = await query(pool,cachedSQL,match,signal)
+    if(hit)return savedCard(hit,identity)
+    if(preparing>=2)throw failure(429,'이미지 색인 처리 중입니다. 잠시 후 다시 시도해주세요.')
+    preparing++
+    try {
+        const card = await getRemoteCard(key,{signal})
+        const image = await downloadReference(card,{signal})
+        checkAbort(signal)
+        const feature = JSON.stringify(await fingerprint(image.bytes))
+        const imageHash = hash(image.bytes)
+        checkAbort(signal)
+        const conn = await pool.getConnection()
+        let locked=false,transaction=false,reusable=true
+        try {
+            checkAbort(signal)
+            const [[lock]] = await conn.execute("SELECT GET_LOCK('cardbook-catalog-sync',3) AS acquired")
+            if(Number(lock.acquired)!==1)throw failure(503,'카드 색인을 갱신하고 있습니다.')
+            locked=true
+            checkAbort(signal)
+            const [[existing]] = await conn.execute(cachedSQL,match)
+            if(existing)return savedCard(existing,identity)
+            await conn.beginTransaction()
+            transaction=true
+            const [[source]] = await conn.execute('SELECT id FROM data_sources WHERE code=?',[provider])
+            if(!source)throw failure(503,'카드 이미지 출처 설정이 필요합니다.')
+            const [[link]] = await conn.execute('SELECT card_id FROM card_source_links WHERE source_id=? AND language_code=? AND external_card_id=?',[source.id,language,externalId])
+            const identityFields = [card.name,language,card.setCode,card.setName,card.number]
+            let id = link?.card_id
+            if(!id) {
+                await makeCacheRoom(conn,signal)
+                const [insert] = await conn.execute("INSERT INTO catalog_cards(official_name,language_code,set_code,set_name,card_number,variants) VALUES(?,?,?,?,?,JSON_OBJECT())",identityFields)
+                id=insert.insertId
+            } else {
+                await conn.execute('UPDATE catalog_cards SET official_name=?,language_code=?,set_code=?,set_name=?,card_number=? WHERE id=?',[...identityFields,id])
+            }
+            const minimal = JSON.stringify(card.setTotal?{set:{cardCount:{official:card.setTotal}}}:{})
+            await conn.execute(`INSERT INTO card_source_links(card_id,source_id,external_card_id,language_code,payload_hash,raw_payload,last_seen_at)
+                VALUES(?,?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE payload_hash=VALUES(payload_hash),raw_payload=VALUES(raw_payload),last_seen_at=UTC_TIMESTAMP()`,
+                [id,source.id,externalId,language,hash(minimal),minimal])
+            await conn.execute(`INSERT INTO card_images(card_id,source_url,image_data,mime_type,file_size,width,height,content_hash,fingerprint,feature_version,checked_at)
+                VALUES(?,?,?,?,?,?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE source_url=VALUES(source_url),image_data=VALUES(image_data),
+                mime_type=VALUES(mime_type),file_size=VALUES(file_size),width=VALUES(width),height=VALUES(height),content_hash=VALUES(content_hash),
+                fingerprint=VALUES(fingerprint),feature_version=VALUES(feature_version),checked_at=UTC_TIMESTAMP()`,
+                [id,card.sourceImageUrl,image.bytes,image.mime,image.bytes.length,image.width,image.height,imageHash,feature,FEATURE_VERSION])
+            checkAbort(signal)
+            await require('./recognition').storeRecognition(conn,id,image.bytes,imageHash)
+            checkAbort(signal)
+            await conn.commit()
+            transaction=false
+            return {id:Number(id),card}
+        } finally {
+            try {
+                if(transaction)await conn.rollback()
+                if(locked)await conn.execute("SELECT RELEASE_LOCK('cardbook-catalog-sync')")
+            } catch {reusable=false}
+            if(reusable)conn.release()
+            else conn.destroy()
+        }
+    } finally {preparing--}
+}
+
+module.exports={ensureReference,resolveCachedKey,downloadReference,getCachedImage}

@@ -24,6 +24,20 @@ test('detail component compiles with saved metadata, keyboard-accessible zoom an
     assert.match(parsed.descriptor.template.content,/이미지 확대/)
     assert.ok(!parsed.descriptor.template.content.includes('currency(selectedCard.price)'))
 })
+test('prices use the encoded provider identity for API cards and numeric identity for older binders',async()=>{
+    const component=new Function('preferredPrice','priceKey','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},()=>{})
+    for(const id of ['tcgdex:ja:SV1a-004','pokemon-korea:ko:BS2023002004','618']){
+        const segment=id==='618'?id:'remote/'+encodeURIComponent(id)
+        assert.equal(catalogIdFor({catalogId:id}),id)
+        assert.equal(catalogIdFor({sourceImage:'/api/cards/catalog/'+segment+'/image?size=small'}),id)
+        let path
+        const ctx={...component.data(),selectedId:'mine',selectedCatalogId:id,$axios:{get:async url=>{path=url;return {data:{prices:[]}}}}}
+        await component.methods.loadSelectedPrices.call(ctx)
+        assert.equal(path,'/cards/catalog/'+segment+'/prices')
+    }
+    assert.equal(catalogIdFor({catalogId:'tcgdex:ja:../../elsewhere'}),null)
+    assert.equal(catalogIdFor({image:'/api/cards/catalog/remote/%GG/image'}),null)
+})
 test('a slow previous-card price response cannot overwrite the newly selected card',async()=>{
     const component=new Function('preferredPrice','priceKey','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},()=>{})
     const pending=[]

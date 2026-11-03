@@ -1,8 +1,19 @@
 export function catalogIdFor(card) {
-    if(/^\d+$/.test(String(card?.catalogId||'')))return String(card.catalogId)
-    // Older saved records may only contain the DB image URL.
-    const match=/^\/api\/cards\/catalog\/(\d+)\/image(?:\?|$)/.exec(card?.referenceImage||card?.sourceImage||card?.image||'')
-    return match?.[1]||null
+    const remote=/^(?:tcgdex:(?:ko|ja|en)|pokemon-korea:ko):[\p{L}\p{N}][\p{L}\p{N}_.-]{0,127}$/u
+    const id=String(card?.catalogId??'')
+    if(/^\d+$/.test(id)||remote.test(id))return id
+    for(const image of [card?.referenceImage,card?.sourceImage,card?.image]){
+        if(typeof image!=='string'||!image.startsWith('/api/cards/catalog/'))continue
+        const match=/^\/api\/cards\/catalog\/(?:(\d+)|remote\/([^/?#]+))\/image(?:\?|$)/.exec(image)
+        if(match?.[1])return match[1]
+        if(match?.[2]){
+            try{
+                const key=decodeURIComponent(match[2])
+                if(remote.test(key))return key
+            }catch{/* Malformed URL in an older saved card. */}
+        }
+    }
+    return null
 }
 export function priceKey(price){return [price.provider,price.variant,price.type,price.currency].join('|')}
 export function preferredPrice(prices,variant='unspecified') {
