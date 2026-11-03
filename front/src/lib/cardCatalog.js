@@ -1,3 +1,31 @@
+function printingFields(card) {
+    return {
+        language: ['ko','ja','en'].includes(card?.language) ? card.language : '',
+        setCode: String(card?.setCode ?? '').slice(0,80),
+        setName: String(card?.setName ?? '').slice(0,200),
+        number: String(card?.number ?? '').slice(0,40),
+        setTotal: Number.isSafeInteger(card?.setTotal) && card.setTotal > 0 ? card.setTotal : null
+    }
+}
+
+export function printingLabel(card) {
+    const language={ko:'한국어',ja:'일본어',en:'영어'}[card.language]
+    const set=card.setName && card.setCode && card.setName !== card.setCode
+        ? `${card.setName} (${card.setCode})` : card.setName || card.setCode
+    return [language,set,card.number && `번호 ${card.number}`].filter(Boolean).join(' · ') || card.clue || '판본 정보 없음'
+}
+
+export async function searchCatalogPage(client,params,signal) {
+    let data
+    for(let attempt=0;attempt<3;attempt++){
+        if(signal?.aborted)throw signal.reason || Error('검색을 취소했습니다.')
+        const response=await client.get('/cards/catalog',{params,signal})
+        data=response.data
+        if(!data.pending)break
+    }
+    return data
+}
+
 export function normalizeCatalog(payload) {
     const records=Array.isArray(payload)?payload:payload?.cards
     if(!Array.isArray(records))throw Error('카드 API 응답에 cards 배열이 필요합니다.')
@@ -5,7 +33,7 @@ export function normalizeCatalog(payload) {
         id:String(c.id),name:c.name.slice(0,100),image:c.image??null,
         person:String(c.person||'').slice(0,80),clue:String(c.clue||'').slice(0,80),memo:String(c.memo||'').slice(0,200),
         source:typeof c.source==='string'&&/^https?:\/\//.test(c.source)?c.source:null
-        ,prices:Array.isArray(c.prices)?c.prices:[],language:c.language||'',visualScore:Number(c.visualScore)||0,
+        ,prices:Array.isArray(c.prices)?c.prices:[],...printingFields(c),visualScore:Number(c.visualScore)||0,
         edgeScore:Number(c.edgeScore)||0,ocrScore:Number(c.ocrScore)||0,matchScore:Number(c.matchScore)||0,edgeImage:c.edgeImage||null,
         badgeEvidence:c.badgeEvidence?.label==='ex'&&c.badgeEvidence.method==='reference-region'&&Number.isFinite(c.badgeEvidence.visualScore)&&c.badgeEvidence.visualScore>=.95&&c.badgeEvidence.visualScore<=1&&Number.isFinite(c.badgeEvidence.edgeScore)&&c.badgeEvidence.edgeScore>=.9&&c.badgeEvidence.edgeScore<=1
             ?{label:'ex',method:'reference-region',visualScore:c.badgeEvidence.visualScore,edgeScore:c.badgeEvidence.edgeScore}:undefined
@@ -53,10 +81,35 @@ export function registrationRecord({form,manual,match,selectedImage,scan,origina
     const info=manual?form:match
     if(!info?.name?.trim())throw Error('카드를 선택하거나 카드 정보 수동 입력에서 이름을 입력하세요.')
     if(selectedImage==='reference'&&!match?.image)throw Error('DB 기준 이미지가 없습니다.')
-    return {id,name:info.name.trim(),person:(info.person||'').trim(),clue:(info.clue||'').trim(),memo:(info.memo||'').trim(),
+    return {id,name:info.name.trim(),person:(info.person||'').trim(),clue:(info.clue||'').trim(),memo:(info.memo||'').trim(),...printingFields(match),
         image:selectedImage==='reference'?match.image:scan,
         scannedImage:scan,originalImage:original,referenceImage:match?.image||null,catalogId:match?.id||null,
         source:match?.source||null,sourceImage:match?.image||null,imageChoice:selectedImage,prices:match?.prices||[],sample:false}
+}
+
+export function capturedPhoto(card,comparedImage) {
+    if(!card)return null
+    return [card.scannedImage,card.originalImage].find(src=>
+        src && src!==card.referenceImage && src!==card.sourceImage && src!==comparedImage) || null
+}
+
+export function correctCardReference(card,match) {
+    if(!card || !match?.id || !match.name?.trim())throw Error('수정할 카드와 판본을 선택해주세요.')
+    const corrected={
+        ...card, ...printingFields(match), catalogId:match.id, name:match.name.trim(), person:match.person||'',
+        clue:match.clue||'', source:match.source||null, prices:match.prices||[],
+        referenceImage:match.image||null, sourceImage:match.image||null
+    }
+    if(card.imageChoice==='reference'){
+        if(match.image)corrected.image=match.image
+        else {
+            const scan=capturedPhoto(card,match.image)
+            if(!scan)throw Error('이 판본의 기준 이미지가 없어 표시할 사진이 없습니다.')
+            corrected.image=scan
+            corrected.imageChoice='scan'
+        }
+    }
+    return corrected
 }
 
 export function priceSummary(card) {
