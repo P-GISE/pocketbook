@@ -63,4 +63,4 @@ API-004의 GET /cards/catalog는 q/language/limit/offset으로 원격 조회하�
 
 ## 한국어 원천 검색 후속 (2026-11-03)
 
-공식 원격키는 pokemon-korea:ko:MP000000058 및 미러 접미사 ID도 허용한다. 검색의 partial/errors·offset/nextOffset은 유지하고, 이름과 인쇄번호/이미지 확인은 표시할 페이지에 한정한다. 숫자·세트만의 공식 보완은 기존검증범위다. 검색/표시/시세는 DB에 적재하지 않는다. [검증 근거](korean-live-search-validation-20261103.md), CHK-033.
+카탈로그 GET에서 `language=ko`와 `q=SV2a 025/165`를 보내면 실제 세트·번호·분모가 모두 일치하는 공식 인쇄본을 반환한다. `085/M-P`의 `printedDenominator`는 문자열 `M-P`, `setTotal`은 null이다. 공식 원격키의 미러 접미사와 기존 `partial/errors`·`offset/nextOffset` 계약을 유지한다. 검색·표시·시세는 DB에 적재하지 않는다. [번호·세트 검색 검증](korean-number-set-validation-20261103.md) (CHK-034).
