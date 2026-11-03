@@ -43,7 +43,7 @@ async function readCardText(buffer,{signal}={}){
             checkAbort(signal)
             const title=await abortable(w.recognize(normalized,{rectangle:{left:30,top:15,width:840,height:240}}),signal)
             checkAbort(signal)
-            let outlineText=''
+            let outlineText='',titleHint=''
             if(title.data.confidence<70){
                 // shortcut: this title crop covers the verified card layouts; evaluate new layouts before widening it.
                 const resized=await sharp(buffer,{limitInputPixels:20000000}).rotate().flatten({background:'#fff'}).resize(900,1260,{fit:'fill'}).png().toBuffer()
@@ -56,19 +56,27 @@ async function readCardText(buffer,{signal}={}){
                 }else if(black&&erased/black<.25){
                     retryImage=await sharp(resized).extract({left:155,top:50,width:310,height:58}).resize(930,174,{fit:'fill'}).grayscale().normalize().sharpen().png().toBuffer()
                 }
-                if(retryImage){
+                checkAbort(signal)
+                await w.setParameters({tessedit_pageseg_mode:PSM.SINGLE_LINE})
+                try{
                     checkAbort(signal)
-                    await w.setParameters({tessedit_pageseg_mode:PSM.SINGLE_LINE})
-                    checkAbort(signal)
-                    try{
+                    if(retryImage){
                         const retry=await abortable(w.recognize(retryImage),signal)
                         if(retry.data.confidence>=80)outlineText=retry.data.text.trim().slice(0,250)
-                    }finally{if(!signal?.aborted)await w.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT})}
-                }
+                    }
+                    if(!outlineText){
+                        checkAbort(signal)
+                        const nameImage=await sharp(resized).extract({left:165,top:35,width:180,height:80}).resize(540,240,{fit:'fill'}).grayscale().normalize().sharpen().png().toBuffer()
+                        checkAbort(signal)
+                        const {data:name}=await abortable(w.recognize(nameImage),signal)
+                        const raw=name.text.slice(0,250)
+                        if(name.confidence>=80&&/(?:\p{Script=Hangul}\s*){3}|(?:[\p{Script=Hiragana}\p{Script=Katakana}]\s*){3}|[a-z]{4}/iu.test(raw))titleHint=raw
+                    }
+                }finally{if(!signal?.aborted)await w.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT})}
             }
             checkAbort(signal)
             const footer=await abortable(w.recognize(normalized,{rectangle:{left:20,top:1080,width:860,height:175}}),signal)
-            return {title:outlineText?[title.data.text.trim().slice(0,249),outlineText].join('\n'):title.data.text.trim().slice(0,500),footer:footer.data.text.trim().slice(0,500),confidence:title.data.confidence}
+            return {title:outlineText?[title.data.text.trim().slice(0,249),outlineText].join('\n'):title.data.text.trim().slice(0,500),...(titleHint?{titleHint}:{}),footer:footer.data.text.trim().slice(0,500),confidence:title.data.confidence}
         }catch(error){
             if(signal?.aborted){workerPromise=null;await w.terminate()}
             throw error

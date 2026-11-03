@@ -4,7 +4,7 @@ const { checkAbort } = require('./request-abort')
 const LANGUAGES = ['ko','ja','en']
 const API = 'https://api.tcgdex.net/v2/'
 const cache = new Map()
-const koreanSources = require('./korean-reference-sources.json')
+const koreanSources = require('./korean-reference-sources.json').filter(source=>!source.metadataFallback)
 const normalize = value=>String(value||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase()
 function koreanHint(setCode,number,name) {
     return koreanSources.some(row=>normalize(row.setCode)===normalize(setCode) &&
@@ -65,6 +65,7 @@ function present(provider, language, raw, imageProvider=provider) {
     const setTotal = Number(raw.set?.cardCount?.official) || null
     const imageAvailable=sourceImageUrl || (language==='ko' && koreanHint(setCode,number,raw.name))
     return {id,name:raw.name,language,setCode,setName,number,setTotal,externalId:raw.id,sourceImageUrl,imageProvider,
+        ...(provider==='pokemon-korea'&&raw.metadataFallback?{metadataFallback:true,verifiedImageSha256:raw.verifiedImageSha256,referenceVerifiedAt:raw.referenceVerifiedAt}:{}),
         ...(raw.discoveryOnly?{discoveryOnly:true}:{}),...(provider==='pokemon-korea'&&raw.printedDenominator!==undefined?{printedDenominator:raw.printedDenominator}:{}),source:provider==='tcgdex'?'https://tcgdex.net':'https://pokemoncard.co.kr/cards',
         image:imageAvailable ? base+'/image' : null,edgeImage:imageAvailable ? base+'/edges' : null,
         prices:[],person:'Pokémon',clue:[setName,number,language].join(' · '),memo:''}
@@ -180,7 +181,7 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
         if (source==='pokemon-korea') {
             const rows = await require('./korean-live-provider').searchKorean({q,number,limit:needed,offset:0,signal,deferDetails:true})
             if(rows.pending)pendingDiscovery=rows
-            if(rows.some(row=>row.discoveryError))discoveryFailures.push({language:lang,source})
+            if(rows.discoveryError||rows.some(row=>row.discoveryError))discoveryFailures.push({language:lang,source})
             return rows.map(row=>row.name?present(source,lang,row):{
                 id:[source,lang,row.id].join(':'),language:lang,setCode:row.set.id,number:row.localId,
                 officialImage:validateImageUrl(row.image,source),officialQuery:row.query,aliasName:koreanSources.find(s=>s.id===row.id)?.name
