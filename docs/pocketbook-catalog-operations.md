@@ -6,7 +6,7 @@
 
 - MySQL 8.4.13 컨테이너 `pocketbook-catalog-mysql`, schema `pocketbook`, 영구 볼륨 `pocketbook_catalog_mysql`을 사용한다.
 - DB는 internal 네트워크 `pocketbook_catalog_private`에만 연결하고 호스트 포트를 공개하지 않는다. 앱은 기존 공개 연결과 DB 전용 네트워크를 함께 사용한다.
-- 앱 계정 `pocketbook_app`은 해당 schema의 SELECT·INSERT·UPDATE만 사용한다. 다른 프로젝트 DB·root 계정을 공유하지 않는다.
+- 앱 계정 `pocketbook_app`은 해당 schema의 SELECT·INSERT·UPDATE와 캐시 교체용 6개 테이블 한정 DELETE를 사용한다. DELETE 대상은 card_price_status·price_quotes·card_recognition_features·card_images·card_source_links·catalog_cards이며 source/audit와 다른 DB로 확대하지 않는다. 다른 프로젝트 DB·root 계정을 공유하지 않는다.
 - DB 한도는 RAM512MiB·CPU0.5, 추가 swap 없음, buffer pool64MiB·최대 연결15다. 서버 전체 여유가 부족하면 다른 서비스를 중지하거나 한도를 낮춰 배포하지 않는다.
 - 자격증명은 서버의 보호된 설정 파일에 보관한다. GitHub·문서·로그로 비밀번호나 환경변수 원문을 복사하지 않는다.
 
@@ -35,3 +35,7 @@
 5. 실제 새 커밋의 자동배포와 보존 확인이 성공한 뒤에만 기존 Pocketbook 앱 배포 polling 타이머를 해제한다.
 
 배포 실패 시 직전 정상 앱 이미지·Compose·환경·receipt를 보호한 사본으로 되돌린다. DB 볼륨이나 새 데이터를 삭제하지 않고 다른 프로젝트 DB로 연결하지 않는다. 복구 중에도 공용 배포 lock을 사용하며, 다른 배포 이후에는 사본의 이미지·설정 기준부터 다시 확인한다.
+
+## 2026-11-03 API 모드와640건 삭제
+
+초기9→확대640은 과거 자료다. 최신 사용자의 삭제 정정에 따라640개 card/source/image/feature와5525가격행을 사전백업 실제복원·고정identity2회대조·전용트랜잭션으로 제거했다. 새API모드는 검색/이미지표시/가격을 DB에 적재하지 않고 사진용 최소 캐시만 사용한다. 초기삭제후0개에서 실제검증으로6캐시만 생성됐으며 신규상한128이다. 이전640개 ID는 주소별칭만 보존하고 전체 API 원문은 남기지 않는다. [계약](live-api-mode.md)과 [실제 삭제·복구·배포 증거](live-api-validation-20261103.md)를 따른다. 구버전 전체수집기는 현재 운영 경로가 아니다.
