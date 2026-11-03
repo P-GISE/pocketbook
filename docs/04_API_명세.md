@@ -72,3 +72,7 @@ API-004의 GET /cards/catalog는 q/language/limit/offset으로 원격 조회하�
 ## CHK-037 · 2026-11-04 API 기준 이미지 탐색
 
 POST /api/cards/catalog/match의 referenceId는 원격 키를 검증·준비한 뒤 그 숫자 ID 한 장만 직접 점수화한다. 일반 검색이나 전체 후보 순위가 선택 카드를 밀어내지 않는다. 다른 ID·언어는 거부하고 원본 OCR과 기존 점수 기준을 유지한다. [API 기준 이미지 검증](photo-api-discovery-validation-20261104.md) (CHK-037)를 따른다.
+
+## CHK-038 · 2026-11-04 일본어 OCR 자동 탐색
+
+기존 POST /match 계약을 유지한다. referenceId 없는 요청이 원래 OCR·추가 titleHint 또는 인쇄 접두어로 API를 조회해 자동 비교한다. 원래 title/footer/confidence와 검색3회/24이미지/60초 및 취소 상한은 유지한다. [일본어 OCR 자동 탐색 검증](ja-ocr-auto-validation-20261104.md) (CHK-038)을 따른다.
