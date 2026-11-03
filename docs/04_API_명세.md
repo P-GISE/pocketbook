@@ -68,3 +68,7 @@ API-004의 GET /cards/catalog는 q/language/limit/offset으로 원격 조회하�
 깊은 페이지의 공식 원천 대조에는 요청당 9초를 배정한다(HTTP 제한 15초). 완료 전에는 `pending=true`, `scanned`(확인한 참조 수), `cards=[]`, `hasMore=true`, `nextOffset=요청한 offset`을 반환한다. 이때 같은 검색어·offset으로 재요청한다. 무결과·마지막 페이지·원천 오류와 구별한다. 처음 접근하는 깊은 페이지의 최종 결과까지는 여러 요청이 필요할 수 있다. [깊은 페이지 검증](deep-search-validation-20261103.md) (CHK-035).
 
 공식 상세 조회가 404·410·5xx로 실패해 검수 자료를 사용한 카드에는 `metadataFallback=true`, `referenceVerifiedAt`, `verifiedImageSha256`이 포함된다. 검색은 `partial/errors`로 상태를 알리고 사진 비교 응답은 `warnings`를 전달한다. 보완 카드 하나를 검증할 수 없어도 다른 정상 카드는 반환한다. [리자몽 사진 검증](charizard-photo-validation-20261104.md) (CHK-036).
+
+## CHK-037 · 2026-11-04 API 기준 이미지 탐색
+
+POST /api/cards/catalog/match의 referenceId는 원격 키를 검증·준비한 뒤 그 숫자 ID 한 장만 직접 점수화한다. 일반 검색이나 전체 후보 순위가 선택 카드를 밀어내지 않는다. 다른 ID·언어는 거부하고 원본 OCR과 기존 점수 기준을 유지한다. [API 기준 이미지 검증](photo-api-discovery-validation-20261104.md) (CHK-037)를 따른다.

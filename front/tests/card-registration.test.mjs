@@ -134,3 +134,99 @@ test('a new upload wins over an older extraction result',async()=>{
     assert.equal(ctx.sourcePhoto,second)
     assert.equal(ctx.visionBusy,false)
 })
+
+function referenceSearch() {
+    const requests=[]
+    const component=new Function('normalizeCatalog',script)(payload=>payload.cards)
+    const ctx={...component.data(),step:2,photo:{},$refs:{dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn(),$axios:{get:(url,options)=>new Promise((resolve,reject)=>requests.push({url,...options,resolve,reject}))}}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    ctx.draw=()=>{};ctx.stopCamera=()=>{}
+    return {ctx,requests}
+}
+
+test('registration API search keeps the submitted language and query while paging and deduplicating',async()=>{
+    const {ctx,requests}=referenceSearch()
+    ctx.referenceQuery='  Pikachu ';ctx.referenceLanguage='en'
+    const first=ctx.searchReferences(true)
+    assert.equal(requests[0].url,'/cards/catalog')
+    assert.deepEqual(requests[0].params,{q:'Pikachu',language:'en',limit:12,offset:0})
+    requests[0].resolve({data:{cards:[{id:'en1'}],hasMore:true,nextOffset:12}});await first
+    ctx.referenceQuery='not submitted';ctx.referenceLanguage='ja'
+    const more=ctx.searchReferences(false)
+    assert.deepEqual(requests[1].params,{q:'Pikachu',language:'en',limit:12,offset:12})
+    requests[1].resolve({data:{cards:[{id:'en1'},{id:'en2',image:null}],partial:true,hasMore:false,nextOffset:null}});await more
+    assert.deepEqual(ctx.referenceCards.map(card=>card.id),['en1','en2'])
+    assert.match(ctx.referenceStatus,/일부 원본 카드 API 조회에 실패/)
+    assert.equal(ctx.referenceHasMore,false)
+})
+
+test('registration can resume unfinished API discovery without skipping its offset or losing earlier cards',async()=>{
+    const {ctx,requests}=referenceSearch()
+    ctx.referenceParams={q:'025',language:'ko'};ctx.referenceCards=[{id:'old'}];ctx.referenceHasMore=true;ctx.referenceOffset=12
+    const pending=ctx.searchReferences(false)
+    for(let i=0;i<3;i++){
+        assert.equal(requests[i].params.offset,12)
+        requests[i].resolve({data:{cards:[],pending:true,hasMore:true,nextOffset:12}})
+        await new Promise(setImmediate)
+    }
+    await pending
+    assert.equal(requests.length,3);assert.equal(ctx.referenceOffset,12);assert.equal(ctx.referencePending,true)
+    assert.deepEqual(ctx.referenceCards,[{id:'old'}]);assert.match(ctx.referenceStatus,/진행 중/)
+    const resume=ctx.searchReferences(false)
+    requests[3].resolve({data:{cards:[{id:'next'}],hasMore:false,nextOffset:null}});await resume
+    assert.deepEqual(ctx.referenceCards.map(card=>card.id),['old','next']);assert.equal(ctx.referencePending,false)
+})
+
+test('leaving or changing the photo clears API search and ignores its delayed response',async()=>{
+    const {ctx,requests}=referenceSearch()
+    ctx.referenceQuery='ニャオハ';const old=ctx.searchReferences(true)
+    ctx.goStep(1)
+    assert.equal(requests[0].signal.aborted,true)
+    requests[0].resolve({data:{cards:[{id:'stale'}],hasMore:true,nextOffset:12}});await old
+    assert.deepEqual(ctx.referenceCards,[]);assert.equal(ctx.referenceQuery,'');assert.equal(ctx.referenceSearching,false)
+    ctx.step=2;ctx.referenceQuery='피카츄';const current=ctx.searchReferences(true)
+    ctx.invalidate();assert.equal(requests[1].signal.aborted,true)
+    requests[1].resolve({data:{cards:[],pending:true}});await current
+    assert.equal(requests.length,2);assert.equal(ctx.referenceHasMore,false)
+})
+
+test('registration search differentiates API failure from no results and clearing cancels the prior query',async()=>{
+    const {ctx,requests}=referenceSearch()
+    ctx.referenceQuery='없는카드';const empty=ctx.searchReferences(true)
+    requests[0].resolve({data:{cards:[],hasMore:false,nextOffset:null}});await empty
+    assert.match(ctx.referenceStatus,/검색 결과가 없습니다/)
+    const failure=ctx.searchReferences(true);requests[1].reject(Error('offline'));await failure
+    assert.match(ctx.referenceStatus,/검색에 실패/)
+    const old=ctx.searchReferences(true);ctx.referenceQuery=' ';await ctx.searchReferences(true)
+    assert.equal(requests[2].signal.aborted,true)
+    requests[2].resolve({data:{cards:[{id:'stale'}]}});await old
+    assert.deepEqual(ctx.referenceCards,[]);assert.match(ctx.referenceStatus,/입력해주세요/)
+})
+
+test('choosing an API result compares the cropped upload and only accepts that identity from approved matches',async()=>{
+    const upload={toDataURL:()=> 'upload photo'},selected={id:'tcgdex:ja:SV1a-004',name:'ニャオハ',image:'/reference'}
+    let args,result=[{id:'other',name:'Another'},selected]
+    const component=new Function('matchCatalog','rankImages',script)(async(...values)=>{args=values;return result},()=>{})
+    const ctx={...component.data(),step:2,$refs:{dialog:{open:true}}}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    ctx.cropped=()=>upload
+    await ctx.findCatalogCard(selected.id)
+    assert.equal(args[0],upload);assert.equal(args[5],selected.id)
+    assert.equal(ctx.catalogMatch,selected);assert.deepEqual(ctx.catalogMatches,[selected]);assert.equal(ctx.selectedImage,'scan')
+    result=[{id:'other',name:'Another'}]
+    await ctx.findCatalogCard(selected.id)
+    assert.equal(ctx.catalogMatch,null);assert.deepEqual(ctx.catalogMatches,[]);assert.match(ctx.catalogStatus,/유사도가 충분하지 않습니다/)
+})
+
+test('registration search renders source metadata and cannot compare a metadata-only result',async()=>{
+    const Vue=require('vue'),{compile}=require('@vue/compiler-dom'),{renderToString}=require('@vue/server-renderer')
+    const component=new Function(script)()
+    component.render=new Function('Vue',compile(parsed.descriptor.template.content,{mode:'function',prefixIdentifiers:true}).code)(Vue)
+    const initial=component.data
+    component.data=()=>({...initial(),step:2,referenceCards:[{id:'1',name:'로젤리아',clue:'SV5K · 001 · ko',image:null,source:'https://tcgdex.net'}]})
+    const html=await renderToString(Vue.createSSRApp(component))
+    assert.match(html,/로젤리아/);assert.match(html,/기준 이미지 없음 · 카드 정보만 제공/)
+    assert.match(html,/<button type="button" disabled>이 카드와 사진 비교<\/button>/)
+    assert.match(html,/href="https:\/\/tcgdex.net"/)
+    assert.equal((html.match(/<form\b/g)||[]).length,1,'API search must not nest another form in registration')
+})

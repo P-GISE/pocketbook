@@ -146,6 +146,24 @@
                         </button>
                     </div>
                     <p class="hint catalog-status" role="status">{{ catalogStatus }}</p>
+                    <details class="reference-search">
+                        <summary>이름·번호·세트로 기준 이미지 찾기</summary>
+                        <p class="hint">자동 비교가 어렵다면 API에서 카드를 찾아 지금 사진과 다시 비교하세요.</p>
+                        <div class="reference-search-controls">
+                            <label>카드 검색어<input v-model="referenceQuery" maxlength="100" placeholder="카드 이름·번호·세트" @keydown.enter.prevent="searchReferences(true)" /></label>
+                            <label>카드 언어<select v-model="referenceLanguage" @change="searchReferences(true)"><option value="all">전체 언어</option><option value="ko">한국어</option><option value="ja">일본어</option><option value="en">영어</option></select></label>
+                            <button type="button" :disabled="catalogBusy" @click="searchReferences(true)">API 검색</button>
+                        </div>
+                        <p class="hint" role="status">{{ referenceStatus }}</p>
+                        <ul class="reference-results">
+                            <li v-for="card in referenceCards" :key="card.id">
+                                <img v-if="card.image" :src="card.image" :alt="card.name + ' 검색 이미지'" loading="lazy" />
+                                <div><b>{{ card.name }}</b><span>{{ card.clue }}</span><a v-if="card.source" :href="card.source" target="_blank" rel="noopener noreferrer">자료 출처</a><span v-if="!card.image">기준 이미지 없음 · 카드 정보만 제공</span></div>
+                                <button type="button" :disabled="catalogBusy || !card.image" @click="findCatalogCard(card.id)">이 카드와 사진 비교</button>
+                            </li>
+                        </ul>
+                        <button v-if="referenceHasMore" type="button" :disabled="referenceSearching || catalogBusy" @click="searchReferences(false)">{{ referencePending ? '검색 계속' : '다음 카드 더 보기' }}</button>
+                    </details>
                     <div class="manual-toggle">
                         <button type="button" :aria-expanded="manualInfo" :class="{ primary: manualInfo }" @click="toggleManualInfo">카드 정보 수동 입력</button>
                         <span class="hint">{{ manualInfo ? '찾은 정보를 수정하거나 직접 입력하세요.' : '수정하지 않으면 선택한 카드 정보를 사용해요.' }}</span>
@@ -183,7 +201,7 @@ import { markRaw } from 'vue'
 import { fileImage, imageCanvas, loadImage, searchQuery } from '@/lib/pocketbook'
 import { rankImages, straightenCard, correctCardCorners, prepareCardDetection, detectCameraCard } from '@/lib/cardVision'
 import { createCaptureTracker } from '@/lib/cardCapture'
-import { matchCatalog, registrationRecord, priceSummary } from '@/lib/cardCatalog'
+import { matchCatalog, normalizeCatalog, registrationRecord, priceSummary } from '@/lib/cardCatalog'
 export default {
     emits: ['register', 'notice'],
     data() {
@@ -207,6 +225,17 @@ export default {
             catalogStatus: '',
             catalogJob: 0,
             catalogAbort: null,
+            referenceQuery: '',
+            referenceLanguage: 'all',
+            referenceCards: [],
+            referenceStatus: '',
+            referenceSearching: false,
+            referencePending: false,
+            referenceHasMore: false,
+            referenceOffset: 0,
+            referenceParams: null,
+            referenceJob: 0,
+            referenceAbort: null,
             selectedImage: 'scan',
             scanPreview: '',
             manualInfo: false,
@@ -252,7 +281,7 @@ export default {
             }
             this.step = step
             if (step === 2) this.findCatalogCard()
-            else this.cancelCatalog()
+            else {this.cancelCatalog();this.cancelReferenceSearch()}
             this.$refs.dialog.scrollTop = 0
             this.$nextTick(() => {
                 this.draw()
@@ -264,6 +293,7 @@ export default {
         },
         finish() {
             this.cancelCatalog()
+            this.cancelReferenceSearch()
             this.$refs.dialog.close()
             this.step = 0
             this.form = { name: '', person: '', clue: '', memo: '' }
@@ -286,6 +316,7 @@ export default {
         },
         invalidate() {
             this.cancelCatalog()
+            this.cancelReferenceSearch()
             this.run++
             this.abort?.abort()
             this.chosen = null
@@ -597,7 +628,54 @@ export default {
             this.catalogAbort=null
             this.catalogBusy=false
         },
-        async findCatalogCard() {
+        cancelReferenceSearch() {
+            this.referenceJob++
+            this.referenceAbort?.abort()
+            this.referenceAbort=null
+            this.referenceSearching=false
+            this.referenceQuery=''
+            this.referenceLanguage='all'
+            this.referenceCards=[]
+            this.referenceStatus=''
+            this.referencePending=false
+            this.referenceHasMore=false
+            this.referenceOffset=0
+            this.referenceParams=null
+        },
+        async searchReferences(reset) {
+            if(this.step!==2||!this.$refs.dialog.open||this.catalogBusy)return
+            if(!reset&&(this.referenceSearching||!this.referenceHasMore))return
+            const job=++this.referenceJob
+            this.referenceAbort?.abort()
+            if(reset){
+                this.referenceParams={q:this.referenceQuery.trim(),language:this.referenceLanguage}
+                this.referenceCards=[];this.referenceOffset=0;this.referenceHasMore=false;this.referencePending=false
+                if(!this.referenceParams.q){this.referenceSearching=false;this.referenceAbort=null;this.referenceStatus='카드 이름·번호·세트를 입력해주세요.';return}
+            }
+            const controller=new AbortController()
+            this.referenceAbort=controller;this.referenceSearching=true;this.referenceStatus='API에서 기준 이미지를 찾는 중…'
+            const current=()=>job===this.referenceJob&&this.step===2&&this.$refs.dialog.open
+            try{
+                const params={...this.referenceParams,limit:12,offset:this.referenceOffset}
+                let data
+                for(let attempt=0;attempt<3;attempt++){
+                    ({data}=await this.$axios.get('/cards/catalog',{params,signal:controller.signal}))
+                    if(!current())return
+                    if(!data.pending)break
+                }
+                this.referencePending=data.pending===true
+                if(this.referencePending){this.referenceHasMore=true;this.referenceStatus='원본 검색이 진행 중입니다. 검색 계속으로 이어서 확인해주세요.';return}
+                const cards=new Map(this.referenceCards.map(card=>[card.id,card]))
+                for(const card of normalizeCatalog(data))cards.set(card.id,card)
+                this.referenceCards=Array.from(cards.values())
+                this.referenceHasMore=data.hasMore===true&&Number.isInteger(data.nextOffset)&&data.nextOffset>params.offset
+                this.referenceOffset=data.nextOffset
+                this.referenceStatus=this.referenceCards.length?`검색 결과 ${this.referenceCards.length}장. 같은 언어와 번호의 카드를 골라 사진과 비교하세요.`:'API 검색 결과가 없습니다. 원천에 없는 카드는 수동 입력해주세요.'
+                if(data.partial)this.referenceStatus+=' 일부 원본 카드 API 조회에 실패했습니다.'
+            }catch(error){if(current()&&!controller.signal.aborted)this.referenceStatus=error.response?.data?.error||'카드 API 검색에 실패했습니다. 다시 시도해주세요.'}
+            finally{if(current()){this.referenceSearching=false;this.referenceAbort=null}}
+        },
+        async findCatalogCard(referenceId=null) {
             this.cancelCatalog()
             const job=++this.catalogJob
             const controller=new AbortController()
@@ -608,11 +686,12 @@ export default {
             this.catalogStatus='API 후보와 인식 캐시의 이미지를 비교하는 중…'
             this.catalogMatch=null;this.catalogMatches=[];this.selectedImage='scan'
             try {
-                const candidates=await matchCatalog(this.cropped(900,1260),this.$axios,rankImages,current,controller.signal)
+                const matches=await matchCatalog(this.cropped(900,1260),this.$axios,rankImages,current,controller.signal,referenceId)
                 if(!current())return
+                const candidates=referenceId?matches.filter(card=>card.id===referenceId):matches
                 this.catalogMatches=candidates
                 if(candidates.length)this.selectCatalogCard(candidates[0])
-                this.catalogStatus=candidates.length?`${candidates[0].name} · ${candidates[0].recognition?.method==='ocr+edges'?'OCR 글자 검색':'MobileNet 이미지'} 비교에서 가장 가까운 카드의 이미지와 정보를 불러왔어요. 같은 카드인지 확인해주세요.`:'가까운 후보가 없습니다. 수동으로 카드 정보를 입력해주세요.'
+                this.catalogStatus=candidates.length?`${candidates[0].name} · ${candidates[0].recognition?.method==='ocr+edges'?'OCR 글자 검색':'MobileNet 이미지'} 비교에서 가장 가까운 카드의 이미지와 정보를 불러왔어요. 같은 카드인지 확인해주세요.`:referenceId?'선택한 카드와 사진의 유사도가 충분하지 않습니다. 다른 판본이나 카드 번호를 확인해주세요.':'가까운 후보가 없습니다. API에서 이름·번호로 찾거나 수동으로 카드 정보를 입력해주세요.'
                 if(candidates[0]?.warnings?.length)this.catalogStatus+=' '+candidates[0].warnings.join(' ')
             } catch(error) {if(current()&&!controller.signal.aborted)this.catalogStatus=error.message}
             finally {if(current()){this.catalogBusy=false;this.catalogAbort=null}}
@@ -706,7 +785,7 @@ export default {
             }
         },
         submit() {
-            if (this.step !== 2 || this.visionBusy || this.imageBusy) return
+            if (this.step !== 2 || this.visionBusy || this.imageBusy || this.catalogBusy) return
             try {
                 this.$emit('register', registrationRecord({form:this.form,manual:this.manualInfo,match:this.catalogMatch,selectedImage:this.selectedImage,scan:this.scanPreview,original:this.original,id:crypto.randomUUID()}))
             } catch (error) {
@@ -731,4 +810,17 @@ export default {
 .candidate-pick b {
     display: block;
 }
+.info-step.current { overflow-y:auto; }
+.reference-search { min-width:0; }
+.reference-search summary { cursor:pointer; }
+.reference-search-controls { display:flex; flex-wrap:wrap; align-items:end; gap:8px; margin:8px 0; }
+.reference-search-controls label { flex:1; min-width:110px; margin:0; font-size:13px; }
+.reference-search-controls input,.reference-search-controls select { width:100%; box-sizing:border-box; padding:8px; }
+.reference-search button { padding:8px; font-size:13px; }
+.reference-results { padding:0; margin:8px 0; list-style:none; max-height:240px; overflow:auto; }
+.reference-results li { display:flex; align-items:center; gap:8px; margin:8px 0; }
+.reference-results img { width:48px; height:68px; object-fit:contain; }
+.reference-results li div { flex:1; min-width:0; font-size:13px; overflow-wrap:anywhere; }
+.reference-results span,.reference-results a { display:block; }
+@media (max-width:899px) { .info-step .image-options { flex:none; min-height:180px; max-height:300px; } }
 </style>
