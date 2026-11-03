@@ -158,3 +158,9 @@ test('legacy single-binder data keeps card identity and placement through a save
         assert.equal(reloaded.binders[0].pages[0][0], card.id)
     } finally { delete global.localStorage }
 })
+
+test('startup allows high-latency dual-stack API connections without disabling family selection',()=>{
+    const net=require('node:net')
+    assert.equal(net.getDefaultAutoSelectFamilyAttemptTimeout(),1000)
+    assert.equal(net.getDefaultAutoSelectFamily(),true)
+})
