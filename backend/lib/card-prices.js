@@ -15,7 +15,11 @@ async function getCardPrices(id,{force=false}={}){
 async function refresh(id,force){
     const pool=getPool()
     const [[card]]=await pool.execute("SELECT l.external_card_id,l.language_code,l.source_id,l.raw_payload,c.variants FROM card_source_links l JOIN data_sources s ON s.id=l.source_id JOIN catalog_cards c ON c.id=l.card_id WHERE l.card_id=? AND s.code='tcgdex' LIMIT 1",[id])
-    if(!card){const error=Error('DB에 연결된 포켓몬 카드가 없습니다.');error.status=404;throw error}
+    if(!card){
+        const [[existing]]=await pool.execute('SELECT id FROM catalog_cards WHERE id=?',[id])
+        if(existing)return {prices:[],status:'unsupported_source',checkedAt:null,lastSuccessAt:null,stale:false,cached:false,preferredVariant:'unspecified'}
+        const error=Error('DB에 연결된 포켓몬 카드가 없습니다.');error.status=404;throw error
+    }
     const [[check]]=await pool.execute('SELECT checked_at,last_success_at,status FROM card_price_status WHERE card_id=?',[id])
     const age=check?Date.now()-new Date(check.checked_at).getTime():Infinity
     const variants=typeof card.variants==='string'?JSON.parse(card.variants):card.variants
