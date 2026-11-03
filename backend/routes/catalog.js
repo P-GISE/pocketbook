@@ -44,9 +44,9 @@ router.post('/match',handle(async(req,res)=>forResponse(res,async signal=>{
  if(!match||match[1].length>2500000)return res.status(400).json({error:'2MB 이하 카드 이미지를 보내주세요.'})
  const image=Buffer.from(match[1],'base64');try{await fingerprint(image)}catch{return res.status(400).json({error:'이미지를 읽지 못했습니다.'})}
  if(req.body.referenceId!==undefined){if(typeof req.body.referenceId!=='string'||req.body.referenceId.length>160)return res.status(400).json({error:'카드 식별자가 올바르지 않습니다.'});await ensureReference(req.body.referenceId,{signal})}
- const result=await matchRemotePhoto(image,{signal}),cards=[]
- for(const candidate of result.candidates){const key=await resolveCachedKey(candidate.id,{signal});if(!key)continue;const reference=await ensureReference(key,{signal});const {id,...scores}=candidate;cards.push({...reference.card,...scores})}
- const {ocr,method,ocrError,queryEdge,indexedCards,warnings}=result;checkAbort(signal)
+ const result=await matchRemotePhoto(image,{signal}),cards=[],expectedLanguage=typeof req.body.referenceId==='string'?req.body.referenceId.split(':')[1]:result.detectedLanguage
+ for(const candidate of result.candidates){const key=await resolveCachedKey(candidate.id,{signal});if(!key||(expectedLanguage&&key.split(':')[1]!==expectedLanguage))continue;const reference=await ensureReference(key,{signal});const {id,...scores}=candidate;cards.push({...reference.card,...scores})}
+ const {ocr,method,ocrError,queryEdge,indexedCards}=result,warnings=[...(result.warnings||[])];if(!cards.length&&result.candidates.length&&expectedLanguage)warnings.push('대상 언어와 다른 카드 후보는 제외했습니다. 카드 이름·번호로 검색해주세요.');checkAbort(signal)
  res.set('Cache-Control','no-store').json({cards,recognition:{ocr,method,ocrError,queryEdge,indexedCards},warnings,message:cards.length?(method==='ocr+edges'?'API에서 찾은 OCR 후보입니다. 카드 번호와 언어를 확인해주세요.':'인식 캐시의 이미지 비교 후보입니다.'):'원격 검색과 인식 캐시에서 후보를 찾지 못했습니다. 이름·번호로 검색하거나 수동 입력해주세요.'})
 })))
 module.exports=router
