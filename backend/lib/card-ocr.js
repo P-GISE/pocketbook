@@ -4,6 +4,11 @@ const sharp=require('sharp')
 const {createWorker,PSM}=require('tesseract.js')
 const {checkAbort,abortable}=require('./request-abort')
 let workerPromise,queue=Promise.resolve()
+const kanaCount=text=>(text.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu)||[]).length
+function hasJapaneseFooter(text){
+    const kana=kanaCount(text),hangul=(text.match(/\p{Script=Hangul}/gu)||[]).length
+    return kana>=8&&kana>=3*hangul
+}
 function eraseBoundaryBlack(pixels,width,height){
     const queue=new Uint32Array(pixels.length);let head=0,tail=0
     const add=i=>{if(pixels[i]===0){pixels[i]=255;queue[tail++]=i}}
@@ -43,10 +48,10 @@ async function readCardText(buffer,{signal}={}){
             checkAbort(signal)
             const title=await abortable(w.recognize(normalized,{rectangle:{left:30,top:15,width:840,height:240}}),signal)
             checkAbort(signal)
-            let outlineText='',titleHint=''
+            let outlineText='',titleHint='',resized
             if(title.data.confidence<70){
                 // shortcut: this title crop covers the verified card layouts; evaluate new layouts before widening it.
-                const resized=await sharp(buffer,{limitInputPixels:20000000}).rotate().flatten({background:'#fff'}).resize(900,1260,{fit:'fill'}).png().toBuffer()
+                resized=await sharp(buffer,{limitInputPixels:20000000}).rotate().flatten({background:'#fff'}).resize(900,1260,{fit:'fill'}).png().toBuffer()
                 const {data,info}=await sharp(resized).extract({left:150,top:40,width:450,height:80}).resize(1350,240,{fit:'fill'}).grayscale().threshold(120).raw().toBuffer({resolveWithObject:true})
                 checkAbort(signal)
                 const black=data.reduce((count,value)=>count+(value===0),0),erased=eraseBoundaryBlack(data,info.width,info.height)
@@ -76,7 +81,21 @@ async function readCardText(buffer,{signal}={}){
             }
             checkAbort(signal)
             const footer=await abortable(w.recognize(normalized,{rectangle:{left:20,top:1080,width:860,height:175}}),signal)
-            return {title:outlineText?[title.data.text.trim().slice(0,249),outlineText].join('\n'):title.data.text.trim().slice(0,500),...(titleHint?{titleHint}:{}),footer:footer.data.text.trim().slice(0,500),confidence:title.data.confidence}
+            const footerText=footer.data.text.trim().slice(0,500)
+            if(resized&&!outlineText&&!titleHint&&hasJapaneseFooter(footerText)){
+                checkAbort(signal)
+                // The wider, unsharpened crop keeps neighboring kana strokes separate.
+                const nameImage=await sharp(resized).extract({left:165,top:35,width:350,height:80}).resize(1050,240).grayscale().normalize().png().toBuffer()
+                checkAbort(signal)
+                await w.setParameters({tessedit_pageseg_mode:PSM.SINGLE_LINE})
+                try{
+                    checkAbort(signal)
+                    const {data:name}=await abortable(w.recognize(nameImage),signal)
+                    const raw=name.text.slice(0,250),clean=raw.normalize('NFKC').trim()
+                    if(name.confidence>=80&&kanaCount(clean)>=3&&/^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー・ \t]+(?:ex|V(?:MAX|STAR)?)?$/iu.test(clean))titleHint=raw
+                }finally{if(!signal?.aborted)await w.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT})}
+            }
+            return {title:outlineText?[title.data.text.trim().slice(0,249),outlineText].join('\n'):title.data.text.trim().slice(0,500),...(titleHint?{titleHint}:{}),footer:footerText,confidence:title.data.confidence}
         }catch(error){
             if(signal?.aborted){workerPromise=null;await w.terminate()}
             throw error

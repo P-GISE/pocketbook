@@ -74,3 +74,74 @@ test('cancelling the narrow title retry restores the next worker without mixing 
  const controller=new AbortController(),ocr=fixture([{text:'unreadable',confidence:45},()=>new Promise(()=>setImmediate(()=>controller.abort())),{text:'Charizard',confidence:90},{text:'4/102',confidence:90}],{bright:true})
  try{await assert.rejects(ocr.readCardText(Buffer.from('input'),{signal:controller.signal}),{name:'AbortError'});assert.equal(ocr.calls[1].length,1);assert.deepEqual(ocr.parameters,[11,7]);assert.equal((await ocr.readCardText(Buffer.from('input'))).title,'Charizard');assert.deepEqual(ocr.terminations,[1])}finally{await ocr.closeOcr()}
 })
+
+const japaneseFooter='주 주 かぐわしい いばらのムチで打ちつける。 002/071 U'
+const failedNames=[
+ {text:'E“OXL4K の130',confidence:29},
+ {text:'noise',confidence:47},
+ {text:'OXL',confidence:48}
+]
+
+test('Japanese footer evidence recovers a raw name hint and its automatic API query',async()=>{
+ const hint='ロ ズ レ イド\n'
+ const ocr=fixture([...failedNames,{text:japaneseFooter,confidence:54},{text:hint,confidence:87}])
+ try{
+  const result=await ocr.readCardText(Buffer.from('input'))
+  assert.equal(result.title,failedNames[0].text)
+  assert.equal(result.confidence,29)
+  assert.equal(result.footer,japaneseFooter)
+  assert.equal(result.titleHint,hint)
+  const {photoQueries,titleLanguage}=require('../lib/photo-catalog')
+  assert.equal(photoQueries(result)[0],'ロズレイド')
+  assert.equal(titleLanguage(result),'ja')
+  assert.deepEqual(ocr.parameters,[11,7,11,7,11])
+ }finally{await ocr.closeOcr()}
+})
+
+test('English, Korean, Han-only and sparse kana footers do not trigger the Japanese retry',async()=>{
+ for(const footer of ['002/071 retreat','저항력 002/071','博士的研究 002/071','ゆうき 002/071','이카드는한국어 あいうえおかきく']){
+  const ocr=fixture([...failedNames,{text:footer,confidence:70}])
+  try{
+   const result=await ocr.readCardText(Buffer.from('input'))
+   assert.equal(result.titleHint,undefined)
+   assert.equal(ocr.calls.length,4)
+  }finally{await ocr.closeOcr()}
+ }
+})
+
+test('the Japanese retry leaves earlier accepted title reads alone',async()=>{
+ for(const reads of [
+  [{text:'ロズレイド',confidence:90}],
+  [failedNames[0],{text:'ロズレイド',confidence:90}],
+  [failedNames[0],failedNames[1],{text:'ロズレイド',confidence:90}]
+ ]){
+  const ocr=fixture([...reads,{text:japaneseFooter,confidence:69}])
+  try{await ocr.readCardText(Buffer.from('input'));assert.equal(ocr.calls.length,reads.length+1)}finally{await ocr.closeOcr()}
+ }
+})
+
+test('a Japanese footer cannot turn uncertain or unrelated glyphs into a name',async()=>{
+ for(const [text,confidence] of [['ロズレイド',79],['HP 130',97],['ロズ레イド',96],['ロズレイドHP',95],['博士的研究',95]]){
+  const ocr=fixture([...failedNames,{text:japaneseFooter,confidence:69},{text,confidence}])
+  try{
+   const result=await ocr.readCardText(Buffer.from('input'))
+   assert.equal(ocr.calls.length,5)
+   assert.equal(result.titleHint,undefined)
+  }finally{await ocr.closeOcr()}
+ }
+})
+
+test('aborting the Japanese retry releases the worker for subsequent Korean and English requests',async()=>{
+ const controller=new AbortController()
+ const ocr=fixture([...failedNames,{text:japaneseFooter,confidence:54},
+  ()=>new Promise(()=>setImmediate(()=>controller.abort())),
+  {text:'나로테',confidence:91},{text:'005/023',confidence:93},
+  {text:'Pineco',confidence:90},{text:'002/162',confidence:92}])
+ try{
+  await assert.rejects(ocr.readCardText(Buffer.from('input'),{signal:controller.signal}),{name:'AbortError'})
+  assert.equal((await ocr.readCardText(Buffer.from('ko'))).title,'나로테')
+  assert.equal((await ocr.readCardText(Buffer.from('en'))).title,'Pineco')
+  assert.deepEqual(ocr.terminations,[1])
+  assert.deepEqual(ocr.parameters,[11,7,11,7,11,11])
+ }finally{await ocr.closeOcr()}
+})
