@@ -28,6 +28,7 @@
             >
                 ＋ 카드 등록
             </button>
+            <button type="button" :disabled="loading || Boolean(storageError)" @click="$refs.tracker.open()">수집 관리</button>
             </div>
         </header>
         <main>
@@ -334,6 +335,14 @@
                                 MY COLLECTION
                             </span>
                             <h3>{{ selectedCard.name }}</h3>
+                            <section class="edition-copies" aria-label="보유 수량과 위치">
+                                <strong>보유 {{ selectedCopies.length }}장</strong>
+                                <ul><li v-for="(copy,index) in selectedCopies" :key="copy.id">
+                                    <button type="button" :aria-current="copy.id === selectedId ? 'true' : undefined" @click="selectedId=copy.id">{{ index+1 }}번째 카드 · {{ copy.location }}</button>
+                                </li></ul>
+                                <button type="button" :disabled="Boolean(storageError)" @click="addCopy">같은 카드 1장 추가</button>
+                                <button type="button" :disabled="Boolean(storageError)" @click="$refs.referenceEditor.open(selectedCard)">기준 카드 정정</button>
+                            </section>
                             <dl class="detail-fields">
                                 <div><dt>인물·그룹·캐릭터</dt><dd>{{ selectedCard.person || '미입력' }}</dd></div>
                                 <div><dt>앨범·특전·세트</dt><dd>{{ selectedCard.clue || '미입력' }}</dd></div>
@@ -416,6 +425,9 @@
             @save="saveBinder"
             @notice="notify"
         />
+        <CardReferenceEditor ref="referenceEditor" @save="applyCorrection" @notice="notify" />
+        <CollectionTracker ref="tracker" :cards="cards" :wishlist="wishlist" :tracked-sets="trackedSets"
+            :disabled="Boolean(storageError)" @update:wishlist="updateWishlist" @update:tracked-sets="updateTrackedSets" />
         <CardRegistration
             ref="registration"
             @register="registerCard"
@@ -439,11 +451,17 @@
 <script>
 import BinderEditor from '@/components/pocketbook/BinderEditor.vue'
 import CardRegistration from '@/components/pocketbook/CardRegistration.vue'
+import CardReferenceEditor from '@/components/pocketbook/CardReferenceEditor.vue'
+import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
+import {correctCardReference} from '@/lib/cardCatalog'
+import {catalogKey,copiesFor,locationsByCard} from '@/lib/collectionTools'
 import { catalogIdFor, priceKey, preferredPrice } from '@/lib/cardDetail'
 import {
     STORAGE_KEY,
     newBinder,
     readCollection,
+    validateTrackerFields,
+    validCopyGroupId,
     parseCollectionBackup,
     MAX_BACKUP_BYTES,
     searchQuery,
@@ -454,10 +472,11 @@ import {
 } from '@/lib/pocketbook'
 export default {
     name: 'PocketbookView',
-    components: { BinderEditor, CardRegistration },
+    components: { BinderEditor, CardRegistration, CardReferenceEditor, CollectionTracker },
     data() {
         return {
             cards: [],
+            wishlist: [], trackedSets: [],
             pageTurn:null, pageTurnTimer:null, pageTurnFrame:null, bookPosition:-1,
             binders: [],
             activeBinderId: null,
@@ -484,6 +503,14 @@ export default {
             return this.cards.find(c => c.id === this.selectedId)
         },
         selectedCatalogId() { return catalogIdFor(this.selectedCard) },
+        selectedCopies() {
+            const copies=copiesFor(this.cards,this.selectedCard)
+            const locations=locationsByCard(this.binders,new Set(copies.map(card=>card.id)))
+            return copies.map(card=>{
+                const places=locations.get(card.id) || []
+                return {id:card.id,location:places.map(p=>p.binderName+' · '+p.page+'쪽 '+p.pocket+'번 포켓').join(' / ') || '서랍'}
+            })
+        },
         currentQuote() { return this.livePrices.find(p=>priceKey(p)===this.selectedPriceKey)||preferredPrice(this.livePrices) },
         quoteProviders(){return [...new Set(this.livePrices.map(p=>p.provider))]},
         quoteVariants(){return [...new Set(this.livePrices.filter(p=>p.provider===this.currentQuote?.provider).map(p=>p.variant))]},
@@ -659,6 +686,8 @@ export default {
                 this.selectedPriceKey = ''
                 this.livePrices = saved.cards[0]?.prices || []
                 this.$refs?.imageZoom?.close()
+                this.$refs?.tracker?.finish()
+                this.$refs?.referenceEditor?.finish()
                 this.zoomOpen = false
                 this.endDrag()
                 this.cancelPageTurn()
@@ -683,6 +712,8 @@ export default {
                     JSON.stringify({
                         version: 2,
                         cards: this.cards,
+                        wishlist: this.wishlist,
+                        trackedSets: this.trackedSets,
                         binders: this.binders,
                         activeBinderId: this.activeBinderId,
                         pages: b.pages,
@@ -700,6 +731,8 @@ export default {
         transaction(change) {
             const snapshot = JSON.stringify({
                 cards: this.cards,
+                wishlist: this.wishlist,
+                trackedSets: this.trackedSets,
                 binders: this.binders,
                 activeBinderId: this.activeBinderId,
                 selectedId: this.selectedId
@@ -748,6 +781,50 @@ export default {
                 this.$refs.registration.finish()
                 this.notify('새 카드를 등록했어요.')
             }
+        },
+        addCopy() {
+            const card=this.selectedCard
+            if(this.storageError || !card) return
+            const copy={...JSON.parse(JSON.stringify(card)),id:crypto.randomUUID()}
+            const saved = this.transaction(()=>{
+                if (!catalogKey(card)) {
+                    const group = card.copyGroupId || String(card.id)
+                    if (validCopyGroupId(group)) copy.copyGroupId=group
+                    else {
+                        // Older backups allowed control characters in physical IDs. Keep the pocket ID intact.
+                        card.copyGroupId=crypto.randomUUID()
+                        copy.copyGroupId=card.copyGroupId
+                    }
+                }
+                this.cards.push(copy)
+                this.selectedId=copy.id
+            })
+            if (saved) this.notify('같은 판본의 카드 한 장을 서랍에 추가했어요.')
+        },
+        applyCorrection({id,match}) {
+            if(this.storageError) return
+            const index=this.cards.findIndex(card=>card.id===id)
+            if(index<0){this.notify('정정할 카드를 찾지 못했어요.');return}
+            let updated
+            try { updated=correctCardReference(this.cards[index],match) }
+            catch(error){this.notify(error.message);return}
+            if(!this.transaction(()=>{this.cards[index]=updated})) return
+            this.$refs.referenceEditor.finish()
+            if(this.selectedId===id){
+                this.priceJob++
+                this.livePrices=updated.prices || []
+                this.selectedPriceKey='';this.priceCheckedAt=null;this.priceStale=false
+                this.loadSelectedPrices()
+            }
+            this.notify('기준 카드를 정정했어요.')
+        },
+        updateWishlist(value) { return this.updateTrackerField('wishlist',value) },
+        updateTrackedSets(value) { return this.updateTrackerField('trackedSets',value) },
+        updateTrackerField(key,value) {
+            if(this.storageError || !['wishlist','trackedSets'].includes(key)) return false
+            try { validateTrackerFields({[key]:value}) }
+            catch(error){this.notify(error.message);return false}
+            return this.transaction(()=>{this[key]=value})
         },
         renameCard() {
             const name = prompt('카드 이름', this.selectedCard.name)
@@ -893,6 +970,11 @@ export default {
 <style scoped src="@/assets/pocketbook/book-motion.css"></style>
 <style scoped>
 .collection-backup { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.edition-copies { display:grid; gap:8px; margin:14px 0; }
+.edition-copies ul { display:grid; gap:4px; max-height:12rem; overflow:auto; padding:0; margin:0; list-style:none; }
+.edition-copies li button { width:100%; text-align:left; overflow-wrap:anywhere; }
+.edition-copies [aria-current="true"] { border-color:#536951; font-weight:700; }
+.edition-copies small { color:#536951; }
 .detail .preview-button { display:block; border:0; background:transparent; padding:0; margin:0; cursor:zoom-in; }
 .detail .preview-button .preview { width:min(100%,180px); max-height:280px; object-fit:contain; transition:transform 160ms ease; }
 .detail .preview-button:hover .preview { transform:scale(1.035); }
