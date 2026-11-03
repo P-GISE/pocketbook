@@ -32,7 +32,7 @@
             <b>{{ card.name }}</b><span>{{ card.clue }}</span><small>{{ priceSummary(card) }}</small>
             <button :disabled="busy || !card.image" @click="compareReference(card)">이 기준 이미지로 비교 테스트</button>
         </article></div>
-        <button v-if="hasMore" :disabled="searching" @click="load(false)">다음 카드 더 보기</button>
+        <button v-if="hasMore" :disabled="searching" @click="load(false)">{{ searchPending ? '검색 계속' : '다음 카드 더 보기' }}</button>
         <p>자료 출처: <a href="https://tcgdex.net" target="_blank" rel="noopener noreferrer">TCGdex</a> · <a href="https://pokemoncard.co.kr/cards" target="_blank" rel="noopener noreferrer">포켓몬코리아</a>. Pokémon 이미지의 권리는 각 권리자에게 있습니다. 해외 참고 가격이며 국내 한국어판 시세가 아닙니다.</p>
     </main>
 </template>
@@ -41,7 +41,7 @@ import {fileImage,loadImage,imageCanvas} from '@/lib/pocketbook'
 import {matchCatalog,normalizeCatalog,priceSummary} from '@/lib/cardCatalog'
 import {rankImages} from '@/lib/cardVision'
 export default {
-    data:()=>({cards:[],query:'',language:'all',searchParams:null,searchStatus:'',searching:false,searchJob:0,searchAbort:null,nextOffset:0,hasMore:false,
+    data:()=>({cards:[],query:'',language:'all',searchParams:null,searchStatus:'',searching:false,searchPending:false,searchJob:0,searchAbort:null,nextOffset:0,hasMore:false,
         status:'',busy:false,matches:[],preview:'',job:0,matchAbort:null}),
     mounted(){this.load(true)},
     beforeUnmount(){this.searchJob++;this.searchAbort?.abort();this.job++;this.matchAbort?.abort()},
@@ -56,6 +56,7 @@ export default {
                 this.cards=[]
                 this.nextOffset=0
                 this.hasMore=false
+                this.searchPending=false
                 if(!this.searchParams.q){
                     this.searching=false
                     this.searchAbort=null
@@ -69,8 +70,21 @@ export default {
             this.searchStatus='카드를 검색하고 있습니다…'
             try {
                 const params={...this.searchParams,limit:24,offset:this.nextOffset}
-                const {data}=await this.$axios.get('/cards/catalog',{params,signal:controller.signal})
+                let data
+                for(let attempt=0;attempt<3;attempt++){
+                    ({data}=await this.$axios.get('/cards/catalog',{params,signal:controller.signal}))
+                    if(job!==this.searchJob)return
+                    if(!data.pending)break
+                    this.searchStatus='검색 범위를 확인하고 있습니다… 기존 결과는 유지됩니다.'
+                }
                 if(job!==this.searchJob)return
+                this.searchPending=data.pending===true
+                if(this.searchPending){
+                    this.hasMore=true
+                    this.nextOffset=params.offset
+                    this.searchStatus='검색 범위를 확인 중입니다. 검색 계속을 누르면 이어서 확인합니다.'
+                    return
+                }
                 const cardsById=new Map(this.cards.map(card=>[card.id,card]))
                 for(const card of normalizeCatalog(data))cardsById.set(card.id,card)
                 this.cards=Array.from(cardsById.values())
