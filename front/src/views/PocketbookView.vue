@@ -586,11 +586,12 @@ export default {
         formatPriceTime(value) { const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('ko-KR'):'기준 시각 없음' },
         async loadSelectedPrices(force=false) {
             const id=this.selectedCatalogId,selected=this.selectedId,job=++this.priceJob
-            if(!id){this.priceBusy=false;this.priceMessage='DB 기준 카드가 연결되면 가격을 조회할 수 있어요.';return}
+            if(!id){this.priceBusy=false;this.priceMessage='카탈로그 카드가 연결되면 가격을 조회할 수 있어요.';return}
             this.priceBusy=true
             this.priceMessage=this.livePrices.length?'저장된 가격을 표시하며 최신 정보를 확인 중입니다.':'최신 가격을 확인하고 있어요.'
             try {
-                const {data}=await this.$axios.get(`/cards/catalog/${id}/prices`,{params:{refresh:force?'1':'0'},timeout:90000})
+                const segment=/^\d+$/.test(id)?id:'remote/'+encodeURIComponent(id)
+                const {data}=await this.$axios.get(`/cards/catalog/${segment}/prices`,{params:{refresh:force?'1':'0'},timeout:90000})
                 if(job!==this.priceJob||selected!==this.selectedId)return
                 this.livePrices=data.prices||[]
                 this.priceCheckedAt=data.checkedAt

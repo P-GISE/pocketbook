@@ -5,6 +5,23 @@ const source=await readFile(new URL('../src/lib/cardCatalog.js',import.meta.url)
 const {matchCatalog,registrationRecord,normalizeCatalog,priceSummary}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 const card={id:1,name:'Alakazam',image:'/api/cards/catalog/1/image',visualScore:.99,person:'Pokémon',clue:'Base Set · 1 · en',prices:[{amount:47.99,currency:'EUR',provider:'cardmarket',type:'trend',variant:'unspecified',observedAt:'2026-10-19T10:00:00Z'}]}
 
+test('source and index failures survive matching instead of appearing as a clean no-match',async()=>{
+    const warnings=['일부 후보 이미지를 색인하지 못했습니다.']
+    const key='pokemon-korea:ko:BS2023002004'
+    const bodySeen=[]
+    let cards=[]
+    const client={post:async(url,body)=>{bodySeen.push(body);return {data:{cards,warnings,recognition:{method:'image-candidates'}}}}}
+    const photo={toDataURL:()=> 'photo'}
+    const rank=async(photo,items)=>items.map(c=>({...c,score:.99}))
+    await assert.rejects(matchCatalog(photo,client,rank),/색인하지 못했습니다/)
+    assert.deepEqual(bodySeen[0],{image:'photo'})
+    cards=[{...card,id:key}]
+    const result=await matchCatalog(photo,client,rank,()=>true,undefined,key)
+    assert.deepEqual(bodySeen[1],{image:'photo',referenceId:key})
+    assert.deepEqual(result[0].warnings,warnings)
+    await assert.rejects(matchCatalog(photo,client,async()=>[{...cards[0],score:.1}],()=>true,undefined,key),/색인하지 못했습니다/)
+})
+
 test('metadata-only Korean cards remain browseable but never enter image recognition',async()=>{
     const metadata={...card,id:2,name:'로젤리아',language:'ko',image:null,edgeImage:null}
     const records=normalizeCatalog({cards:[metadata,card,{...metadata,id:3,image:'javascript:bad'}]})
