@@ -64,3 +64,5 @@ API-004의 GET /cards/catalog는 q/language/limit/offset으로 원격 조회하�
 ## 한국어 원천 검색 후속 (2026-11-03)
 
 카탈로그 GET에서 `language=ko`와 `q=SV2a 025/165`를 보내면 실제 세트·번호·분모가 모두 일치하는 공식 인쇄본을 반환한다. `085/M-P`의 `printedDenominator`는 문자열 `M-P`, `setTotal`은 null이다. 공식 원격키의 미러 접미사와 기존 `partial/errors`·`offset/nextOffset` 계약을 유지한다. 검색·표시·시세는 DB에 적재하지 않는다. [번호·세트 검색 검증](korean-number-set-validation-20261103.md) (CHK-034).
+
+깊은 페이지의 공식 원천 대조에는 요청당 9초를 배정한다(HTTP 제한 15초). 완료 전에는 `pending=true`, `scanned`(확인한 참조 수), `cards=[]`, `hasMore=true`, `nextOffset=요청한 offset`을 반환한다. 이때 같은 검색어·offset으로 재요청한다. 무결과·마지막 페이지·원천 오류와 구별한다. 처음 접근하는 깊은 페이지의 최종 결과까지는 여러 요청이 필요할 수 있다. [깊은 페이지 검증](deep-search-validation-20261103.md) (CHK-035).

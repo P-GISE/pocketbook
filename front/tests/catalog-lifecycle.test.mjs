@@ -85,6 +85,24 @@ test('an upstream failure is distinguishable from a successful empty search',asy
     assert.doesNotMatch(ctx.searchStatus,/결과가 없습니다/)
 })
 
+test('unfinished deep discovery retries the same offset without clearing existing cards',async()=>{
+ const {ctx,requests}=searchPage();ctx.query='025';ctx.searchParams={q:'025',language:'ko'};ctx.cards=[{id:'old'}];ctx.hasMore=true;ctx.nextOffset=96
+ const pending=ctx.load(false);requests[0].resolve({data:{cards:[],pending:true,hasMore:true,nextOffset:96}})
+ await new Promise(setImmediate);assert.equal(requests.length,2);assert.equal(requests[1].params.offset,96);assert.deepEqual(ctx.cards,[{id:'old'}]);assert.doesNotMatch(ctx.searchStatus,/결과가 없습니다/)
+ requests[1].resolve({data:{cards:[{id:'new'}],hasMore:true,nextOffset:120}});await pending;assert.deepEqual(ctx.cards.map(c=>c.id),['old','new']);assert.equal(ctx.nextOffset,120)
+})
+test('automatic continuation is bounded and the user can resume without skipping a page',async()=>{
+ const {ctx,requests}=searchPage();ctx.query='025';const pending=ctx.load(true)
+ for(let i=0;i<3;i++){requests[i].resolve({data:{cards:[],pending:true,hasMore:true,nextOffset:0}});await new Promise(setImmediate)}
+ await pending;assert.equal(requests.length,3);assert.equal(ctx.hasMore,true);assert.equal(ctx.nextOffset,0);assert.equal(ctx.searchPending,true);assert.doesNotMatch(ctx.searchStatus,/결과가 없습니다/)
+ const resume=ctx.load(false);assert.equal(requests[3].params.offset,0);requests[3].resolve({data:{cards:[],hasMore:false,nextOffset:null}});await resume;assert.equal(ctx.searchPending,false);assert.match(ctx.searchStatus,/결과가 없습니다/)
+})
+test('changing a query cancels unfinished discovery and never starts its next retry',async()=>{
+ const {ctx,requests}=searchPage();ctx.query='025';const old=ctx.load(true);ctx.query='SV2a';const current=ctx.load(true)
+ requests[0].resolve({data:{cards:[],pending:true,hasMore:true,nextOffset:0}});await old;assert.equal(requests.length,2);assert.equal(requests[0].signal.aborted,true)
+ requests[1].resolve({data:{cards:[],hasMore:false,nextOffset:null}});await current
+})
+
 test('catalog renders metadata without a broken image and disables reference comparison',async()=>{
     const Vue=require('vue'),{compile}=require('@vue/compiler-dom'),{renderToString}=require('@vue/server-renderer')
     const component=new Function('priceSummary',script)(()=> '시세 정보 없음')

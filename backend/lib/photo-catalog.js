@@ -39,6 +39,7 @@ async function recognizePhoto(buffer,{signal,language}={}){
         const queryLanguage=/\p{Script=Hangul}/u.test(q)?'ko':/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(q)?'ja':'en'
         try{
             const result=await searchCards({q,number,language:expectedLanguage||queryLanguage,limit:8,signal})
+            if(result.pending)warnings.push('원본 카드 검색이 진행 중입니다. 이름·번호 검색에서 이어서 확인해주세요.')
             if(result.partial)warnings.push('일부 원본 카드 검색에 실패했습니다.')
             for(const card of result.cards)if(card.image&&keys.size<8)keys.add(card.id)
             if(keys.size)break
