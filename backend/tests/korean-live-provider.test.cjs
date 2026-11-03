@@ -6,9 +6,9 @@ test('official Korean detail is fetched and validated instead of serving a store
  await assert.rejects(getKorean('../../etc/passwd'),{status:404});assert.equal(urls.length,2)
 })
 
-test('official set discovery is bounded and defers fresh detail checks until image use',async t=>{
- const upstream=t.mock.method(global,'fetch',async()=>{throw Error('listing must not download a whole official set')})
- const rows=await searchKorean({q:'SVAM',limit:24});assert.equal(rows.length,23);assert(rows.every(r=>r.discoveryOnly&&r.image));assert.equal(upstream.mock.callCount(),0)
+test('official set discovery requests a bounded live page and defers visible detail checks',async t=>{
+ const upstream=t.mock.method(global,'fetch',async(url,options)=>{assert(String(url).endsWith('/v2/ajax2_dev2'));assert.equal(options.body.get('search_params'),'all');assert.equal(options.body.get('search_text'),'SVAM');return officialPage(Array.from({length:30},(_,i)=>({CardNum:'BS2023002'+String(i+1).padStart(3,'0'),feature_image:'wmimages/SV/SVA/SVAM_'+String(i+1).padStart(3,'0')+'.png?w=400'})))})
+ const rows=await searchKorean({q:'SVAM',limit:24,deferDetails:true});assert.equal(rows.length,24);assert(rows.every(r=>r.discoveryOnly&&r.image&&r.query.kind==='set'));assert.equal(upstream.mock.callCount(),1)
 })
 
 function freshKorean(){delete require.cache[require.resolve('../lib/korean-live-provider')];return require('../lib/korean-live-provider')}
@@ -37,7 +37,7 @@ test('official promo identities preserve printed numbers and never invent a nume
 
 test('unknown names have a real empty upstream result rather than a fabricated reference',async t=>{
  let calls=0;t.mock.method(global,'fetch',async()=>{calls++;return new Response(JSON.stringify({status:true,count:0,limit:1,result:[]}),{headers:{'content-type':'text/html'}})})
- assert.equal((await freshKorean().searchKorean({q:'없는카드세계',limit:24})).length,0);assert.equal(calls,1)
+ assert.equal((await freshKorean().searchKorean({q:'없는카드세계',limit:24})).length,0);assert.equal(calls,2)
 })
 
 test('official offset skips prior page details and returns stable next-page identities',async t=>{

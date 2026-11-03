@@ -64,7 +64,7 @@ function present(provider, language, raw, imageProvider=provider) {
     const setTotal = Number(raw.set?.cardCount?.official) || null
     const imageAvailable=sourceImageUrl || (language==='ko' && koreanHint(setCode,number,raw.name))
     return {id,name:raw.name,language,setCode,setName,number,setTotal,externalId:raw.id,sourceImageUrl,imageProvider,
-        ...(raw.discoveryOnly?{discoveryOnly:true}:{}),source:provider==='tcgdex'?'https://tcgdex.net':'https://pokemoncard.co.kr/cards',
+        ...(raw.discoveryOnly?{discoveryOnly:true}:{}),...(provider==='pokemon-korea'&&raw.printedDenominator!==undefined?{printedDenominator:raw.printedDenominator}:{}),source:provider==='tcgdex'?'https://tcgdex.net':'https://pokemoncard.co.kr/cards',
         image:imageAvailable ? base+'/image' : null,edgeImage:imageAvailable ? base+'/edges' : null,
         prices:[],person:'Pokémon',clue:[setName,number,language].join(' · '),memo:''}
 }
@@ -167,8 +167,10 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
     q=q.trim()
     if(!q)return {cards:[],partial:false,errors:[],limit,offset,hasMore:false,nextOffset:null}
     const languages = language === 'all' ? LANGUAGES : [language]
-    const sources = languages.map(lang=>({language:lang,source:'tcgdex'}))
-    if (languages.includes('ko') && (number || /[가-힣]|^[A-Z]{1,5}\d{9,12}[a-zA-Z]?$|^\d+(?:\/\d+)?$|^(?:SVA[MLW]?|SV5K)$/i.test(q))) sources.unshift({language:'ko',source:'pokemon-korea'})
+    const korean=require('./korean-live-provider'),koreanQuery=korean.parseKoreanQuery(q,number)
+    const officialOnly=['set','number'].includes(koreanQuery.kind)
+    const sources = languages.filter(lang=>lang!=='ko'||!officialOnly).map(lang=>({language:lang,source:'tcgdex'}))
+    if(languages.includes('ko')&&(koreanQuery.kind!=='name'||number||/[가-힣]/.test(q)))sources.unshift({language:'ko',source:'pokemon-korea'})
     // Interleave source results in a stable order. Page across all
     // streams with a single global offset, even when their lengths differ.
     const needed = offset+limit+1,discoveryFailures=[]
@@ -178,7 +180,7 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
             if(rows.some(row=>row.discoveryError))discoveryFailures.push({language:lang,source})
             return rows.map(row=>row.name?present(source,lang,row):{
                 id:[source,lang,row.id].join(':'),language:lang,setCode:row.set.id,number:row.localId,
-                officialImage:validateImageUrl(row.image,source),aliasName:koreanSources.find(s=>s.id===row.id)?.name
+                officialImage:validateImageUrl(row.image,source),officialQuery:row.query,aliasName:koreanSources.find(s=>s.id===row.id)?.name
             })
         }
         const size = Math.min(100,needed)
@@ -195,12 +197,13 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
     if(results.every(result=>result.status==='rejected')) throw fail(502,'외부 카드 검색에 실패했습니다.')
     const streams = results.filter(entry=>entry.status==='fulfilled').map(entry=>entry.value)
     const streamsCards=streams.flat(),aliases=new Map()
-    const printKey=card=>[normalize(card.setCode),Number(card.number),normalize(card.aliasName||card.name)].join(':')
+    const printNumber=value=>/^\d+$/.test(String(value))?String(Number(value)):normalize(value)
+    const printKey=card=>[normalize(card.setCode),printNumber(card.number),normalize(card.aliasName||card.name)].join(':')
     const variant=card=>card.id.startsWith('pokemon-korea:')&&!/_\d+\.(?:png|jpe?g)$/i.test(new URL(card.officialImage||card.sourceImageUrl).pathname)
     async function resolveOfficial(card){
         const detail=card.resolvedDetail||await getRemoteCard(card.id,{signal})
         if(new URL(detail.sourceImageUrl).pathname!==new URL(card.officialImage).pathname||
-           !normalize(detail.name).includes(normalize(q))||Number(detail.number)!==Number(card.number))
+           !(card.officialQuery?korean.matchesKoreanQuery(detail,card.officialQuery):normalize(detail.name).includes(normalize(q))&&printNumber(detail.number)===printNumber(card.number)))
             throw fail(502,'한국 공식 검색 결과와 상세 카드가 일치하지 않습니다.')
         return detail
     }
@@ -210,7 +213,7 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
         if(!peer)continue
         try{
             const detail=await resolveOfficial(official)
-            if(normalize(detail.name)===normalize(peer.name)){
+            if(normalize(detail.name)===normalize(peer.name)&&printNumber(detail.number)===printNumber(peer.number)){
                 official.aliasName=detail.name;official.resolvedDetail=detail;aliases.set(printKey(peer),official)
             }
         }catch(error){checkAbort(requestSignal);officialError()}
@@ -221,7 +224,7 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
             const card=stream[i]
             if(!card)continue
             const identity=card.language==='ko'&&!variant(card)&&(koreanHint(card.setCode,card.number,card.aliasName||card.name)||aliases.has(printKey(card)))
-                ?[card.language,normalize(card.setCode),Number(card.number),normalize(card.aliasName||card.name)].join(':'):card.id
+                ?[card.language,normalize(card.setCode),printNumber(card.number),normalize(card.aliasName||card.name)].join(':'):card.id
             if(!seen.has(identity)){seen.add(identity);rows.push(identity!==card.id&&aliases.get(printKey(card))||card)}
         }
     }
