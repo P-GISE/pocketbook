@@ -5,8 +5,8 @@ const {recognizeCard}=require('../lib/recognition')
 const {getCardPrices}=require('../lib/card-prices')
 const {query:abortableQuery,checkAbort}=require('../lib/request-abort')
 const router=express.Router()
-const baseSelect=`SELECT c.id,c.official_name AS name,c.language_code AS language,c.set_name,c.set_code,c.card_number,c.rarity,i.content_hash FROM catalog_cards c LEFT JOIN card_images i ON i.card_id=c.id`
-function present(c){return {id:String(c.id),name:c.name,image:c.content_hash?`/api/cards/catalog/${c.id}/image?v=${c.content_hash}`:null,edgeImage:c.content_hash?`/api/cards/catalog/${c.id}/edges?v=${c.content_hash}`:null,person:'Pokémon',clue:`${c.set_name} · ${c.card_number} · ${c.language}`,memo:c.rarity||'',language:c.language,setCode:c.set_code,number:c.card_number,source:'https://tcgdex.net',prices:c.prices||[],...(c.badgeEvidence?{badgeEvidence:c.badgeEvidence}:{}),...(c.visualScore==null?{}:{visualScore:c.visualScore,edgeScore:c.edgeScore,ocrScore:c.ocrScore,matchScore:c.matchScore})}}
+const baseSelect=`SELECT c.id,c.official_name AS name,c.language_code AS language,c.set_name,c.set_code,c.card_number,c.rarity,i.content_hash,(SELECT s.code FROM card_source_links l JOIN data_sources s ON s.id=l.source_id WHERE l.card_id=c.id ORDER BY l.id LIMIT 1) AS sourceCode FROM catalog_cards c LEFT JOIN card_images i ON i.card_id=c.id`
+function present(c){return {id:String(c.id),name:c.name,image:c.content_hash?`/api/cards/catalog/${c.id}/image?v=${c.content_hash}`:null,edgeImage:c.content_hash?`/api/cards/catalog/${c.id}/edges?v=${c.content_hash}`:null,person:'Pokémon',clue:`${c.set_name} · ${c.card_number} · ${c.language}`,memo:c.rarity||'',language:c.language,setCode:c.set_code,number:c.card_number,source:c.sourceCode==='tcgdex'?'https://tcgdex.net':c.sourceCode==='pokemon-korea'?'https://pokemoncard.co.kr/cards':null,prices:c.prices||[],...(c.badgeEvidence?{badgeEvidence:c.badgeEvidence}:{}),...(c.visualScore==null?{}:{visualScore:c.visualScore,edgeScore:c.edgeScore,ocrScore:c.ocrScore,matchScore:c.matchScore})}}
 async function withPrices(cards,signal){
     if(!cards.length)return cards
     const ids=cards.map(c=>c.id)
