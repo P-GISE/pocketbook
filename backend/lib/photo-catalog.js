@@ -22,8 +22,12 @@ function photoQueries(ocr){
     }
     names.sort((a,b)=>Number(b===preferred)-Number(a===preferred)||Number(eastAsian(b))-Number(eastAsian(a))||b.length-a.length)
     const chosen=names.slice(0,2)
-    const stem=names.find(name=>eastAsian(name)&&name.length>=4)?.slice(0,-1)
-    if(stem&&!chosen.includes(stem))chosen.push(stem)
+    const stem=names.find(name=>eastAsian(name)&&name.length>=4)?.replace(/.$/u,'')
+    if(stem&&!chosen.includes(stem)){
+        // A terminal Han glyph in a Katakana name can be an OCR error; try its printed prefix within the page budget.
+        const ambiguousEnding=/^[\p{Script=Katakana}ー]{3,}\p{Script=Han}$/u.test(chosen[0])
+        chosen.splice(ambiguousEnding?1:chosen.length,0,stem)
+    }
     return chosen.concat(names.filter(name=>!chosen.includes(name))).slice(0,3)
 }
 function titleLanguage(ocr){
