@@ -3,24 +3,35 @@ const {createRecognizer}=require('./recognition')
 const {searchCards}=require('./live-catalog')
 const {ensureReference}=require('./reference-cache')
 const {checkAbort}=require('./request-abort')
+const logoOnly=value=>/^(?:vstar|vmax|vunion|mega|tagteam)$/i.test(String(value).replace(/[^\p{L}]/gu,''))
+const eastAsian=value=>/[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(String(value||''))
+function usableTitleHint(ocr){
+    const hint=String(ocr.titleHint||'').normalize('NFKC')
+    return logoOnly(hint)||(eastAsian(ocr.title)&&!eastAsian(hint))?'':hint
+}
 function photoQueries(ocr){
     const names=[]
-    for(const line of String(ocr.title||'').normalize('NFKC').split('\n')){
+    const hint=usableTitleHint(ocr),hintWords=hint.match(/\p{L}[\p{L}\p{M}'’.-]*/gu)||[]
+    const preferred=hintWords.join(/[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(hint)?'':' ')
+    for(const line of [hint,String(ocr.title||'')].join('\n').normalize('NFKC').split('\n')){
         const clean=line.replace(/\bHP\s*\d+|\b\d+\s*HP\b/gi,'')
         const words=clean.match(/\p{L}[\p{L}\p{M}'’.-]*/gu)||[]
         const cjk=/[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(clean)
         const q=words.join(cjk?'':' ').trim()
-        if(q.length>=(cjk?2:4)&&q.length<=40&&!names.includes(q)){names.push(q);const joined=words.join('');if(!cjk&&words.length>1&&joined.length>=4&&!names.includes(joined))names.push(joined)}
+        if(q.length>=(cjk?2:4)&&q.length<=40&&!logoOnly(q)&&!names.includes(q)){names.push(q);const joined=words.join('');if(!cjk&&words.length>1&&joined.length>=4&&!names.includes(joined))names.push(joined)}
     }
-    const eastAsian=name=>/[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(name)
-    names.sort((a,b)=>Number(eastAsian(b))-Number(eastAsian(a))||b.length-a.length)
+    names.sort((a,b)=>Number(b===preferred)-Number(a===preferred)||Number(eastAsian(b))-Number(eastAsian(a))||b.length-a.length)
     const chosen=names.slice(0,2)
     const stem=names.find(name=>eastAsian(name)&&name.length>=4)?.slice(0,-1)
     if(stem&&!chosen.includes(stem))chosen.push(stem)
     return chosen.concat(names.filter(name=>!chosen.includes(name))).slice(0,3)
 }
 function titleLanguage(ocr){
-    const title=String(ocr.title||'').normalize('NFKC')
+    const primary=detectTitleLanguage(ocr.title),hint=detectTitleLanguage(usableTitleHint(ocr))
+    return primary&&primary!=='en'?primary:hint||primary
+}
+function detectTitleLanguage(value){
+    const title=String(value||'').normalize('NFKC')
     const hangul=(title.match(/\p{Script=Hangul}/gu)||[]).length
     const kana=(title.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu)||[]).length
     if(hangul>=3&&kana<=1)return 'ko'
@@ -40,6 +51,7 @@ async function recognizePhoto(buffer,{signal,language}={}){
         try{
             const result=await searchCards({q,number,language:expectedLanguage||queryLanguage,limit:8,signal})
             if(result.pending)warnings.push('원본 카드 검색이 진행 중입니다. 이름·번호 검색에서 이어서 확인해주세요.')
+            if(result.cards.some(card=>card.metadataFallback))warnings.push('공식 상세를 조회할 수 없어 별도로 검증한 기준 이미지를 사용했습니다. 카드 정보를 확인해주세요.')
             if(result.partial)warnings.push('일부 원본 카드 검색에 실패했습니다.')
             for(const card of result.cards)if(card.image&&keys.size<8)keys.add(card.id)
             if(keys.size)break

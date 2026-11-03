@@ -1,5 +1,17 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm'),path=require('path')
 const {photoQueries}=require('../lib/photo-catalog')
+test('a separately verified title crop is queried before broad artwork noise without rewriting OCR',()=>{
+ const ocr={title:'ay me 여서 진 와\nMg 和 々',titleHint:"리 자 몽 '\n"},raw=ocr.title
+ assert.equal(photoQueries(ocr)[0],'리자몽');assert.equal(ocr.title,raw)
+ const {titleLanguage}=require('../lib/photo-catalog');assert.equal(titleLanguage(ocr),'ko');assert.equal(titleLanguage({title:'ニャオハ',titleHint:'Charizard'}),'ja')
+})
+test('shared VSTAR and VMAX logos cannot become names or force a mixed CJK title into English',()=>{
+ const {titleLanguage}=require('../lib/photo-catalog')
+ for(const titleHint of ['VSTAR','VMAX','V-UNION']){const ocr={title:'博士的研究 VSTAR',titleHint};assert.equal(titleLanguage(ocr),null);assert(!photoQueries(ocr).includes(titleHint))}
+ assert.equal(titleLanguage({title:'리자몽 VSTAR',titleHint:'VMAX'}),'ko')
+ assert.equal(titleLanguage({title:'博士的研究',titleHint:'Charizard'}),null)
+ const mixed={title:'博士の研究',titleHint:'Trainer'};assert.equal(photoQueries(mixed)[0],'博士の研究');assert(!photoQueries(mixed).includes('Trainer'))
+})
 
 test('unfinished remote photo discovery is reported rather than a normal unmatched photo',async()=>{
  const module={exports:{}},ocr={title:'나오하',footer:'004/023'},deps={

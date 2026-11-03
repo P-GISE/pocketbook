@@ -37,8 +37,27 @@ test('confident titles skip the extra OCR pass',async()=>{
 })
 
 test('an uncertain outline retry does not append guessed text',async()=>{
- const ocr=fixture([{text:'original',confidence:45},{text:'uncertain',confidence:70},{text:'051/071',confidence:90}])
- try{const result=await ocr.readCardText(Buffer.from('input'));assert.equal(result.title,'original');assert.equal(ocr.calls.length,3);assert.deepEqual(ocr.parameters,[11,7,11])}finally{await ocr.closeOcr()}
+ const ocr=fixture([{text:'original',confidence:45},{text:'uncertain',confidence:70},{text:'리 자 몽',confidence:79},{text:'051/071',confidence:90}])
+ try{const result=await ocr.readCardText(Buffer.from('input'));assert.equal(result.title,'original');assert.equal(result.titleHint,undefined);assert.equal(result.footer,'051/071');assert.equal(ocr.calls.length,4);assert.deepEqual(ocr.parameters,[11,7,11])}finally{await ocr.closeOcr()}
+})
+
+test('a confident name-only crop preserves raw Korean evidence after both title reads fail',async()=>{
+ const hint="리 자 몽 '\n",ocr=fixture([{text:'넓은 영역의 원문',confidence:41},{text:'히 자몽 62,',confidence:74},{text:hint,confidence:92},{text:'footer',confidence:50}])
+ try{
+  const result=await ocr.readCardText(Buffer.from('input'));assert.equal(result.titleHint,hint);assert.equal(result.title,'넓은 영역의 원문');assert.equal(result.footer,'footer');assert.equal(result.confidence,41);assert.equal(ocr.calls.length,4);assert.deepEqual(ocr.parameters,[11,7,11])
+ }finally{await ocr.closeOcr()}
+})
+
+test('even a confident name-only crop cannot promote a short label or number to a search hint',async()=>{
+ const ocr=fixture([{text:'original',confidence:41},{text:'',confidence:74},{text:'HP 280',confidence:95},{text:'footer',confidence:50}]);try{
+  const result=await ocr.readCardText(Buffer.from('input'));assert.equal(result.titleHint,undefined);assert.equal(result.title,'original');assert.equal(result.footer,'footer')
+ }finally{await ocr.closeOcr()}
+})
+
+test('cancelling the name-only crop releases its worker and the next job reads its own footer',async()=>{
+ const controller=new AbortController(),ocr=fixture([{text:'original',confidence:41},{text:'',confidence:74},()=>new Promise(()=>setImmediate(()=>controller.abort())),{text:'Charizard',confidence:90},{text:'4/102',confidence:90}]);try{
+  await assert.rejects(ocr.readCardText(Buffer.from('input'),{signal:controller.signal}),{name:'AbortError'});assert.equal(ocr.calls[2].length,1);assert.deepEqual(ocr.parameters,[11,7]);const next=await ocr.readCardText(Buffer.from('input'));assert.equal(next.title,'Charizard');assert.equal(next.footer,'4/102');assert.deepEqual(ocr.terminations,[1])
+ }finally{await ocr.closeOcr()}
 })
 
 test('cancelling the outline retry terminates its worker and allows the next request',async()=>{

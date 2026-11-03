@@ -68,6 +68,13 @@ function imageInfo(input,brief=false){
     if(url.origin!=='https://pokemoncard.co.kr'||url.username||url.password||url.hash||!match||(url.search&&!/^\?w=\d{1,4}$/.test(url.search)))throw fail('한국 공식 이미지가 카드와 일치하지 않습니다.')
     return {url,setCode:match[1],number:match[2]}
 }
+const reviewedReferences=new Map(sources.filter(source=>source.metadataFallback).map(source=>{
+    const image=imageInfo(source.image)
+    if(!officialId(source.id)||image.setCode!==source.setCode||image.number!==source.number||!Number.isSafeInteger(source.total)||source.total<1||!/^[a-f0-9]{64}$/.test(source.verifiedImageSha256))throw fail('검증된 한국 공식 기준 이미지의 식별 정보가 올바르지 않습니다.')
+    return [source.id,{id:source.id,name:source.name,localId:source.number,printedDenominator:String(source.total),image:image.url.href,
+        set:{id:source.setCode,name:source.setName,cardCount:{official:source.total}},metadataFallback:true,discoveryError:true,
+        verifiedImageSha256:source.verifiedImageSha256,referenceVerifiedAt:source.verifiedAt}]
+}))
 async function readDetail(url,signal){
     checkAbort(signal)
     if(activeDetails<2)activeDetails++
@@ -99,11 +106,20 @@ function usesLegacyFileIndex(id,info,printed,denominator){
 async function getKorean(externalId,{signal}={}){
     if(!officialId(externalId))throw Object.assign(Error('지원하지 않는 한국 공식 카드 식별자입니다.'),{status:404})
     return cached('detail:'+externalId,signal,async()=>{
-        const {bytes}=await readDetail('https://pokemoncard.co.kr/cards/detail/'+externalId,signal)
+        const reviewed=reviewedReferences.get(externalId)
+        let bytes
+        try{({bytes}=await readDetail('https://pokemoncard.co.kr/cards/detail/'+externalId,signal))}
+        catch(error){
+            checkAbort(signal)
+            const status=error.upstreamStatus
+            if(reviewed&&(status===404||status===410||(status>=500&&status<=599)))return reviewed
+            throw error
+        }
         const html=bytes.toString('utf8'),name=/<span class="card-hp title">([\s\S]*?)<\/span>/.exec(html),number=/class="p_num">\s*([A-Za-z0-9-]{1,20})(?:\s*\/\s*([A-Za-z0-9-]{1,20}))?(?=\s|<|$)/.exec(html)
         const image=/<img[^>]+src="([^"]+)"[^>]+class="feature_image"/.exec(html)
         if(!name||!number||(!/^\d{1,4}$/.test(number[1])&&!energyCode.test(number[1]))||!image||!text(name[1])||text(name[1]).length>200)throw fail('한국 공식 상세의 카드 식별 정보를 확인하지 못했습니다.')
         const info=imageInfo(image[1]),known=sources.find(s=>s.id===externalId)
+        if(reviewed&&(number[2]!==reviewed.printedDenominator||info.url.pathname!==new URL(reviewed.image).pathname))throw fail('검증된 기준 카드와 공식 상세의 인쇄 정보가 다릅니다.')
         const fileMismatch=/^\d+$/.test(number[1])?Number(info.number)!==Number(number[1]):energyCode.test(info.number)&&info.number!==number[1]
         if((fileMismatch&&!usesLegacyFileIndex(externalId,info,number[1],number[2]))||(known&&(info.setCode!==known.setCode||Number(number[1])!==Number(known.number)||normalize(text(name[1]))!==normalize(known.name))))throw fail('한국 공식 상세의 카드 식별 정보가 달라졌습니다.')
         const product=/<a\b[^>]*class="[^"]*\bsearch_href\b[^"]*"[^>]*>([\s\S]*?)<\/a>/.exec(html)
@@ -145,7 +161,7 @@ function scanFor(query){
             if(!victim)throw busy()
             scans.delete(victim[0])
         }
-        s={query,page:0,rows:null,pos:0,fresh:0,seen:new Set(),accepted:[],bytes:0,done:false,users:0,lock:null,until:now+45000}
+        s={query,page:0,rows:null,pos:0,fresh:0,seen:new Set(),reviewedImages:new Map(),accepted:[],bytes:0,done:false,users:0,lock:null,until:now+45000}
         scans.set(key,s)
     }
     if(s.users>=8)throw busy()
@@ -167,6 +183,10 @@ async function advanceScan(s,target,signal){
                 continue
             }
             s.pos=0;s.fresh=0
+            for(const row of s.rows)if(reviewedReferences.has(row.id)){
+                const previous=s.reviewedImages.get(row.id)
+                s.reviewedImages.set(row.id,previous===undefined||previous===row.url.pathname?row.url.pathname:null)
+            }
         }
         if(s.pos===s.rows.length){
             if(s.rows.length<30){s.done=true;break}
@@ -177,7 +197,8 @@ async function advanceScan(s,target,signal){
         const chunk=s.rows.slice(s.pos,s.pos+Math.min(filter?2:30,target-s.accepted.length))
         const unique=chunk.filter((r,i)=>!s.seen.has(r.id)&&chunk.findIndex(other=>other.id===r.id)===i)
         if(s.seen.size+unique.length>20000)throw fail('한국 공식 검색 결과가 너무 많습니다. 검색 조건을 좁혀주세요.')
-        const refs=unique.filter(r=>!q.setCode||normalize(r.setCode)===normalize(q.setCode))
+        // Reviewed IDs are verified separately so one unavailable detail cannot discard the ordinary page.
+        const refs=unique.filter(r=>!reviewedReferences.has(r.id)&&(!q.setCode||normalize(r.setCode)===normalize(q.setCode)))
             .map(r=>({id:r.id,localId:r.number,set:{id:r.setCode},image:r.url.href,query:q,discoveryOnly:true}))
         // Commit the cursor only after every check in this chunk has finished, in source order.
         const settled=filter?await Promise.allSettled(refs.map(r=>checkedDetail(r,q,signal))):[]
@@ -203,13 +224,28 @@ async function searchKorean({q='',number='',limit=24,offset=0,signal,deferDetail
         return offset||!matchesKoreanQuery(card,query)?[]:[{...card,query}]
     }
     const s=scanFor(query),budget=AbortSignal.timeout(9000),work=AbortSignal.any([signal,budget])
+    let ordered,supplementError
     s.users++
     try{
         while(s.lock)await abortable(s.lock,work)
         checkAbort(work)
         let unlock
         s.lock=new Promise(resolve=>{unlock=resolve})
-        try{await advanceScan(s,offset+limit,work)}
+        try{
+            await advanceScan(s,offset+limit,work)
+            ordered=s.accepted
+            for(const reference of reviewedReferences.values()){
+                const effective=matchesKoreanQuery(reference,query)?query:s.query
+                if(!matchesKoreanQuery(reference,effective))continue
+                try{
+                    const card=await getKorean(reference.id,{signal:work})
+                    const listedImage=s.reviewedImages.get(reference.id)
+                    if(listedImage!==undefined&&listedImage!==new URL(card.image).pathname)throw fail('한국 공식 검색 결과와 상세 카드가 일치하지 않습니다.')
+                    if(matchesKoreanQuery(card,effective))ordered=[{...card,query:effective},...ordered]
+                }catch(error){checkAbort(work);supplementError=error}
+            }
+            if(supplementError&&ordered.length<=offset)throw supplementError
+        }
         finally{s.lock=null;unlock()}
     }catch(error){
         checkAbort(signal)
@@ -220,7 +256,8 @@ async function searchKorean({q='',number='',limit=24,offset=0,signal,deferDetail
         for(const r of known)fallback.push({...await getKorean(r.id,{signal}),query,discoveryError:true})
         return fallback
     }finally{s.users--}
-    const result=s.accepted.slice(offset,offset+limit)
+    const result=ordered.slice(offset,offset+limit)
+    if(supplementError)result.discoveryError=true
     if(!deferDetails)for(let i=0;i<result.length;i++)if(result[i].discoveryOnly){
         const card=await checkedDetail(result[i],s.query,signal)
         if(!card)throw fail('한국 공식 검색 결과와 상세 카드가 일치하지 않습니다.')
@@ -228,6 +265,6 @@ async function searchKorean({q='',number='',limit=24,offset=0,signal,deferDetail
     }
     return result
 }
-function hasKoreanMatch({setCode,number,name}){return sources.some(s=>s.setCode===setCode&&Number(s.number)===Number(number)&&normalize(s.name)===normalize(name))}
-async function getKoreanMatch(fields,options={}){const found=sources.find(s=>s.setCode===fields.setCode&&Number(s.number)===Number(fields.number)&&normalize(s.name)===normalize(fields.name));return found?getKorean(found.id,options):null}
+function hasKoreanMatch({setCode,number,name}){return sources.some(s=>!s.metadataFallback&&s.setCode===setCode&&Number(s.number)===Number(number)&&normalize(s.name)===normalize(name))}
+async function getKoreanMatch(fields,options={}){const found=sources.find(s=>!s.metadataFallback&&s.setCode===fields.setCode&&Number(s.number)===Number(fields.number)&&normalize(s.name)===normalize(fields.name));return found?getKorean(found.id,options):null}
 module.exports={getKorean,searchKorean,hasKoreanMatch,getKoreanMatch,parseKoreanQuery,matchesKoreanQuery}
