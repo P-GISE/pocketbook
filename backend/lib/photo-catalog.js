@@ -19,6 +19,15 @@ function photoQueries(ocr){
     if(stem&&!chosen.includes(stem))chosen.push(stem)
     return chosen.concat(names.filter(name=>!chosen.includes(name))).slice(0,3)
 }
+function titleLanguage(ocr){
+    const title=String(ocr.title||'').normalize('NFKC')
+    const hangul=(title.match(/\p{Script=Hangul}/gu)||[]).length
+    const kana=(title.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu)||[]).length
+    if(hangul>=3&&kana<=1)return 'ko'
+    if(kana>=3&&hangul<=1)return 'ja'
+    if(!hangul&&!kana&&!/\p{Script=Han}/u.test(title)&&/[a-z]{4}/i.test(title))return 'en'
+    return null
+}
 async function recognizePhoto(buffer,{signal}={}){
     let ocr={title:'',footer:'',confidence:0},ocrError=null
     try{ocr=await readCardText(buffer,{signal})}catch{checkAbort(signal);ocrError='글자를 읽지 못해 저장된 이미지 색인에서 비교했습니다.'}
@@ -37,10 +46,10 @@ async function recognizePhoto(buffer,{signal}={}){
     for(const key of keys){checkAbort(signal);try{await ensureReference(key,{signal})}catch{checkAbort(signal);warnings.push('일부 후보 이미지를 색인하지 못했습니다.')}}
     // A fresh descriptor view includes references inserted by this request.
     const result=await createRecognizer()(buffer,{ocr,skipOcr:true,signal})
-    return {...result,ocrError:ocrError||result.ocrError,warnings:[...new Set(warnings)]}
+    return {...result,detectedLanguage:titleLanguage(ocr),ocrError:ocrError||result.ocrError,warnings:[...new Set(warnings)]}
 }
 async function matchRemotePhoto(buffer,options={}){
  const deadline=AbortSignal.timeout(60000),signal=options.signal?AbortSignal.any([options.signal,deadline]):deadline
  try{return await recognizePhoto(buffer,{signal})}catch(error){if(deadline.aborted&&!options.signal?.aborted)throw Object.assign(Error('사진 인식 시간이 초과되었습니다. 이름·번호로 검색해주세요.'),{status:504});throw error}
 }
-module.exports={matchRemotePhoto,photoQueries}
+module.exports={matchRemotePhoto,photoQueries,titleLanguage}
