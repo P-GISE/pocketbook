@@ -17,7 +17,7 @@ function fail(status, message) { return Object.assign(new Error(message), {statu
 
 function parseKey(key) {
     const parts = typeof key === 'string' && /^(tcgdex|pokemon-korea):(en|ja|ko):([\p{L}\p{N}][\p{L}\p{N}_.-]{0,119})$/u.exec(key)
-    if (!parts || (parts[1] === 'pokemon-korea' && (parts[2] !== 'ko' || !/^BS\d{10}$/.test(parts[3]))))
+    if (!parts || (parts[1] === 'pokemon-korea' && (parts[2] !== 'ko' || !/^[A-Z]{1,5}\d{9,12}[a-zA-Z]?$/.test(parts[3]))))
         throw fail(400, '지원하지 않는 카드 식별자입니다.')
     if(conflictingKorean(parts[1],parts[2],parts[3]))throw fail(409,'한국 공식 인쇄 정보와 일치하지 않는 원본 카드입니다.')
     return {provider:parts[1],language:parts[2],externalId:parts[3]}
@@ -114,7 +114,7 @@ async function getRemoteCard(key, {signal} = {}) {
             if(provider==='tcgdex' && !(await physicalCard(raw,language,signal)))
                 throw fail(404,'실물 카드 카탈로그에 없는 카드입니다.')
             let card = present(provider,language,raw)
-            if(provider==='tcgdex' && language==='ko' && !raw.image && koreanHint(card.setCode,card.number,card.name)) {
+            if(provider==='tcgdex' && language==='ko' && !raw.image && koreanHint(card.setCode,card.number,card.aliasName||card.name)) {
                 const official=await require('./korean-live-provider').getKoreanMatch({setCode:card.setCode,number:card.number,name:card.name},{signal})
                 if(!official?.image || normalize(official.set?.id)!==normalize(card.setCode) ||
                    normalize(official.name)!==normalize(card.name) || Number(official.localId)!==Number(card.number))
@@ -168,14 +168,18 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
     if(!q)return {cards:[],partial:false,errors:[],limit,offset,hasMore:false,nextOffset:null}
     const languages = language === 'all' ? LANGUAGES : [language]
     const sources = languages.map(lang=>({language:lang,source:'tcgdex'}))
-    if (languages.includes('ko') && (number || /[가-힣]|^BS\d{10}$|^\d+(?:\/\d+)?$|^(?:SVA[MLW]?|SV5K)$/i.test(q))) sources.unshift({language:'ko',source:'pokemon-korea'})
+    if (languages.includes('ko') && (number || /[가-힣]|^[A-Z]{1,5}\d{9,12}[a-zA-Z]?$|^\d+(?:\/\d+)?$|^(?:SVA[MLW]?|SV5K)$/i.test(q))) sources.unshift({language:'ko',source:'pokemon-korea'})
     // Interleave source results in a stable order. Page across all
     // streams with a single global offset, even when their lengths differ.
-    const needed = offset+limit+1
+    const needed = offset+limit+1,discoveryFailures=[]
     const results = await Promise.allSettled(sources.map(async ({language:lang,source})=>{
         if (source==='pokemon-korea') {
-            const rows = await require('./korean-live-provider').searchKorean({q,number,limit:needed,offset:0,signal})
-            return rows.map(row=>present(source,lang,row))
+            const rows = await require('./korean-live-provider').searchKorean({q,number,limit:needed,offset:0,signal,deferDetails:true})
+            if(rows.some(row=>row.discoveryError))discoveryFailures.push({language:lang,source})
+            return rows.map(row=>row.name?present(source,lang,row):{
+                id:[source,lang,row.id].join(':'),language:lang,setCode:row.set.id,number:row.localId,
+                officialImage:validateImageUrl(row.image,source),aliasName:koreanSources.find(s=>s.id===row.id)?.name
+            })
         }
         const size = Math.min(100,needed)
         const rows = []
@@ -187,23 +191,54 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
         return rows
     }))
     checkAbort(requestSignal)
-    const errors = sources.filter((_,i)=>results[i].status==='rejected')
-    if(errors.length === sources.length) throw fail(502,'외부 카드 검색에 실패했습니다.')
+    const errors = sources.filter((_,i)=>results[i].status==='rejected').concat(discoveryFailures)
+    if(results.every(result=>result.status==='rejected')) throw fail(502,'외부 카드 검색에 실패했습니다.')
     const streams = results.filter(entry=>entry.status==='fulfilled').map(entry=>entry.value)
+    const streamsCards=streams.flat(),aliases=new Map()
+    const printKey=card=>[normalize(card.setCode),Number(card.number),normalize(card.aliasName||card.name)].join(':')
+    const variant=card=>card.id.startsWith('pokemon-korea:')&&!/_\d+\.(?:png|jpe?g)$/i.test(new URL(card.officialImage||card.sourceImageUrl).pathname)
+    async function resolveOfficial(card){
+        const detail=card.resolvedDetail||await getRemoteCard(card.id,{signal})
+        if(new URL(detail.sourceImageUrl).pathname!==new URL(card.officialImage).pathname||
+           !normalize(detail.name).includes(normalize(q))||Number(detail.number)!==Number(card.number))
+            throw fail(502,'한국 공식 검색 결과와 상세 카드가 일치하지 않습니다.')
+        return detail
+    }
+    function officialError(){if(!errors.some(s=>s.source==='pokemon-korea'))errors.push({language:'ko',source:'pokemon-korea'})}
+    for(const official of streamsCards.filter(card=>card.officialImage&&!variant(card))){
+        const peer=streamsCards.find(card=>card.id.startsWith('tcgdex:ko:')&&normalize(card.setCode)===normalize(official.setCode)&&Number(card.number)===Number(official.number))
+        if(!peer)continue
+        try{
+            const detail=await resolveOfficial(official)
+            if(normalize(detail.name)===normalize(peer.name)){
+                official.aliasName=detail.name;official.resolvedDetail=detail;aliases.set(printKey(peer),official)
+            }
+        }catch(error){checkAbort(requestSignal);officialError()}
+    }
     const rows=[],seen=new Set()
     for(let i=0;rows.length<needed && streams.some(stream=>stream.length>i);i++){
         for(const stream of streams){
             const card=stream[i]
             if(!card)continue
-            const identity=card.language==='ko'&&koreanHint(card.setCode,card.number,card.name)
-                ?[card.language,normalize(card.setCode),Number(card.number),normalize(card.name)].join(':'):card.id
-            if(!seen.has(identity)){seen.add(identity);rows.push(card)}
+            const identity=card.language==='ko'&&!variant(card)&&(koreanHint(card.setCode,card.number,card.aliasName||card.name)||aliases.has(printKey(card)))
+                ?[card.language,normalize(card.setCode),Number(card.number),normalize(card.aliasName||card.name)].join(':'):card.id
+            if(!seen.has(identity)){seen.add(identity);rows.push(identity!==card.id&&aliases.get(printKey(card))||card)}
         }
     }
     const start = offset
-    const cards = rows.slice(start,start+limit)
+    const selected = rows.slice(start,start+limit),cards=[]
+    for(const card of selected){
+        if(!card.officialImage){cards.push(card);continue}
+        try{
+            cards.push(await resolveOfficial(card))
+        }catch(error){
+            checkAbort(requestSignal)
+            officialError()
+        }
+    }
+    if(selected.length&&!cards.length)throw fail(502,'한국 공식 검색 카드 상세를 확인하지 못했습니다.')
     const hasMore = rows.length>start+limit
-    return {cards,partial:errors.length>0,errors,limit,offset,hasMore,nextOffset:hasMore?offset+cards.length:null}
+    return {cards,partial:errors.length>0,errors,limit,offset,hasMore,nextOffset:hasMore?offset+selected.length:null}
 }
 
 async function searchCards(options={}) {

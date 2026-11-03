@@ -14,3 +14,9 @@ test('TCGdex set and collector number must reconstruct the full printing ID',()=
         assert.throws(()=>present('tcgdex','ja',{...printing,...changes}),{status:502})
     assert.equal(present('tcgdex','ja',{...printing,id:'S-P-004a',set:{id:'S-P'},localId:'004a'}).number,'004a')
 })
+
+test('official Korean promo keys are accepted while foreign locale and path-like IDs are rejected',()=>{
+ const {parseKey}=require('../lib/live-catalog')
+ assert.deepEqual(parseKey('pokemon-korea:ko:MP000000058'),{provider:'pokemon-korea',language:'ko',externalId:'MP000000058'})
+ for(const key of ['pokemon-korea:ja:MP000000058','pokemon-korea:ko:../MP000000058','pokemon-korea:ko:MP000000058?x=1'])assert.throws(()=>parseKey(key),{status:400})
+})

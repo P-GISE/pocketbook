@@ -60,3 +60,7 @@ API-004/005의 카드 `source`는 최초 메타데이터 공급자를 나타낸�
 ## 2026-11-03 API 직접 조회·최소 캐시 (최신)
 
 API-004의 GET /cards/catalog는 q/language/limit/offset으로 원격 조회하며 DB 쓰기를 하지 않는다. id는 tcgdex:ja:SV1a-004 같은 안정된 키다. /remote/:encodedKey/image|edges|prices 경로를 사용하고 옛 숫자 주소도 호환한다. 이미지 표시는 캐시 읽기/원격 프록시, 가격은 실시간 API, edges/사진 비교만 필요한 참조를 캐시한다. API-005의 POST /match는 선택 비교에 referenceId를 받을 수 있고 warnings를 정상 미일치와 구분한다. 상세는 [기술 계약](live-api-mode.md), [API 전환 검증](live-api-validation-20261103.md).
+
+## 한국어 원천 검색 후속 (2026-11-03)
+
+공식 원격키는 pokemon-korea:ko:MP000000058 및 미러 접미사 ID도 허용한다. 검색의 partial/errors·offset/nextOffset은 유지하고, 이름과 인쇄번호/이미지 확인은 표시할 페이지에 한정한다. 숫자·세트만의 공식 보완은 기존검증범위다. 검색/표시/시세는 DB에 적재하지 않는다. [검증 근거](korean-live-search-validation-20261103.md), CHK-033.
