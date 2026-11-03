@@ -52,7 +52,7 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
         checkAbort(signal)
         return prepare(rows)
     },now)
-    return async function recognizeCard(buffer,{skipOcr=false,signal,ocr:providedOcr}={}){
+    return async function recognizeCard(buffer,{skipOcr=false,signal,ocr:providedOcr,language}={}){
         checkAbort(signal)
         let ocr=providedOcr||{title:'',footer:'',confidence:0},ocrError=null
         if(!providedOcr&&!skipOcr)try{ocr=await readText(buffer,{signal})}catch(error){checkAbort(signal);ocrError='글자를 읽지 못해 MobileNet 이미지 비교용 후보를 찾았습니다.'}
@@ -66,12 +66,12 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
             if(hints.names.length){where.push('c.official_name IN (?)');args.push(hints.names)}
             if(hints.numbers.length){where.push('c.card_number IN (?)');args.push(hints.numbers)}
             const [candidates]=await dbQuery(pool||getPool(),`${select} WHERE (${where.join(' OR ')})`,args,signal)
-            rows=prepare(candidates)
+            rows=prepare(candidates).filter(card=>!language||card.language===language)
         }
         let scored=await score(rows)
         // Require visual corroboration; unreliable OCR must retain the full visual fallback.
         if(!scored.some(confidentOcrCandidate)){
-            rows=await descriptors(signal)
+            rows=(await descriptors(signal)).filter(card=>!language||card.language===language)
             scored=await score(rows)
         }
         const visualTop=[...scored].sort((a,b)=>(b.edgeScore*.75+b.visualScore*.25)-(a.edgeScore*.75+a.visualScore*.25)||a.id-b.id)[0]
