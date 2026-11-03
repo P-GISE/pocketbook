@@ -20,7 +20,8 @@ async function fetchBounded(url, options) {
         response = await fetch(url, { method: options.method, body: options.body, headers: options.headers, redirect: 'error', signal: controller.signal })
         var type = response.headers.get('content-type') || ''
         var length = response.headers.get('content-length')
-        if (!response.ok || (options.contentType && !options.contentType.test(type))) throw Error('Invalid upstream response')
+        if (!response.ok) throw Object.assign(Error('Invalid upstream response'),{upstreamStatus:response.status})
+        if (options.contentType && !options.contentType.test(type)) throw Error('Invalid upstream response')
         if (length && /^\d+$/.test(length) && Number(length) > options.maxBytes) throw Error('Upstream body too large')
         if (!response.body) throw Error('Missing upstream body')
         reader = response.body.getReader()

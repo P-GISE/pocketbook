@@ -5,6 +5,15 @@ const db=require('../lib/db')
 const live=require('../lib/live-catalog')
 const recognition=require('../lib/recognition')
 
+test('a reviewed fallback image must match its independent official source digest',async t=>{
+ const crypto=require('node:crypto'),{downloadReference}=require('../lib/reference-cache')
+ const bytes=await sharp({create:{width:16,height:24,channels:3,background:'green'}}).png().toBuffer()
+ t.mock.method(global,'fetch',async()=>new Response(bytes,{headers:{'content-type':'image/png'}}))
+ const card={id:'pokemon-korea:ko:BS2022002015',sourceImageUrl:'https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S9/S9_015.png?w=512',metadataFallback:true,verifiedImageSha256:'0'.repeat(64)}
+ await assert.rejects(downloadReference(card),/검증/)
+ card.verifiedImageSha256=crypto.createHash('sha256').update(bytes).digest('hex');assert.equal((await downloadReference(card)).bytes.length,bytes.length)
+})
+
 for(const [failIndex,full] of [[true,false],[false,false],[true,true],[false,true]]){
     test((failIndex?'index failure rolls back the image and identity together':'cache commits only identity, image and recognition rows')+(full?' at capacity':''),async t=>{
         const id='tcgdex:en:xy1-20'

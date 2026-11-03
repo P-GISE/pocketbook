@@ -140,7 +140,7 @@
                         </button>
                         <button type="button" class="image-option" :class="{ selected: selectedImage === 'reference' }" :aria-pressed="selectedImage === 'reference'" :disabled="!catalogMatch" @click="selectedImage = 'reference'">
                             <img v-if="catalogMatch" :src="catalogMatch.image" :alt="catalogMatch.name + ' 찾은 이미지'" />
-                            <span v-else class="reference-empty">{{ catalogBusy ? 'API 카드 비교 중…' : '비교할 기준 이미지 없음' }}</span>
+                            <span v-else class="reference-empty">{{ catalogBusy ? 'API 카드 비교 중…' : '자동 비교 후보 없음' }}</span>
                             <b>찾은 이미지</b>
                             <span>{{ selectedImage === 'reference' ? '선택됨' : '이 이미지 사용' }}</span>
                         </button>
@@ -613,6 +613,7 @@ export default {
                 this.catalogMatches=candidates
                 if(candidates.length)this.selectCatalogCard(candidates[0])
                 this.catalogStatus=candidates.length?`${candidates[0].name} · ${candidates[0].recognition?.method==='ocr+edges'?'OCR 글자 검색':'MobileNet 이미지'} 비교에서 가장 가까운 카드의 이미지와 정보를 불러왔어요. 같은 카드인지 확인해주세요.`:'가까운 후보가 없습니다. 수동으로 카드 정보를 입력해주세요.'
+                if(candidates[0]?.warnings?.length)this.catalogStatus+=' '+candidates[0].warnings.join(' ')
             } catch(error) {if(current()&&!controller.signal.aborted)this.catalogStatus=error.message}
             finally {if(current()){this.catalogBusy=false;this.catalogAbort=null}}
         },
