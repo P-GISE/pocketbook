@@ -1,3 +1,6 @@
+// Cross-region API handshakes can exceed Node's 250ms address-family attempt window.
+require('node:net').setDefaultAutoSelectFamilyAttemptTimeout(1000)
+
 var express = require('express')
 var logger = require('morgan')
 var path = require('path')

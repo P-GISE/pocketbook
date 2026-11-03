@@ -140,7 +140,7 @@
                         </button>
                         <button type="button" class="image-option" :class="{ selected: selectedImage === 'reference' }" :aria-pressed="selectedImage === 'reference'" :disabled="!catalogMatch" @click="selectedImage = 'reference'">
                             <img v-if="catalogMatch" :src="catalogMatch.image" :alt="catalogMatch.name + ' 찾은 이미지'" />
-                            <span v-else class="reference-empty">{{ catalogBusy ? 'DB 카드 비교 중…' : '비교할 기준 이미지 없음' }}</span>
+                            <span v-else class="reference-empty">{{ catalogBusy ? 'API 카드 비교 중…' : '비교할 기준 이미지 없음' }}</span>
                             <b>찾은 이미지</b>
                             <span>{{ selectedImage === 'reference' ? '선택됨' : '이 이미지 사용' }}</span>
                         </button>
@@ -605,7 +605,7 @@ export default {
             const current=()=>job===this.catalogJob&&this.step===2&&this.$refs.dialog.open
             this.scanPreview=this.cropped(1800,2400).toDataURL('image/jpeg',.94)
             this.catalogBusy=true
-            this.catalogStatus='내 DB의 포켓몬 이미지와 비교하는 중…'
+            this.catalogStatus='API 후보와 인식 캐시의 이미지를 비교하는 중…'
             this.catalogMatch=null;this.catalogMatches=[];this.selectedImage='scan'
             try {
                 const candidates=await matchCatalog(this.cropped(900,1260),this.$axios,rankImages,current,controller.signal)
