@@ -65,15 +65,14 @@ test('other SV5K card numbers and unverified locales do not read a badge referen
   assert.equal(r.candidates[0].badgeEvidence,undefined);assert.equal(imageReads.length,0)
  }
 })
-test('the match API presents badge image evidence separately from unchanged OCR text',async()=>{
- const express=require('express'),db=require('../lib/db'),recognition=require('../lib/recognition'),oldPool=db.getPool,oldRecognize=recognition.recognizeCard
+test('the match API presents badge image evidence separately from unchanged OCR text',async(t)=>{
+ const express=require('express'),photo=require('../lib/photo-catalog'),cache=require('../lib/reference-cache')
  const evidence={label:'ex',method:'reference-region',visualScore:1,edgeScore:1},ocr={title:'タケ ル ラ イコ',footer:'',confidence:88}
- db.getPool=()=>({getConnection:async()=>({query:async sql=>[sql.includes('price_quotes')?[]:[{id:6,name:'タケルライコex',language:'ja',set_name:'Wild Force',set_code:'SV5K',card_number:'100',content_hash:'abc'}]],release(){}})})
- recognition.recognizeCard=async()=>({candidates:[{id:6,badgeEvidence:evidence,visualScore:1,edgeScore:1,ocrScore:.68,matchScore:.9}],ocr,method:'ocr+edges',queryEdge:'',indexedCards:1})
+ t.mock.method(photo,'matchRemotePhoto',async()=>({candidates:[{id:6,badgeEvidence:evidence,visualScore:1,edgeScore:1,ocrScore:.68,matchScore:.9}],ocr,method:'ocr+edges',queryEdge:'',indexedCards:1}))
+ t.mock.method(cache,'resolveCachedKey',async()=> 'tcgdex:ja:SV5K-100')
+ t.mock.method(cache,'ensureReference',async()=>({id:6,card:{id:'tcgdex:ja:SV5K-100',name:'タケルライコex'}}))
  delete require.cache[require.resolve('../routes/catalog')]
- let router
- try{router=require('../routes/catalog')}finally{db.getPool=oldPool;recognition.recognizeCard=oldRecognize}
- const app=express();app.use(express.json());app.use('/api/cards/catalog',router);const server=app.listen(0,'127.0.0.1')
+ const router=require('../routes/catalog'),app=express();app.use(express.json());app.use('/api/cards/catalog',router);const server=app.listen(0,'127.0.0.1')
  await new Promise(resolve=>server.on('listening',resolve))
  try{
   const image=await sharp({create:{width:64,height:90,channels:3,background:'white'}}).png().toBuffer()

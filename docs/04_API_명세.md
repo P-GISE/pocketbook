@@ -1,6 +1,6 @@
 # 04 API 명세
 
-문서 상태: 현행 코드·후속 작업 반영 · 기준일: 2026-11-02 (한국 시간) · 검증 범위: 10 참조
+문서 상태: 현행 코드·후속 작업 반영 · 기준일: 2026-11-03 (한국 시간) · 검증 범위: 10 참조
 
 [문서 가이드](00_문서_가이드.md) · [점검 현황](10_파일_점검_현황.md) · [할 일](99_해야할일..md)
 
@@ -56,3 +56,7 @@
 ## 2026-11-03 카탈로그 수집 확대
 
 API-004/005의 카드 `source`는 최초 메타데이터 공급자를 나타낸다. TCGdex와 포켓몬코리아 고정 URL을 구분하고, 복수 source link로 행을 중복하지 않는다. `/:id/prices`는 존재하지만 시세 공급자가 지원하지 않는 카드에200·`prices:[]`·`status:unsupported_source`를 반환한다. 카드 자체가 없을 때만404다. [검증 기록](catalog-expansion-20261103.md)을 따른다.
+
+## 2026-11-03 API 직접 조회·최소 캐시 (최신)
+
+API-004의 GET /cards/catalog는 q/language/limit/offset으로 원격 조회하며 DB 쓰기를 하지 않는다. id는 tcgdex:ja:SV1a-004 같은 안정된 키다. /remote/:encodedKey/image|edges|prices 경로를 사용하고 옛 숫자 주소도 호환한다. 이미지 표시는 캐시 읽기/원격 프록시, 가격은 실시간 API, edges/사진 비교만 필요한 참조를 캐시한다. API-005의 POST /match는 선택 비교에 referenceId를 받을 수 있고 warnings를 정상 미일치와 구분한다. 상세는 [기술 계약](live-api-mode.md), [API 전환 검증](live-api-validation-20261103.md).

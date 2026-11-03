@@ -1,0 +1,219 @@
+const { fetchBounded } = require('./upstream')
+const { checkAbort } = require('./request-abort')
+
+const LANGUAGES = ['ko','ja','en']
+const API = 'https://api.tcgdex.net/v2/'
+const cache = new Map()
+const koreanSources = require('./korean-reference-sources.json')
+const normalize = value=>String(value||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase()
+function koreanHint(setCode,number,name) {
+    return koreanSources.some(row=>normalize(row.setCode)===normalize(setCode) &&
+        Number(row.number)===Number(number) && normalize(row.name)===normalize(name))
+}
+function conflictingKorean(provider,language,id) {
+    return provider==='tcgdex' && language==='ko' && /^SV5K-0?(90|91|92)$/i.test(id)
+}
+function fail(status, message) { return Object.assign(new Error(message), {status}) }
+
+function parseKey(key) {
+    const parts = typeof key === 'string' && /^(tcgdex|pokemon-korea):(en|ja|ko):([\p{L}\p{N}][\p{L}\p{N}_.-]{0,119})$/u.exec(key)
+    if (!parts || (parts[1] === 'pokemon-korea' && (parts[2] !== 'ko' || !/^BS\d{10}$/.test(parts[3]))))
+        throw fail(400, '지원하지 않는 카드 식별자입니다.')
+    if(conflictingKorean(parts[1],parts[2],parts[3]))throw fail(409,'한국 공식 인쇄 정보와 일치하지 않는 원본 카드입니다.')
+    return {provider:parts[1],language:parts[2],externalId:parts[3]}
+}
+
+async function cached(key, signal, load) {
+    checkAbort(signal)
+    const entry = cache.get(key)
+    if (entry && entry.until > Date.now()) return entry.value
+    const value = await load()
+    checkAbort(signal)
+    if (cache.size >= 128) cache.delete(cache.keys().next().value)
+    cache.set(key, {value,until:Date.now()+45000})
+    return value
+}
+
+function validateImageUrl(input, provider) {
+    let url
+    try { url = new URL(input) } catch { throw fail(502, '원본 이미지 주소가 올바르지 않습니다.') }
+    const tcg = provider === 'tcgdex' && url.origin === 'https://assets.tcgdex.net' &&
+        /^\/(en|ja|ko)\/[\w.%~-]+\/[\w.%~-]+\/[\w.%~-]+\/high\.webp$/.test(url.pathname) && !url.search
+    const korean = provider === 'pokemon-korea' && url.origin === 'https://pokemoncard.co.kr' &&
+        /^\/public-assets\/home\/data\/cards\.image_www\/data\/wmimages\/[\w./%-]+\.(png|jpg|jpeg)$/i.test(url.pathname) &&
+        (!url.search || /^\?w=\d{1,4}$/.test(url.search))
+    if ((!tcg && !korean) || url.username || url.password || url.hash || /%(?:2e|2f|5c|25)/i.test(url.pathname))
+        throw fail(502, '허용되지 않은 원본 이미지 주소입니다.')
+    return url.href
+}
+
+function present(provider, language, raw, imageProvider=provider) {
+    if (!raw || typeof raw.id !== 'string' || typeof raw.name !== 'string' || !raw.name.trim() || raw.name.length > 200 ||
+        !['string','number'].includes(typeof raw.localId) || String(raw.localId).length > 40) throw fail(502, '잘못된 원본 카드입니다.')
+    const id = [provider,language,raw.id].join(':')
+    try { parseKey(id) } catch { throw fail(502, '잘못된 원본 카드 식별자입니다.') }
+    const sourceImageUrl = raw.image ? validateImageUrl(imageProvider === 'tcgdex' ? raw.image+'/high.webp' : raw.image, imageProvider) : null
+    if (sourceImageUrl && imageProvider==='tcgdex' && !new URL(sourceImageUrl).pathname.startsWith('/'+language+'/'))
+        throw fail(502,'원본 이미지의 언어가 카드와 일치하지 않습니다.')
+    if (provider==='tcgdex' && raw.set?.id!=null && raw.id!==raw.set.id+'-'+String(raw.localId))
+        throw fail(502,'원본 카드의 세트와 인쇄 번호가 식별자와 일치하지 않습니다.')
+    const base = '/api/cards/catalog/remote/'+encodeURIComponent(id)
+    const number = String(raw.localId)
+    const setCode = String(raw.set?.id || raw.id.slice(0,raw.id.lastIndexOf('-'))).slice(0,80)
+    const setName = String(raw.set?.name || setCode).slice(0,200)
+    const setTotal = Number(raw.set?.cardCount?.official) || null
+    const imageAvailable=sourceImageUrl || (language==='ko' && koreanHint(setCode,number,raw.name))
+    return {id,name:raw.name,language,setCode,setName,number,setTotal,externalId:raw.id,sourceImageUrl,imageProvider,
+        ...(raw.discoveryOnly?{discoveryOnly:true}:{}),source:provider==='tcgdex'?'https://tcgdex.net':'https://pokemoncard.co.kr/cards',
+        image:imageAvailable ? base+'/image' : null,edgeImage:imageAvailable ? base+'/edges' : null,
+        prices:[],person:'Pokémon',clue:[setName,number,language].join(' · '),memo:''}
+}
+
+async function tcgJson(url, signal) {
+    let bytes
+    for(let attempt=0;attempt<2;attempt++){
+        try{({bytes}=await fetchBounded(url,{maxBytes:512*1024,timeoutMs:6500,signal,contentType:/^application\/json\b/i}));break}
+        catch(error){checkAbort(signal);if(attempt||error.status===429)throw error;await new Promise(resolve=>setTimeout(resolve,150))}
+    }
+    return JSON.parse(bytes.toString('utf8'))
+}
+
+async function physicalCard(raw,language,signal) {
+    if(conflictingKorean('tcgdex',language,raw?.id))return false
+    const localId=String(raw?.localId||'')
+    const suffix='-'+localId
+    const setId = raw?.set?.id || (localId && raw?.id?.endsWith(suffix) && raw.id.slice(0,-suffix.length))
+    if(!setId)throw fail(502,'원본 세트를 확인할 수 없습니다.')
+    const series = raw.set?.serie?.id || raw.set?.series?.id || raw.serie?.id
+    if(series) return series.toLowerCase()!=='tcgp'
+    if(raw.image) {
+        const image = new URL(validateImageUrl(raw.image+'/high.webp','tcgdex'))
+        return image.pathname.split('/')[2].toLowerCase()!=='tcgp'
+    }
+    // Per TCGdex, every Pocket set belongs to the tcgp series. Resolve the
+    // actual locale's set, since card briefs need not include an image or series.
+    if(!/^[\p{L}\p{N}][\p{L}\p{N}_.-]{0,119}$/u.test(setId))throw fail(502,'잘못된 원본 세트입니다.')
+    const url=API+language+'/sets/'+encodeURIComponent(setId)
+    return cached('physical:'+url,signal,async()=>{
+        const result=await tcgJson(url,signal)
+        const seriesId=result?.serie?.id || result?.series?.id
+        if(result?.id!==setId || typeof seriesId!=='string' || !seriesId)
+            throw fail(502,'원본 세트의 시리즈를 확인할 수 없습니다.')
+        return seriesId.toLowerCase()!=='tcgp'
+    })
+}
+
+async function getRemoteCard(key, {signal} = {}) {
+    const {provider,language,externalId} = parseKey(key)
+    return cached('detail:'+key,signal,async () => {
+        try {
+            const raw = provider === 'tcgdex'
+                ? await tcgJson(API+language+'/cards/'+encodeURIComponent(externalId),signal)
+                : await require('./korean-live-provider').getKorean(externalId,{signal})
+            if (raw?.id !== externalId) throw fail(502, '카드 식별자가 원본과 다릅니다.')
+            if(provider==='tcgdex' && !(await physicalCard(raw,language,signal)))
+                throw fail(404,'실물 카드 카탈로그에 없는 카드입니다.')
+            let card = present(provider,language,raw)
+            if(provider==='tcgdex' && language==='ko' && !raw.image && koreanHint(card.setCode,card.number,card.name)) {
+                const official=await require('./korean-live-provider').getKoreanMatch({setCode:card.setCode,number:card.number,name:card.name},{signal})
+                if(!official?.image || normalize(official.set?.id)!==normalize(card.setCode) ||
+                   normalize(official.name)!==normalize(card.name) || Number(official.localId)!==Number(card.number))
+                    throw fail(502,'한국 공식 이미지와 카드 정보가 일치하지 않습니다.')
+                card=present(provider,language,{...raw,image:official.image},'pokemon-korea')
+            }
+            if (provider==='tcgdex' && raw.pricing) {
+                const quotes = require('./catalog-sync').priceRows(raw).slice(0,100)
+                    .map(({date,...quote})=>({...quote,observedAt:date.toISOString()}))
+                card.prices = require('./market-links').withPurchaseLinks(quotes,raw)
+            }
+            return card
+        } catch (error) {
+            checkAbort(signal)
+            throw error.status ? error : fail(502,'원본 카드 조회에 실패했습니다.')
+        }
+    })
+}
+
+async function tcgPage(language,q,count,signal,page=1,number='') {
+    const url = new URL(API+language+'/cards')
+    const params = url.searchParams
+    params.set('pagination:page',page)
+    params.set('pagination:itemsPerPage',count)
+    const queryNumber = /^\d+(?:\/\d+)?$/.test(q)
+    if (number || queryNumber) {
+        const digits = String(Number(number || q.split('/')[0]))
+        const forms = [...new Set([digits,digits.padStart(2,'0'),digits.padStart(3,'0')])]
+        params.set('localId','eq:'+forms.join('|'))
+    }
+
+    if (/^(?:(?:sv|sm|swsh|xy|base|dp|bw|s)\d+[a-z.\d]*|SVA[M-]?)$/i.test(q)) params.set('set.id','eq:'+q)
+    else if (q && !queryNumber) params.set('name','like:'+q)
+    return cached(url.href,signal,async () => {
+        const result = await tcgJson(url,signal)
+        if (!Array.isArray(result) || result.length > count) throw fail(502,'잘못된 카드 목록입니다.')
+        const cards=[]
+        for(const row of result) {
+            if(await physicalCard(row,language,signal))cards.push(present('tcgdex',language,row))
+        }
+        return {cards,more:result.length===count}
+    })
+}
+
+async function searchPage({q='',number='',language='all',limit=24,offset=0,signal,requestSignal}={}) {
+    if (typeof q !== 'string' || q.length>100 || (number!=='' && !/^\d{1,3}$/.test(number)) || !['all',...LANGUAGES].includes(language) ||
+        !Number.isSafeInteger(limit) || limit<1 || limit>100 || !Number.isSafeInteger(offset) || offset<0 || offset>10000)
+        throw fail(400,'검색 조건이 올바르지 않습니다.')
+    checkAbort(signal)
+    q=q.trim()
+    if(!q)return {cards:[],partial:false,errors:[],limit,offset,hasMore:false,nextOffset:null}
+    const languages = language === 'all' ? LANGUAGES : [language]
+    const sources = languages.map(lang=>({language:lang,source:'tcgdex'}))
+    if (languages.includes('ko') && (number || /[가-힣]|^BS\d{10}$|^\d+(?:\/\d+)?$|^(?:SVA[MLW]?|SV5K)$/i.test(q))) sources.unshift({language:'ko',source:'pokemon-korea'})
+    // Interleave source results in a stable order. Page across all
+    // streams with a single global offset, even when their lengths differ.
+    const needed = offset+limit+1
+    const results = await Promise.allSettled(sources.map(async ({language:lang,source})=>{
+        if (source==='pokemon-korea') {
+            const rows = await require('./korean-live-provider').searchKorean({q,number,limit:needed,offset:0,signal})
+            return rows.map(row=>present(source,lang,row))
+        }
+        const size = Math.min(100,needed)
+        const rows = []
+        for(let page=1;rows.length<needed;page++) {
+            const batch=await tcgPage(lang,q,size,signal,page,number)
+            rows.push(...batch.cards)
+            if(!batch.more)break
+        }
+        return rows
+    }))
+    checkAbort(requestSignal)
+    const errors = sources.filter((_,i)=>results[i].status==='rejected')
+    if(errors.length === sources.length) throw fail(502,'외부 카드 검색에 실패했습니다.')
+    const streams = results.filter(entry=>entry.status==='fulfilled').map(entry=>entry.value)
+    const rows=[],seen=new Set()
+    for(let i=0;rows.length<needed && streams.some(stream=>stream.length>i);i++){
+        for(const stream of streams){
+            const card=stream[i]
+            if(!card)continue
+            const identity=card.language==='ko'&&koreanHint(card.setCode,card.number,card.name)
+                ?[card.language,normalize(card.setCode),Number(card.number),normalize(card.name)].join(':'):card.id
+            if(!seen.has(identity)){seen.add(identity);rows.push(card)}
+        }
+    }
+    const start = offset
+    const cards = rows.slice(start,start+limit)
+    const hasMore = rows.length>start+limit
+    return {cards,partial:errors.length>0,errors,limit,offset,hasMore,nextOffset:hasMore?offset+cards.length:null}
+}
+
+async function searchCards(options={}) {
+    const deadline = AbortSignal.timeout(15000)
+    const signal = options.signal ? AbortSignal.any([options.signal,deadline]) : deadline
+    try { return await searchPage({...options,signal,requestSignal:options.signal}) }
+    catch (error) {
+        if(deadline.aborted && !options.signal?.aborted) throw fail(504,'외부 카드 검색 시간이 초과되었습니다.')
+        throw error
+    }
+}
+
+module.exports = {searchCards,getRemoteCard,parseKey,present,validateImageUrl}

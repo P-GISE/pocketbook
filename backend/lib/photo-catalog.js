@@ -1,0 +1,55 @@
+const {readCardText}=require('./card-ocr')
+const {createRecognizer}=require('./recognition')
+const {searchCards}=require('./live-catalog')
+const {ensureReference}=require('./reference-cache')
+const {checkAbort}=require('./request-abort')
+function photoQueries(ocr){
+    const names=[]
+    for(const line of String(ocr.title||'').normalize('NFKC').split('\n')){
+        const clean=line.replace(/\bHP\s*\d+|\b\d+\s*HP\b/gi,'')
+        const words=clean.match(/\p{L}[\p{L}\p{M}'’.-]*/gu)||[]
+        const cjk=/[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(clean)
+        const q=words.join(cjk?'':' ').trim()
+        if(q.length>=(cjk?2:4)&&q.length<=40&&!names.includes(q)){names.push(q);const joined=words.join('');if(!cjk&&words.length>1&&joined.length>=4&&!names.includes(joined))names.push(joined)}
+    }
+    const eastAsian=name=>/[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(name)
+    names.sort((a,b)=>Number(eastAsian(b))-Number(eastAsian(a))||b.length-a.length)
+    const chosen=names.slice(0,2)
+    const stem=names.find(name=>eastAsian(name)&&name.length>=4)?.slice(0,-1)
+    if(stem&&!chosen.includes(stem))chosen.push(stem)
+    return chosen.concat(names.filter(name=>!chosen.includes(name))).slice(0,3)
+}
+function titleLanguage(ocr){
+    const title=String(ocr.title||'').normalize('NFKC')
+    const hangul=(title.match(/\p{Script=Hangul}/gu)||[]).length
+    const kana=(title.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu)||[]).length
+    if(hangul>=3&&kana<=1)return 'ko'
+    if(kana>=3&&hangul<=1)return 'ja'
+    if(!hangul&&!kana&&!/\p{Script=Han}/u.test(title)&&/[a-z]{4}/i.test(title))return 'en'
+    return null
+}
+async function recognizePhoto(buffer,{signal}={}){
+    let ocr={title:'',footer:'',confidence:0},ocrError=null
+    try{ocr=await readCardText(buffer,{signal})}catch{checkAbort(signal);ocrError='글자를 읽지 못해 저장된 이미지 색인에서 비교했습니다.'}
+    const number=String(ocr.footer||'').normalize('NFKC').match(/\b(\d{1,3})\s*\/\s*\d{2,3}\b/)?.[1]||''
+    const warnings=[],keys=new Set()
+    for(const q of photoQueries(ocr)){
+        checkAbort(signal)
+        const language=/\p{Script=Hangul}/u.test(q)?'ko':/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(q)?'ja':'en'
+        try{
+            const result=await searchCards({q,number,language,limit:8,signal})
+            if(result.partial)warnings.push('일부 원본 카드 검색에 실패했습니다.')
+            for(const card of result.cards)if(card.image&&keys.size<8)keys.add(card.id)
+            if(keys.size)break
+        }catch{checkAbort(signal);warnings.push('원본 카드 검색에 실패해 기존 인식 캐시를 함께 확인했습니다.')}
+    }
+    for(const key of keys){checkAbort(signal);try{await ensureReference(key,{signal})}catch{checkAbort(signal);warnings.push('일부 후보 이미지를 색인하지 못했습니다.')}}
+    // A fresh descriptor view includes references inserted by this request.
+    const result=await createRecognizer()(buffer,{ocr,skipOcr:true,signal})
+    return {...result,detectedLanguage:titleLanguage(ocr),ocrError:ocrError||result.ocrError,warnings:[...new Set(warnings)]}
+}
+async function matchRemotePhoto(buffer,options={}){
+ const deadline=AbortSignal.timeout(60000),signal=options.signal?AbortSignal.any([options.signal,deadline]):deadline
+ try{return await recognizePhoto(buffer,{signal})}catch(error){if(deadline.aborted&&!options.signal?.aborted)throw Object.assign(Error('사진 인식 시간이 초과되었습니다. 이름·번호로 검색해주세요.'),{status:504});throw error}
+}
+module.exports={matchRemotePhoto,photoQueries,titleLanguage}

@@ -1,5 +1,3 @@
-// The catalog endpoint is supplied by the existing DB owner. No sample cards
-// are silently treated as authoritative records.
 export function normalizeCatalog(payload) {
     const records=Array.isArray(payload)?payload:payload?.cards
     if(!Array.isArray(records))throw Error('카드 API 응답에 cards 배열이 필요합니다.')
@@ -14,32 +12,41 @@ export function normalizeCatalog(payload) {
     }))
 }
 
-export async function matchCatalog(photo, client, rank, isCurrent=()=>true, signal) {
+export async function matchCatalog(photo, client, rank, isCurrent=()=>true, signal, referenceId=null) {
     const endpoint=import.meta.env?.VITE_CARD_CATALOG_URL || '/cards/catalog'
     let response
-    try { response=await client.post(`${endpoint}/match`,{image:photo.toDataURL('image/jpeg',.9)},{signal}) }
-    catch(error){if(signal?.aborted||error.code==='ERR_CANCELED')throw error;throw Error(error.response?.data?.error||'카탈로그 DB 검색에 연결하지 못했습니다.')}
+    const body={image:photo.toDataURL('image/jpeg',.9)}
+    if(referenceId)body.referenceId=referenceId
+    try { response=await client.post(`${endpoint}/match`,body,{signal}) }
+    catch(error){if(signal?.aborted||error.code==='ERR_CANCELED')throw error;throw Error(error.response?.data?.error||'사진 인식 서버에 연결하지 못했습니다.')}
     if(signal?.aborted||!isCurrent())return []
     const records=normalizeCatalog(response.data).filter(c=>c.image)
-    if(!records.length)return []
+    const warnings=Array.isArray(response.data.warnings)?response.data.warnings.filter(w=>typeof w==='string'&&w.trim()):[]
+    function withWarnings(matches){
+        if(!warnings.length)return matches
+        if(!matches.length)throw Error(warnings.join(' '))
+        return matches.map(card=>({...card,warnings}))
+    }
+    if(!records.length)return withWarnings([])
     const recognition=response.data.recognition
     if(recognition?.method==='ocr+edges'){
         const ocrMatches=records.filter(c=>c.ocrScore>=.6&&c.visualScore>=.6&&c.edgeScore>=.3)
-        if(ocrMatches.length)return ocrMatches.slice(0,3).map(c=>({...c,recognition,needsReview:false}))
+        if(ocrMatches.length)return withWarnings(ocrMatches.slice(0,3).map(c=>({...c,recognition,needsReview:false})))
     }
     const current=()=>!signal?.aborted&&isCurrent()
     const ranked=await rank(photo,records.map(record=>({...record,thumb:record.image,title:record.name})),current,signal)
     if(!current())return []
     if(recognition){
-        return ranked.filter(c=>Number.isFinite(c.score)&&c.score>=.75)
+        const matches=ranked.filter(c=>Number.isFinite(c.score)&&c.score>=.75)
             .sort((a,b)=>b.score-a.score).slice(0,3)
             .map(c=>({...c,matchScore:c.score,recognition:{...recognition,method:'mobilenet',candidateCount:records.length},needsReview:true}))
+        return withWarnings(matches)
     }
     const confident=ranked.filter(c=>Number.isFinite(c.score)&&c.score>=.75&&c.visualScore>=.65).map(c=>({...c,matchScore:c.score*.65+c.visualScore*.35})).sort((a,b)=>b.matchScore-a.matchScore).slice(0,3)
-    if(confident.length)return confident
+    if(confident.length)return withWarnings(confident)
     // A low neural score is not proof that the card is absent from the DB.
     // Preserve visually close candidates, explicitly marked for manual review.
-    return records.filter(c=>c.visualScore>=.75).sort((a,b)=>b.visualScore-a.visualScore).slice(0,3).map(c=>({...c,needsReview:true}))
+    return withWarnings(records.filter(c=>c.visualScore>=.75).sort((a,b)=>b.visualScore-a.visualScore).slice(0,3).map(c=>({...c,needsReview:true})))
 }
 
 export function registrationRecord({form,manual,match,selectedImage,scan,original,id}) {
