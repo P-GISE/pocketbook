@@ -52,8 +52,9 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
         checkAbort(signal)
         return prepare(rows)
     },now)
-    return async function recognizeCard(buffer,{skipOcr=false,signal,ocr:providedOcr,language}={}){
+    return async function recognizeCard(buffer,{skipOcr=false,signal,ocr:providedOcr,language,referenceCardId}={}){
         checkAbort(signal)
+        if(referenceCardId!==undefined&&(!Number.isSafeInteger(referenceCardId)||referenceCardId<1))throw Object.assign(Error('카드 식별자가 올바르지 않습니다.'),{status:400})
         let ocr=providedOcr||{title:'',footer:'',confidence:0},ocrError=null
         if(!providedOcr&&!skipOcr)try{ocr=await readText(buffer,{signal})}catch(error){checkAbort(signal);ocrError='글자를 읽지 못해 MobileNet 이미지 비교용 후보를 찾았습니다.'}
         checkAbort(signal)
@@ -61,7 +62,10 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
         checkAbort(signal)
         const hints=ocrHints(ocr)
         let rows=[]
-        if(hints.names.length||hints.numbers.length){
+        if(referenceCardId!==undefined){
+            const [candidates]=await dbQuery(pool||getPool(),`${select} WHERE c.id=?`,[VERSION,referenceCardId],signal)
+            rows=prepare(candidates).filter(card=>!language||card.language===language)
+        }else if(hints.names.length||hints.numbers.length){
             const where=[],args=[VERSION]
             if(hints.names.length){where.push('c.official_name IN (?)');args.push(hints.names)}
             if(hints.numbers.length){where.push('c.card_number IN (?)');args.push(hints.numbers)}
@@ -70,7 +74,7 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
         }
         let scored=await score(rows)
         // Require visual corroboration; unreliable OCR must retain the full visual fallback.
-        if(!scored.some(confidentOcrCandidate)){
+        if(referenceCardId===undefined&&!scored.some(confidentOcrCandidate)){
             rows=(await descriptors(signal)).filter(card=>!language||card.language===language)
             scored=await score(rows)
         }
