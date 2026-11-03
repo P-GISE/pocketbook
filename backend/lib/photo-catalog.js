@@ -28,16 +28,17 @@ function titleLanguage(ocr){
     if(!hangul&&!kana&&!/\p{Script=Han}/u.test(title)&&/[a-z]{4}/i.test(title))return 'en'
     return null
 }
-async function recognizePhoto(buffer,{signal}={}){
+async function recognizePhoto(buffer,{signal,language}={}){
     let ocr={title:'',footer:'',confidence:0},ocrError=null
     try{ocr=await readCardText(buffer,{signal})}catch{checkAbort(signal);ocrError='글자를 읽지 못해 저장된 이미지 색인에서 비교했습니다.'}
     const number=String(ocr.footer||'').normalize('NFKC').match(/\b(\d{1,3})\s*\/\s*\d{2,3}\b/)?.[1]||''
+    const expectedLanguage=language||titleLanguage(ocr)
     const warnings=[],keys=new Set()
     for(const q of photoQueries(ocr)){
         checkAbort(signal)
-        const language=/\p{Script=Hangul}/u.test(q)?'ko':/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(q)?'ja':'en'
+        const queryLanguage=/\p{Script=Hangul}/u.test(q)?'ko':/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(q)?'ja':'en'
         try{
-            const result=await searchCards({q,number,language,limit:8,signal})
+            const result=await searchCards({q,number,language:expectedLanguage||queryLanguage,limit:8,signal})
             if(result.partial)warnings.push('일부 원본 카드 검색에 실패했습니다.')
             for(const card of result.cards)if(card.image&&keys.size<8)keys.add(card.id)
             if(keys.size)break
@@ -45,11 +46,11 @@ async function recognizePhoto(buffer,{signal}={}){
     }
     for(const key of keys){checkAbort(signal);try{await ensureReference(key,{signal})}catch{checkAbort(signal);warnings.push('일부 후보 이미지를 색인하지 못했습니다.')}}
     // A fresh descriptor view includes references inserted by this request.
-    const result=await createRecognizer()(buffer,{ocr,skipOcr:true,signal})
-    return {...result,detectedLanguage:titleLanguage(ocr),ocrError:ocrError||result.ocrError,warnings:[...new Set(warnings)]}
+    const result=await createRecognizer()(buffer,{ocr,skipOcr:true,signal,language:expectedLanguage})
+    return {...result,detectedLanguage:expectedLanguage,ocrError:ocrError||result.ocrError,warnings:[...new Set(warnings)]}
 }
 async function matchRemotePhoto(buffer,options={}){
  const deadline=AbortSignal.timeout(60000),signal=options.signal?AbortSignal.any([options.signal,deadline]):deadline
- try{return await recognizePhoto(buffer,{signal})}catch(error){if(deadline.aborted&&!options.signal?.aborted)throw Object.assign(Error('사진 인식 시간이 초과되었습니다. 이름·번호로 검색해주세요.'),{status:504});throw error}
+ try{return await recognizePhoto(buffer,{signal,language:options.language})}catch(error){if(deadline.aborted&&!options.signal?.aborted)throw Object.assign(Error('사진 인식 시간이 초과되었습니다. 이름·번호로 검색해주세요.'),{status:504});throw error}
 }
 module.exports={matchRemotePhoto,photoQueries,titleLanguage}
