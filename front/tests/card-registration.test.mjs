@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
 const require=createRequire(import.meta.url)
+const catalogSource=await readFile(new URL('../src/lib/cardCatalog.js',import.meta.url),'utf8')
+const {searchCatalogPage}=await import(`data:text/javascript;base64,${Buffer.from(catalogSource).toString('base64')}`)
 const {parse,compileTemplate}=require('@vue/compiler-sfc')
 const parsed=parse(await readFile(new URL('../src/components/pocketbook/CardRegistration.vue',import.meta.url),'utf8'))
 const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','return')
@@ -33,7 +35,7 @@ test('leaving registration cancels the request and stale results cannot clear a 
     assert.equal(ctx.catalogBusy,false)
 })
 
-test('information step immediately displays the highest ranked DB card without candidate buttons',async()=>{
+test('information step initially selects the strongest candidate and can switch the linked printing without another scan',async()=>{
     const first={id:'4',name:'Charizard',image:'/api/cards/catalog/4/image',person:'Pokémon',clue:'Base Set · 4 · en',memo:'Rare'}
     const second={...first,id:'24',name:'Charmeleon'}
     const component=new Function('matchCatalog','rankImages',script)(async()=>[first,second],()=>{})
@@ -46,7 +48,14 @@ test('information step immediately displays the highest ranked DB card without c
     assert.equal(ctx.form.name,'Charizard')
     assert.equal(ctx.selectedImage,'scan','Auto display should preserve the separate image choice')
     assert.equal(ctx.catalogBusy,false)
-    assert.ok(!parsed.descriptor.template.content.includes('aria-label="카드 후보 선택"'))
+    assert.match(parsed.descriptor.template.content,/aria-label="카드 후보 선택"/)
+    ctx.chooseCandidate(second)
+    assert.equal(ctx.catalogMatch,second)
+    assert.equal(ctx.form.name,'Charmeleon')
+    assert.equal(ctx.selectedImage,'scan')
+    assert.match(ctx.catalogStatus,/Charmeleon/)
+    ctx.chooseCandidate({...second,id:'not-returned'})
+    assert.equal(ctx.catalogMatch,second)
 })
 
 test('back to capture restarts the camera and allows the same upload again',()=>{
@@ -137,7 +146,7 @@ test('a new upload wins over an older extraction result',async()=>{
 
 function referenceSearch() {
     const requests=[]
-    const component=new Function('normalizeCatalog',script)(payload=>payload.cards)
+    const component=new Function('normalizeCatalog','searchCatalogPage',script)(payload=>payload.cards,searchCatalogPage)
     const ctx={...component.data(),step:2,photo:{},$refs:{dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn(),$axios:{get:(url,options)=>new Promise((resolve,reject)=>requests.push({url,...options,resolve,reject}))}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.draw=()=>{};ctx.stopCamera=()=>{}

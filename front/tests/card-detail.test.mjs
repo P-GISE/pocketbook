@@ -25,7 +25,7 @@ test('detail component compiles with saved metadata, keyboard-accessible zoom an
     assert.ok(!parsed.descriptor.template.content.includes('currency(selectedCard.price)'))
 })
 test('prices use the encoded provider identity for API cards and numeric identity for older binders',async()=>{
-    const component=new Function('preferredPrice','priceKey','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},()=>{})
+    const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},{},{},()=>{})
     for(const id of ['tcgdex:ja:SV1a-004','pokemon-korea:ko:BS2023002004','618']){
         const segment=id==='618'?id:'remote/'+encodeURIComponent(id)
         assert.equal(catalogIdFor({catalogId:id}),id)
@@ -39,7 +39,7 @@ test('prices use the encoded provider identity for API cards and numeric identit
     assert.equal(catalogIdFor({image:'/api/cards/catalog/remote/%GG/image'}),null)
 })
 test('a slow previous-card price response cannot overwrite the newly selected card',async()=>{
-    const component=new Function('preferredPrice','priceKey','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},()=>{})
+    const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},{},{},()=>{})
     const pending=[]
     const ctx={...component.data(),selectedId:'owned4',selectedCatalogId:'4',$axios:{get:()=>new Promise(resolve=>pending.push(resolve))}}
     for(const [key,fn] of Object.entries(component.methods))ctx[key]=fn.bind(ctx)
@@ -56,7 +56,7 @@ test('a slow previous-card price response cannot overwrite the newly selected ca
 })
 
 test('a failed refresh keeps the stored price and clearly reports that it is cached',async()=>{
-    const component=new Function('preferredPrice','priceKey','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},()=>{})
+    const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},{},{},()=>{})
     const quote={provider:'cardmarket',variant:'holo',type:'trend',currency:'EUR',amount:10}
     const ctx={...component.data(),selectedId:'owned4',selectedCatalogId:'4',livePrices:[quote],$axios:{get:async()=>{throw Error('offline')}}}
     for(const [key,fn] of Object.entries(component.methods))ctx[key]=fn.bind(ctx)
@@ -67,7 +67,7 @@ test('a failed refresh keeps the stored price and clearly reports that it is cac
 })
 
 test('domestic markets omit X and foreign shops for Pokemon, and include Phocamarket for idol cards',()=>{
-    const component=new Function('preferredPrice','priceKey','BinderEditor','CardRegistration','coverStyle','searchQuery',script)(preferredPrice,priceKey,{},{},()=>{},c=>[c.name,c.person].filter(Boolean).join(' '))
+    const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle','searchQuery',script)(preferredPrice,priceKey,{},{},{},{},()=>{},c=>[c.name,c.person].filter(Boolean).join(' '))
     const pokemon=component.computed.marketLinks.call({selectedCard:{name:'Charizard',person:'Pokémon'}})
     assert.equal(pokemon.length,2)
     assert.ok(pokemon.every(link=>!/x\.com|tcgplayer|phocamarket/.test(link.url)))
@@ -77,7 +77,7 @@ test('domestic markets omit X and foreign shops for Pokemon, and include Phocama
 })
 
 test('changing the short price selectors preserves the chosen provider and metric when available',()=>{
-    const component=new Function('preferredPrice','priceKey','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},()=>{})
+    const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},{},{},()=>{})
     const quotes=[{provider:'cardmarket',variant:'holo',type:'trend',currency:'EUR'},{provider:'cardmarket',variant:'normal',type:'trend',currency:'EUR'},{provider:'cardmarket',variant:'normal',type:'avg7',currency:'EUR'}]
     const ctx={livePrices:quotes,currentQuote:quotes[0],selectedPriceKey:''}
     component.methods.selectQuote.call(ctx,'variant','normal')
@@ -88,7 +88,7 @@ test('changing the short price selectors preserves the chosen provider and metri
 })
 
 test('page turns keep the old spread until completion, ignore repeated clicks and preserve page order',()=>{
-    const component=new Function('preferredPrice','priceKey','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},()=>{})
+    const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},{},{},()=>{})
     const binder={id:'b1',spread:0,pages:Array.from({length:6},(_,i)=>['page-'+i])}
     const ctx={...component.data(),activeBinder:binder,endDrag(){},transaction(fn){fn()}}
     ctx.sheetsAt=component.methods.sheetsAt.bind(ctx)
@@ -117,7 +117,7 @@ test('page turns keep the old spread until completion, ignore repeated clicks an
 
 test('cover turns mount a stable first frame before reactively starting motion, and cancelled frames cannot restart',()=>{
     const {reactive,computed}=require('vue')
-    const component=new Function('preferredPrice','priceKey','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},()=>{})
+    const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},{},{},()=>{})
     const frames=[],oldFrame=globalThis.requestAnimationFrame,oldCancel=globalThis.cancelAnimationFrame
     globalThis.requestAnimationFrame=fn=>{frames.push(fn);return frames.length}
     globalThis.cancelAnimationFrame=()=>{}
@@ -137,7 +137,7 @@ test('cover turns mount a stable first frame before reactively starting motion, 
 })
 
 test('dragging uses only the card image, holds the viewport and releases scroll handlers on end',()=>{
-    const component=new Function('preferredPrice','priceKey','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},()=>{})
+    const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},{},{},()=>{})
     const previous=globalThis.window,listeners=new Map()
     const fakeWindow={scrollX:0,scrollY:180,addEventListener(name,fn){listeners.set(name,fn)},removeEventListener(name){listeners.delete(name)},scrollTo({left,top}){this.scrollX=left;this.scrollY=top}}
     globalThis.window=fakeWindow

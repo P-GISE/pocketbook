@@ -146,6 +146,15 @@
                         </button>
                     </div>
                     <p class="hint catalog-status" role="status">{{ catalogStatus }}</p>
+                    <fieldset v-if="catalogMatches.length > 1" class="candidate-comparison" aria-label="카드 후보 선택">
+                        <legend>어느 판본인가요?</legend>
+                        <button v-for="card in catalogMatches.slice(0,3)" :key="card.id" type="button"
+                            :aria-pressed="catalogMatch?.id === card.id" @click="chooseCandidate(card)">
+                            <img :src="card.image" :alt="card.name + ' 후보 이미지'" />
+                            <span><strong>{{ card.name }}</strong><small>{{ describePrinting(card) }}</small>
+                                <small v-if="catalogMatch?.id === card.id">선택됨</small></span>
+                        </button>
+                    </fieldset>
                     <details class="reference-search">
                         <summary>이름·번호·세트로 기준 이미지 찾기</summary>
                         <p class="hint">자동 비교가 어렵다면 API에서 카드를 찾아 지금 사진과 다시 비교하세요.</p>
@@ -201,7 +210,7 @@ import { markRaw } from 'vue'
 import { fileImage, imageCanvas, loadImage, searchQuery } from '@/lib/pocketbook'
 import { rankImages, straightenCard, correctCardCorners, prepareCardDetection, detectCameraCard } from '@/lib/cardVision'
 import { createCaptureTracker } from '@/lib/cardCapture'
-import { matchCatalog, normalizeCatalog, registrationRecord, priceSummary } from '@/lib/cardCatalog'
+import { matchCatalog, normalizeCatalog, registrationRecord, priceSummary, printingLabel, searchCatalogPage } from '@/lib/cardCatalog'
 export default {
     emits: ['register', 'notice'],
     data() {
@@ -657,12 +666,8 @@ export default {
             const current=()=>job===this.referenceJob&&this.step===2&&this.$refs.dialog.open
             try{
                 const params={...this.referenceParams,limit:12,offset:this.referenceOffset}
-                let data
-                for(let attempt=0;attempt<3;attempt++){
-                    ({data}=await this.$axios.get('/cards/catalog',{params,signal:controller.signal}))
-                    if(!current())return
-                    if(!data.pending)break
-                }
+                const data=await searchCatalogPage(this.$axios,params,controller.signal)
+                if(!current())return
                 this.referencePending=data.pending===true
                 if(this.referencePending){this.referenceHasMore=true;this.referenceStatus='원본 검색이 진행 중입니다. 검색 계속으로 이어서 확인해주세요.';return}
                 const cards=new Map(this.referenceCards.map(card=>[card.id,card]))
@@ -699,6 +704,13 @@ export default {
         selectCatalogCard(card) {
             this.catalogMatch=card
             if(!this.manualInfo)this.form={name:card.name,person:card.person,clue:card.clue,memo:card.memo}
+        },
+        describePrinting(card) { return printingLabel(card) },
+        chooseCandidate(card) {
+            if(this.catalogBusy || !this.catalogMatches.includes(card))return
+            this.selectCatalogCard(card)
+            this.catalogStatus=`${card.name} 판본을 선택했습니다. 언어와 번호를 확인해주세요.`
+            if(card.warnings?.length)this.catalogStatus+=' '+card.warnings.join(' ')
         },
         toggleManualInfo() {
             if(!this.manualInfo&&this.catalogMatch)this.form={name:this.catalogMatch.name,person:this.catalogMatch.person,clue:this.catalogMatch.clue,memo:this.catalogMatch.memo}
@@ -799,6 +811,19 @@ export default {
 <style scoped src="@/assets/pocketbook/registration.css"></style>
 <style scoped src="@/assets/pocketbook/modal.css"></style>
 <style scoped>
+.candidate-comparison {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:8px;
+    min-width:0;
+    border:1px solid var(--line);
+    border-radius:8px;
+}
+.candidate-comparison button { display:flex; flex:1 1 120px; align-items:center; gap:8px; text-align:left; min-width:0; }
+.candidate-comparison button[aria-pressed="true"] { border-color:var(--green); background:var(--paper); }
+.candidate-comparison img { width:40px; height:56px; object-fit:contain; }
+.candidate-comparison small { display:block; font-size:12px; overflow-wrap:anywhere; }
 .candidate-pick {
     border: 0;
     padding: 0;

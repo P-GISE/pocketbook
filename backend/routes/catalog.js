@@ -1,6 +1,6 @@
 const express=require('express'),crypto=require('node:crypto')
 const {getPool}=require('../lib/db'),{fingerprint}=require('../lib/image-features')
-const {searchCards,getRemoteCard}=require('../lib/live-catalog')
+const {searchCards,getRemoteCard,getSetCards}=require('../lib/live-catalog')
 const {ensureReference,resolveCachedKey,downloadReference,getCachedImage}=require('../lib/reference-cache')
 const {matchRemotePhoto}=require('../lib/photo-catalog')
 const {query,checkAbort}=require('../lib/request-abort'),{forResponse}=require('../lib/upstream')
@@ -27,6 +27,10 @@ async function keyForId(id,signal){return legacyKeys[id]||await resolveCachedKey
 async function priceResponse(key,signal){const card=await getRemoteCard(key,{signal});return {prices:card.prices||[],checkedAt:new Date(),lastSuccessAt:new Date(),cached:false,stale:false,preferredVariant:'unspecified',status:key.startsWith('pokemon-korea:')?'unsupported_source':'live',source:card.source}}
 router.get('/status',handle(async(req,res)=>{const [[count]]=await getPool().query('SELECT COUNT(*) AS cards FROM card_images');res.set('Cache-Control','no-store').json({cards:Number(count.cards),mode:'live-api',cacheOnly:true,source:'TCGdex / Pokémon Korea',fullImport:null})}))
 router.get('/',handle(async(req,res)=>forResponse(res,async signal=>{const limit=Math.min(100,Math.max(1,parseInt(req.query.limit,10)||24)),offset=Math.max(0,parseInt(req.query.offset,10)||0);res.set('Cache-Control','no-store').json(await searchCards({q:String(req.query.q||'').trim().slice(0,100),language:String(req.query.language||'all'),limit,offset,signal}))})))
+router.get('/set',handle(async(req,res)=>forResponse(res,async signal=>{
+ const limit=req.query.limit===undefined?24:Number(req.query.limit),offset=req.query.offset===undefined?0:Number(req.query.offset)
+ res.set('Cache-Control','no-store').json(await getSetCards({language:req.query.language,setCode:req.query.setCode,limit,offset,signal}))
+})))
 router.get('/remote/:key/image',handle(async(req,res)=>forResponse(res,async signal=>{const image=await proxyImage(req.params.key,signal);checkAbort(signal);sendImage(req,res,image.bytes,image.mime,image.hash)})))
 router.get('/remote/:key/edges',handle(async(req,res)=>forResponse(res,async signal=>{const reference=await ensureReference(req.params.key,{signal});const [[feature]]=await query(getPool(),'SELECT edge_png FROM card_recognition_features WHERE card_id=?',[reference.id],signal);if(!feature)return res.sendStatus(404);sendImage(req,res,feature.edge_png,'image/png')})))
 router.get('/remote/:key/prices',handle(async(req,res)=>forResponse(res,async signal=>res.set('Cache-Control','no-store').json(await priceResponse(req.params.key,signal)))))
