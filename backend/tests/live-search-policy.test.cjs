@@ -71,3 +71,28 @@ test('a verified official image wins even when its matching TCGdex row arrives f
  const first=await searchCards({q:'야나프',language:'ko',limit:2});assert.deepEqual(first.cards.map(c=>c.id),['pokemon-korea:ko:BS2023021002','pokemon-korea:ko:BS2023021001']);assert(first.cards.every(c=>c.image));assert.equal(first.nextOffset,2)
  const next=await searchCards({q:'야나프',language:'ko',limit:2,offset:2});assert.deepEqual(next.cards.map(c=>c.id),['pokemon-korea:ko:BS2023021003']);assert.equal(next.hasMore,false)
 })
+
+
+test('Korean structured searches use official constraints and do not mix unfiltered TCGdex printings',async t=>{
+ const korean=require('../lib/korean-live-provider'),query=korean.parseKoreanQuery('SV2a 025/165')
+ t.mock.method(korean,'searchKorean',async()=>[{id:'BS2023014025',localId:'025',set:{id:'SV2a'},image:'https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/SV2a/SV2a_025.png?w=400',query}])
+ t.mock.method(korean,'getKorean',async id=>({id,name:'피카츄',localId:'025',set:{id:'SV2a',name:'포켓몬 카드 151',cardCount:{official:165}},printedDenominator:'165',image:'https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/SV2a/SV2a_025.png?w=512'}))
+ const fetch=t.mock.method(global,'fetch',async()=>{throw Error('structured Korean search must not use TCGdex')})
+ const r=await searchCards({q:'SV2a 025/165',language:'ko',limit:8});assert.equal(r.cards.length,1);assert.equal(r.cards[0].name,'피카츄');assert.equal(r.cards[0].printedDenominator,'165');assert.equal(r.partial,false);assert.equal(fetch.mock.callCount(),0)
+})
+
+test('official set references display the real energy marker even when the filename has a number',async t=>{
+ const korean=require('../lib/korean-live-provider'),query=korean.parseKoreanQuery('SVAM')
+ t.mock.method(korean,'searchKorean',async()=>[{id:'BS2023002025',localId:'025',set:{id:'SVAM'},image:'https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/SVA/SVAM_025.png?w=400',query}])
+ t.mock.method(korean,'getKorean',async id=>({id,name:'기본 격투 에너지',localId:'FIG',set:{id:'SVAM'},printedDenominator:null,image:'https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/SVA/SVAM_025.png?w=512'}))
+ t.mock.method(global,'fetch',async()=>{throw Error('unexpected TCGdex lookup')})
+ const r=await searchCards({q:'SVAM',language:'ko',limit:24});assert.equal(r.partial,false);assert.equal(r.cards[0].number,'FIG');assert.equal(r.cards[0].printedDenominator,null);assert(r.cards[0].image)
+})
+
+test('an effective official product-name query is validated against the product rather than the card title',async t=>{
+ const korean=require('../lib/korean-live-provider'),query={kind:'set',term:'샤이니트레저ex',sourceText:'샤이니트레저 ex',searchParams:'all',setName:'샤이니트레저 ex'}
+ t.mock.method(korean,'searchKorean',async()=>[{id:'BS2024001055',localId:'055',set:{id:'SV4a'},image:'https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/SV4a/SV4a_055.png?w=400',query}])
+ t.mock.method(korean,'getKorean',async id=>({id,name:'피카츄',localId:'055',set:{id:'SV4a',name:'스칼렛&바이올렛 하이클래스팩 「샤이니트레저 ex」',cardCount:{official:190}},printedDenominator:'190',image:'https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/SV4a/SV4a_055.png?w=512'}))
+ t.mock.method(global,'fetch',async()=>Response.json([]))
+ const r=await searchCards({q:'샤이니트레저 ex',language:'ko',limit:8});assert.equal(r.partial,false);assert.equal(r.cards[0].name,'피카츄');assert.equal(r.cards[0].setCode,'SV4a')
+})
