@@ -37,10 +37,11 @@ async function cached(key, signal, load) {
 function validateImageUrl(input, provider) {
     let url
     try { url = new URL(input) } catch { throw fail(502, '원본 이미지 주소가 올바르지 않습니다.') }
+    if(provider==='pokemon-korea')url.pathname=url.pathname.replace(/%2b/gi,'+')
     const tcg = provider === 'tcgdex' && url.origin === 'https://assets.tcgdex.net' &&
         /^\/(en|ja|ko)\/[\w.%~-]+\/[\w.%~-]+\/[\w.%~-]+\/high\.webp$/.test(url.pathname) && !url.search
     const korean = provider === 'pokemon-korea' && url.origin === 'https://pokemoncard.co.kr' &&
-        /^\/public-assets\/home\/data\/cards\.image_www\/data\/wmimages\/[\w./%-]+\.(png|jpg|jpeg)$/i.test(url.pathname) &&
+        /^\/public-assets\/home\/data\/cards\.image_www\/data\/wmimages\/[\w./+-]+\.(png|jpg|jpeg)$/i.test(url.pathname) &&
         (!url.search || /^\?w=\d{1,4}$/.test(url.search))
     if ((!tcg && !korean) || url.username || url.password || url.hash || /%(?:2e|2f|5c|25)/i.test(url.pathname))
         throw fail(502, '허용되지 않은 원본 이미지 주소입니다.')
@@ -174,9 +175,11 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
     // Interleave source results in a stable order. Page across all
     // streams with a single global offset, even when their lengths differ.
     const needed = offset+limit+1,discoveryFailures=[]
+    let pendingDiscovery
     const results = await Promise.allSettled(sources.map(async ({language:lang,source})=>{
         if (source==='pokemon-korea') {
             const rows = await require('./korean-live-provider').searchKorean({q,number,limit:needed,offset:0,signal,deferDetails:true})
+            if(rows.pending)pendingDiscovery=rows
             if(rows.some(row=>row.discoveryError))discoveryFailures.push({language:lang,source})
             return rows.map(row=>row.name?present(source,lang,row):{
                 id:[source,lang,row.id].join(':'),language:lang,setCode:row.set.id,number:row.localId,
@@ -192,8 +195,9 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
         }
         return rows
     }))
-    checkAbort(requestSignal)
+    checkAbort(signal)
     const errors = sources.filter((_,i)=>results[i].status==='rejected').concat(discoveryFailures)
+    if(pendingDiscovery)return {cards:[],pending:true,scanned:pendingDiscovery.scanned,partial:errors.length>0,errors,limit,offset,hasMore:true,nextOffset:offset}
     if(results.every(result=>result.status==='rejected')) throw fail(502,'외부 카드 검색에 실패했습니다.')
     const streams = results.filter(entry=>entry.status==='fulfilled').map(entry=>entry.value)
     const streamsCards=streams.flat(),aliases=new Map()
@@ -229,19 +233,22 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
         }
     }
     const start = offset
-    const selected = rows.slice(start,start+limit),cards=[]
-    for(const card of selected){
-        if(!card.officialImage){cards.push(card);continue}
-        try{
-            cards.push(await resolveOfficial(card))
-        }catch(error){
-            checkAbort(requestSignal)
-            officialError()
+    const selected = rows.slice(start,start+limit),cards=new Array(selected.length)
+    let next=0
+    async function hydrate(){
+        while(next<selected.length){
+            const index=next++,card=selected[index]
+            if(!card.officialImage){cards[index]=card;continue}
+            try{cards[index]=await resolveOfficial(card)}
+            catch(error){checkAbort(signal);officialError()}
         }
     }
-    if(selected.length&&!cards.length)throw fail(502,'한국 공식 검색 카드 상세를 확인하지 못했습니다.')
+    await Promise.allSettled([hydrate(),hydrate()])
+    checkAbort(signal)
+    const visible=cards.filter(Boolean)
+    if(selected.length&&!visible.length)throw fail(502,'한국 공식 검색 카드 상세를 확인하지 못했습니다.')
     const hasMore = rows.length>start+limit
-    return {cards,partial:errors.length>0,errors,limit,offset,hasMore,nextOffset:hasMore?offset+selected.length:null}
+    return {cards:visible,partial:errors.length>0,errors,limit,offset,hasMore,nextOffset:hasMore?offset+selected.length:null}
 }
 
 async function searchCards(options={}) {
