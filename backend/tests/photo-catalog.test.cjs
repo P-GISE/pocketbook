@@ -23,7 +23,7 @@ test('unfinished remote photo discovery is reported rather than a normal unmatch
 test('photo query extraction joins split Korean and Japanese without changing raw OCR',()=>{const ocr={title:'나 오 하\nHP70\nニャオハ\nSprigatito 70 HP'};const raw=ocr.title;assert.deepEqual(new Set(photoQueries(ocr)),new Set(['나오하','ニャオハ','ニャオ']));assert.equal(ocr.title,raw)})
 test('cold recognition resolves remote candidates before reading a fresh descriptor view',async()=>{
  const events=[],ocr={title:'나 오 하',footer:'004/023',confidence:80},module={exports:{}}
- const deps={'./card-ocr':{readCardText:async()=>ocr},'./recognition':{createRecognizer:()=>async(buffer,options)=>{assert.equal(options.ocr,ocr);assert.equal(options.skipOcr,true);assert.equal(options.language,'ko');events.push('recognize');return {candidates:[{id:641}],ocr}}},'./live-catalog':{searchCards:async options=>{assert.equal(options.q,'나오하');assert.equal(options.number,'004');assert.equal(options.language,'ko');events.push('search');return {cards:[{id:'pokemon-korea:ko:BS2023002004',image:'/image'}]}}},'./reference-cache':{ensureReference:async key=>{events.push('cache');assert.equal(key,'pokemon-korea:ko:BS2023002004')}},'./request-abort':{checkAbort:signal=>signal?.throwIfAborted()}}
+ const deps={'./card-ocr':{readCardText:async()=>ocr},'./recognition':{createRecognizer:()=>async(buffer,options)=>{assert.equal(options.ocr,ocr);assert.equal(options.skipOcr,true);assert.equal(options.language,'ko');events.push('recognize');return {candidates:[{id:641,visualScore:.98,edgeScore:.96}],ocr}}},'./live-catalog':{searchCards:async options=>{assert.equal(options.q,'나오하');assert.equal(options.number,'004');assert.equal(options.language,'ko');events.push('search');return {cards:[{id:'pokemon-korea:ko:BS2023002004',image:'/image'}]}}},'./reference-cache':{ensureReference:async key=>{events.push('cache');assert.equal(key,'pokemon-korea:ko:BS2023002004')}},'./request-abort':{checkAbort:signal=>signal?.throwIfAborted()}}
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>deps[name],module,exports:module.exports,Set,Error,AbortSignal})
  const result=await module.exports.matchRemotePhoto(Buffer.alloc(0));assert.equal(result.candidates[0].id,641);assert.deepEqual(events,['search','cache','recognize'])
 })
@@ -31,3 +31,103 @@ test('cold recognition resolves remote candidates before reading a fresh descrip
 test('a low-confidence Japanese last glyph can search a bounded raw prefix without rewriting OCR',()=>{const ocr={title:'TE uta.\nニャ オル\nニャ オ 八'},raw=ocr.title;const queries=photoQueries(ocr);assert.equal(queries.length,3);assert(queries.includes('ニャオ'));assert(!queries.includes('TE uta.'));assert.equal(ocr.title,raw)})
 
 test('clear title scripts constrain the printed language while mixed scripts stay uncertain',()=>{const {titleLanguage}=require('../lib/photo-catalog');assert.equal(titleLanguage({title:'나 오 하 HP70'}),'ko');assert.equal(titleLanguage({title:'ニャ オル\nニャ オ 八'}),'ja');assert.equal(titleLanguage({title:'Sprigatito 70HP'}),'en');assert.equal(titleLanguage({title:'나오하 ニャオハ'}),null);assert.equal(titleLanguage({title:'博士的研究 VSTAR'}),null)})
+
+function discovery({ocr,search,prepare=async()=>{},recognize=async()=>({candidates:[],ocr})}){
+ const module={exports:{}},deps={
+  './card-ocr':{readCardText:async()=>ocr},'./recognition':{createRecognizer:()=>recognize},
+  './live-catalog':{searchCards:search},'./reference-cache':{ensureReference:prepare},'./request-abort':{checkAbort:signal=>signal?.throwIfAborted()}}
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>deps[name],module,exports:module.exports,Set,Error,AbortSignal})
+ return module.exports.matchRemotePhoto
+}
+const advertised=id=>({id,image:'/reference/'+id})
+const strong=id=>({id,visualScore:.97,edgeScore:.95,evidence:{numberConflict:false}})
+
+for(const [language,title] of [['ko','피카츄'],['ja','ピカチュウ'],['en','Pikachu']])test('uncached '+language+' cards are prepared from API before comparison',async()=>{
+ const ocr={title,footer:'025/165',confidence:80},cached=new Set(),events=[]
+ const run=discovery({ocr,search:async options=>{events.push('api');assert.equal(options.language,language);assert.equal(options.number,'025');return {cards:[advertised(language)]}},prepare:async id=>{cached.add(id);events.push('prepare')},recognize:async(buffer,options)=>{events.push('compare');assert.equal(options.ocr,ocr);assert.equal(options.language,language);assert(cached.has(language));return {candidates:[strong(language)],ocr}}})
+ const result=await run(Buffer.alloc(0));assert.equal(result.candidates[0].id,language);assert.deepEqual(events,['api','prepare','compare'])
+})
+
+test('a weak first page cannot hide a visually strong reference on the next API page',async()=>{
+ const offsets=[],prepared=[],ocr={title:'Pikachu',footer:''}
+ const run=discovery({ocr,search:async options=>{offsets.push(options.offset);return {cards:[advertised(options.offset===0?'wrong':'right')],hasMore:options.offset===0,nextOffset:8}},prepare:async id=>prepared.push(id),recognize:async()=>({candidates:[prepared.includes('right')?strong('right'):{id:'wrong',visualScore:.6,edgeScore:.5}],ocr})})
+ const result=await run(Buffer.alloc(0));assert.deepEqual(offsets,[0,8]);assert.equal(result.candidates[0].id,'right')
+})
+
+test('advertised images that fail to download do not stop the next name search',async()=>{
+ const queries=[],prepared=[],ocr={title:'Pikachu\nRaichu',footer:''}
+ const run=discovery({ocr,search:async options=>{queries.push(options.q);return {cards:[advertised(options.q)]}},prepare:async id=>{if(id==='Pikachu')throw Error('missing image');prepared.push(id)},recognize:async()=>({candidates:[strong(prepared[0])],ocr})})
+ const result=await run(Buffer.alloc(0));assert.deepEqual(queries,['Pikachu','Raichu']);assert.equal(result.candidates[0].id,'Raichu');assert(result.warnings.some(w=>w.includes('색인하지 못')))
+})
+
+test('an unreadable name still searches the printed fraction in the explicit language',async()=>{
+ const ocr={title:'',footer:'025 / 165'},queries=[]
+ const run=discovery({ocr,search:async options=>{queries.push(options);return {cards:[advertised('number')] }},recognize:async()=>({candidates:[strong('number')],ocr})})
+ const result=await run(Buffer.alloc(0),{language:'ja'});assert.equal(queries.length,1);assert.equal(queries[0].q,'025/165');assert.equal(queries[0].language,'ja');assert.equal(result.detectedLanguage,'ja');assert(result.warnings.some(w=>w.includes('세트와 언어')));assert.equal(result.ocr.footer,'025 / 165')
+})
+
+test('a fraction without a known language uses bounded multi-language lookup and retains uncertainty',async()=>{
+ const ocr={title:'',footer:'025/165'},queries=[]
+ const run=discovery({ocr,search:async options=>{queries.push(options);return {cards:[]}}})
+ const result=await run(Buffer.alloc(0));assert.equal(queries[0].language,'all');assert.equal(result.detectedLanguage,null);assert.equal(result.candidates.length,0);assert(result.warnings.some(w=>w.includes('번호로 검색')))
+})
+
+test('a misread footer number does not block a name-only retry or rewrite the OCR evidence',async()=>{
+ const ocr={title:'Pikachu',footer:'999/165'},numbers=[]
+ const run=discovery({ocr,search:async options=>{numbers.push(options.number);return {cards:options.number?[]:[advertised('right')]}},recognize:async()=>({candidates:[{...strong('right'),evidence:{numberConflict:true}}],ocr})})
+ const result=await run(Buffer.alloc(0));assert.deepEqual(numbers,['999','']);assert.equal(result.candidates[0].evidence.numberConflict,true);assert.equal(result.ocr.footer,'999/165')
+})
+
+test('an unavailable numbered search can still retry the same name without that filter',async()=>{
+ const ocr={title:'Pikachu',footer:'999/165'},numbers=[]
+ const run=discovery({ocr,search:async options=>{numbers.push(options.number);if(options.number)throw Error('numbered source unavailable');return {cards:[advertised('right')]}},recognize:async()=>({candidates:[strong('right')],ocr})})
+ const result=await run(Buffer.alloc(0));assert.deepEqual(numbers,['999','']);assert.equal(result.candidates[0].id,'right');assert(result.warnings.some(w=>w.includes('검색에 실패')))
+})
+
+test('strong image scores with a contradictory printed number do not stop remote discovery',async()=>{
+ let calls=0,prepared=0;const ocr={title:'Pikachu',footer:'025/165'}
+ const run=discovery({ocr,search:async options=>{calls++;return {cards:[advertised(String(calls))],hasMore:true,nextOffset:options.offset+8}},prepare:async()=>prepared++,recognize:async()=>({candidates:[{...strong('wrong'),evidence:{numberConflict:true}}],ocr})})
+ await run(Buffer.alloc(0));assert.equal(calls,3);assert.equal(prepared,3)
+})
+
+test('remote discovery is capped at three pages and twenty-four unique image attempts',async()=>{
+ const pages=[],attempted=[],ocr={title:'Pikachu',footer:''}
+ const run=discovery({ocr,search:async options=>{pages.push(options.offset);return {cards:Array.from({length:12},(_,i)=>advertised(String(options.offset+i))),hasMore:true,nextOffset:options.offset+8}},prepare:async id=>attempted.push(id)})
+ const result=await run(Buffer.alloc(0));assert.deepEqual(pages,[0,8,16]);assert.equal(attempted.length,24);assert.equal(new Set(attempted).size,24);assert(result.warnings.some(w=>w.includes('자동 검색 범위')))
+})
+
+test('duplicate advertised references are not downloaded twice across pages',async()=>{
+ let calls=0;const attempted=[],ocr={title:'Pikachu',footer:''}
+ const run=discovery({ocr,search:async options=>({cards:[advertised('same')],hasMore:++calls<3,nextOffset:options.offset+8}),prepare:async id=>attempted.push(id)})
+ await run(Buffer.alloc(0));assert.equal(calls,3);assert.deepEqual(attempted,['same'])
+})
+
+test('aborting an image preparation cannot start another API page or comparison',async()=>{
+ const controller=new AbortController(),reason=Error('stop photo');let calls=0,compares=0
+ const run=discovery({ocr:{title:'Pikachu',footer:''},search:async()=>{calls++;return {cards:[advertised('one'),advertised('two')],hasMore:true,nextOffset:8}},prepare:async()=>{controller.abort(reason);throw reason},recognize:async()=>{compares++;return {candidates:[]}}})
+ await assert.rejects(run(Buffer.alloc(0),{signal:controller.signal}),error=>error===reason);assert.equal(calls,1);assert.equal(compares,0)
+})
+
+test('source failures retain warnings and the existing visual cache without inventing a match',async()=>{
+ let calls=0,compares=0
+ const run=discovery({ocr:{title:'Pikachu\nRaichu',footer:''},search:async()=>{calls++;throw Error('upstream unavailable')},recognize:async()=>{compares++;return {candidates:[]}}})
+ const result=await run(Buffer.alloc(0));assert.equal(calls,2);assert.equal(compares,1);assert.equal(result.candidates.length,0);assert(result.warnings.some(w=>w.includes('검색에 실패')))
+})
+
+test('a failed first OCR name cannot spend every page attempt ahead of the next usable name',async()=>{
+ const queries=[],ocr={title:'Pikachu\nRaichu',footer:''}
+ const run=discovery({ocr,search:async options=>{queries.push(options.q);return {cards:[advertised(options.q)],hasMore:options.q==='Pikachu',nextOffset:options.offset+8}},prepare:async id=>{if(id==='Pikachu')throw Error('missing image')},recognize:async()=>({candidates:[strong('Raichu')],ocr})})
+ const result=await run(Buffer.alloc(0));assert.deepEqual(queries,['Pikachu','Raichu']);assert.equal(result.candidates[0].id,'Raichu')
+})
+
+test('a later scoring failure is surfaced instead of returning stale candidates from an earlier page',async()=>{
+ let scored=0;const failure=Error('database scoring failed'),ocr={title:'Pikachu',footer:''}
+ const run=discovery({ocr,search:async options=>({cards:[advertised(String(options.offset))],hasMore:true,nextOffset:options.offset+8}),recognize:async()=>{if(++scored===2)throw failure;return {candidates:[{id:'weak',visualScore:.5,edgeScore:.4}],ocr}}})
+ await assert.rejects(run(Buffer.alloc(0)),error=>error===failure);assert.equal(scored,2)
+})
+
+test('an explicitly selected reference skips unrelated API discovery and scores the original photo',async()=>{
+ const photo=Buffer.from('original cropped photo'),ocr={title:'ニャオハ',footer:'004/023'};let comparisons=0
+ const run=discovery({ocr,search:async()=>{throw Error('must not search')},prepare:async()=>{throw Error('route already prepared selected reference')},recognize:async(buffer,options)=>{comparisons++;assert.equal(buffer,photo);assert.equal(options.referenceCardId,900);assert.equal(options.language,'ko');assert.equal(options.ocr,ocr);return {candidates:[{id:900,visualScore:.4,edgeScore:.3}],ocr}}})
+ const result=await run(photo,{language:'ko',referenceCardId:900});assert.equal(comparisons,1);assert.equal(result.candidates[0].visualScore,.4);assert.equal(result.detectedLanguage,'ko');assert.equal(result.warnings.length,0)
+})
