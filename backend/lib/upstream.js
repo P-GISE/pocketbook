@@ -17,7 +17,7 @@ async function fetchBounded(url, options) {
         options.signal.addEventListener('abort', abort, { once: true })
     }
     try {
-        response = await fetch(url, { headers: options.headers, redirect: 'error', signal: controller.signal })
+        response = await fetch(url, { method: options.method, body: options.body, headers: options.headers, redirect: 'error', signal: controller.signal })
         var type = response.headers.get('content-type') || ''
         var length = response.headers.get('content-length')
         if (!response.ok || (options.contentType && !options.contentType.test(type))) throw Error('Invalid upstream response')
