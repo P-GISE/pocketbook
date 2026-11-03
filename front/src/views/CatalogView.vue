@@ -2,7 +2,7 @@
     <main class="catalog-page">
         <router-link to="/">← 바인더로 돌아가기</router-link>
         <h1>포켓몬 카드 DB · 비교 테스트</h1>
-        <p>TCGdex 카드 정보와 TCGdex·포켓몬코리아 기준 이미지를 사용합니다. 카드 그림·세트·번호·언어를 함께 확인하세요. 기준 이미지가 없는 카드도 검색할 수 있지만 사진 비교는 지원하지 않습니다.</p>
+        <p>TCGdex·포켓몬코리아의 카드 정보와 기준 이미지를 사용합니다. 카드 그림·세트·번호·언어를 함께 확인하세요. 기준 이미지가 없는 카드도 검색할 수 있지만 사진 비교는 지원하지 않습니다.</p>
         <p role="status">{{ status }}</p>
         <section v-if="fullImport" class="import-progress" aria-label="전체 카드 수집 진행 상황">
             <h2>전체 카드 수집</h2>
