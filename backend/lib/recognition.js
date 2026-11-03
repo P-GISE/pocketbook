@@ -52,10 +52,10 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
         checkAbort(signal)
         return prepare(rows)
     },now)
-    return async function recognizeCard(buffer,{skipOcr=false,signal}={}){
+    return async function recognizeCard(buffer,{skipOcr=false,signal,ocr:providedOcr}={}){
         checkAbort(signal)
-        let ocr={title:'',footer:'',confidence:0},ocrError=null
-        if(!skipOcr)try{ocr=await readText(buffer,{signal})}catch(error){checkAbort(signal);ocrError='글자를 읽지 못해 MobileNet 이미지 비교용 후보를 찾았습니다.'}
+        let ocr=providedOcr||{title:'',footer:'',confidence:0},ocrError=null
+        if(!providedOcr&&!skipOcr)try{ocr=await readText(buffer,{signal})}catch(error){checkAbort(signal);ocrError='글자를 읽지 못해 MobileNet 이미지 비교용 후보를 찾았습니다.'}
         checkAbort(signal)
         const [query,edges]=await Promise.all([fingerprint(buffer),edgeDescriptor(buffer)])
         checkAbort(signal)
