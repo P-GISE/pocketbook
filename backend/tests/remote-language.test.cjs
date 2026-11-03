@@ -2,7 +2,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),express=r
 for(const mode of [0,1,2])test(['a clear Japanese title cannot return only a Korean cache hit','matching-language candidates survive an unrelated cache hit','an explicit reference keeps its chosen language despite a misleading OCR script'][mode],async t=>{
  const hasJapanese=mode===1,explicit=mode===2
  const photo=require('../lib/photo-catalog'),refs=require('../lib/reference-cache')
- t.mock.method(photo,'matchRemotePhoto',async()=>({detectedLanguage:'ja',candidates:[{id:641},...(hasJapanese?[{id:642}]:[])],warnings:[],ocr:{title:'ニャ オル',footer:'004/073'},method:'image-candidates',queryEdge:'',indexedCards:2}))
+ t.mock.method(photo,'matchRemotePhoto',async(buffer,options)=>{assert.equal(options.language,explicit?'ko':undefined);return {detectedLanguage:'ja',candidates:[{id:641},...(hasJapanese?[{id:642}]:[])],warnings:[],ocr:{title:'ニャ オル',footer:'004/073'},method:'image-candidates',queryEdge:'',indexedCards:2}})
  t.mock.method(refs,'resolveCachedKey',async id=>id===641?'pokemon-korea:ko:BS2023002004':'tcgdex:ja:SV1a-004')
  const ensure=t.mock.method(refs,'ensureReference',async key=>({id:642,card:{id:key,name:key.includes(':ja:')?'ニャオハ':'나오하',language:key.split(':')[1]}}))
  delete require.cache[require.resolve('../routes/catalog')];const app=express();app.use(express.json());app.use('/api/cards/catalog',require('../routes/catalog'));const server=app.listen(0,'127.0.0.1');await new Promise(r=>server.on('listening',r));t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r));delete require.cache[require.resolve('../routes/catalog')]})

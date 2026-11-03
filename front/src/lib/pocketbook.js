@@ -45,13 +45,17 @@ export function newBinder(name = '첫 번째 컬렉션', layout = '3,3', theme) 
 }
 
 export function readCollection() {
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY)
+    try { return parseCollection(localStorage.getItem(STORAGE_KEY)) }
+    catch { throw Error('기존 컬렉션을 읽지 못했습니다. 기존 데이터를 보존하며 저장을 중단합니다. 데이터를 복구한 뒤 새로고침해 주세요.') }
+}
+
+function parseCollection(raw) {
         if (raw === null) return null
         const s = JSON.parse(raw)
         if (!Array.isArray(s?.cards) || s.cards.some(c => !c || typeof c !== 'object' || Array.isArray(c))) throw Error('Invalid cards')
         if (s.binders != null && !Array.isArray(s.binders)) throw Error('Invalid binders')
         const cards = s.cards
+        const cardIds = new Set(cards.map(card => card.id))
         const rawBinders = s.binders?.length
             ? s.binders
             : [{ ...s, id: crypto.randomUUID(), name: '첫 번째 컬렉션' }]
@@ -70,7 +74,7 @@ export function readCollection() {
             result.spread = Math.max(0, Math.min(pageCount/2-1, Number(b.spread) || 0))
             result.pages = Array.from({length:pageCount},()=>Array(9).fill(null)).map((a, p) =>
                 a.map((_, i) =>
-                    cards.some(c => c.id === b.pages?.[p]?.[i]) ? b.pages[p][i] : null
+                    cardIds.has(b.pages?.[p]?.[i]) ? b.pages[p][i] : null
                 )
             )
             return result
@@ -82,9 +86,53 @@ export function readCollection() {
                 ? s.activeBinderId
                 : binders[0].id
         }
-    } catch {
-        throw Error('기존 컬렉션을 읽지 못했습니다. 기존 데이터를 보존하며 저장을 중단합니다. 데이터를 복구한 뒤 새로고침해 주세요.')
+}
+
+export const MAX_BACKUP_BYTES = 10 * 1024 * 1024
+
+export function parseCollectionBackup(raw) {
+    const fail = () => { throw Error('지원하지 않거나 손상된 백업입니다. 현재 컬렉션은 변경하지 않았어요.') }
+    if (typeof raw !== 'string' || new Blob([raw]).size > MAX_BACKUP_BYTES) fail()
+    let value
+    try { value = JSON.parse(raw) } catch { fail() }
+    const record = value => value && typeof value === 'object' && !Array.isArray(value)
+    const id = value => typeof value === 'string' && value.length > 0 && value.length <= 200 || typeof value === 'number' && Number.isSafeInteger(value) && value > 0
+    function image(value) {
+        if (value == null || value === '') return true
+        if (typeof value !== 'string' || /[\u0000-\u0020\\]/.test(value)) return false
+        if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value)) return true
+        if (/^\/(?!\/)/.test(value)) return true
+        try { const url = new URL(value); return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password } catch { return false }
     }
+    function link(value) {
+        if (value == null || value === '') return true
+        if (typeof value !== 'string' || /[\u0000-\u0020\\]/.test(value)) return false
+        try { const url = new URL(value); return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password } catch { return false }
+    }
+    if (!record(value) || value.version !== 2 || !Array.isArray(value.cards) || !Array.isArray(value.binders) || !value.binders.length) fail()
+    const cardIds = new Set(), cardKeys = new Set(), binderIds = new Set()
+    for (const card of value.cards) {
+        if (!record(card) || !id(card.id) || cardKeys.has(String(card.id)) || typeof card.name !== 'string' || !card.name.trim()) fail()
+        if (!link(card.source)) fail()
+        cardIds.add(card.id)
+        cardKeys.add(String(card.id))
+        for (const field of ['image', 'scannedImage', 'originalImage', 'referenceImage', 'sourceImage']) if (!image(card[field])) fail()
+        for (const field of ['person', 'clue', 'memo']) if (card[field] != null && typeof card[field] !== 'string') fail()
+        if (card.prices != null && (!Array.isArray(card.prices) || card.prices.some(price => !record(price) || !link(price.purchaseUrl) || !Number.isFinite(price.amount) || price.amount < 0 || !/^[A-Z]{3}$/.test(price.currency) || ['provider', 'variant', 'type'].some(field => typeof price[field] !== 'string')))) fail()
+    }
+    for (const binder of value.binders) {
+        if (!record(binder) || !id(binder.id) || binderIds.has(binder.id) || typeof binder.name !== 'string' || !binder.name.trim() || !['2,2', '3,2', '3,3'].includes(binder.cols + ',' + binder.rows)) fail()
+        binderIds.add(binder.id)
+        if (!Array.isArray(binder.pages) || binder.pages.length < 2 || binder.pages.length > 60 || binder.pages.length % 2 || !Number.isInteger(binder.spread) || binder.spread < 0 || binder.spread >= binder.pages.length / 2) fail()
+        for (const page of binder.pages) if (!Array.isArray(page) || page.length !== 9 || page.some(ref => ref !== null && !cardIds.has(ref))) fail()
+        if (!record(binder.theme)) fail()
+        let theme
+        try { theme = normalizeTheme(binder.theme) } catch { fail() }
+        if (binder.theme.image && theme.image !== binder.theme.image) fail()
+        if (binder.theme.imageLayers != null && (!Array.isArray(binder.theme.imageLayers) || binder.theme.imageLayers.length !== theme.imageLayers.length || binder.theme.imageLayers.some((layer, index) => !record(layer) || layer.src !== theme.imageLayers[index].src))) fail()
+    }
+    if (!binderIds.has(value.activeBinderId)) fail()
+    try { return parseCollection(raw) } catch { fail() }
 }
 
 export function searchQuery(card) {

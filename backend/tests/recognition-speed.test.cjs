@@ -100,3 +100,14 @@ test('a number-only match with moderate visual similarity cannot suppress the fu
     assert.equal(fullScans,1)
     assert.equal(result.candidates[0].id,4)
 })
+
+
+test('requested language is applied before the visual shortlist cap, including cached descriptor reuse',async()=>{
+    const {image,card,edges}=await fixture()
+    const cards=Array.from({length:40},(_,i)=>({...card,id:i+1,language:i===39?'ja':'ko'}))
+    const pool={getConnection:async()=>({async query(sql){if(sql.includes('edge_bits'))return [cards.map(c=>({card_id:c.id,edge_bits:edges.bits}))];return [cards]},release(){},destroy(){}})}
+    const recognize=createRecognizer({pool,readText:async()=>({title:'',footer:'',confidence:0})})
+    assert.equal((await recognize(image,{language:'ja'})).candidates[0].id,40)
+    assert.equal((await recognize(image,{language:'ko'})).candidates.length,32)
+    assert.equal((await recognize(image,{language:'en'})).candidates.length,0)
+})

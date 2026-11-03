@@ -32,6 +32,11 @@
         </header>
         <main>
             <p v-if="storageError" role="alert">{{ storageError }}</p>
+            <div class="collection-backup" role="group" aria-label="컬렉션 백업과 복원">
+            <button type="button" :disabled="backupBusy" @click="exportCollection">백업 파일 저장</button>
+            <button type="button" :disabled="backupBusy" @click="$refs.backupFile.click()">백업 파일 복원</button>
+            <input ref="backupFile" type="file" accept="application/json,.json" hidden @change="restoreCollection" />
+            </div>
             <p
                 v-if="loading"
                 role="status"
@@ -403,7 +408,7 @@
             <footer>
                 POCKETBOOK
                 <span>작은 수집이 만드는 큰 즐거움.</span>
-                <span>내 컬렉션은 이 브라우저에 저장 · 카드 정보·시세는 DB 카탈로그 기준</span>
+                <span>내 컬렉션은 이 브라우저에 저장 · 카드 정보·시세는 API 직접 조회</span>
             </footer>
         </main>
         <BinderEditor
@@ -439,6 +444,8 @@ import {
     STORAGE_KEY,
     newBinder,
     readCollection,
+    parseCollectionBackup,
+    MAX_BACKUP_BYTES,
     searchQuery,
     coverStyle,
     contrastColor,
@@ -464,6 +471,7 @@ export default {
             toastTimer: null,
             loading: true,
             storageError: '',
+            backupBusy: false,
             livePrices: [], selectedPriceKey: '', priceBusy: false, priceMessage: '', priceStale:false,
             priceCheckedAt: null, priceJob: 0, priceTimer: null, zoomOpen: false
         }
@@ -614,6 +622,54 @@ export default {
             this.toast = text
             clearTimeout(this.toastTimer)
             this.toastTimer = setTimeout(() => (this.toast = ''), 2800)
+        },
+        exportCollection() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY)
+                if (raw === null) throw Error('저장된 컬렉션이 없어요.')
+                const url = URL.createObjectURL(new Blob([raw], { type: 'application/json' }))
+                const link = document.createElement('a')
+                link.href = url
+                link.download = `pocketbook-backup-${new Date().toISOString().slice(0, 10)}.json`
+                link.click()
+                setTimeout(() => URL.revokeObjectURL(url), 1000)
+                this.notify(this.storageError ? '손상된 저장 원문을 파일로 보존했어요. 정상 백업으로 복원해 주세요.' : '사진을 포함한 컬렉션 백업 파일을 저장했어요.')
+            } catch (error) { this.notify(error.message || '백업 파일을 저장하지 못했어요.') }
+        },
+        async restoreCollection(event) {
+            const input = event.target, file = input.files?.[0]
+            input.value = ''
+            if (!file || this.backupBusy) return
+            this.backupBusy = true
+            try {
+                const previous = localStorage.getItem(STORAGE_KEY)
+                if (file.size > MAX_BACKUP_BYTES) throw Error('10MB 이하의 백업 파일을 선택해 주세요.')
+                const raw = await file.text()
+                const saved = parseCollectionBackup(raw)
+                if (!confirm(`바인더 ${saved.binders.length}개 · 카드 ${saved.cards.length}장을 복원할까요?\n현재 이 브라우저의 컬렉션 전체가 교체됩니다. 먼저 백업 파일을 저장해 주세요. 취소하면 변경하지 않습니다.`)) return
+                if (localStorage.getItem(STORAGE_KEY) !== previous) throw Error('다른 창에서 컬렉션이 변경됐어요. 최신 백업을 저장한 뒤 다시 시도해 주세요.')
+                localStorage.setItem(STORAGE_KEY, raw)
+                const selectedId = saved.cards[0]?.id || null
+                const sameSelection = selectedId === this.selectedId
+                this.priceJob++
+                this.priceCheckedAt = null
+                this.priceStale = false
+                this.priceBusy = false
+                this.priceMessage = ''
+                this.selectedPriceKey = ''
+                this.livePrices = saved.cards[0]?.prices || []
+                this.$refs?.imageZoom?.close()
+                this.zoomOpen = false
+                this.endDrag()
+                this.cancelPageTurn()
+                this.bookPosition = -1
+                Object.assign(this, saved)
+                this.selectedId = selectedId
+                this.storageError = ''
+                if (sameSelection) this.loadSelectedPrices()
+                this.notify('컬렉션을 복원했어요.')
+            } catch (error) { this.notify(error.name === 'QuotaExceededError' ? '저장 공간이 부족해 복원하지 못했어요. 기존 데이터는 유지됩니다.' : error.message || '복원하지 못했어요. 기존 데이터는 유지됩니다.') }
+            finally { this.backupBusy = false }
         },
         save() {
             if (this.storageError) {
@@ -836,6 +892,7 @@ export default {
 <style scoped src="@/assets/pocketbook/binder-customize.css"></style>
 <style scoped src="@/assets/pocketbook/book-motion.css"></style>
 <style scoped>
+.collection-backup { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
 .detail .preview-button { display:block; border:0; background:transparent; padding:0; margin:0; cursor:zoom-in; }
 .detail .preview-button .preview { width:min(100%,180px); max-height:280px; object-fit:contain; transition:transform 160ms ease; }
 .detail .preview-button:hover .preview { transform:scale(1.035); }
