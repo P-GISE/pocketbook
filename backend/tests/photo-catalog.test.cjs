@@ -42,6 +42,31 @@ function discovery({ocr,search,prepare=async()=>{},recognize=async()=>({candidat
 const advertised=id=>({id,image:'/reference/'+id})
 const strong=id=>({id,visualScore:.97,edgeScore:.95,evidence:{numberConflict:false}})
 
+test('only a Katakana name ending in a single Han glyph promotes its raw prefix over a second title line',()=>{
+ for(const [title,queries] of [
+  ['ャ ヤ オ\nニャ オ 八',['ニャオ八','ニャオ','ャヤオ']],
+  ['ャ ヤ オ\nニャ オ 𠮷',['ニャオ𠮷','ニャオ','ャヤオ']],
+  ['ャ ヤ オ\nニャ オ ハ',['ニャオハ','ャヤオ','ニャオ']],
+  ['博士研究\n研究',['博士研究','研究','博士研']],
+  ['피카츄카드\n나로테',['피카츄카드','나로테','피카츄카']],
+  ['Pikachu\nRaichu',['Pikachu','Raichu']]
+ ])assert.deepEqual(photoQueries({title}),queries)
+})
+
+test('an uncertain last Japanese glyph can discover the numbered printing within the existing request budget',async()=>{
+ const title='ャ ヤ オ\nニャ オ 八',ocr={title,footer:'005/073',confidence:51}
+ const key='tcgdex:ja:SV1a-005',queries=[],prepared=[]
+ const run=discovery({ocr,search:async({q,language,number})=>{
+  queries.push([q,language,number])
+  return {cards:q==='ニャオ'&&number==='005'?[advertised(key)]:[]}
+ },prepare:async id=>prepared.push(id),recognize:async()=>({candidates:prepared.map(strong),ocr})})
+ const result=await run(Buffer.alloc(0))
+ assert.deepEqual(queries,[['ニャオ八','ja','005'],['ニャオ八','ja',''],['ニャオ','ja','005']])
+ assert.deepEqual(prepared,[key])
+ assert.equal(result.candidates[0].id,key)
+ assert.equal(result.ocr.title,title)
+})
+
 for(const [language,title] of [['ko','피카츄'],['ja','ピカチュウ'],['en','Pikachu']])test('uncached '+language+' cards are prepared from API before comparison',async()=>{
  const ocr={title,footer:'025/165',confidence:80},cached=new Set(),events=[]
  const run=discovery({ocr,search:async options=>{events.push('api');assert.equal(options.language,language);assert.equal(options.number,'025');return {cards:[advertised(language)]}},prepare:async id=>{cached.add(id);events.push('prepare')},recognize:async(buffer,options)=>{events.push('compare');assert.equal(options.ocr,ocr);assert.equal(options.language,language);assert(cached.has(language));return {candidates:[strong(language)],ocr}}})
