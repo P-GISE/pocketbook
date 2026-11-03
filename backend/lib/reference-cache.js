@@ -50,6 +50,7 @@ async function downloadReference(card,{signal}={}) {
     let result,metadata
     try {
         result = await fetchBounded(url,{signal,timeoutMs:12000,maxBytes:8*1024*1024,contentType:/^image\/(png|webp|jpeg)(?:\s*;|$)/i})
+        if(card.metadataFallback&&(!/^[a-f0-9]{64}$/.test(card.verifiedImageSha256||'')||crypto.createHash('sha256').update(result.bytes).digest('hex')!==card.verifiedImageSha256))throw failure(502,'검증한 공식 기준 이미지와 일치하지 않습니다.')
         metadata = await sharp(result.bytes,{limitInputPixels:20000000}).metadata()
     } catch(error) {
         checkAbort(signal)
