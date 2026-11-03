@@ -111,3 +111,35 @@ test('requested language is applied before the visual shortlist cap, including c
     assert.equal((await recognize(image,{language:'ko'})).candidates.length,32)
     assert.equal((await recognize(image,{language:'en'})).candidates.length,0)
 })
+
+test('a selected reference is scored directly despite a full cache and confident unrelated OCR',async()=>{
+    const {image,card,edges}=await fixture(),selected={...card,id:900,name:'Pikachu',language:'en',fingerprint:{...card.fingerprint,hash:card.fingerprint.hash.map(value=>1-value)}}
+    const competitors=Array.from({length:40},(_,i)=>({...card,id:i+1,language:'en'}))
+    for(const title of ['Charizard 120 HP','']){
+        const calls=[],pool={getConnection:async()=>({async query(sql,args){
+            calls.push(sql)
+            if(sql.includes('edge_bits'))return [[{card_id:900,edge_bits:Buffer.alloc(2880)}]]
+            if(sql.includes('WHERE c.id=?')){assert.equal(args[1],900);return [[selected]]}
+            return [competitors]
+        },release(){},destroy(){}})}
+        const result=await createRecognizer({pool,readText:async()=>({title,footer:'4/102',confidence:90})})(image,{language:'en',referenceCardId:900})
+        assert.deepEqual(result.candidates.map(c=>c.id),[900]);assert.equal(result.indexedCards,1);assert.equal(result.method,'image-candidates');assert.equal(result.candidates[0].edgeScore,0);assert(result.candidates[0].visualScore<.95)
+        assert(!calls.some(sql=>sql.includes('official_name IN')||sql.includes('/* full catalog */')))
+    }
+})
+
+test('missing or wrong-language selected references never fall back to another cached card',async()=>{
+    const {image,card}=await fixture()
+    for(const rows of [[],[{...card,language:'ja'}]]){
+        const calls=[],pool={getConnection:async()=>({async query(sql,args){calls.push(sql);assert(sql.includes('WHERE c.id=?'));assert.equal(args[1],4);return [rows]},release(){},destroy(){}})}
+        const result=await createRecognizer({pool,readText:async()=>({title:'Charizard',footer:'4/102'})})(image,{language:'ko',referenceCardId:4})
+        assert.equal(result.candidates.length,0);assert.equal(calls.length,1)
+    }
+})
+
+test('invalid or aborted explicit reference scoring never starts OCR or database work',async()=>{
+    const recognize=createRecognizer({pool:{getConnection(){throw Error('must not query')}},readText(){throw Error('must not OCR')}})
+    await assert.rejects(recognize(Buffer.alloc(0),{referenceCardId:'4'}),{status:400})
+    const controller=new AbortController();controller.abort()
+    await assert.rejects(recognize(Buffer.alloc(0),{referenceCardId:4,signal:controller.signal}),{name:'AbortError'})
+})
