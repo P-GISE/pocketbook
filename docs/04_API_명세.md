@@ -1,8 +1,19 @@
 # 04 API 명세
 
-문서 상태: 현행 코드·후속 작업 반영 · 기준일: 2026-11-03 (한국 시간) · 검증 범위: 10 참조
+문서 상태: 현행 코드·후속 작업 반영 · 기준일: 2026-11-04 (한국 시간) · 검증 범위: 10 참조
 
 [문서 가이드](00_문서_가이드.md) · [점검 현황](10_파일_점검_현황.md) · [할 일](99_해야할일..md)
+
+## API-006 실물 세트 목록 조회
+
+`GET /api/cards/catalog/set?language=ja&setCode=SV5K&limit=24&offset=0`은 한 언어·세트의 목록을 읽는다. 언어는 ko·ja·en, limit은 1~100, offset은 0~10000 범위다. 요청마다 15초 상한과 취소 신호를 적용한다.
+
+- `cards`는 현재 페이지, `set`은 언어·코드·이름이다. `hasMore/nextOffset`으로 다음 페이지를 요청하고 `pending`은 같은 offset에서 재개한다.
+- `prefixIds`는 현재 원천 순서에서 offset 앞의 원래 판본 ID다. 다음 페이지를 합치기 전 이미 가져온 ID·순서·길이와 대조한다. 확인된 별칭이라도 원천 ID가 바뀌면 처음부터 조회한다.
+- `total`은 검증된 목록 수이며 미확인은 null이다. `partial/errors`, 세트·언어 불일치, 부분 또는 총수 불일치에서는 확정 백분율을 보류한다. 한국어 SVAM의 실원천 목록 28종과 카드의 인쇄 분모 23은 다른 값이다.
+- TCGdex 전송·JSON 단계의 일시 실패는 `pending:true`, `total:null`, 같은 `nextOffset`과 `errors[].reason=upstream-unavailable`로 재개한다. 오류 상태를 캐시하지 않으며 취소·전체15초 제한·잘못된 판본 검증은 성공으로 바꾸지 않는다.
+
+FR-013 · FLOW-006 · UI-005 · TASK-030 · CHK-039. [수집 기능 검증 기록](collection-tools-validation-20261104.md).
 
 ## 2026-11-02 현재 기준
 

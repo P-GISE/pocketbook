@@ -12,7 +12,7 @@ const viewSource=await readFile(new URL('../src/views/PocketbookView.vue',import
 const script=viewSource.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','return')
 
 function view(){
-    const component=new Function('readCollection','newBinder','STORAGE_KEY','coverStyle','BinderEditor','CardRegistration','setInterval','parseCollectionBackup','MAX_BACKUP_BYTES','priceKey','preferredPrice',script)(readCollection,newBinder,STORAGE_KEY,coverStyle,{}, {},()=>1,parseCollectionBackup,MAX_BACKUP_BYTES,priceKey,preferredPrice)
+    const component=new Function('readCollection','newBinder','STORAGE_KEY','coverStyle','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','setInterval','parseCollectionBackup','MAX_BACKUP_BYTES','priceKey','preferredPrice',script)(readCollection,newBinder,STORAGE_KEY,coverStyle,{}, {},{}, {},()=>1,parseCollectionBackup,MAX_BACKUP_BYTES,priceKey,preferredPrice)
     const ctx={...component.data(),notices:[]}
     for(const [name,method] of Object.entries(component.methods))ctx[name]=method.bind(ctx)
     Object.defineProperty(ctx,'activeBinder',{get:()=>component.computed.activeBinder.call(ctx)})

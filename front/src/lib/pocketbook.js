@@ -49,11 +49,45 @@ export function readCollection() {
     catch { throw Error('기존 컬렉션을 읽지 못했습니다. 기존 데이터를 보존하며 저장을 중단합니다. 데이터를 복구한 뒤 새로고침해 주세요.') }
 }
 
+// Only personal selections belong in storage; never accept entire remote catalog payloads.
+export function validateTrackerFields(record) {
+    const object = value => value && typeof value === 'object' && !Array.isArray(value)
+    const exact = (value,keys) => object(value) && Object.keys(value).length === keys.length && keys.every(k=>Object.hasOwn(value,k))
+    const text = (value,max) => typeof value === 'string' && value.length <= max && !/[\u0000-\u001f\u007f]/.test(value)
+    const lang = value => ['ko','ja','en'].includes(value)
+    const code = value => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9_.-]{0,39}$/.test(value)
+    const remote = /^(?:tcgdex:(?:ko|ja|en)|pokemon-korea:ko):[\p{L}\p{N}][\p{L}\p{N}_.-]{0,127}$/u
+    const link = value => {
+        if(value === null) return true
+        if(!text(value,2048) || /[\s\\]/.test(value) || !/^https?:\/\//i.test(value)) return false
+        try { const url = new URL(value); return !url.username && !url.password } catch { return false }
+    }
+    function list(key, limit, validate, identity) {
+        if (!Object.hasOwn(record,key)) return []
+        const items=record[key]
+        if(!Array.isArray(items) || items.length>limit || items.some(item=>!validate(item)) || new Set(items.map(identity)).size!==items.length) throw Error('잘못된 수집 관리 데이터입니다.')
+        return items
+    }
+    const wishlist=list('wishlist',200, ctx=>exact(ctx,['id','name','language','setCode','setName','number','image','source']) &&
+        typeof ctx.id==='string' && remote.test(ctx.id) && lang(ctx.language) && ctx.id.split(':')[1]===ctx.language &&
+        text(ctx.name,200) && ctx.name.trim() && (ctx.setCode==='' || code(ctx.setCode)) && text(ctx.setName,200) && text(ctx.number,64) &&
+        (ctx.image===null || ctx.image==='/api/cards/catalog/remote/'+encodeURIComponent(ctx.id)+'/image') && link(ctx.source),ctx=>ctx.id)
+    const trackedSets=list('trackedSets',20, ctx=>exact(ctx,['language','setCode','setName']) && lang(ctx.language) && code(ctx.setCode) && text(ctx.setName,200),
+        ctx=>ctx.language+':'+ctx.setCode.toLowerCase())
+    return {wishlist,trackedSets}
+}
+
+export function validCopyGroupId(value) {
+    return typeof value === 'string' && value.length > 0 && value.length <= 200 && !/[\u0000-\u001f\u007f-\u009f]/.test(value)
+}
+
 function parseCollection(raw) {
         if (raw === null) return null
         const s = JSON.parse(raw)
         if (!Array.isArray(s?.cards) || s.cards.some(c => !c || typeof c !== 'object' || Array.isArray(c))) throw Error('Invalid cards')
+        if (s.cards.some(c => Object.hasOwn(c,'copyGroupId') && !validCopyGroupId(c.copyGroupId))) throw Error('Invalid copy group')
         if (s.binders != null && !Array.isArray(s.binders)) throw Error('Invalid binders')
+        const tracker = validateTrackerFields(s)
         const cards = s.cards
         const cardIds = new Set(cards.map(card => card.id))
         const rawBinders = s.binders?.length
@@ -82,6 +116,7 @@ function parseCollection(raw) {
         return {
             cards,
             binders,
+            ...tracker,
             activeBinderId: binders.some(b => b.id === s.activeBinderId)
                 ? s.activeBinderId
                 : binders[0].id

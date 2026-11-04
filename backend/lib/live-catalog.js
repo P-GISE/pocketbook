@@ -161,7 +161,7 @@ async function tcgPage(language,q,count,signal,page=1,number='') {
     })
 }
 
-async function searchPage({q='',number='',language='all',limit=24,offset=0,signal,requestSignal}={}) {
+async function searchPage({q='',number='',language='all',limit=24,offset=0,signal,requestSignal,setPage=false}={}) {
     if (typeof q !== 'string' || q.length>100 || (number!=='' && !/^\d{1,3}$/.test(number)) || !['all',...LANGUAGES].includes(language) ||
         !Number.isSafeInteger(limit) || limit<1 || limit>100 || !Number.isSafeInteger(offset) || offset<0 || offset>10000)
         throw fail(400,'검색 조건이 올바르지 않습니다.')
@@ -249,7 +249,8 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
     const visible=cards.filter(Boolean)
     if(selected.length&&!visible.length)throw fail(502,'한국 공식 검색 카드 상세를 확인하지 못했습니다.')
     const hasMore = rows.length>start+limit
-    return {cards:visible,partial:errors.length>0,errors,limit,offset,hasMore,nextOffset:hasMore?offset+selected.length:null}
+    return {cards:visible,partial:errors.length>0,errors,limit,offset,hasMore,nextOffset:hasMore?offset+selected.length:null,
+        ...(setPage?{total:!hasMore&&!errors.length?rows.length:null,prefixIds:rows.slice(0,start).map(card=>card.id)}:{})}
 }
 
 async function searchCards(options={}) {
@@ -262,4 +263,56 @@ async function searchCards(options={}) {
     }
 }
 
-module.exports = {searchCards,getRemoteCard,parseKey,present,validateImageUrl}
+async function getSetCards({language,setCode,limit=24,offset=0,signal:requestSignal}={}) {
+    if(!LANGUAGES.includes(language)||typeof setCode!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,39}$/.test(setCode)||
+       !Number.isSafeInteger(limit)||limit<1||limit>100||!Number.isSafeInteger(offset)||offset<0||offset>10000)
+        throw fail(400,'세트와 언어를 확인해주세요.')
+    const deadline=AbortSignal.timeout(15000),signal=requestSignal?AbortSignal.any([requestSignal,deadline]):deadline
+    checkAbort(signal)
+    try {
+        if(language==='ko') {
+            const query=require('./korean-live-provider').parseKoreanQuery(setCode)
+            if(query.kind!=='set'||query.number!==undefined)throw fail(400,'한국어 세트 코드를 입력해주세요.')
+            const page=await searchCards({q:setCode,language,limit,offset,signal,setPage:true})
+            if(page.cards.some(card=>normalize(card.setCode)!==normalize(setCode)))throw fail(502,'다른 세트가 검색됐습니다.')
+            const total=page.total??null
+            return {...page,total,set:{id:setCode,name:page.cards[0]?.setName||setCode,language}}
+        }
+        const data=await cached('set-list:'+language+':'+setCode,signal,async()=>{
+            let raw
+            try { raw=await tcgJson(API+language+'/sets/'+encodeURIComponent(setCode),signal) }
+            catch(error) {
+                checkAbort(signal)
+                if(error.message==='fetch failed'||['SyntaxError','AbortError','TimeoutError'].includes(error.name)||
+                   error.upstreamStatus>=500||[408,429].includes(error.upstreamStatus))error.setUpstreamUnavailable=true
+                throw error
+            }
+            if(raw?.id!==setCode||typeof raw.name!=='string'||!raw.name.trim()||raw.name.length>200||
+               !Array.isArray(raw.cards)||raw.cards.length>2000||typeof raw.serie?.id!=='string'||!raw.serie.id)
+                throw fail(502,'원본 세트 목록을 확인하지 못했습니다.')
+            if(raw.serie.id.toLowerCase()==='tcgp')throw fail(404,'실물 카드 세트가 아닙니다.')
+            const seen=new Set(),cards=raw.cards.map(row=>{
+                if(!row||row.id!==setCode+'-'+String(row.localId)||!String(row.localId||'').trim()||seen.has(row.id))
+                    throw fail(502,'원본 세트의 카드 식별자가 일치하지 않습니다.')
+                seen.add(row.id)
+                return present('tcgdex',language,{...row,set:{id:setCode,name:raw.name,cardCount:raw.cardCount}})
+            })
+            const complete=Number.isSafeInteger(raw.cardCount?.total)&&raw.cardCount.total===cards.length
+            return {cards,name:raw.name,complete}
+        })
+        checkAbort(signal)
+        const cards=data.cards.slice(offset,offset+limit),hasMore=offset+limit<data.cards.length
+        return {cards,total:data.complete?data.cards.length:null,prefixIds:data.cards.slice(0,offset).map(card=>card.id),partial:!data.complete,
+            errors:data.complete?[]:[{language,source:'tcgdex',reason:'incomplete-set'}],limit,offset,hasMore,
+            nextOffset:hasMore?offset+cards.length:null,set:{id:setCode,name:data.name,language}}
+    } catch(error) {
+        checkAbort(requestSignal)
+        if(deadline.aborted)throw fail(504,'세트 목록 조회 시간이 초과되었습니다.')
+        if(error.setUpstreamUnavailable)return {cards:[],total:null,prefixIds:[],pending:true,partial:true,
+            errors:[{language,source:'tcgdex',reason:'upstream-unavailable'}],limit,offset,hasMore:true,nextOffset:offset,
+            set:{id:setCode,name:setCode,language}}
+        throw error.status?error:fail(502,'원본 세트 조회에 실패했습니다.')
+    }
+}
+
+module.exports = {searchCards,getRemoteCard,getSetCards,parseKey,present,validateImageUrl}
