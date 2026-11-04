@@ -246,7 +246,7 @@ export default {
 </script>
 
 <style scoped>
-.collection-tracker{width:min(42rem,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line,#e5e6dd);border-radius:16px;background:var(--paper,#faf9f5);color:var(--ink,#293d36);overflow:auto}
+.collection-tracker{position:fixed;inset:0;margin:auto;width:min(42rem,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line,#e5e6dd);border-radius:16px;background:var(--paper,#faf9f5);color:var(--ink,#293d36);overflow:auto}
 .collection-tracker::backdrop{background:rgb(41 61 54 / 36%)}
 .dialog-heading,.set-heading,.switcher,.saved-sets li,.card-list li,form{display:flex;align-items:center;gap:8px}
 .dialog-heading{position:sticky;top:0;z-index:1;justify-content:space-between;background:var(--paper,#faf9f5);border-bottom:1px solid var(--line,#e5e6dd);padding:12px 16px}
