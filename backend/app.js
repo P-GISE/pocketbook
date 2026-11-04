@@ -8,6 +8,7 @@ var fs = require('fs')
 var cardsRouter = require('./routes/cards')
 var apiRateLimit = require('./lib/api-rate-limit')
 var catalogRouter = require('./routes/catalog')
+var staticAssets = require('./lib/static-assets')
 
 var app = express()
 
@@ -25,9 +26,9 @@ app.use('/api/cards', cardsRouter)
 if (process.env.NODE_ENV === 'production') {
     var publicDir = path.join(__dirname, '../front/dist')
     fs.accessSync(path.join(publicDir, 'index.html'))
-    app.use(express.static(publicDir, { redirect: false }))
+    app.use(staticAssets(publicDir))
     app.get(['/', '/cards', '/catalog'], function (req, res) {
-        res.sendFile(path.join(publicDir, 'index.html'))
+        res.sendFile(path.join(publicDir, 'index.html'), { headers: { 'Cache-Control': 'no-cache' } })
     })
 } else {
     app.get('/', function (req, res) {

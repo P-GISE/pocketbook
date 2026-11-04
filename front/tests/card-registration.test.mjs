@@ -144,6 +144,24 @@ test('a new upload wins over an older extraction result',async()=>{
     assert.equal(ctx.visionBusy,false)
 })
 
+test('continuing with the original releases the editor and ignores late automatic extraction',async()=>{
+    let resolveExtraction,current,searches=0
+    const original={toDataURL:()=> 'original'},late={toDataURL:()=> 'late'}
+    const component=new Function('markRaw','straightenCard',script)(image=>image,(image,isCurrent)=>{current=isCurrent;return new Promise(resolve=>{resolveExtraction=resolve})})
+    const ctx={...component.data(),step:1,$refs:{dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn(),$emit(){}}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    ctx.draw=()=>{};ctx.stopCamera=()=>{};ctx.findCatalogCard=()=>{searches++}
+    ctx.setPhoto(original)
+    const pending=ctx.straighten()
+    assert.equal(ctx.visionBusy,true)
+    assert.match(parsed.descriptor.template.content,/@click="continueOriginal"[^>]*>원본으로 계속/)
+    ctx.continueOriginal()
+    assert.equal(ctx.step,2);assert.equal(ctx.visionBusy,false);assert.equal(searches,1)
+    assert.equal(current(),false)
+    resolveExtraction(late);await pending
+    assert.equal(ctx.photo,original);assert.equal(ctx.step,2);assert.equal(searches,1)
+})
+
 function referenceSearch() {
     const requests=[]
     const component=new Function('normalizeCatalog','searchCatalogPage',script)(payload=>payload.cards,searchCatalogPage)
