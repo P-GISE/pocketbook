@@ -15,6 +15,14 @@ test('registration shows a source outage warning beside a usable comparison cand
  ctx.cropped=()=>({toDataURL:()=> 'photo'});ctx.draw=()=>{};await ctx.findCatalogCard();assert.equal(ctx.catalogMatch.name,'리자몽 VSTAR');assert.match(ctx.catalogStatus,/공식 상세/)
 })
 
+test('registration identifies server visual fallback without claiming a MobileNet comparison',async()=>{
+ const component=new Function('matchCatalog','rankImages','markRaw',script)(async()=>[{id:'s9',name:'리자몽',image:'/image',recognition:{method:'visual+edges'},needsReview:true,warnings:['추가 비교를 완료하지 못했습니다. 직접 확인해주세요.']}],()=>{},v=>v)
+ const ctx={...component.data(),step:2,photo:{},$refs:{dialog:{open:true}},$nextTick:fn=>fn()};for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+ ctx.cropped=()=>({toDataURL:()=> 'photo'});ctx.draw=()=>{};await ctx.findCatalogCard()
+ assert.match(ctx.catalogStatus,/서버 이미지·윤곽/);assert.doesNotMatch(ctx.catalogStatus,/MobileNet/)
+ assert.match(ctx.catalogStatus,/직접 확인/)
+})
+
 test('leaving registration cancels the request and stale results cannot clear a newer request',async()=>{
     const pending=[]
     const component=new Function('matchCatalog','rankImages','markRaw',script)((photo,client,rank,current,signal)=>new Promise(resolve=>pending.push({signal,resolve})),()=>{},v=>v)

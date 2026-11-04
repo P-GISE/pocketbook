@@ -704,7 +704,7 @@ export default {
                 const candidates=referenceId?matches.filter(card=>card.id===referenceId):matches
                 this.catalogMatches=candidates
                 if(candidates.length)this.selectCatalogCard(candidates[0])
-                this.catalogStatus=candidates.length?`${candidates[0].name} · ${candidates[0].recognition?.method==='ocr+edges'?'OCR 글자 검색':'MobileNet 이미지'} 비교에서 가장 가까운 카드의 이미지와 정보를 불러왔어요. 같은 카드인지 확인해주세요.`:referenceId?'선택한 카드와 사진의 유사도가 충분하지 않습니다. 다른 판본이나 카드 번호를 확인해주세요.':'가까운 후보가 없습니다. API에서 이름·번호로 찾거나 수동으로 카드 정보를 입력해주세요.'
+                this.catalogStatus=candidates.length?`${candidates[0].name} · ${candidates[0].recognition?.method==='ocr+edges'?'OCR 글자 검색':candidates[0].recognition?.method==='visual+edges'?'서버 이미지·윤곽':'MobileNet 이미지'} 비교에서 가장 가까운 카드의 이미지와 정보를 불러왔어요. 같은 카드인지 확인해주세요.`:referenceId?'선택한 카드와 사진의 유사도가 충분하지 않습니다. 다른 판본이나 카드 번호를 확인해주세요.':'가까운 후보가 없습니다. API에서 이름·번호로 찾거나 수동으로 카드 정보를 입력해주세요.'
                 if(candidates[0]?.warnings?.length)this.catalogStatus+=' '+candidates[0].warnings.join(' ')
             } catch(error) {if(current()&&!controller.signal.aborted)this.catalogStatus=error.message}
             finally {if(current()){this.catalogBusy=false;this.catalogAbort=null}}

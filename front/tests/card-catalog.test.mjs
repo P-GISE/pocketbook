@@ -95,3 +95,32 @@ test('leaving during MobileNet comparison discards its result',async()=>{
     assert.equal(compared,true)
     assert.deepEqual(result,[])
 })
+
+test('optional ranking failure retains only strong finite server evidence for manual review',async()=>{
+    const recognition={method:'image-candidates',ocr:{title:'',footer:''},queryEdge:'edge'}
+    const cards=[{...card,id:'strong',visualScore:.82,edgeScore:.4,matchScore:.71},
+        {...card,id:'weak-visual',visualScore:.74,edgeScore:.99},
+        {...card,id:'weak-edge',visualScore:.99,edgeScore:.29},
+        {...card,id:'non-finite',visualScore:Infinity,edgeScore:.9},
+        {...card,id:'invalid-range',visualScore:1.1,edgeScore:.9}]
+    const result=await matchCatalog({toDataURL:()=> 'photo'},{post:async()=>({data:{cards,recognition,warnings:['원천 일부 지연']}})},async()=>{throw Object.assign(Error('timed out'),{code:'VISION_TIMEOUT'})})
+    assert.deepEqual(result.map(c=>c.id),['strong'])
+    assert.equal(result[0].needsReview,true);assert.equal(result[0].recognition.method,'visual+edges')
+    assert.equal(result[0].recognition.queryEdge,'edge');assert.equal(result[0].score,undefined)
+    assert.equal(result[0].matchScore,.71)
+    assert.match(result[0].warnings.join(' '),/원천 일부 지연/)
+    assert.match(result[0].warnings.join(' '),/시간.*서버.*직접 확인/)
+})
+
+test('ranking failure with weak candidates preserves the error rather than promoting an uncertain card',async()=>{
+    const error=Error('model unavailable')
+    await assert.rejects(matchCatalog({toDataURL:()=> 'photo'},{post:async()=>({data:{cards:[{...card,visualScore:.74,edgeScore:.9}]}})},async()=>{throw error}),value=>value===error)
+})
+
+test('cancelled or obsolete failed ranking never publishes server fallback candidates',async()=>{
+    const client={post:async()=>({data:{cards:[{...card,edgeScore:.9}]}})},photo={toDataURL:()=> 'photo'}
+    const controller=new AbortController(),cancelled=Object.assign(Error('cancelled'),{code:'ERR_CANCELED'})
+    await assert.rejects(matchCatalog(photo,client,async()=>{controller.abort();throw cancelled},()=>true,controller.signal),value=>value===cancelled)
+    let current=true
+    assert.deepEqual(await matchCatalog(photo,client,async()=>{current=false;throw Error('late failure')},()=>current),[])
+})
