@@ -142,6 +142,14 @@ test('comparing a search result passes its remote identity through the regular c
     assert.deepEqual(ctx.matches,[])
 })
 
+test('catalog labels server visual fallback without claiming successful neural comparison',async()=>{
+    const component=new Function('matchCatalog','rankImages','priceSummary',script)(async()=>[{id:'card',recognition:{method:'visual+edges'},needsReview:true}],()=>{},()=>{})
+    const ctx={...component.data()}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    await ctx.compare({toDataURL:()=> 'photo'})
+    assert.match(ctx.status,/서버 이미지·윤곽/);assert.doesNotMatch(ctx.status,/MobileNet/)
+})
+
 test('navigating away while decoding an upload never starts a comparison request',async()=>{
     let decoded,calls=0
     const component=new Function('fileImage','matchCatalog','priceSummary','rankImages',script)(()=>new Promise(resolve=>{decoded=resolve}),async()=>{calls++;return []},()=>{},()=>{})

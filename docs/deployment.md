@@ -1,8 +1,14 @@
 # Pocketbook 배포와 운영
 
-기준일: 2026-11-02. 운영 브랜치는 `feature/cardbook`, main은 앱 소스·가이드와 이벤트 수신기를 관리한다. main 변경만으로 운영 앱을 배포하지 않는다. DB·백업·복구의 상세 기준은 [전용 카탈로그 운영 런북](pocketbook-catalog-operations.md), 이벤트 계약은 [이벤트 배포](event-deployment.md)를 따른다.
+기준일: 2026-11-04. 사진·시세 공개 표본 및 PR #64 추가 후보 보존 운영 반영 완료.  운영 브랜치는 `feature/cardbook`, main은 앱 소스·가이드와 이벤트 수신기를 관리한다. main 변경만으로 운영 앱을 배포하지 않는다. DB·백업·복구의 상세 기준은 [전용 카탈로그 운영 런북](pocketbook-catalog-operations.md), 이벤트 계약은 [이벤트 배포](event-deployment.md)를 따른다.
 
-## 확인된 운영 상태
+## 현재 배포 경계와 후속 검증
+
+사진·시세 변경 이전 운영은 CHK-039의57c2129/이미지6dfaabea이며 [수집 기능 검증 기록](collection-tools-validation-20261104.md)이 상세 근거다. Pocketbook 전용 MySQL에는 인식 캐시22건·가격0이 있었고 카드 검색·가격은 원천 직접 조회다. 이 값은 다음 배포에서도 고정해야 하는 초기 데이터 수가 아니며 전후 자료를 동적으로 대조한다. 한국 공식은 가격 미지원이고 영어/일본어 일부 원천의 EUR/USD는 외국 시장 참고가다.
+
+사진 도구·시세 변경은 기존 서버190/129·빌드 검증과 보호 정의 검토를 마쳐 PR #63 운영 소스 `3595a716569fb2b5e245f905b7fed0e8814fb015`, 실제 이미지 `sha256:fa9b401263b6b865fe35311863e28416d3178ee48483867284006095404917f8`로 반영했다. push CI [41789996927](https://github.com/P-GISE/pocketbook/actions/runs/41789996927) 및 공식 재시도 [41792221172](https://github.com/P-GISE/pocketbook/actions/runs/41792221172)는 성공이다. 최초 자동 event41790300908의 Dockerfile 보호 중단 뒤 `front/scripts/compress-assets.cjs`까지 검토했고 정상 gate를 유지한 채 이미지와 receipt를 함께 승격했다. 공개 한일영3장 등록/새로고침·시세 거래처 전환/미지원 및 DB22/8개 테이블 해시/가격0·다른17개 컨테이너 보존을 확인했다. 일본어는 원본 복원·직접 검색으로 등록했다. 공개 QA 후 추가한 후보 보존 PR #64의 최신 운영은 소스 `e4bea12d57b6469357fb02f93b9e9c6894b34aa4`, 이미지 `sha256:4894737428bd90aeabf13cf7147345afaef09f7ad70448e4a29d8c3db1f3dea9`다. push [41794023550](https://github.com/P-GISE/pocketbook/actions/runs/41794023550) 및 정상 event [41794341584](https://github.com/P-GISE/pocketbook/actions/runs/41794341584)가 성공했고 실제 receipt/source/image 일치·healthy·OOM=false·inProgress=false를 확인했다. 앞선3595a716/fa9b401 승격 단계와 구분한다. 실제 source/image/run·공개 한일영 등록/시세·자료 보존 결과는 [사진 도구·시세 검증](photo-price-validation-20261104.md)를 따른다.
+
+## 2026-11-02 운영 이력
 
 - PR #31의 운영 커밋 `3888bab0b5e80ae11377ecb8e360733c95b890ab` → push CI `41398436386` → workflow_run `41398697013` 성공을 확인했다.
 - 인프라 실행 기록의 실제 이미지 `sha256:da47cb0934a79d72fd582f18790daa618904723965c1f2d88653266b3daa08cb`와 receipt의 SHA/run이 일치했다. 직전 수동 빌드 `987e454d`는 복구 대상으로 보존했다. 같은 소스의 CI artifact와 수동 이미지가 같다고 가정하지 않는다.

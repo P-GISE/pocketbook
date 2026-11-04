@@ -62,7 +62,17 @@ export async function matchCatalog(photo, client, rank, isCurrent=()=>true, sign
         if(ocrMatches.length)return withWarnings(ocrMatches.slice(0,3).map(c=>({...c,recognition,needsReview:false})))
     }
     const current=()=>!signal?.aborted&&isCurrent()
-    const ranked=await rank(photo,records.map(record=>({...record,thumb:record.image,title:record.name})),current,signal)
+    let ranked
+    try { ranked=await rank(photo,records.map(record=>({...record,thumb:record.image,title:record.name})),current,signal) }
+    catch(error){
+        if(signal?.aborted||error?.code==='ERR_CANCELED'||error?.name==='AbortError'||error?.name==='CanceledError')throw error
+        if(!current())return []
+        const fallback=records.filter(c=>Number.isFinite(c.visualScore)&&c.visualScore>=.75&&c.visualScore<=1&&Number.isFinite(c.edgeScore)&&c.edgeScore>=.3&&c.edgeScore<=1)
+            .sort((a,b)=>b.visualScore-a.visualScore).slice(0,3)
+        if(!fallback.length)throw error
+        warnings.push((error?.code==='VISION_TIMEOUT'?'추가 이미지 비교 시간이 초과되었습니다.':'추가 이미지 비교를 완료하지 못했습니다.')+' 서버 이미지·윤곽 비교 후보이므로 이름·번호와 사진을 직접 확인해주세요.')
+        return withWarnings(fallback.map(c=>({...c,recognition:{...recognition,method:'visual+edges',candidateCount:records.length},needsReview:true})))
+    }
     if(!current())return []
     if(recognition){
         const matches=ranked.filter(c=>Number.isFinite(c.score)&&c.score>=.75)

@@ -15,6 +15,14 @@ test('registration shows a source outage warning beside a usable comparison cand
  ctx.cropped=()=>({toDataURL:()=> 'photo'});ctx.draw=()=>{};await ctx.findCatalogCard();assert.equal(ctx.catalogMatch.name,'리자몽 VSTAR');assert.match(ctx.catalogStatus,/공식 상세/)
 })
 
+test('registration identifies server visual fallback without claiming a MobileNet comparison',async()=>{
+ const component=new Function('matchCatalog','rankImages','markRaw',script)(async()=>[{id:'s9',name:'리자몽',image:'/image',recognition:{method:'visual+edges'},needsReview:true,warnings:['추가 비교를 완료하지 못했습니다. 직접 확인해주세요.']}],()=>{},v=>v)
+ const ctx={...component.data(),step:2,photo:{},$refs:{dialog:{open:true}},$nextTick:fn=>fn()};for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+ ctx.cropped=()=>({toDataURL:()=> 'photo'});ctx.draw=()=>{};await ctx.findCatalogCard()
+ assert.match(ctx.catalogStatus,/서버 이미지·윤곽/);assert.doesNotMatch(ctx.catalogStatus,/MobileNet/)
+ assert.match(ctx.catalogStatus,/직접 확인/)
+})
+
 test('leaving registration cancels the request and stale results cannot clear a newer request',async()=>{
     const pending=[]
     const component=new Function('matchCatalog','rankImages','markRaw',script)((photo,client,rank,current,signal)=>new Promise(resolve=>pending.push({signal,resolve})),()=>{},v=>v)
@@ -142,6 +150,24 @@ test('a new upload wins over an older extraction result',async()=>{
     assert.equal(ctx.photo,out)
     assert.equal(ctx.sourcePhoto,second)
     assert.equal(ctx.visionBusy,false)
+})
+
+test('continuing with the original releases the editor and ignores late automatic extraction',async()=>{
+    let resolveExtraction,current,searches=0
+    const original={toDataURL:()=> 'original'},late={toDataURL:()=> 'late'}
+    const component=new Function('markRaw','straightenCard',script)(image=>image,(image,isCurrent)=>{current=isCurrent;return new Promise(resolve=>{resolveExtraction=resolve})})
+    const ctx={...component.data(),step:1,$refs:{dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn(),$emit(){}}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    ctx.draw=()=>{};ctx.stopCamera=()=>{};ctx.findCatalogCard=()=>{searches++}
+    ctx.setPhoto(original)
+    const pending=ctx.straighten()
+    assert.equal(ctx.visionBusy,true)
+    assert.match(parsed.descriptor.template.content,/@click="continueOriginal"[^>]*>원본으로 계속/)
+    ctx.continueOriginal()
+    assert.equal(ctx.step,2);assert.equal(ctx.visionBusy,false);assert.equal(searches,1)
+    assert.equal(current(),false)
+    resolveExtraction(late);await pending
+    assert.equal(ctx.photo,original);assert.equal(ctx.step,2);assert.equal(searches,1)
 })
 
 function referenceSearch() {
