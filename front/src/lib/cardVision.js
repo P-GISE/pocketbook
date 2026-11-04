@@ -2,61 +2,96 @@ import { loadScript } from './vision-loader.js'
 import visionAssets from './vision-assets.json'
 
 // TensorFlow는 기존 npm 패키지를 재사용하고, 무거운 모델은 필요할 때만 읽습니다.
-let mobileModel, cvPromise
+let mobileModel, cvPromise, cornerDetectionBusy = false
+
+function visionDeadline(message, isCurrent, signal) {
+    const controller = new AbortController()
+    let rejectDeadline
+    const expired = new Promise((_, reject) => { rejectDeadline = reject })
+    const cancel = () => {
+        rejectDeadline(signal.reason)
+        controller.abort()
+    }
+    const timer = setTimeout(() => {
+        rejectDeadline(Object.assign(Error(message), { code: 'VISION_TIMEOUT' }))
+        controller.abort()
+    }, 15000)
+    signal?.addEventListener('abort', cancel, { once: true })
+    return {
+        signal: controller.signal,
+        current: () => !controller.signal.aborted && isCurrent(),
+        wait: promise => Promise.race([promise, expired]),
+        finish() {
+            clearTimeout(timer)
+            signal?.removeEventListener('abort', cancel)
+            controller.abort()
+        }
+    }
+}
 
 export async function rankImages(photo, items, isCurrent = () => true, signal) {
-    const current=()=>!signal?.aborted&&isCurrent()
-    if(!current())return []
-    const tf = await import('@tensorflow/tfjs')
-    await tf.ready()
-    if(!current())return []
-
-    if (!mobileModel)
-        mobileModel = (async () => {
-            window.tf = tf
-            await loadScript(
-                visionAssets.mobilenet,
-                () => !!window.mobilenet
-            )
-            return window.mobilenet.load({ version: 2, alpha: 0.5 })
-        })().catch(e => {
-            mobileModel = null
-            throw e
-        })
-
-    const model = await mobileModel
-    if (!current()) return []
-    const vector = tf.tidy(() => model.infer(photo, true).squeeze())
-
+    if(signal?.aborted || !isCurrent())return []
+    const deadline = visionDeadline('이미지 비교 준비 시간이 초과되었습니다. 잠시 후 다시 시도하거나 카드 정보를 수동으로 입력해주세요.', isCurrent, signal)
+    const current = deadline.current
     try {
-        for (const item of items) {
-            if (!current()) return []
-            let url
-            try {
-                const response=await fetch(item.thumb,{signal})
-                if(!response.ok)throw Error('후보 이미지를 읽지 못했습니다.')
-                const blob=await response.blob()
-                if(!current())return []
-                url=URL.createObjectURL(blob)
-                const image = new Image()
-                image.src = url
-                await image.decode()
-                if(!current())return []
-                item.score = tf.tidy(() => {
-                    const v = model.infer(image, true).squeeze()
-                    return tf
-                        .sum(tf.mul(vector, v))
-                        .div(tf.norm(vector).mul(tf.norm(v)))
-                        .dataSync()[0]
-                })
-            } catch {
-                if(!current())return []
-                item.score = null
-            } finally {if(url)URL.revokeObjectURL(url)}
+        const tf = await deadline.wait(import('@tensorflow/tfjs'))
+        if(!current())return []
+        await deadline.wait(tf.ready())
+        if(!current())return []
+
+        if (!mobileModel)
+            mobileModel = (async () => {
+                window.tf = tf
+                await loadScript(
+                    visionAssets.mobilenet,
+                    () => !!window.mobilenet
+                )
+                return window.mobilenet.load({ version: 2, alpha: 0.5 })
+            })().catch(e => {
+                mobileModel = null
+                throw e
+            })
+
+        const model = await deadline.wait(mobileModel)
+        if (!current()) return []
+        const vector = tf.tidy(() => model.infer(photo, true).squeeze())
+
+        try {
+            for (const item of items) {
+                if (!current()) return []
+                let url
+                try {
+                    const response=await deadline.wait(fetch(item.thumb,{signal:deadline.signal}))
+                    if(!response.ok)throw Error('후보 이미지를 읽지 못했습니다.')
+                    const blob=await deadline.wait(response.blob())
+                    if(!current())return []
+                    url=URL.createObjectURL(blob)
+                    const image = new Image()
+                    image.src = url
+                    await deadline.wait(image.decode())
+                    if(!current())return []
+                    item.score = tf.tidy(() => {
+                        const v = model.infer(image, true).squeeze()
+                        return tf
+                            .sum(tf.mul(vector, v))
+                            .div(tf.norm(vector).mul(tf.norm(v)))
+                            .dataSync()[0]
+                    })
+                } catch (error) {
+                    if(error?.code==='VISION_TIMEOUT')throw error
+                    if(!current())return []
+                    item.score = null
+                } finally {if(url)URL.revokeObjectURL(url)}
+            }
+            return items.sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
+        } finally {
+            vector.dispose()
         }
-        return items.sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
+    } catch (error) {
+        if(signal?.aborted || !isCurrent())return []
+        throw error
     } finally {
-        vector.dispose()
+        deadline.finish()
     }
 }
 
@@ -202,27 +237,41 @@ export function cropModelCard(cv, frame, output, points) {
     }
 }
 
-export async function straightenCard(input) {
-    const [{ cv }, { findUploadCardOutline, warpCardRegion, hasCardBorderEvidence }, { prepareCardCornerModel }] = await Promise.all([
-        prepareCardDetection(),
-        import('./cardScan'),
-        import('./cardCornerModel')
-    ])
-    let corners = null
+export async function straightenCard(input, isCurrent = () => true) {
+    if(!isCurrent())return input
+    const deadline=visionDeadline('사진 보정 준비 시간이 초과되었습니다. 원본으로 계속하거나 잠시 후 다시 시도해주세요.',isCurrent)
     try {
-        const model = await prepareCardCornerModel()
-        const detection = await model.detect(input)
-        corners = detection?.points || null
-    } catch { /* A model load failure may still permit classical extraction. */ }
-    if (!corners) corners = findUploadCardOutline(cv, input)
-    if (corners) {
+        const [{ cv }, { findUploadCardOutline, warpCardRegion, hasCardBorderEvidence }] = await deadline.wait(Promise.all([
+            prepareCardDetection(),
+            import('./cardScan')
+        ]))
+        if(!deadline.current())return input
         const context=input.getContext('2d',{willReadFrequently:true})
-        if (!hasCardBorderEvidence(context.getImageData(0,0,input.width,input.height).data,input.width,input.height,corners)) corners=null
-    }
-    if (!corners) throw Error('카드 바깥의 네 테두리를 확인하지 못했어요. 전체 이미지에서 「모서리 조절」로 네 꼭짓점을 맞춰주세요. 카드가 가려졌거나 사진 밖으로 잘렸다면 다시 촬영해주세요.')
-    const output = document.createElement('canvas')
-    warpCardRegion(cv, input, output, corners, { enhance: true })
-    return output
+        const pixels=context.getImageData(0,0,input.width,input.height).data
+        const valid=points=>points&&hasCardBorderEvidence(pixels,input.width,input.height,points)
+        let corners = findUploadCardOutline(cv, input)
+        if (!valid(corners)) {
+            corners=null
+            try {
+                const {prepareCardCornerModel}=await deadline.wait(import('./cardCornerModel'))
+                if(!deadline.current())return input
+                const model=await deadline.wait(prepareCardCornerModel())
+                if(!deadline.current())return input
+                if(cornerDetectionBusy)throw Object.assign(Error('이전 사진의 모서리 분석이 진행 중입니다. 원본으로 계속하거나 잠시 후 다시 시도해주세요.'),{code:'VISION_BUSY'})
+                cornerDetectionBusy=true
+                // A timed-out WASM inference still runs; decline retries until its resources are released.
+                const detection=await deadline.wait(model.detect(input).finally(()=>{cornerDetectionBusy=false}))
+                if(!deadline.current())return input
+                if(valid(detection?.points))corners=detection.points
+            } catch(error) {
+                if(error?.code==='VISION_TIMEOUT'||error?.code==='VISION_BUSY')throw error
+            }
+        }
+        if (!corners) throw Error('카드 바깥의 네 테두리를 확인하지 못했어요. 전체 이미지에서 「모서리 조절」로 네 꼭짓점을 맞춰주세요. 카드가 가려졌거나 사진 밖으로 잘렸다면 다시 촬영해주세요.')
+        const output = document.createElement('canvas')
+        warpCardRegion(cv, input, output, corners, { enhance: true })
+        return output
+    } finally {deadline.finish()}
 }
 
 export async function correctCardCorners(input, corners) {

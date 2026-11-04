@@ -66,6 +66,34 @@ test('a failed refresh keeps the stored price and clearly reports that it is cac
     assert.equal(ctx.priceBusy,false)
 })
 
+test('unsupported pricing stops polling until card selection changes and distinguishes empty/cache responses',async()=>{
+    const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},{},{},()=>{})
+    let calls=0,response={prices:[],status:'unsupported_source',checkedAt:'2026-11-04T00:00:00Z'}
+    const ctx={...component.data(),selectedId:'ko',selectedCatalogId:'pokemon-korea:ko:BS2023002004',$refs:{},$axios:{get:async()=>{calls++;return {data:response}}}}
+    for(const [key,fn] of Object.entries(component.methods))ctx[key]=fn.bind(ctx)
+    await ctx.loadSelectedPrices();await ctx.loadSelectedPrices()
+    assert.equal(calls,1);assert.match(ctx.priceMessage,/한국 공식.*제공하지/)
+    ctx.selectedId='en';ctx.selectedCatalogId='tcgdex:en:base1-4'
+    response={prices:[],status:'no_data'}
+    await ctx.loadSelectedPrices();assert.equal(calls,2);assert.match(ctx.priceMessage,/가격 정보가 없/)
+    response={prices:[{provider:'cardmarket',variant:'unspecified',type:'trend',currency:'EUR',amount:1}],status:'live',cached:true}
+    await ctx.loadSelectedPrices();assert.match(ctx.priceMessage,/캐시/)
+    assert.match(parsed.descriptor.template.content,/언어.*상태/)
+    assert.match(parsed.descriptor.template.content,/원화.*일본 내수/)
+    for(const type of ['lowPrice','midPrice','highPrice','directLowPrice'])assert.notEqual(ctx.priceTypeLabel(type),type)
+})
+
+test('overlapping timer ticks do not invalidate an in-flight price response',async()=>{
+    const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},{},{},()=>{})
+    let finish,calls=0
+    const ctx={...component.data(),selectedId:'en',selectedCatalogId:'tcgdex:en:base1-4',$axios:{get:()=>{calls++;return new Promise(resolve=>{finish=resolve})}}}
+    const first=component.methods.loadSelectedPrices.call(ctx)
+    await component.methods.loadSelectedPrices.call(ctx)
+    assert.equal(calls,1)
+    finish({data:{prices:[],status:'no_data'}});await first
+    assert.equal(ctx.priceBusy,false)
+})
+
 test('domestic markets omit X and foreign shops for Pokemon, and include Phocamarket for idol cards',()=>{
     const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle','searchQuery',script)(preferredPrice,priceKey,{},{},{},{},()=>{},c=>[c.name,c.person].filter(Boolean).join(' '))
     const pokemon=component.computed.marketLinks.call({selectedCard:{name:'Charizard',person:'Pokémon'}})
