@@ -198,7 +198,8 @@
             <div class="step-navigation">
                 <button v-if="step > 0" type="button" :disabled="visionBusy || imageBusy" @click="goStep(step - 1)">← 이전</button>
                 <span>{{ step + 1 }} / 3</span>
-                <button v-if="step === 1" type="button" class="primary" :disabled="!photo || visionBusy" @click="goStep(2)">편집 완료 · 다음 →</button>
+                <button v-if="step === 1 && visionBusy" type="button" class="primary" @click="continueOriginal">원본으로 계속</button>
+                <button v-else-if="step === 1" type="button" class="primary" :disabled="!photo" @click="goStep(2)">편집 완료 · 다음 →</button>
                 <button v-if="step === 2" type="submit" class="primary" :disabled="catalogBusy || imageBusy || (!manualInfo && !catalogMatch)">바인더에 등록</button>
             </div>
         </form>
@@ -371,6 +372,13 @@ export default {
             if (!this.sourcePhoto) return
             this.setPhoto(this.sourcePhoto, true)
             this.visionStatus = '업로드·촬영한 원본입니다. 다시 자동 추출하거나 카드 영역을 직접 선택할 수 있어요.'
+        },
+        continueOriginal() {
+            if(this.step!==1 || !this.sourcePhoto)return
+            this.scanJob++
+            this.visionBusy=false
+            this.restoreOriginal()
+            this.goStep(2)
         },
         draw() {
             const canvas = this.$refs.crop
@@ -602,7 +610,7 @@ export default {
             this.visionBusy = true
             this.visionStatus = '테두리 검출 도구를 준비하는 중…'
             try {
-                const output = await straightenCard(image)
+                const output = await straightenCard(image, () => run === this.run && job === this.scanJob && this.$refs.dialog.open)
                 if (run !== this.run || job !== this.scanJob || !this.$refs.dialog.open) return
                 this.setPhoto(output, true)
                 this.visionStatus =
@@ -751,7 +759,7 @@ export default {
                 }
                 this.webStatus = items.length + '장 검색 · TensorFlow 이미지 비교 준비 중…'
                 try {
-                    const ranked = await rankImages(photo, items, () => run === this.run)
+                    const ranked = await rankImages(photo, items, () => run === this.run, this.abort.signal)
                     if (run === this.run) {
                         this.candidates = ranked
                         this.webStatus =

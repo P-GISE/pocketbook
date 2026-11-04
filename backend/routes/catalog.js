@@ -24,7 +24,10 @@ async function proxyImage(key,signal){
 const handle=fn=>async(req,res,next)=>{try{await fn(req,res)}catch(error){if(res.destroyed)return;if(error.status)return res.status(error.status).json({error:error.message});if(error.code||/database/i.test(error.message))return res.status(503).json({error:'사진 인식 캐시에 연결하지 못했습니다.'});next(error)}}
 function sendImage(req,res,bytes,mime,hash){hash=hash||crypto.createHash('sha256').update(bytes).digest('hex');res.set({'Content-Type':mime,'X-Content-Type-Options':'nosniff','Cache-Control':'private, max-age=3600','ETag':`"${hash}"`});if(req.headers['if-none-match']===`"${hash}"`)return res.status(304).end();res.send(bytes)}
 async function keyForId(id,signal){return legacyKeys[id]||await resolveCachedKey(id,{signal})}
-async function priceResponse(key,signal){const card=await getRemoteCard(key,{signal});return {prices:card.prices||[],checkedAt:new Date(),lastSuccessAt:new Date(),cached:false,stale:false,preferredVariant:'unspecified',status:key.startsWith('pokemon-korea:')?'unsupported_source':'live',source:card.source}}
+async function priceResponse(key,signal,refresh=false){
+ const {value:card,cached,checkedAt}=await getRemoteCard(key,{signal,refresh,withCacheInfo:true}),prices=card.prices||[]
+ return {prices,checkedAt,lastSuccessAt:prices.length?checkedAt:null,cached,stale:false,preferredVariant:'unspecified',status:key.startsWith('pokemon-korea:')?'unsupported_source':prices.length?'live':'no_data',source:card.source}
+}
 router.get('/status',handle(async(req,res)=>{const [[count]]=await getPool().query('SELECT COUNT(*) AS cards FROM card_images');res.set('Cache-Control','no-store').json({cards:Number(count.cards),mode:'live-api',cacheOnly:true,source:'TCGdex / Pokémon Korea',fullImport:null})}))
 router.get('/',handle(async(req,res)=>forResponse(res,async signal=>{const limit=Math.min(100,Math.max(1,parseInt(req.query.limit,10)||24)),offset=Math.max(0,parseInt(req.query.offset,10)||0);res.set('Cache-Control','no-store').json(await searchCards({q:String(req.query.q||'').trim().slice(0,100),language:String(req.query.language||'all'),limit,offset,signal}))})))
 router.get('/set',handle(async(req,res)=>forResponse(res,async signal=>{
@@ -33,8 +36,8 @@ router.get('/set',handle(async(req,res)=>forResponse(res,async signal=>{
 })))
 router.get('/remote/:key/image',handle(async(req,res)=>forResponse(res,async signal=>{const image=await proxyImage(req.params.key,signal);checkAbort(signal);sendImage(req,res,image.bytes,image.mime,image.hash)})))
 router.get('/remote/:key/edges',handle(async(req,res)=>forResponse(res,async signal=>{const reference=await ensureReference(req.params.key,{signal});const [[feature]]=await query(getPool(),'SELECT edge_png FROM card_recognition_features WHERE card_id=?',[reference.id],signal);if(!feature)return res.sendStatus(404);sendImage(req,res,feature.edge_png,'image/png')})))
-router.get('/remote/:key/prices',handle(async(req,res)=>forResponse(res,async signal=>res.set('Cache-Control','no-store').json(await priceResponse(req.params.key,signal)))))
-router.get('/:id/prices',handle(async(req,res)=>forResponse(res,async signal=>{if(!/^[1-9]\d{0,15}$/.test(req.params.id))return res.sendStatus(404);const key=await keyForId(req.params.id,signal);if(!key)return res.sendStatus(404);res.set('Cache-Control','no-store').json(await priceResponse(key,signal))})))
+router.get('/remote/:key/prices',handle(async(req,res)=>forResponse(res,async signal=>res.set('Cache-Control','no-store').json(await priceResponse(req.params.key,signal,req.query.refresh==='1')))))
+router.get('/:id/prices',handle(async(req,res)=>forResponse(res,async signal=>{if(!/^[1-9]\d{0,15}$/.test(req.params.id))return res.sendStatus(404);const key=await keyForId(req.params.id,signal);if(!key)return res.sendStatus(404);res.set('Cache-Control','no-store').json(await priceResponse(key,signal,req.query.refresh==='1'))})))
 for(const kind of ['image','edges'])router.get('/:id/'+kind,handle(async(req,res)=>forResponse(res,async signal=>{
  if(!/^[1-9]\d{0,15}$/.test(req.params.id))return res.sendStatus(404)
  const key=legacyKeys[req.params.id]

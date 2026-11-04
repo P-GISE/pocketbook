@@ -358,10 +358,11 @@
                                         <label class="price-selector">가격 기준<select :value="currentQuote.type" aria-label="가격 기준" @change="selectQuote('type',$event.target.value)"><option v-for="type in quoteTypes" :key="type" :value="type">{{ priceTypeLabel(type) }}</option></select></label>
                                     </div>
                                     <a v-if="currentQuote.purchaseUrl" class="purchase-link" :href="currentQuote.purchaseUrl" target="_blank" rel="noopener noreferrer">해외에서 구매하기 ↗</a>
-                                    <small class="price-note">참고가 · 실제 판매가·배송비는 구매처에서 확인</small>
+                                    <small class="price-note">해외 시장 참고가 · 같은 언어·상태의 카드 가격을 보장하지 않으며, 원화·일본 내수 시세가 아닙니다. 인쇄판·언어·상태·판매가·배송비는 구매처에서 확인해주세요.</small>
                                 </template>
-                                <p v-if="!currentQuote || priceStale" class="price-status" role="status">{{ priceMessage }}</p>
-                                <small v-if="priceCheckedAt" class="price-updated" :title="'최근 확인: '+formatPriceTime(priceCheckedAt)">{{ compactPriceTime(currentQuote?.observedAt || priceCheckedAt) }} 기준 · 1분 자동 갱신</small>
+                                <p v-if="!currentQuote || priceStale || priceCached" class="price-status" role="status">{{ priceMessage }}</p>
+                                <small v-if="currentQuote?.observedAt" class="price-updated" :title="formatPriceTime(currentQuote.observedAt)">{{ compactPriceTime(currentQuote.observedAt) }} 가격 기준</small>
+                                <small v-if="priceCheckedAt" class="price-updated" :title="formatPriceTime(priceCheckedAt)">최근 확인 {{ compactPriceTime(priceCheckedAt) }} · {{ priceStatus==='unsupported_source' ? '자동 갱신 안 함' : '1분 자동 갱신' }}</small>
                             </div>
                             <h2>국내에서 찾아보기</h2>
                             <div
@@ -492,7 +493,8 @@ export default {
             storageError: '',
             backupBusy: false,
             livePrices: [], selectedPriceKey: '', priceBusy: false, priceMessage: '', priceStale:false,
-            priceCheckedAt: null, priceJob: 0, priceTimer: null, zoomOpen: false
+            priceCheckedAt: null, priceJob: 0, priceTimer: null, zoomOpen: false,
+            priceStatus: '', priceCached: false, unsupportedPriceId: null, priceLoadingId: null, priceLoadingSelection: null
         }
     },
     computed: {
@@ -575,6 +577,8 @@ export default {
             this.priceJob++
             this.priceCheckedAt=null
             this.priceStale=false
+            this.priceBusy=false
+            this.priceStatus='';this.priceCached=false;this.unsupportedPriceId=null
             this.livePrices=this.selectedCard?.prices||[]
             this.selectedPriceKey=''
             this.loadSelectedPrices()
@@ -616,27 +620,32 @@ export default {
         },
         quoteKey(price) { return priceKey(price) },
         variantLabel(value) { return ({unspecified:'미지정',holo:'홀로',holofoil:'홀로',normal:'일반','reverse-holofoil':'리버스 홀로',reverse:'리버스 홀로'})[value]||value },
-        priceTypeLabel(value) { return ({trend:'추세가',marketPrice:'시장가',low:'최저가',avg:'평균가',avg1:'1일 평균',avg7:'7일 평균',avg30:'30일 평균'})[value]||value },
+        priceTypeLabel(value) { return ({trend:'추세가',marketPrice:'시장가',low:'최저가',lowPrice:'최저가',midPrice:'중간가',highPrice:'최고가',directLowPrice:'Direct 최저가',avg:'평균가',avg1:'1일 평균',avg7:'7일 평균',avg30:'30일 평균'})[value]||value },
         formatQuote(quote) { return new Intl.NumberFormat('ko-KR',{style:'currency',currency:quote.currency}).format(quote.amount) },
         formatPriceTime(value) { const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('ko-KR'):'기준 시각 없음' },
         async loadSelectedPrices(force=false) {
-            const id=this.selectedCatalogId,selected=this.selectedId,job=++this.priceJob
+            const id=this.selectedCatalogId,selected=this.selectedId
+            if(!force && id && (this.unsupportedPriceId===id || (this.priceBusy && this.priceLoadingId===id && this.priceLoadingSelection===selected)))return
+            const job=++this.priceJob
             if(!id){this.priceBusy=false;this.priceMessage='카탈로그 카드가 연결되면 가격을 조회할 수 있어요.';return}
             this.priceBusy=true
+            this.priceLoadingId=id;this.priceLoadingSelection=selected
             this.priceMessage=this.livePrices.length?'저장된 가격을 표시하며 최신 정보를 확인 중입니다.':'최신 가격을 확인하고 있어요.'
             try {
                 const segment=/^\d+$/.test(id)?id:'remote/'+encodeURIComponent(id)
                 const {data}=await this.$axios.get(`/cards/catalog/${segment}/prices`,{params:{refresh:force?'1':'0'},timeout:90000})
-                if(job!==this.priceJob||selected!==this.selectedId)return
+                if(job!==this.priceJob||selected!==this.selectedId||id!==this.selectedCatalogId)return
                 this.livePrices=data.prices||[]
                 this.priceCheckedAt=data.checkedAt
                 this.priceStale=!!data.stale
+                this.priceStatus=data.status||'';this.priceCached=!!data.cached
+                this.unsupportedPriceId=data.status==='unsupported_source'?id:null
                 if(!this.livePrices.some(p=>priceKey(p)===this.selectedPriceKey)){
                     const quote=preferredPrice(this.livePrices,data.preferredVariant)
                     this.selectedPriceKey=quote?priceKey(quote):''
                 }
-                this.priceMessage=data.stale?'최신 조회에 실패해 마지막 저장 가격을 표시합니다.':this.livePrices.length?'제공처의 최신 응답입니다. 가격 기준 시각을 확인해주세요.':'제공처에 이 카드의 가격 정보가 없습니다.'
-            }catch(error){if(job===this.priceJob){this.priceStale=true;this.priceMessage=this.livePrices.length?'연결 오류로 저장된 가격을 표시합니다.':error.response?.data?.error||'가격을 불러오지 못했습니다.'}}
+                this.priceMessage=data.stale?'최신 조회에 실패해 마지막 저장 가격을 표시합니다.':data.status==='unsupported_source'?'한국 공식 카드 원천은 가격을 제공하지 않습니다. 국내 거래처에서 직접 확인해주세요.':this.livePrices.length?(data.cached?'최근 조회한 캐시 가격입니다(최대 45초). 가격 기준 시각을 확인해주세요.':'제공처에서 조회했습니다. 가격 기준 시각을 확인해주세요.'):'제공처에 이 카드의 가격 정보가 없습니다.'
+            }catch(error){if(job===this.priceJob&&selected===this.selectedId&&id===this.selectedCatalogId){this.priceStale=true;this.priceMessage=this.livePrices.length?'연결 오류로 저장된 가격을 표시합니다.':error.response?.data?.error||'가격을 불러오지 못했습니다.'}}
             finally{if(job===this.priceJob)this.priceBusy=false}
         },
         openImageZoom() { this.zoomOpen=true;this.$refs.imageZoom.showModal() },
@@ -682,6 +691,7 @@ export default {
                 this.priceCheckedAt = null
                 this.priceStale = false
                 this.priceBusy = false
+                this.priceStatus='';this.priceCached=false;this.unsupportedPriceId=null
                 this.priceMessage = ''
                 this.selectedPriceKey = ''
                 this.livePrices = saved.cards[0]?.prices || []
@@ -814,6 +824,7 @@ export default {
                 this.priceJob++
                 this.livePrices=updated.prices || []
                 this.selectedPriceKey='';this.priceCheckedAt=null;this.priceStale=false
+                this.priceBusy=false;this.priceStatus='';this.priceCached=false;this.unsupportedPriceId=null
                 this.loadSelectedPrices()
             }
             this.notify('기준 카드를 정정했어요.')

@@ -23,15 +23,17 @@ function parseKey(key) {
     return {provider:parts[1],language:parts[2],externalId:parts[3]}
 }
 
-async function cached(key, signal, load) {
+async function cached(key, signal, load, {refresh=false,withCacheInfo=false}={}) {
     checkAbort(signal)
     const entry = cache.get(key)
-    if (entry && entry.until > Date.now()) return entry.value
+    if (!refresh && entry && entry.until > Date.now())
+        return withCacheInfo ? {value:entry.value,cached:true,checkedAt:entry.checkedAt} : entry.value
     const value = await load()
     checkAbort(signal)
+    const fetchedAt=Date.now(),checkedAt=new Date(fetchedAt).toISOString()
     if (cache.size >= 128) cache.delete(cache.keys().next().value)
-    cache.set(key, {value,until:Date.now()+45000})
-    return value
+    cache.set(key, {value,until:fetchedAt+45000,checkedAt})
+    return withCacheInfo ? {value,cached:false,checkedAt} : value
 }
 
 function validateImageUrl(input, provider) {
@@ -105,7 +107,7 @@ async function physicalCard(raw,language,signal) {
     })
 }
 
-async function getRemoteCard(key, {signal} = {}) {
+async function getRemoteCard(key, {signal,refresh=false,withCacheInfo=false} = {}) {
     const {provider,language,externalId} = parseKey(key)
     return cached('detail:'+key,signal,async () => {
         try {
@@ -133,7 +135,7 @@ async function getRemoteCard(key, {signal} = {}) {
             checkAbort(signal)
             throw error.status ? error : fail(502,'원본 카드 조회에 실패했습니다.')
         }
-    })
+    },{refresh,withCacheInfo})
 }
 
 async function tcgPage(language,q,count,signal,page=1,number='') {
