@@ -279,7 +279,14 @@ async function getSetCards({language,setCode,limit=24,offset=0,signal:requestSig
             return {...page,total,set:{id:setCode,name:page.cards[0]?.setName||setCode,language}}
         }
         const data=await cached('set-list:'+language+':'+setCode,signal,async()=>{
-            const raw=await tcgJson(API+language+'/sets/'+encodeURIComponent(setCode),signal)
+            let raw
+            try { raw=await tcgJson(API+language+'/sets/'+encodeURIComponent(setCode),signal) }
+            catch(error) {
+                checkAbort(signal)
+                if(error.message==='fetch failed'||['SyntaxError','AbortError','TimeoutError'].includes(error.name)||
+                   error.upstreamStatus>=500||[408,429].includes(error.upstreamStatus))error.setUpstreamUnavailable=true
+                throw error
+            }
             if(raw?.id!==setCode||typeof raw.name!=='string'||!raw.name.trim()||raw.name.length>200||
                !Array.isArray(raw.cards)||raw.cards.length>2000||typeof raw.serie?.id!=='string'||!raw.serie.id)
                 throw fail(502,'원본 세트 목록을 확인하지 못했습니다.')
@@ -301,6 +308,9 @@ async function getSetCards({language,setCode,limit=24,offset=0,signal:requestSig
     } catch(error) {
         checkAbort(requestSignal)
         if(deadline.aborted)throw fail(504,'세트 목록 조회 시간이 초과되었습니다.')
+        if(error.setUpstreamUnavailable)return {cards:[],total:null,prefixIds:[],pending:true,partial:true,
+            errors:[{language,source:'tcgdex',reason:'upstream-unavailable'}],limit,offset,hasMore:true,nextOffset:offset,
+            set:{id:setCode,name:setCode,language}}
         throw error.status?error:fail(502,'원본 세트 조회에 실패했습니다.')
     }
 }

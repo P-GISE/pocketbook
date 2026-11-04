@@ -190,13 +190,15 @@ export default {
                 if(controller.signal.aborted)return
                 if(forSet&&(!sameCode(data.set?.id,request.setCode)||data.set.language!==request.language))throw Error('세트가 일치하지 않습니다.')
                 if(forSet)state.set=data.set
-                state.partial=state.partial||data.partial===true||Boolean(data.errors?.length)
                 if(data.pending===true){
                     state.pending=true
                     state.hasMore=true
-                    state.message='원본 목록을 확인 중입니다. 계속을 누르면 같은 위치에서 이어서 조회해요.'
+                    state.message=data.errors?.some(error=>error.reason==='upstream-unavailable')
+                        ?'원천 조회가 일시적으로 실패했습니다. 계속을 누르면 같은 위치에서 다시 조회해요.'
+                        :'원본 목록을 확인 중입니다. 계속을 누르면 같은 위치에서 이어서 조회해요.'
                     return
                 }
+                state.partial=state.partial||data.partial===true||Boolean(data.errors?.length)
                 if(forSet && request.offset>0){
                     const prefix=data.prefixIds
                     if(!Array.isArray(prefix)||prefix.length!==state.rows.length||state.rows.some((row,index)=>row.id!==prefix[index])){
