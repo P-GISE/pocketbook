@@ -190,13 +190,15 @@ export default {
                 if(controller.signal.aborted)return
                 if(forSet&&(!sameCode(data.set?.id,request.setCode)||data.set.language!==request.language))throw Error('세트가 일치하지 않습니다.')
                 if(forSet)state.set=data.set
-                state.partial=state.partial||data.partial===true||Boolean(data.errors?.length)
                 if(data.pending===true){
                     state.pending=true
                     state.hasMore=true
-                    state.message='원본 목록을 확인 중입니다. 계속을 누르면 같은 위치에서 이어서 조회해요.'
+                    state.message=data.errors?.some(error=>error.reason==='upstream-unavailable')
+                        ?'원천 조회가 일시적으로 실패했습니다. 계속을 누르면 같은 위치에서 다시 조회해요.'
+                        :'원본 목록을 확인 중입니다. 계속을 누르면 같은 위치에서 이어서 조회해요.'
                     return
                 }
+                state.partial=state.partial||data.partial===true||Boolean(data.errors?.length)
                 if(forSet && request.offset>0){
                     const prefix=data.prefixIds
                     if(!Array.isArray(prefix)||prefix.length!==state.rows.length||state.rows.some((row,index)=>row.id!==prefix[index])){
@@ -244,7 +246,7 @@ export default {
 </script>
 
 <style scoped>
-.collection-tracker{width:min(42rem,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line,#e5e6dd);border-radius:16px;background:var(--paper,#faf9f5);color:var(--ink,#293d36);overflow:auto}
+.collection-tracker{position:fixed;inset:0;margin:auto;width:min(42rem,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line,#e5e6dd);border-radius:16px;background:var(--paper,#faf9f5);color:var(--ink,#293d36);overflow:auto}
 .collection-tracker::backdrop{background:rgb(41 61 54 / 36%)}
 .dialog-heading,.set-heading,.switcher,.saved-sets li,.card-list li,form{display:flex;align-items:center;gap:8px}
 .dialog-heading{position:sticky;top:0;z-index:1;justify-content:space-between;background:var(--paper,#faf9f5);border-bottom:1px solid var(--line,#e5e6dd);padding:12px 16px}

@@ -28,6 +28,19 @@ const a=makeCard('001'),b=makeCard('002'),c=makeCard('003')
 function page(cards,extra={}){return {cards,total:3,prefixIds:[],set:{id:'SV5K',name:'ワイルドフォース',language:'ja'},hasMore:false,nextOffset:null,pending:false,partial:false,errors:[],...extra}}
 function submitSet(ctx){ctx.setCode='SV5K';ctx.setLanguage='ja';return ctx.loadSet(true)}
 
+test('a temporary source outage preserves the current page and a successful resume can confirm completion',async()=>{
+ const {ctx,requests}=tracker()
+ let job=submitSet(ctx)
+ requests.at(-1).resolve({data:page([a],{hasMore:true,nextOffset:1,total:null})});await job
+ job=ctx.loadSet(false)
+ requests.at(-1).resolve({data:page([],{pending:true,hasMore:true,nextOffset:1,total:null,partial:true,errors:[{source:'tcgdex',reason:'upstream-unavailable'}]})});await job
+ assert.equal(ctx.setExact,false);assert.equal(ctx.setPage.offset,1);assert.deepEqual(ctx.setPage.rows.map(c=>c.id),[a.id])
+ assert.match(ctx.setPage.message,/일시.*실패/)
+ job=ctx.loadSet(false);assert.equal(requests.at(-1).params.offset,1)
+ requests.at(-1).resolve({data:page([b,c],{prefixIds:[a.id]})});await job
+ assert.equal(ctx.setExact,true);assert.equal(ctx.setPage.partial,false);assert.equal(ctx.progress.total,3)
+})
+
 test('set progress counts distinct owned printings only after the verified last page',async()=>{
     const {ctx,requests}=tracker()
     ctx.cards=[{id:'copy-a',catalogId:a.id},{id:'copy-b',catalogId:a.id},{id:'another-language',catalogId:makeCard('002','en').id}]

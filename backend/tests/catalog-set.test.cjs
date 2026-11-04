@@ -1,6 +1,27 @@
 const {test}=require('node:test'),assert=require('node:assert/strict')
 const {getSetCards}=require('../lib/live-catalog')
 const card=(set,n)=>({id:set+'-'+n,localId:n,name:'Fixture '+n,image:'https://assets.tcgdex.net/ja/SV/'+set+'/'+n})
+
+test('temporary set transport, upstream and JSON failures resume without caching an empty collection',async t=>{
+ let mode,phase='failed',set
+ t.mock.method(global,'fetch',async()=>{
+  if(phase==='ready')return Response.json({id:set,name:'Recovered',serie:{id:'sv'},cardCount:{total:1},cards:[card(set,'001')]})
+  if(mode==='network')throw new TypeError('fetch failed')
+  if(mode==='http')return new Response('Unavailable',{status:503,headers:{'content-type':'application/json'}})
+  return new Response('{',{headers:{'content-type':'application/json'}})
+ })
+ for(mode of ['network','http','json']){
+  set='SVretry'+mode;phase='failed'
+  const waiting=await getSetCards({language:'ja',setCode:set,offset:24})
+  assert.equal(waiting.pending,true);assert.equal(waiting.total,null);assert.equal(waiting.hasMore,true)
+  assert.equal(waiting.nextOffset,24);assert.deepEqual(waiting.cards,[])
+  assert.equal(waiting.errors[0].reason,'upstream-unavailable')
+  phase='ready'
+  const recovered=await getSetCards({language:'ja',setCode:set})
+  assert.equal(recovered.pending,undefined);assert.equal(recovered.partial,false);assert.equal(recovered.total,1)
+  assert.deepEqual(recovered.cards.map(c=>c.id),['tcgdex:ja:'+set+'-001'])
+ }
+})
 test('a live physical set pages the exact source list including secret and image-less cards',async t=>{
  const set='SV88',cards=[card(set,'001'),{id:set+'-002',localId:'002',name:'No image'},card(set,'099')];let calls=0
  t.mock.method(global,'fetch',async url=>{calls++;assert.equal(new URL(url).pathname,'/v2/ja/sets/'+set);return Response.json({id:set,name:'Set fixture',serie:{id:'sv'},cardCount:{official:2,total:3},cards})})
