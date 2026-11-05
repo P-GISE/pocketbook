@@ -1,6 +1,12 @@
 # Pocketbook 배포와 운영
 
-기준일: 2026-11-04. 사진·시세 공개 표본 및 PR #64 추가 후보 보존 운영 반영 완료.  운영 브랜치는 `feature/cardbook`, main은 앱 소스·가이드와 이벤트 수신기를 관리한다. main 변경만으로 운영 앱을 배포하지 않는다. DB·백업·복구의 상세 기준은 [전용 카탈로그 운영 런북](pocketbook-catalog-operations.md), 이벤트 계약은 [이벤트 배포](event-deployment.md)를 따른다.
+기준일: 2026-11-05. CHK-042 카메라 모의 검증·정상 운영afe9f314/00807553 반영 완료. 운영 브랜치는 feature/cardbook이며 main은 앱 소스·가이드·이벤트 수신기를 관리한다. main 변경만으로 앱을 배포하지 않는다. 아래 CHK-040/041·PR #64는 이전 이력이다.
+
+## 2026-11-05 카메라 예외 경로 최종 배포
+
+TASK-033·CHK-042의 서버142개/대상14개·기존 의존성 빌드/압축·최종 CLEAR/APPROVE 및 PR #66 CI41962878572 성공 뒤 정상 운영 배포를 확인했다. 정상 운영 소스 `afe9f314333f33ca5dd3b925d4ae2438e9588960`·이미지 `sha256:00807553f21a203c7643f0a3ffb00c9d8c404d0622ace245013f01c3a4a04949`, push [41963194587](https://github.com/P-GISE/pocketbook/actions/runs/41963194587)→event [41963483478](https://github.com/P-GISE/pocketbook/actions/runs/41963483478) 성공과 실제 receipt/source/image/run 일치·healthy·OOM=false·inProgress=false를 확인했다. 공개 자산 index-CAjOK1PZ의 모의17건·개인 저장 문자열·트랙 정리/주입 제거도 확인했다. Dockerfile·모델·배포 정의·DB 스키마는 변경하지 않았다. 실제 휴대폰 촬영은 보류다. [카메라 오류·취소·재시도 검증](camera-errors-validation-20261105.md).
+
+전용 DB 전체 테이블 해시 동일성 검사는4개 캐시 테이블의 추가로 실패했다(`wholeTableEquality:false`). Arcanine 관련22개 참조(ID663~684)가 한국 시간12:44:01~27(UTC03:44:01~27)에 추가돼 총44건이 됐으며 배포 event 시작12:44:43(UTC03:44:43) 이전 기록이다. 추가 행위자는 확인되지 않았고 이번 카메라 작업은 해당 Arcanine 조회를 하지 않았다. 따라서 전체 DB 무변경·추가0으로 기록하지 않는다. 최초22건만 같은 조건으로 대조한8개 테이블 데이터 해시·비캐시 테이블·가격0 및 다른17개 컨테이너 ID/이미지/실행 상태는 보존됐다. 추가22건은 삭제하지 않고 보존했다. 원문은 `.omo/evidence/camera-errors-20261105/append-preservation.json`이다.
 
 ## 현재 배포 경계와 후속 검증
 
