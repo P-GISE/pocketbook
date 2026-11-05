@@ -27,6 +27,7 @@ function photoQueries(ocr){
 }
 function titleLanguage(ocr){
     const primary=detectTitleLanguage(ocr.title),hint=detectTitleLanguage(usableTitleHint(ocr))
+    if(primary&&hint&&primary!==hint&&primary!=='en'&&hint!=='en')return null
     if(primary||hint)return primary&&primary!=='en'?primary:hint||primary
     return hasKoreanFooter(ocr)?'ko':null
 }
