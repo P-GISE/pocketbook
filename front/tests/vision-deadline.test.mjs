@@ -10,11 +10,11 @@ const source=(await readFile(new URL('../src/lib/cardVision.js',import.meta.url)
 const corners=[{x:0,y:0},{x:1,y:0},{x:1,y:1},{x:0,y:1}]
 function fixture(options={}) {
     let timer,warps=0,modelLoads=0,detects=0
-    const input={width:100,height:140,getContext:()=>({getImageData:()=>({data:[]})})}
+    const input={width:options.width||100,height:options.height||140,getContext:()=>({getImageData:()=>({data:[]})})}
     const api=new Function('loadScript','visionAssets','window','document','importTf','importScan','importCorners','setTimeout','clearTimeout',source+'\nreturn {straightenCard,rankImages}')(
         async()=>{}, {opencv:{}}, {cv:{Mat:true}}, {createElement:()=>({output:true})},
         options.importTf||(()=>new Promise(()=>{})),
-        ()=>options.scan||Promise.resolve({findUploadCardOutline:()=>options.classical===false?null:corners,hasCardBorderEvidence:()=>options.border!==false,warpCardRegion:()=>{warps++}}),
+        ()=>options.scan||Promise.resolve({findUploadCardOutline:()=>options.classical===false?null:options.classicalPoints||corners,hasCardBorderEvidence:()=>options.border!==false,warpCardRegion:()=>{warps++}}),
         async()=>{modelLoads++;return {prepareCardCornerModel:async()=>({detect:async()=>{detects++;return options.detect?options.detect():{points:corners}}})}},
         fn=>{timer=fn;return 1},()=>{})
     return {...api,input,timeout:()=>timer?.(),counts:()=>({warps,modelLoads,detects})}
@@ -33,6 +33,19 @@ test('missing classical corners use the model while retaining border validation'
     const invalid=fixture({border:false})
     await assert.rejects(invalid.straightenCard(invalid.input),/네 테두리/)
     assert.equal(invalid.counts().warps,0)
+})
+
+test('portrait uploads never crop a landscape artwork rectangle even with strong borders',async()=>{
+    const artwork=[{x:.1,y:.33},{x:.9,y:.33},{x:.9,y:.65},{x:.1,y:.65}]
+    const f=fixture({classicalPoints:artwork,detect:async()=>({points:artwork})})
+    await assert.rejects(f.straightenCard(f.input),/네 테두리/)
+    assert.deepEqual(f.counts(),{warps:0,modelLoads:1,detects:1})
+    const recovered=fixture({classicalPoints:artwork})
+    await recovered.straightenCard(recovered.input)
+    assert.deepEqual(recovered.counts(),{warps:1,modelLoads:1,detects:1})
+    const landscape=fixture({width:140,height:100})
+    await landscape.straightenCard(landscape.input)
+    assert.equal(landscape.counts().warps,1)
 })
 
 test('automatic extraction deadline includes chunk loading and late loading cannot warp',async()=>{
