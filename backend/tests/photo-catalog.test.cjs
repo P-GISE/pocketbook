@@ -40,6 +40,18 @@ test('shared VSTAR and VMAX logos cannot become names or force a mixed CJK title
  const mixed={title:'博士の研究',titleHint:'Trainer'};assert.equal(photoQueries(mixed)[0],'博士の研究');assert(!photoQueries(mixed).includes('Trainer'))
 })
 
+test('conflicting Korean and Japanese title readings cannot exclude the correct printed language',async()=>{
+ const ocr={title:'し ズール </\n44000 12\nDO\nNb シバ や',titleHint:"리 자 몽 '\n",footer:'저항력 VSTARE --',confidence:45}
+ const {titleLanguage}=require('../lib/photo-catalog')
+ assert.equal(titleLanguage(ocr),null)
+ assert.equal(titleLanguage({title:'나오하',titleHint:'ニャオハ'}),null)
+ const queries=[],key='pokemon-korea:ko:BS2022002015'
+ const result=await discovery({ocr,search:async query=>{queries.push(query);return {cards:[advertised(key)]}},recognize:async(buffer,options)=>{assert.equal(options.language,null);return {candidates:[strong(647)],ocr}}})(Buffer.alloc(0))
+ assert.equal(queries[0].q,'리자몽');assert.equal(queries[0].language,'ko')
+ assert.equal(result.detectedLanguage,null);assert.equal(result.ocr,ocr)
+ assert.equal(result.candidates[0].id,647)
+})
+
 test('unfinished remote photo discovery is reported rather than a normal unmatched photo',async()=>{
  const module={exports:{}},ocr={title:'나오하',footer:'004/023'},deps={
   './card-ocr':{readCardText:async()=>ocr},'./recognition':{createRecognizer:()=>async()=>({candidates:[],ocr})},
