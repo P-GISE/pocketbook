@@ -39,6 +39,7 @@ export function newBinder(name = '첫 번째 컬렉션', layout = '3,3', theme) 
         cols,
         rows,
         spread: 0,
+        bookmarks: [],
         theme: normalizeTheme(theme),
         pages: Array.from({ length: 6 }, () => Array(9).fill(null))
     }
@@ -81,6 +82,16 @@ export function validCopyGroupId(value) {
     return typeof value === 'string' && value.length > 0 && value.length <= 200 && !/[\u0000-\u001f\u007f-\u009f]/.test(value)
 }
 
+function readBookmarks(value, pageCount) {
+    if (value === undefined) return []
+    if (!Array.isArray(value) || value.length > 60 || value.some(mark =>
+        !mark || typeof mark !== 'object' || Array.isArray(mark) || Object.keys(mark).length !== 2 ||
+        !Number.isInteger(mark.page) || mark.page < 1 || mark.page > pageCount ||
+        typeof mark.label !== 'string' || !mark.label.trim() || mark.label.length > 32 || /[\u0000-\u001f\u007f-\u009f]/.test(mark.label)
+    ) || new Set(value.map(mark => mark.page)).size !== value.length) throw Error('Invalid bookmarks')
+    return value.map(mark => ({page:mark.page,label:mark.label})).sort((a,b) => a.page-b.page)
+}
+
 function parseCollection(raw) {
         if (raw === null) return null
         const s = JSON.parse(raw)
@@ -106,6 +117,7 @@ function parseCollection(raw) {
             result.id = b.id || result.id
             const pageCount=Math.max(2,Math.min(60,Math.ceil((Array.isArray(b.pages)?b.pages.length:6)/2)*2))
             result.spread = Math.max(0, Math.min(pageCount/2-1, Number(b.spread) || 0))
+            result.bookmarks = readBookmarks(b.bookmarks, pageCount)
             result.pages = Array.from({length:pageCount},()=>Array(9).fill(null)).map((a, p) =>
                 a.map((_, i) =>
                     cardIds.has(b.pages?.[p]?.[i]) ? b.pages[p][i] : null

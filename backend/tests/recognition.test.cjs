@@ -3,6 +3,15 @@ const assert=require('node:assert/strict')
 const sharp=require('sharp')
 const {textEvidence}=require('../lib/recognition')
 
+test('verified OCR title hints corroborate the name without rewriting the original evidence',()=>{
+ const ocr={title:'HP70\nnoise',titleHint:'나 로 테',footer:'005/023'},card={name:'나로테',number:'5',total:23}
+ const evidence=textEvidence(ocr,card)
+ assert.equal(evidence.nameScore,1);assert.equal(evidence.numberMatch,true)
+ assert.equal(ocr.title,'HP70\nnoise');assert.equal(ocr.titleHint,'나 로 테')
+ assert.equal(textEvidence({title:'나오하',titleHint:'Charizard',footer:''},{name:'Charizard',number:'4',total:102}).nameScore,0)
+ assert.equal(textEvidence({title:'',titleHint:'VSTAR',footer:''},{name:'VSTAR',number:'4',total:102}).nameScore,0)
+})
+
 test('long Katakana OCR allows one raw glyph error without rewriting the text',()=>{
  const ocr={title:'unreadable\nトド 回 クツ キ',footer:''},card={name:'トドロクツキ',number:'51',total:71}
  const evidence=textEvidence(ocr,card);assert.equal(evidence.nameScore,.8);assert.equal(evidence.fuzzyName,true);assert.equal(ocr.title,'unreadable\nトド 回 クツ キ')

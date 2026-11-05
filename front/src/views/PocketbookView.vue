@@ -181,8 +181,9 @@
                             >
                                 바인더 수정
                             </button>
+                            <button type="button" class="bookmark-manage" :disabled="Boolean(storageError)" @click="openBookmark()">페이지 북마크</button>
                         </div>
-                        <div class="book-stage" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
+                        <div class="book-stage" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
                         <div
                             class="book custom-book"
                             :class="{ 'is-turning': !!pageTurn, 'closed-front': bookPosition === -1 && !pageTurn, 'closed-back': bookPosition === spreadCount && !pageTurn }"
@@ -199,8 +200,11 @@
                                 v-for="(page, j) in visiblePages"
                                 :key="j"
                                 class="page"
-                                :class="{ 'cover-page': visibleSheets[j].kind === 'cover', 'blank-page': visibleSheets[j].kind === 'blank', 'page-left':j===0, 'page-right':j===1 }"
+                                :class="{ 'cover-page': visibleSheets[j].kind === 'cover', 'blank-page': visibleSheets[j].kind === 'blank', 'page-left':j===0, 'page-right':j===1, 'bookmark-target':visibleSheets[j].kind==='page' && bookmarkTargetPage===displayPageNumbers[j] }"
                                 :style="visibleSheets[j].kind === 'cover' ? coverStyle(activeBinder.theme) : null"
+                                :data-page-number="visibleSheets[j].kind==='page' ? displayPageNumbers[j] : null"
+                                :aria-current="visibleSheets[j].kind==='page' && bookmarkTargetPage===displayPageNumbers[j] ? 'page' : null"
+                                :tabindex="visibleSheets[j].kind==='page' ? -1 : null"
                             >
                                 <button v-if="visibleSheets[j].kind === 'cover'" class="cover-content" :class="{'serif-cover':activeBinder.theme.font==='serif'}" @click="turnPage(bookPosition===-1?1:-1)" :disabled="!!pageTurn" :aria-label="visibleSheets[j].back ? '뒤표지 열기' : '앞표지 열기'">
                                     <span class="cover-kicker">{{ visibleSheets[j].back ? 'COLLECT LITTLE JOYS' : 'MY COLLECTION' }}</span>
@@ -213,6 +217,7 @@
                                 <div v-if="visibleSheets[j].kind === 'page'" class="pagetop">
                                     page
                                     {{ String(displayPageNumbers[j]).padStart(2, '0') }}
+                                    <button type="button" class="page-bookmark-add" :disabled="Boolean(storageError) || !!pageTurn" :aria-label="displayPageNumbers[j]+'쪽 북마크 편집'" @click="openBookmark(displayPageNumbers[j])">북마크 +</button>
                                     <span class="completion">
                                         {{
                                             page.slice(0, pocketCount).filter(Boolean).length ===
@@ -292,6 +297,9 @@
                                     <div v-if="face.kind==='page'" class="pagebottom"><span>{{ face.cards.slice(0,pocketCount).filter(Boolean).length }} of {{ pocketCount }}</span><span>✧</span></div>
                                 </div>
                             </div>
+                            <nav v-if="activeBinder.bookmarks.length" class="bookmark-tabs" aria-label="바인더 페이지 북마크">
+                                <button v-for="mark in activeBinder.bookmarks" :key="mark.page" type="button" class="bookmark-tab" :aria-label="mark.page+'쪽 북마크 '+mark.label+'로 이동'" :aria-current="bookmarkTargetPage===mark.page && bookPosition===Math.floor((mark.page-1)/2) ? 'page' : null" :title="mark.page+'쪽 · '+mark.label" :disabled="Boolean(storageError)" @click="goToBookmark(mark.page)"><b>{{ mark.page }}쪽</b><span>{{ mark.label }}</span></button>
+                            </nav>
                         </div>
                         </div>
                         <div class="bookfooter">
@@ -439,6 +447,15 @@
             <img v-if="zoomOpen" :src="selectedCard?.image" :alt="selectedCard?.name" />
             <p>ESC 또는 바깥 영역을 누르면 닫힙니다.</p>
         </dialog>
+        <dialog ref="bookmarkDialog" class="bookmark-dialog" aria-labelledby="bookmark-title">
+            <form @submit.prevent="saveBookmark">
+                <div class="sectiontitle"><h2 id="bookmark-title">페이지 북마크</h2><button type="button" aria-label="북마크 편집 닫기" @click="$refs.bookmarkDialog.close()">✕</button></div>
+                <p class="hint">반투명 포스트잇을 누르면 이 페이지로 바로 이동해요.</p>
+                <label>페이지<select :value="bookmarkForm.page" @change="openBookmark(Number($event.target.value))"><option v-for="page in activeBinder?.pages.length || 0" :key="page" :value="page">{{ page }}쪽</option></select></label>
+                <label>북마크 이름<input ref="bookmarkLabel" v-model="bookmarkForm.label" maxlength="32" :placeholder="bookmarkForm.page+'쪽'" /></label>
+                <div class="bookmark-actions"><button v-if="editingBookmark" type="button" @click="removeBookmark(bookmarkForm.page)">북마크 삭제</button><button type="submit" class="primary" :disabled="Boolean(storageError)">북마크 저장</button></div>
+            </form>
+        </dialog>
         <div
             id="toast"
             role="status"
@@ -479,6 +496,7 @@ export default {
             cards: [],
             wishlist: [], trackedSets: [],
             pageTurn:null, pageTurnTimer:null, pageTurnFrame:null, bookPosition:-1,
+            bookmarkForm:{binderId:null,page:1,label:''}, bookmarkTargetPage:null,
             binders: [],
             activeBinderId: null,
             selectedId: null,
@@ -527,6 +545,7 @@ export default {
             return this.activeBinder ? this.activeBinder.cols * this.activeBinder.rows : 9
         },
         spreadCount(){return Math.ceil((this.activeBinder?.pages.length||0)/2)},
+        editingBookmark(){return this.activeBinder?.bookmarks?.find(mark=>mark.page===this.bookmarkForm.page)},
         showPaperStacks(){return this.pageTurn?((this.pageTurn.from>=0&&this.pageTurn.from<this.spreadCount)||(this.pageTurn.to>=0&&this.pageTurn.to<this.spreadCount)):(this.bookPosition>=0&&this.bookPosition<this.spreadCount)},
         visibleSheets(){const t=this.pageTurn;if(!t)return this.sheetsAt(this.bookPosition);const from=this.sheetsAt(t.from),to=this.sheetsAt(t.to);return t.direction>0?[from[0],to[1]]:[to[0],from[1]]},
         visiblePages(){return this.visibleSheets.map(sheet=>sheet.cards||[])},
@@ -570,7 +589,7 @@ export default {
         }
     },
     watch: {
-        activeBinderId(){this.cancelPageTurn();this.bookPosition=-1},
+        activeBinderId(){this.cancelPageTurn();this.bookPosition=-1;this.bookmarkTargetPage=null;this.$refs?.bookmarkDialog?.close()},
         selectedId() {
             this.$refs.imageZoom?.close()
             this.zoomOpen=false
@@ -698,10 +717,12 @@ export default {
                 this.$refs?.imageZoom?.close()
                 this.$refs?.tracker?.finish()
                 this.$refs?.referenceEditor?.finish()
+                this.$refs?.bookmarkDialog?.close()
                 this.zoomOpen = false
                 this.endDrag()
                 this.cancelPageTurn()
                 this.bookPosition = -1
+                this.bookmarkTargetPage = null
                 Object.assign(this, saved)
                 this.selectedId = selectedId
                 this.storageError = ''
@@ -729,7 +750,8 @@ export default {
                         pages: b.pages,
                         cols: b.cols,
                         rows: b.rows,
-                        spread: b.spread
+                        spread: b.spread,
+                        bookmarks: b.bookmarks
                     })
                 )
                 return true
@@ -756,10 +778,45 @@ export default {
             this.endDrag()
             this.transaction(() => (this.activeBinderId = id))
         },
+        openBookmark(page) {
+            const b=this.activeBinder
+            if(!b || this.storageError)return
+            page=page ?? this.bookmarkTargetPage ?? (this.bookPosition>=0 && this.bookPosition<this.spreadCount ? this.bookPosition*2+1 : 1)
+            if(!Number.isInteger(page) || page<1 || page>b.pages.length)return
+            this.bookmarkForm={binderId:b.id,page,label:b.bookmarks.find(mark=>mark.page===page)?.label || ''}
+            if(!this.$refs.bookmarkDialog.open)this.$refs.bookmarkDialog.showModal()
+            this.$nextTick(()=>{if(this.activeBinderId===b.id && this.$refs.bookmarkDialog?.open)this.$refs.bookmarkLabel?.focus()})
+        },
+        saveBookmark() {
+            const b=this.activeBinder,{binderId,page}=this.bookmarkForm,label=this.bookmarkForm.label.trim() || page+'쪽'
+            if(!b || binderId!==b.id || !Number.isInteger(page) || page<1 || page>b.pages.length || label.length>32 || /[\u0000-\u001f\u007f-\u009f]/.test(label)){this.notify('현재 바인더의 페이지와32자 이하 이름을 확인해주세요.');return false}
+            if(!this.transaction(()=>{b.bookmarks=[...b.bookmarks.filter(mark=>mark.page!==page),{page,label}].sort((a,b)=>a.page-b.page)}))return false
+            this.$refs.bookmarkDialog.close();this.notify(page+'쪽 북마크를 저장했어요.');return true
+        },
+        removeBookmark(page) {
+            const b=this.activeBinder
+            if(!b || this.bookmarkForm.binderId!==b.id || !b.bookmarks.some(mark=>mark.page===page))return false
+            if(!this.transaction(()=>{b.bookmarks=b.bookmarks.filter(mark=>mark.page!==page)}))return false
+            if(this.bookmarkTargetPage===page)this.bookmarkTargetPage=null
+            this.$refs.bookmarkDialog.close();this.notify(page+'쪽 북마크를 삭제했어요.');return true
+        },
+        goToBookmark(page) {
+            const b=this.activeBinder
+            if(!b?.bookmarks.some(mark=>mark.page===page))return false
+            const spread=Math.floor((page-1)/2)
+            this.cancelPageTurn();this.endDrag()
+            if(!this.transaction(()=>{b.spread=spread}))return false
+            this.bookPosition=spread;this.bookmarkTargetPage=page
+            this.$refs?.bookmarkDialog?.close()
+            this.$nextTick?.(()=>{if(this.activeBinderId===b.id && this.bookPosition===spread)this.$el?.querySelector?.('[data-page-number="'+page+'"]')?.focus({preventScroll:true})})
+            return true
+        },
         saveBinder(value) {
             const pageCount=Math.max(2,Math.min(60,Math.ceil(Number(value.pageCount||6)/2)*2))
             const existing=this.binders.find(b=>b.id===value.id)
             if(existing?.pages.slice(pageCount).some(page=>page.some(Boolean))){this.notify('줄일 페이지에 카드가 있어요. 카드를 먼저 서랍으로 옮겨주세요.');return}
+            const removed=existing?.bookmarks.filter(mark=>mark.page>pageCount).length || 0
+            if(removed && !confirm(`줄일 페이지의 북마크 ${removed}개가 삭제됩니다. 계속할까요?`))return
             this.cancelPageTurn();this.bookPosition=-1
             const success = this.transaction(() => {
                 if (value.id) {
@@ -767,6 +824,7 @@ export default {
                     b.name = value.name
                     b.theme = value.theme
                     b.pages=Array.from({length:pageCount},(_,i)=>b.pages[i]||Array(9).fill(null))
+                    b.bookmarks=b.bookmarks.filter(mark=>mark.page<=pageCount)
                     b.spread=0
                 } else {
                     const b = newBinder(value.name, value.layout, value.theme)
@@ -776,6 +834,7 @@ export default {
                 }
             })
             if (success) {
+                this.bookmarkTargetPage = null
                 this.$refs.editor.close()
                 this.notify('바인더를 저장했어요.')
             }
@@ -901,6 +960,7 @@ export default {
         turnPage(n) {
             const b=this.activeBinder,to=this.bookPosition+n
             if(this.pageTurn||![-1,1].includes(n)||to< -1||to>Math.ceil(b.pages.length/2))return
+            this.bookmarkTargetPage=null
             this.endDrag()
             if(typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){this.bookPosition=to;if(to>=0&&to<Math.ceil(b.pages.length/2))this.transaction(()=>{b.spread=to});return}
             const turn={binderId:b.id,from:this.bookPosition,to,direction:n,started:false,token:Symbol('page-turn')}
@@ -1044,4 +1104,34 @@ header a.logo {
 .toolbar select {
     flex-shrink: 0;
 }
+.pocketbook { --bookmark-paper:rgba(247,220,118,.68);--bookmark-adhesive:rgba(216,176,67,.28);--bookmark-edge:rgba(142,111,34,.38); }
+.bookmark-manage { flex-shrink:0;font-size:11px;min-height:44px; }
+.book-stage.has-bookmarks { padding-right:80px; }
+.bookmark-tabs { position:absolute;left:calc(100% - 8px);top:8px;width:76px;max-height:calc(100% - 16px);padding:4px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:thin;z-index:12;box-sizing:border-box; }
+.book.closed-back .bookmark-tabs { left:calc(50% - 8px); }
+.bookmark-tab { flex-shrink:0;min-height:44px;min-width:44px;padding:8px 6px 8px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--bookmark-edge);border-radius:2px 6px 6px 2px;color:var(--ink);background:linear-gradient(90deg,var(--bookmark-adhesive) 0 9px,transparent 9px),var(--bookmark-paper);box-shadow:1px 2px 3px #293d3620;text-align:left;transition:transform 120ms ease; }
+.bookmark-tab b,.bookmark-tab span { max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:inherit;padding:0; }
+.bookmark-tab:hover,.bookmark-tab[aria-current='page'] { background-color:var(--bookmark-paper);transform:translateX(3px);border-color:var(--green); }
+.bookmark-tab:focus-visible,.page-bookmark-add:focus-visible { outline:2px solid var(--green);outline-offset:2px; }
+.page.bookmark-target { outline:2px solid var(--green);outline-offset:-3px; }
+.custom-book .pagetop { flex-wrap:wrap;align-items:center; }
+.page-bookmark-add { min-width:44px;min-height:44px;padding:4px 6px;font-size:10px;white-space:nowrap; }
+.bookmark-dialog { width:360px;max-width:calc(100vw - 32px);box-sizing:border-box; }
+.bookmark-dialog .sectiontitle { gap:12px; }
+.bookmark-dialog h2 { margin:0;font-size:20px; }
+.bookmark-dialog .sectiontitle button,.bookmark-actions button { min-width:44px;min-height:44px; }
+.bookmark-dialog label { display:block;margin:16px 0; }
+.bookmark-dialog input,.bookmark-dialog select { width:100%;box-sizing:border-box;margin-top:6px;min-height:44px; }
+.bookmark-actions { display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:20px; }
+@media(max-width:700px) {
+    .toolbar { flex-wrap:wrap;gap:6px; }
+    .toolbar > div { flex-basis:100%;padding-right:0; }
+    .book-stage.has-bookmarks { padding-right:12px;padding-bottom:calc(var(--book-depth,12px) + 80px); }
+    .bookmark-tabs { top:auto;bottom:-52px;left:8px;width:calc(100% - 16px);max-height:none;flex-direction:row;overflow-x:auto;overflow-y:hidden; }
+    .bookmark-tab { flex:0 0 76px; }
+    .book.closed-front .bookmark-tabs { left:calc(50% + 8px);width:calc(50% - 16px); }
+    .book.closed-back .bookmark-tabs { left:8px;width:calc(50% - 16px); }
+    .bookmark-tab:hover,.bookmark-tab[aria-current='page'] { transform:translateY(-2px); }
+}
+@media(prefers-reduced-motion:reduce) { .bookmark-tab { transition:none; } }
 </style>
