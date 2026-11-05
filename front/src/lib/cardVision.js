@@ -248,7 +248,12 @@ export async function straightenCard(input, isCurrent = () => true) {
         if(!deadline.current())return input
         const context=input.getContext('2d',{willReadFrequently:true})
         const pixels=context.getImageData(0,0,input.width,input.height).data
-        const valid=points=>points&&hasCardBorderEvidence(pixels,input.width,input.height,points)
+        const valid=points=>{
+            if(!points||!hasCardBorderEvidence(pixels,input.width,input.height,points))return false
+            const side=(a,b)=>Math.hypot((points[a].x-points[b].x)*input.width,(points[a].y-points[b].y)*input.height)
+            // A landscape illustration inside an upright card must not replace the whole card.
+            return input.width>=input.height || side(0,1)+side(2,3)<side(1,2)+side(3,0)
+        }
         let corners = findUploadCardOutline(cv, input)
         if (!valid(corners)) {
             corners=null

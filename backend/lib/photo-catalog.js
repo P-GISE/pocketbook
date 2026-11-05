@@ -3,12 +3,7 @@ const {createRecognizer}=require('./recognition')
 const {searchCards}=require('./live-catalog')
 const {ensureReference}=require('./reference-cache')
 const {checkAbort}=require('./request-abort')
-const logoOnly=value=>/^(?:vstar|vmax|vunion|mega|tagteam)$/i.test(String(value).replace(/[^\p{L}]/gu,''))
-const eastAsian=value=>/[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(String(value||''))
-function usableTitleHint(ocr){
-    const hint=String(ocr.titleHint||'').normalize('NFKC')
-    return logoOnly(hint)||(eastAsian(ocr.title)&&!eastAsian(hint))?'':hint
-}
+const {eastAsian,logoOnly,hasKoreanFooter,usableTitleHint}=require('./ocr-evidence')
 function photoQueries(ocr){
     const names=[]
     const hint=usableTitleHint(ocr),hintWords=hint.match(/\p{L}[\p{L}\p{M}'’.-]*/gu)||[]
@@ -18,7 +13,7 @@ function photoQueries(ocr){
         const words=clean.match(/\p{L}[\p{L}\p{M}'’.-]*/gu)||[]
         const cjk=/[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(clean)
         const q=words.join(cjk?'':' ').trim()
-        if(q.length>=(cjk?2:4)&&q.length<=40&&!logoOnly(q)&&!names.includes(q)){names.push(q);const joined=words.join('');if(!cjk&&words.length>1&&joined.length>=4&&!names.includes(joined))names.push(joined)}
+        if((q.length>=(cjk?2:4)||/^\p{Script=Hangul}$/u.test(q))&&q.length<=40&&!logoOnly(q)&&!names.includes(q)){names.push(q);const joined=words.join('');if(!cjk&&words.length>1&&joined.length>=4&&!names.includes(joined))names.push(joined)}
     }
     names.sort((a,b)=>Number(b===preferred)-Number(a===preferred)||Number(eastAsian(b))-Number(eastAsian(a))||b.length-a.length)
     const chosen=names.slice(0,2)
@@ -32,7 +27,9 @@ function photoQueries(ocr){
 }
 function titleLanguage(ocr){
     const primary=detectTitleLanguage(ocr.title),hint=detectTitleLanguage(usableTitleHint(ocr))
-    return primary&&primary!=='en'?primary:hint||primary
+    if(primary&&hint&&primary!==hint&&primary!=='en'&&hint!=='en')return null
+    if(primary||hint)return primary&&primary!=='en'?primary:hint||primary
+    return hasKoreanFooter(ocr)?'ko':null
 }
 function detectTitleLanguage(value){
     const title=String(value||'').normalize('NFKC')
