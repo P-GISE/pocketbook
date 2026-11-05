@@ -78,7 +78,11 @@ export async function matchCatalog(photo, client, rank, isCurrent=()=>true, sign
         const matches=ranked.filter(c=>Number.isFinite(c.score)&&c.score>=.75)
             .sort((a,b)=>b.score-a.score).slice(0,3)
             .map(c=>({...c,matchScore:c.score,recognition:{...recognition,method:'mobilenet',candidateCount:records.length},needsReview:true}))
-        return withWarnings(matches)
+        if(matches.length)return withWarnings(matches)
+        const fallback=records.filter(c=>Number.isFinite(c.visualScore)&&c.visualScore>=.9&&c.visualScore<=1&&Number.isFinite(c.edgeScore)&&c.edgeScore>=.75&&c.edgeScore<=1)
+            .sort((a,b)=>b.visualScore-a.visualScore).slice(0,3)
+        if(fallback.length)warnings.push('추가 이미지 비교의 유사도가 낮아 서버 이미지·윤곽 후보를 표시했습니다. 이름·번호와 사진을 직접 확인해주세요.')
+        return withWarnings(fallback.map(c=>({...c,recognition:{...recognition,method:'visual+edges',candidateCount:records.length},needsReview:true})))
     }
     const confident=ranked.filter(c=>Number.isFinite(c.score)&&c.score>=.75&&c.visualScore>=.65).map(c=>({...c,matchScore:c.score*.65+c.visualScore*.35})).sort((a,b)=>b.matchScore-a.matchScore).slice(0,3)
     if(confident.length)return withWarnings(confident)

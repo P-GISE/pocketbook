@@ -5,13 +5,17 @@ const {readCardText}=require('./card-ocr')
 const {exBadgeEvidence}=require('./card-badges')
 const {checkAbort,query:dbQuery}=require('./request-abort')
 const descriptorCache=require('./recognition-cache')
+const {eastAsian,usableTitleHint}=require('./ocr-evidence')
 const parse=value=>typeof value==='string'?JSON.parse(value):value
 const normalize=text=>String(text||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'')
-const eastAsian=text=>/[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(text)
 const withoutHp=text=>text.replace(/\b\d+\s*HP\b|\bHP\s*\d+\b/gi,'')
+function ocrTitle(ocr){
+    const title=String(ocr.title||'').normalize('NFKC'),hint=usableTitleHint(ocr)
+    return hint?hint+'\n'+title:title
+}
 function editDistance(a,b){let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next}return row[b.length]}
 function textEvidence(ocr,card){
-    const name=normalize(card.name),title=normalize(ocr.title),titleText=String(ocr.title||'').normalize('NFKC'),cjk=eastAsian(name)
+    const name=normalize(card.name),titleText=ocrTitle(ocr),title=normalize(titleText),cjk=eastAsian(name)
     const exactLine=titleText.split('\n').some(line=>normalize(withoutHp(line))===name)
     let nameScore=(cjk&&name.length>0&&exactLine)?1:name.length>=(cjk?2:4)&&title.includes(name)?(exactLine?1:.85):0
     const words=titleText.toLowerCase().match(/[a-z]+/g)||[]
@@ -128,7 +132,7 @@ function confidentOcrCandidate(card){
 function compact(feature){return {rgb:Uint8Array.from(feature.rgb),hash:Uint8Array.from(feature.hash)}}
 function ocrHints(ocr){
     const names=new Set(),numbers=new Set()
-    for(const line of String(ocr.title||'').normalize('NFKC').split('\n')){
+    for(const line of ocrTitle(ocr).split('\n')){
         const words=withoutHp(line).match(/\p{L}[\p{L}\p{M}'’.-]*/gu)||[]
         for(let start=0;start<words.length;start++)for(let size=1;size<=4&&start+size<=words.length;size++){
             const name=words.slice(start,start+size).join(' ')
