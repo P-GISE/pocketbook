@@ -117,6 +117,28 @@ test('ranking failure with weak candidates preserves the error rather than promo
     await assert.rejects(matchCatalog({toDataURL:()=> 'photo'},{post:async()=>({data:{cards:[{...card,visualScore:.74,edgeScore:.9}]}})},async()=>{throw error}),value=>value===error)
 })
 
+test('low neural scores retain strong server candidates for explicit review without hiding OCR conflicts',async()=>{
+    const recognition={method:'image-candidates',ocr:{title:'noise',footer:'2/80'}}
+    const strong={...card,id:'charizard',visualScore:.9452346966,edgeScore:.9522916635}
+    const cards=[strong,{...card,id:'weak-visual',visualScore:.899,edgeScore:.99},{...card,id:'weak-edge',visualScore:.99,edgeScore:.749},{...card,id:'invalid',visualScore:Infinity,edgeScore:.99},{...card,id:'over-range',visualScore:.99,edgeScore:1.1}]
+    const client={post:async()=>({data:{cards,recognition,warnings:['원천 일부 지연']}})},photo={toDataURL:()=> 'photo'}
+    const low=async(photo,items)=>items.map(c=>({...c,score:.5}))
+    const result=await matchCatalog(photo,client,low)
+    assert.deepEqual(result.map(c=>c.id),['charizard'])
+    assert.equal(result[0].needsReview,true)
+    assert.equal(result[0].recognition.method,'visual+edges')
+    assert.deepEqual(result[0].recognition.ocr,recognition.ocr)
+    assert.match(result[0].warnings.join(' '),/원천 일부 지연.*직접 확인/)
+    const neural=await matchCatalog(photo,client,async(photo,items)=>items.map(c=>({...c,score:c.id==='weak-edge'?.8:.5})))
+    assert.deepEqual(neural.map(c=>c.id),['weak-edge'])
+    assert.equal(neural[0].recognition.method,'mobilenet')
+    let current=true
+    assert.deepEqual(await matchCatalog(photo,client,async(...args)=>{const result=await low(...args);current=false;return result},()=>current),[])
+    const controller=new AbortController()
+    assert.deepEqual(await matchCatalog(photo,client,async(...args)=>{const result=await low(...args);controller.abort();return result},()=>true,controller.signal),[])
+    assert.deepEqual(await matchCatalog(photo,{post:async()=>({data:{cards:cards.slice(1),recognition}})},low),[])
+})
+
 test('cancelled or obsolete failed ranking never publishes server fallback candidates',async()=>{
     const client={post:async()=>({data:{cards:[{...card,edgeScore:.9}]}})},photo={toDataURL:()=> 'photo'}
     const controller=new AbortController(),cancelled=Object.assign(Error('cancelled'),{code:'ERR_CANCELED'})
