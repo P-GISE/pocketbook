@@ -69,7 +69,7 @@ test('information step initially selects the strongest candidate and can switch 
 test('back to capture restarts the camera and allows the same upload again',()=>{
     const component=new Function(script)()
     let starts=0
-    const ctx={...component.data(),photo:{},$refs:{file:{value:'same.png'},dialog:{scrollTop:20,querySelector:()=>null}},$nextTick:fn=>fn()}
+    const ctx={...component.data(),photo:{},$refs:{file:{value:'same.png'},dialog:{open:true,scrollTop:20,querySelector:()=>null}},$nextTick:fn=>fn()}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.draw=()=>{};ctx.startCamera=()=>starts++
     ctx.goStep(0)
