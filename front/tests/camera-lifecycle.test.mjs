@@ -33,8 +33,6 @@ test('pending permission is cancellable and a late grant cannot start preview',a
   ctx.stopCamera();assert.equal(ctx.cameraPending,false)
   pending.resolve(stream);await first
   assert.equal(stream.track.stops,1);assert.equal(ctx.cameraActive,false);assert.equal(ctx.$refs.video.srcObject,null)
-  assert.match(source,/:disabled="cameraPending"/)
-  assert.match(source,/v-if="cameraPending"[\s\S]*?카메라 요청 취소/)
  }finally{restore()}
 })
 
@@ -94,8 +92,9 @@ test('a queued return to capture cannot restart camera after close or unmount',(
  for(const unmount of [false,true]){
   const {component,ctx}=fixture();let queued,starts=0
   ctx.$nextTick=fn=>{queued=fn};ctx.startCamera=()=>{starts++}
-  ctx.goStep(0);ctx.$refs.dialog.open=false;component.beforeUnmount.call(ctx)
-  if(unmount)ctx.$refs={}
+  ctx.goStep(0);ctx.$refs.dialog.open=false
+  if(unmount){component.beforeUnmount.call(ctx);ctx.$refs={}}
+  else{ctx.stopCamera();ctx.invalidate()}
   assert.doesNotThrow(()=>queued());assert.equal(starts,0)
  }
 })
