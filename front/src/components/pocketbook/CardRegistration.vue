@@ -43,6 +43,7 @@
                             id="cameraStart"
                             type="button"
                             class="primary"
+                            :disabled="cameraPending"
                             @click="startCamera"
                         >
                             ◎ 카메라 촬영
@@ -57,6 +58,7 @@
                                 @change="upload"
                             />
                         </label>
+                        <button v-if="cameraPending" type="button" @click="stopCamera(); cameraStatus = '카메라 요청을 취소했어요. 다시 시도하거나 사진 업로드를 이용하세요.'">카메라 요청 취소</button>
                     </div>
                     <div
                         v-show="cameraActive"
@@ -78,7 +80,7 @@
                         <button
                             id="cameraStop"
                             type="button"
-                            @click="stopCamera"
+                            @click="stopCamera(); cameraStatus = '카메라를 껐어요. 다시 시도하거나 사진 업로드를 이용하세요.'"
                         >
                             카메라 끄기
                         </button>
@@ -251,6 +253,7 @@ export default {
             manualInfo: false,
             cameraStream: null,
             cameraActive: false,
+            cameraPending: false,
             cameraStatus: '',
             visionBusy: false,
             scanJob: 0,
@@ -293,7 +296,9 @@ export default {
             if (step === 2) this.findCatalogCard()
             else {this.cancelCatalog();this.cancelReferenceSearch()}
             this.$refs.dialog.scrollTop = 0
+            const request = this.cameraRequest
             this.$nextTick(() => {
+                if (request !== this.cameraRequest || this.step !== step || !this.$refs.dialog?.open) return
                 this.draw()
                 const heading = this.$refs.dialog.querySelector('.scan-step.current h3')
                 heading?.setAttribute('tabindex', '-1')
@@ -486,29 +491,47 @@ export default {
             return out
         },
         async startCamera() {
+            if (this.cameraPending || !this.$refs.dialog?.open || this.step !== 0) return
             this.stopCamera()
             const request = this.cameraRequest
+            this.cameraPending = true
             this.cameraStatus = '카메라 권한을 허용해주세요.'
             try {
+                if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(Error(), { name: 'NotSupportedError' })
                 const stream = await navigator.mediaDevices.getUserMedia({
                     video: { facingMode: { ideal: 'environment' }, width: { ideal: 1080 }, height: { ideal: 1440 }, aspectRatio: { ideal: 0.75 } },
                     audio: false
                 })
-                if (!this.$refs.dialog.open || request !== this.cameraRequest || this.step !== 0) {
+                if (request !== this.cameraRequest || !this.$refs.dialog?.open || this.step !== 0) {
                     stream.getTracks().forEach(t => t.stop())
                     return
                 }
                 this.cameraStream = markRaw(stream)
+                this.cameraPending = false
+                for (const track of stream.getTracks()) track.addEventListener?.('ended', () => {
+                    if (request !== this.cameraRequest) return
+                    this.stopCamera()
+                    this.cameraStatus = '카메라 연결이 끊겼어요. 다시 시도하거나 사진 업로드를 이용하세요.'
+                }, { once: true })
                 this.cameraActive = true
                 await this.$nextTick()
+                if (request !== this.cameraRequest) return
+                if (!this.$refs.dialog?.open || this.step !== 0) { this.stopCamera(); return }
                 this.$refs.video.srcObject = stream
                 await this.$refs.video.play()
                 if (request !== this.cameraRequest) return
                 this.startAutoCapture(request)
-            } catch {
+            } catch (error) {
                 if (request !== this.cameraRequest) return
                 this.stopCamera()
-                this.cameraStatus = '카메라 권한을 확인하거나 사진 업로드를 이용하세요.'
+                const reason = {
+                    NotAllowedError: '카메라 권한이 거부되었어요. 브라우저 권한을 확인해주세요.',
+                    NotFoundError: '사용할 카메라를 찾지 못했어요.',
+                    NotReadableError: '카메라를 열지 못했어요. 다른 앱에서 사용 중인지 확인해주세요.',
+                    OverconstrainedError: '현재 카메라는 요청한 촬영 조건을 지원하지 않아요.',
+                    NotSupportedError: '이 브라우저에서는 카메라를 사용할 수 없어요.'
+                }[error?.name] || '카메라를 시작하지 못했어요.'
+                this.cameraStatus = `${reason} 다시 시도하거나 사진 업로드를 이용하세요.`
             }
         },
         stopCamera() {
@@ -519,6 +542,7 @@ export default {
             this.cameraStream?.getTracks().forEach(t => t.stop())
             this.cameraStream = null
             this.cameraActive = false
+            this.cameraPending = false
             if (this.$refs.video) this.$refs.video.srcObject = null
         },
         async startAutoCapture(request) {
