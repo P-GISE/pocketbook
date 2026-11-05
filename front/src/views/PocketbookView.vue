@@ -9,7 +9,7 @@
                 <span>COLLECT LITTLE JOYS</span>
             </router-link>
             <section class="header-intro">
-                <h1>좋아하는 카드를, 한 장씩.</h1>
+                <h1>좋아하는 카드를 한 장씩.</h1>
                 <p>모으고, 배치하고, 오래 들여다보는 나만의 카드북.</p>
             </section>
             <div class="header-actions">
