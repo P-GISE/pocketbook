@@ -5,12 +5,19 @@ on:
   push:
     branches: [feature/cardbook, codex/deployment-prep-20261024]
   workflow_dispatch:
+    inputs:
+      inspect_deploy_access:
+        description: Read-only check of the existing deployment SSH account
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   security:
+    if: ${{ !inputs.inspect_deploy_access }}
     uses: ./.github/workflows/security-gate.yml
   verify:
+    if: ${{ !inputs.inspect_deploy_access }}
     needs: ["security"]
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -123,3 +130,37 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
+  inspect-deploy-access:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.inspect_deploy_access }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Inspect existing deployment account without changing the server
+        env:
+          DEPLOY_TARGET: ${{ secrets.POCKETBOOK_DEPLOY_TARGET }}
+          DEPLOY_SSH_KEY: ${{ secrets.POCKETBOOK_DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.POCKETBOOK_DEPLOY_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          export DEPLOY_KEY_FILE="$ssh_dir/key" DEPLOY_HOSTS_FILE="$ssh_dir/known_hosts"
+          unset DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS
+          python3 - <<'PY'
+          import os, re, subprocess, sys
+          target = os.environ['DEPLOY_TARGET']
+          assert re.fullmatch('[a-zA-Z0-9_.@-]+', target) and not target.startswith('-')
+          response = subprocess.run(['ssh', '-oBatchMode=yes', '-oStrictHostKeyChecking=yes',
+              '-oConnectTimeout=15', '-oIdentitiesOnly=yes',
+              '-oUserKnownHostsFile=' + os.environ['DEPLOY_HOSTS_FILE'],
+              '-i', os.environ['DEPLOY_KEY_FILE'], target, 'id'],
+              capture_output=True, text=True, timeout=60)
+          print('Read-only deployment access check exit:', response.returncode)
+          print(response.stdout[:2000])
+          print(response.stderr[:2000], file=sys.stderr)
+          raise SystemExit(response.returncode)
+          PY
