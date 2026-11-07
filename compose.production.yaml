@@ -8,6 +8,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
+      ACCOUNT_ORIGIN: ${ACCOUNT_ORIGIN:-https://pocketbook.pigs0516.com}
       DB_HOST: ${DB_HOST:-}
       DB_PORT: ${DB_PORT:-3306}
       DB_NAME: ${DB_NAME:-cardbook}

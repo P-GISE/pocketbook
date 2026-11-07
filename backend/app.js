@@ -13,6 +13,7 @@ var staticAssets = require('./lib/static-assets')
 var app = express()
 
 app.use(logger('dev'))
+app.use('/api/auth', require('./routes/accounts').accounts)
 app.use(express.json({ limit: '3mb' }))
 
 app.get('/api/health', function (req, res) {
@@ -27,7 +28,7 @@ if (process.env.NODE_ENV === 'production') {
     var publicDir = path.join(__dirname, '../front/dist')
     fs.accessSync(path.join(publicDir, 'index.html'))
     app.use(staticAssets(publicDir))
-    app.get(['/', '/cards', '/catalog'], function (req, res) {
+    app.get(['/', '/cards', '/catalog', '/login', '/signup', '/mypage'], function (req, res) {
         res.sendFile(path.join(publicDir, 'index.html'), { headers: { 'Cache-Control': 'no-cache' } })
     })
 } else {
