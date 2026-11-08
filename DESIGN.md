@@ -40,7 +40,7 @@ DM Sans·Noto Sans KR, 본문14px, 입력/버튼 inherit. 제목18~24px, 보조1
 탭은 표지에서도 해당 펼침으로 이동하고 지정한 왼쪽/오른쪽 페이지를 테두리와 aria-current로 구분한다. 진행 중 페이지 넘김을 취소한 뒤 이동하며 새 타이머를 추가하지 않는다. 키보드 버튼·focus-visible을 지원하고 reduced-motion에서는 추가 전환을 없앤다. 실제 화면에서 탭 잘림·가로 넘침·바인더 간 분리·새로고침/복원 보존을 확인한다.
 
 ## 10. 전체 화면의 반응형 정렬
-공통 토큰은 항상 렌더링되는 AccountNav의 전역 선언에서 제공한다. `--page-max:1440px`, `--page-gutter:clamp(16px,3.5vw,48px)`, `--layout-gap:clamp(16px,2vw,24px)`, `--panel-padding:clamp(16px,3vw,32px)`, `--touch-size:44px`를 사용한다. 페이지와 상단 메뉴의 좌우 끝선을 맞추고 넓은 바인더의 서랍·상세 열은 같은 폭으로 배치한다. 계정 입력 패널은 읽기와 입력에 적합한 별도 최대폭을 가운데에 둔다.
+공통 토큰은 항상 렌더링되는 AccountNav의 전역 선언에서 제공한다. `--page-max:1920px`, `--page-gutter:clamp(16px,3.5vw,48px)`, `--layout-gap:clamp(16px,2vw,24px)`, `--panel-padding:clamp(16px,3vw,32px)`, `--touch-size:44px`를 사용한다. 페이지와 상단 메뉴의 좌우 끝선을 맞추고 넓은 바인더의 서랍·상세 열은 같은 폭으로 배치한다. 계정 입력 패널은 읽기와 입력에 적합한 별도 최대폭을 가운데에 둔다.
 
 기존 UI의 공간 구조를 [StyleGallery page-grid](https://github.com/changeroa/StyleGallery/blob/main/patterns/grid-repetition/page-grid.md)와 대조했다. 중앙 내용과 대칭 여백은 page-grid, 도구 버튼은 줄바꿈 cluster, 결과 목록은 intrinsic grid를 따른다. 페이지는 문서가 스크롤하고 대화상자는 내부 내용이 스크롤한다. 바인더·서랍·북마크의 의도된 가로 이동 영역만 자체 스크롤을 갖는다. 전체 페이지의 overflow를 숨겨 넘침을 덮지 않는다.
 

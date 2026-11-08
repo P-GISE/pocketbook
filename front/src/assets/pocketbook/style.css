@@ -129,7 +129,7 @@ nav span {
 
 main {
     width: 100%;
-    max-width: 1920px;
+    max-width: var(--page-max, 1920px);
     margin: auto;
     padding: 24px var(--page-gutter, 16px) 40px;
 }
