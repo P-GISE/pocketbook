@@ -209,6 +209,8 @@ h2 {
     font-size: 11px;
 }
 
+.sectiontitle > button[aria-label='닫기'] { min-width: var(--touch-size, 44px); }
+
 input,
 select {
     min-width: 0;

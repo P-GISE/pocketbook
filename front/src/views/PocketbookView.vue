@@ -812,7 +812,19 @@ export default {
             if(!this.transaction(()=>{b.spread=spread}))return false
             this.bookPosition=spread;this.bookmarkTargetPage=page
             this.$refs?.bookmarkDialog?.close()
-            this.$nextTick?.(()=>{if(this.activeBinderId===b.id && this.bookPosition===spread)this.$el?.querySelector?.('[data-page-number="'+page+'"]')?.focus({preventScroll:true})})
+            this.$nextTick?.(()=>{
+                if(this.activeBinderId!==b.id || this.bookPosition!==spread || this.bookmarkTargetPage!==page)return
+                const target=this.$el?.querySelector?.('[data-page-number="'+page+'"]')
+                target?.focus({preventScroll:true})
+                const stage=target?.closest('.book-stage')
+                if(!stage || stage.scrollWidth<=stage.clientWidth)return
+                let left=target.offsetLeft,ancestor=target.offsetParent
+                while(ancestor && ancestor!==stage){left+=ancestor.offsetLeft+ancestor.clientLeft;ancestor=ancestor.offsetParent}
+                if(ancestor!==stage)return
+                const right=left+target.offsetWidth
+                if(left<stage.scrollLeft)stage.scrollLeft=left
+                else if(right>stage.scrollLeft+stage.clientWidth)stage.scrollLeft=right-stage.clientWidth
+            })
             return true
         },
         saveBinder(value) {
@@ -1111,6 +1123,7 @@ header a.logo {
 .pocketbook { --bookmark-paper:rgba(247,220,118,.68);--bookmark-adhesive:rgba(216,176,67,.28);--bookmark-edge:rgba(142,111,34,.38); }
 .bookmark-manage { flex-shrink:0;font-size:11px;min-height:44px; }
 .book-stage.has-bookmarks { padding-right:80px; }
+.book-stage { position:relative; }
 .book-scroll-hint { display:none; margin:8px 0; color:var(--muted); font-size:12px; text-align:center; }
 .book-stage:focus-visible { outline:2px solid var(--green);outline-offset:3px; }
 .bookmark-tabs { position:absolute;left:calc(100% - 8px);top:8px;width:76px;max-height:calc(100% - 16px);padding:4px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:thin;z-index:12;box-sizing:border-box; }
