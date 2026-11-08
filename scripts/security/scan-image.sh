@@ -11,8 +11,8 @@ cleanup() {
   rm -rf -- "$scan_temp"
 }
 trap cleanup EXIT
-curl --fail --silent --location --retry 3 --connect-timeout 15 --max-time 120 --proto '=https' --tlsv1.2 \
-  https://github.com/aquasecurity/trivy/releases/download/v0.76.1/trivy_0.76.1_Linux-64bit.tar.gz \
+curl --fail --silent --location --retry 3 --connect-timeout 15 --max-time 120 --proto '=https' --tlsv1.2 -H 'Accept: application/octet-stream' \
+  https://api.github.com/repos/aquasecurity/trivy/releases/assets/662254617 \
   -o "$scan_temp/trivy.tar.gz"
 printf '%s  %s\n' c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0 "$scan_temp/trivy.tar.gz" | sha256sum --check --status
 tar -xzf "$scan_temp/trivy.tar.gz" -C "$scan_temp" trivy

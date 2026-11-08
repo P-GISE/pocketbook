@@ -6,12 +6,12 @@ trap 'rm -rf -- "$scan_temp"' EXIT
 mkdir -p "$scan_temp/bin" "$scan_temp/inputs/tree" "$scan_temp/ignore"
 fetch_tool() {
   local tool_url=$1 tool_sha=$2 tool_name=$3
-  curl --fail --silent --show-error --location --retry 3 --proto '=https' --tlsv1.2 "$tool_url" -o "$scan_temp/tool.tar.gz"
+  curl --fail --silent --show-error --location --retry 3 --proto '=https' --tlsv1.2 -H 'Accept: application/octet-stream' "$tool_url" -o "$scan_temp/tool.tar.gz"
   printf '%s  %s\n' "$tool_sha" "$scan_temp/tool.tar.gz" | sha256sum --check --status
   tar -xzf "$scan_temp/tool.tar.gz" -C "$scan_temp/bin" "$tool_name"
 }
 fetch_tool 'https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz' '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' gitleaks
-fetch_tool 'https://github.com/aquasecurity/trivy/releases/download/v0.76.1/trivy_0.76.1_Linux-64bit.tar.gz' 'c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0' trivy
+fetch_tool 'https://api.github.com/repos/aquasecurity/trivy/releases/assets/662254617' 'c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0' trivy
 # Only tracked HEAD content; no runner credentials, Git metadata, or untracked environment files.
 git archive --format=tar HEAD | tar -xf - -C "$scan_temp/inputs/tree"
 python3 scripts/security/prepare-inputs.py "$scan_temp"
