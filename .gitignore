@@ -11,3 +11,4 @@ dist/
 *.log
 .omo/evidence/
 backend/.catalog-qa/
+backend/data/
