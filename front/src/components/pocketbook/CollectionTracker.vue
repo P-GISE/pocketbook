@@ -254,7 +254,7 @@ export default {
 .switcher,form,.set-heading{flex-wrap:wrap}.switcher{margin-bottom:16px}.set-heading{justify-content:space-between}
 section{display:grid;gap:12px;min-width:0}section h3{font-size:18px}.hint,small{font-size:13px}
 form{align-items:flex-end}label{display:grid;gap:4px;font-size:13px;min-width:0}label:first-child{flex:1 1 12rem}
-input,select,button{font:inherit;border:1px solid var(--line,#e5e6dd);border-radius:8px;background:white;color:inherit;padding:8px}
+input,select,button{font:inherit;min-width:0;min-height:var(--touch-size,44px);border:1px solid var(--line,#e5e6dd);border-radius:8px;background:white;color:inherit;padding:8px}
 input,select{width:100%;min-width:0;box-sizing:border-box}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
 button:enabled:hover{border-color:var(--green,#315b47)}button.primary,button[aria-pressed=true]{background:var(--green,#315b47);color:white}
 :focus-visible{outline:2px solid var(--green,#315b47);outline-offset:2px}
@@ -262,4 +262,9 @@ button:enabled:hover{border-color:var(--green,#315b47)}button.primary,button[ari
 .card-list li div,.saved-sets li button:first-child{min-width:0;flex:1;overflow-wrap:anywhere}.card-list img{width:36px;height:50px;object-fit:contain}.card-list small,.set-summary small{display:block}.card-list li button{flex:none}
 .set-summary{padding:12px;border:1px solid var(--line,#e5e6dd);border-radius:8px;background:white}
 progress{display:block;width:100%;margin-top:8px;accent-color:var(--green,#315b47)}[role=status]:empty{display:none}
+.dialog-heading>div,.tracker-body,.set-summary{min-width:0;overflow-wrap:anywhere}
+.dialog-heading>button{flex-shrink:0;min-width:var(--touch-size,44px)}
+.saved-sets li,.card-list li{flex-wrap:wrap}
+.card-list img{flex-shrink:0}
+@media(max-width:480px){input,select{font-size:16px}.card-list li>button{margin-left:auto}form>label{flex:1 1 100%}}
 </style>

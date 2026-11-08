@@ -154,12 +154,12 @@ export default {
 <style scoped>
 .reference-editor { position:fixed; inset:0; margin:auto; width:min(760px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); overflow:auto; border:1px solid var(--line); border-radius:16px; padding:0; color:var(--ink); }
 .reference-editor::backdrop { background:color-mix(in srgb,var(--ink) 48%,transparent); }
-.editor-content { display:grid; gap:12px; padding:24px; }
+.editor-content { display:grid; gap:12px; padding:24px; min-width:0; overflow-wrap:anywhere; }
 .editor-heading,.editor-actions,.editor-search { display:flex; flex-wrap:wrap; align-items:end; gap:8px; }
 .editor-heading { justify-content:space-between; align-items:center; }
 .editor-heading p,.editor-content small { font-size:12px; }
 .editor-content h2 { font-size:22px; }
-.editor-content button,.editor-content select,.editor-content input { border:1px solid var(--line); border-radius:8px; padding:9px 13px; color:var(--ink); font:inherit; }
+.editor-content button,.editor-content select,.editor-content input { min-width:0;min-height:var(--touch-size,44px);max-width:100%;border:1px solid var(--line); border-radius:8px; padding:9px 13px; color:var(--ink); font:inherit; }
 .editor-content button { background:white; cursor:pointer; }
 .editor-content button:hover,.editor-content button[aria-pressed="true"] { background:var(--paper); border-color:var(--green); }
 .editor-content button:disabled { opacity:.45; cursor:default; }
@@ -171,11 +171,14 @@ export default {
 .editor-results { display:grid; gap:4px; padding:0; list-style:none; max-height:230px; overflow:auto; }
 .editor-results button { display:flex; align-items:center; gap:12px; width:100%; text-align:left; }
 .editor-results img { width:36px; height:50px; object-fit:contain; }
+.editor-results img { flex-shrink:0; }
+.editor-results span,.editor-heading>div { min-width:0; }
+.editor-heading>button { min-width:var(--touch-size,44px);flex-shrink:0; }
 .editor-results small { display:block; overflow-wrap:anywhere; }
 .editor-selection { display:grid; justify-items:start; gap:8px; }
 .editor-photos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; width:100%; }
 .editor-photos figure { display:grid; place-items:center; align-content:center; gap:4px; min-height:80px; margin:0; padding:8px; border:1px solid var(--line); border-radius:8px; }
 .editor-photos img { max-width:100%; height:120px; object-fit:contain; }
 .editor-actions { justify-content:end; }
-@media(max-width:480px){.editor-content{padding:16px}.editor-search input{width:100%}}
+@media(max-width:480px){.editor-content{padding:16px}.editor-search input{width:100%}.editor-search label{flex:1 1 100%}.editor-content input,.editor-content select{font-size:16px}}
 </style>
