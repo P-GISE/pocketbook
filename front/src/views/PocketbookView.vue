@@ -1114,7 +1114,7 @@ dialog.image-zoom[open] { display:flex; flex-direction:column; gap:12px; }
 .image-zoom::backdrop { background:#0b130fc9; }
 .image-zoom .zoom-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; }
 .zoom-heading h2 { font-size:20px; margin:0; }
-.zoom-heading button { color:white; background:#ffffff18; border:1px solid #ffffff44; padding:8px 14px; border-radius:8px; }
+.zoom-heading button { min-width:var(--touch-size,44px); color:white; background:#ffffff18; border:1px solid #ffffff44; padding:8px 14px; border-radius:8px; }
 .image-zoom > img { width:100%; flex:1; min-height:0; object-fit:contain; animation:card-enlarge 180ms ease-out; }
 .image-zoom > p { margin:0; text-align:center; font-size:13px; color:#d3ded1; flex-shrink:0; }
 :global(html:has(dialog.image-zoom[open])), :global(body:has(dialog.image-zoom[open])) { overflow:hidden !important; }
