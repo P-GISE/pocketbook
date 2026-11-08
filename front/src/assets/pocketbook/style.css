@@ -758,6 +758,7 @@ label input {
     }
     .detail {
         order: 2;
+        align-self: stretch;
     }
     .market {
         width: 100%;
