@@ -1,5 +1,11 @@
 # Pocketbook 프로젝트 가이드
 
+## 2026-11-08 · 디자인 릴리스 artifact 정리와 재시도
+
+TASK-037 디자인은 PR #77로 `main@3d2c6b8`, PR #78과 모바일 북마크 후속 PR #80으로 운영 브랜치 `feature/cardbook@586312f`까지 반영됐다. GitHub Actions의 이전 운영 이미지 artifact `13396525920`(226,694,373바이트)는 서버 백업 사본을 확인한 뒤 사용자 승인으로 삭제했다. 저장소에는 서로 다른 실행 근거인 `pocketbook-runtime-evidence` 21개, 합계 11,027바이트만 남겼다. Actions cache는 artifact와 별도 저장 영역이므로 삭제하지 않았다.
+
+최신 push CI `42482830582` attempt2는 소스·프런트/백엔드·이미지·보안 검사와 패키징을 통과했지만 `upload-artifact`에서 저장 용량 재계산 대기로 실패했다. GitHub 안내는 삭제 반영까지 6~12시간이며 실제 해제 시각은 미정이다. 새 artifact와 event 배포가 없으므로 디자인의 공개 운영 반영을 완료로 표시하지 않는다. 기존 자동 배포 정책을 우회하거나 이전 계정 배포용 일회성 서버 빌드 경로를 재사용하지 않았다. 상세는 CHK-047·TASK-037·RISK-020을 따른다.
+
 ## 2026-11-08 19:56 한국 시간 · 계정 저장 실제 배포
 
 최종20:21:59 한국 시간 감사와 후속 백업 실제 복원에서 합성 계정A/B만 정리·원래8개 테이블/68건·다른17개 컨테이너·DB 환경/네트워크/권한·정상 배포 설정 보존을 확인했다. 운영 healthy/OOMfalse/restarts0이며 TASK-036은 요청 계정 저장·격리·배포 범위에서 완료다. 검증 원문은 `post-deploy.json`, `post-deploy-backup.json`, `public-cleanup-a.json`, `public-cleanup-b.json`이다.
