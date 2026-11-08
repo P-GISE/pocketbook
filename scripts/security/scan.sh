@@ -10,7 +10,7 @@ fetch_tool() {
   printf '%s  %s\n' "$tool_sha" "$scan_temp/tool.tar.gz" | sha256sum --check --status
   tar -xzf "$scan_temp/tool.tar.gz" -C "$scan_temp/bin" "$tool_name"
 }
-fetch_tool 'https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz' '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' gitleaks
+fetch_tool 'https://api.github.com/repos/gitleaks/gitleaks/releases/assets/378332058' '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' gitleaks
 fetch_tool 'https://api.github.com/repos/aquasecurity/trivy/releases/assets/662254617' 'c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0' trivy
 # Only tracked HEAD content; no runner credentials, Git metadata, or untracked environment files.
 git archive --format=tar HEAD | tar -xf - -C "$scan_temp/inputs/tree"
