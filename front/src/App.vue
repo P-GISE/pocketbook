@@ -23,3 +23,7 @@ export default {
   }),
 }
 </script>
+
+<style>
+#app .v-application { background:var(--paper,#faf9f5);color:var(--ink,#293d36); }
+</style>

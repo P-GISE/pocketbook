@@ -66,6 +66,81 @@ test('bookmark jump opens the exact page spread from covers and cancels a previo
  assert.equal(ctx.goToBookmark(99),false);assert.equal(ctx.bookPosition,2)
 })
 
+function scrollFixture({width=315,scrollWidth=544,scrollLeft=0,visualTranslation=0}={}){
+ const value=fixture(),stage={clientWidth:width,clientLeft:2,scrollWidth,scrollLeft,scrollTop:75,getBoundingClientRect:()=>({left:28,right:32+width})}
+ const book={offsetLeft:12,clientLeft:6,offsetParent:stage}
+ const focused=[],visual={translation:visualTranslation}
+ const targets=[0,254].map((offset,index)=>({
+  offsetLeft:offset,offsetWidth:254,offsetParent:book,
+  focus:options=>focused.push({page:index+1,options}),closest:()=>stage,
+  getBoundingClientRect:()=>({left:48+offset-stage.scrollLeft+visual.translation,right:48+offset+254-stage.scrollLeft+visual.translation})
+ }))
+ value.ctx.activeBinder.bookmarks=[{page:1,label:'왼쪽'},{page:2,label:'오른쪽'}]
+ value.ctx.$el={querySelector:selector=>targets[selector==='[data-page-number="1"]'?0:1]}
+ return {...value,stage,targets,focused,visual}
+}
+
+test('bookmark reveals the right page inside the horizontal book viewport without vertical scrolling',()=>{
+ const {ctx,stage,targets,focused}=scrollFixture()
+ assert.equal(ctx.goToBookmark(2),true)
+ assert.equal(stage.scrollLeft,211)
+ assert.deepEqual(targets[1].getBoundingClientRect(),{left:91,right:345})
+ assert.equal(stage.scrollTop,75)
+ assert.deepEqual(focused,[{page:2,options:{preventScroll:true}}])
+})
+
+test('bookmark reveals the left page after panning right and does not move an already visible page',()=>{
+ const {ctx,stage,targets}=scrollFixture({scrollLeft:229})
+ assert.equal(ctx.goToBookmark(1),true)
+ assert.equal(stage.scrollLeft,18)
+ assert.deepEqual(targets[0].getBoundingClientRect(),{left:30,right:284})
+ ctx.goToBookmark(1)
+ assert.equal(stage.scrollLeft,18)
+ assert.equal(stage.scrollTop,75)
+})
+
+test('desktop bookmark focus does not change a book viewport that has no horizontal overflow',()=>{
+ const {ctx,stage,focused}=scrollFixture({width:700,scrollWidth:700})
+ ctx.goToBookmark(2)
+ assert.equal(stage.scrollLeft,0)
+ assert.equal(stage.scrollTop,75)
+ assert.deepEqual(focused,[{page:2,options:{preventScroll:true}}])
+})
+
+test('bookmark reveal uses settled layout while a cover transform still moves the visual bounds',()=>{
+ const {ctx,stage,targets,visual}=scrollFixture({visualTranslation:-73})
+ assert.deepEqual(targets[1].getBoundingClientRect(),{left:229,right:483})
+ ctx.goToBookmark(2)
+ assert.equal(stage.scrollLeft,211)
+ assert.equal(stage.scrollTop,75)
+ visual.translation=0
+ assert.deepEqual(targets[1].getBoundingClientRect(),{left:91,right:345})
+})
+
+test('bookmark focus does not scroll when the target layout chain leaves its book stage',()=>{
+ const {ctx,stage,targets,focused}=scrollFixture()
+ targets[1].offsetParent={offsetLeft:12,clientLeft:6,offsetParent:null}
+ ctx.goToBookmark(2)
+ assert.equal(stage.scrollLeft,0)
+ assert.deepEqual(focused,[{page:2,options:{preventScroll:true}}])
+})
+
+test('a stale bookmark callback cannot move another binder or supersede the latest page choice',()=>{
+ const {ctx,next,stage,focused}=scrollFixture(),callbacks=[]
+ ctx.$nextTick=callback=>callbacks.push(callback)
+ ctx.goToBookmark(2)
+ ctx.activeBinderId=next.id
+ callbacks.shift()()
+ assert.equal(stage.scrollLeft,0);assert.deepEqual(focused,[])
+ ctx.activeBinderId=ctx.binders[0].id
+ ctx.goToBookmark(2);ctx.goToBookmark(1)
+ callbacks.shift()()
+ assert.equal(stage.scrollLeft,0);assert.deepEqual(focused,[])
+ callbacks.shift()()
+ assert.deepEqual(focused,[{page:1,options:{preventScroll:true}}])
+ assert.equal(stage.scrollLeft,0)
+})
+
 test('failed saves and stale bookmark dialogs preserve the previous labels and current page',()=>{
  const {ctx,next}=fixture();ctx.activeBinder.bookmarks=[{page:2,label:'남길 라벨'}];ctx.bookPosition=0
  ctx.openBookmark(2);ctx.bookmarkForm.label='저장 실패';ctx.save=()=>false

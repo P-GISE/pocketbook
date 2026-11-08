@@ -193,7 +193,7 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="book-stage" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
+                        <div class="book-stage" role="region" aria-label="바인더 페이지 · 좁은 화면에서는 좌우로 이동할 수 있습니다" tabindex="0" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
                         <div
                             class="book custom-book"
                             :class="{ 'is-turning': !!pageTurn, 'closed-front': bookPosition === -1 && !pageTurn, 'closed-back': bookPosition === spreadCount && !pageTurn }"
@@ -312,6 +312,7 @@
                             </nav>
                         </div>
                         </div>
+                        <p class="book-scroll-hint">바인더를 좌우로 움직이면 양쪽 페이지를 볼 수 있어요.</p>
                         <div class="bookfooter">
                             <button
                                 id="prev"
@@ -839,7 +840,19 @@ export default {
             if(!this.transaction(()=>{b.spread=spread}))return false
             this.bookPosition=spread;this.bookmarkTargetPage=page
             this.$refs?.bookmarkDialog?.close()
-            this.$nextTick?.(()=>{if(this.activeBinderId===b.id && this.bookPosition===spread)this.$el?.querySelector?.('[data-page-number="'+page+'"]')?.focus({preventScroll:true})})
+            this.$nextTick?.(()=>{
+                if(this.activeBinderId!==b.id || this.bookPosition!==spread || this.bookmarkTargetPage!==page)return
+                const target=this.$el?.querySelector?.('[data-page-number="'+page+'"]')
+                target?.focus({preventScroll:true})
+                const stage=target?.closest('.book-stage')
+                if(!stage || stage.scrollWidth<=stage.clientWidth)return
+                let left=target.offsetLeft,ancestor=target.offsetParent
+                while(ancestor && ancestor!==stage){left+=ancestor.offsetLeft+ancestor.clientLeft;ancestor=ancestor.offsetParent}
+                if(ancestor!==stage)return
+                const right=left+target.offsetWidth
+                if(left<stage.scrollLeft)stage.scrollLeft=left
+                else if(right>stage.scrollLeft+stage.clientWidth)stage.scrollLeft=right-stage.clientWidth
+            })
             return true
         },
         saveBinder(value) {
@@ -1117,7 +1130,7 @@ dialog.image-zoom[open] { display:flex; flex-direction:column; gap:12px; }
     --green-hover: #304a3f;
     --line: #e1e6e3;
     --focus: #718b7e;
-    min-height: 100vh;
+    min-height: 100dvh;
     background: var(--paper);
     color: var(--ink);
     font: 14px 'DM Sans', 'Noto Sans KR', sans-serif;
@@ -1142,6 +1155,9 @@ header a.logo {
 .pocketbook { --bookmark-paper:#f3f5f4;--bookmark-adhesive:#e1e6e3;--bookmark-edge:#c4cdc8; }
 .bookmark-manage { flex-shrink:0; }
 .book-stage.has-bookmarks { padding-right:80px; }
+.book-stage { position:relative; }
+.book-scroll-hint { display:none; margin:8px 0; color:var(--muted); font-size:12px; text-align:center; }
+.book-stage:focus-visible { outline:2px solid var(--green);outline-offset:3px; }
 .book-stage { width:100%;max-width:1120px;margin:0 auto; }
 .bookmark-tabs { position:absolute;left:calc(100% - 8px);top:8px;width:76px;max-height:calc(100% - 16px);padding:4px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:thin;z-index:12;box-sizing:border-box; }
 .book.closed-back .bookmark-tabs { left:calc(50% - 8px); }
@@ -1171,8 +1187,12 @@ header a.logo {
 .bookmark-action-spacer { flex:1; }
 .bookmark-delete { color:#934f4b;background:#fff8f6;border-color:#ead9d4; }
 @media(max-width:700px) {
+    .pocket { touch-action:auto; }
     .toolbar { flex-wrap:wrap;gap:6px; }
     .toolbar > div { flex-basis:100%;padding-right:0; }
+    .book-stage:has(.custom-book:not(.closed-front):not(.closed-back)) { overflow-x:auto; overscroll-behavior-x:contain; }
+    .book.custom-book:not(.closed-front):not(.closed-back) { min-width:520px; }
+    .binderarea:has(.custom-book:not(.closed-front):not(.closed-back)) .book-scroll-hint { display:block; }
     .book-stage.has-bookmarks { padding-right:12px;padding-bottom:calc(var(--book-depth,12px) + 80px); }
     .bookmark-tabs { top:auto;bottom:-52px;left:8px;width:calc(100% - 16px);max-height:none;flex-direction:row;overflow-x:auto;overflow-y:hidden; }
     .bookmark-tab { flex:0 0 76px; }

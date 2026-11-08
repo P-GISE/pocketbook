@@ -3,11 +3,16 @@
     padding: 28px;
 }
 
+#binderEditor .sectiontitle > button,
+#stickerChoices > button { min-width: var(--touch-size, 44px); }
+
 .customizer-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 235px;
     gap: 30px;
 }
+
+.customizer-form > * { min-width: 0; }
 
 .customizer-preview {
     background: var(--surface-muted);
@@ -151,13 +156,15 @@
 
 #coverSwatches {
     display: flex;
+    flex-wrap: wrap;
     gap: 9px;
     padding: 5px 0 8px;
 }
 
 .color-swatch {
-    width: 27px;
-    height: 27px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
     padding: 0;
     border-radius: 50%;
     border: 3px solid white;
@@ -240,7 +247,7 @@
     .customizer-preview {
         grid-row: 1;
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
         align-items: center;
         padding: 14px;
@@ -272,6 +279,12 @@
     .customizer-options {
         margin-top: 14px;
     }
+}
+
+@media (max-width: 360px) {
+    .customizer-preview { grid-template-columns: minmax(0, 1fr); }
+    .theme-row { flex-wrap: wrap; }
+    .theme-row label { width: 100%; }
 }
 
 .sticker-section {
