@@ -84,6 +84,6 @@ export default {
 }
 </script>
 <style scoped>
-.collection-status{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 16px;font-size:13px;color:#496154;background:#f7f7f1}
-button{padding:7px 12px;border:1px solid #8d9c8c;border-radius:8px;background:white;color:#294537;cursor:pointer}
+.collection-status{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:8px var(--page-gutter,16px);font-size:13px;overflow-wrap:anywhere;text-align:center;color:#496154;background:#f7f7f1}
+button{min-height:var(--touch-size,44px);padding:7px 12px;border:1px solid #8d9c8c;border-radius:8px;background:white;color:#294537;cursor:pointer}
 </style>

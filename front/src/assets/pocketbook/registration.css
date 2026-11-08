@@ -32,6 +32,7 @@ h3 em {
 .capturebar {
     display: flex;
     gap: 9px;
+    flex-wrap: wrap;
 }
 
 .filebutton {
@@ -416,4 +417,30 @@ dialog#modal.info-dialog { width:min(1120px,calc(100vw - 32px)); }
     .capture-step button, .capture-step .filebutton { padding: 6px 10px; }
     .capture-step .hint { font-size: 10px; }
     .step-navigation { margin-top: 6px; padding-top: 6px; }
+}
+
+.scan-progress li { min-width:0; }
+.scan-progress span { flex-shrink:0; }
+.camera-controls { flex-wrap:wrap; }
+.step-navigation { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+.step-navigation button { min-width:0; min-height:44px; }
+.step-navigation > span { grid-column:2; margin:0; text-align:center; }
+.step-navigation > button:last-child { grid-column:3; }
+.info-step .manual-fields > label { min-width:0; }
+.info-step .manual-toggle { flex-wrap:wrap; }
+.info-step .image-option { min-width:0; }
+.info-step .reference-results li { flex-wrap:wrap; }
+.info-step .reference-results li button { max-width:100%; }
+@media(max-width:480px) {
+    .edit-step .edit-toolbar { flex-wrap:wrap; }
+    .edit-step .edit-toolbar button { min-height:44px; }
+    .edit-step .cropactions { flex-wrap:wrap; }
+    .edit-step .cropactions button { flex-basis:calc(50% - 8px); min-height:44px; }
+    .info-step .manual-fields,.info-step .catalog-info { grid-template-columns:minmax(0,1fr); }
+    .info-step .catalog-info div { flex-wrap:wrap; }
+    .info-step .manual-fields input { font-size:16px; }
+}
+@media(max-width:360px) {
+    .step-navigation { grid-template-columns:minmax(0,1fr) auto; }
+    .step-navigation > button:last-child { grid-column:1/-1; }
 }

@@ -183,7 +183,7 @@
                             </button>
                             <button type="button" class="bookmark-manage" :disabled="Boolean(storageError)" @click="openBookmark()">페이지 북마크</button>
                         </div>
-                        <div class="book-stage" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
+                        <div class="book-stage" role="region" aria-label="바인더 페이지 · 좁은 화면에서는 좌우로 이동할 수 있습니다" tabindex="0" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
                         <div
                             class="book custom-book"
                             :class="{ 'is-turning': !!pageTurn, 'closed-front': bookPosition === -1 && !pageTurn, 'closed-back': bookPosition === spreadCount && !pageTurn }"
@@ -302,6 +302,7 @@
                             </nav>
                         </div>
                         </div>
+                        <p class="book-scroll-hint">바인더를 좌우로 움직이면 양쪽 페이지를 볼 수 있어요.</p>
                         <div class="bookfooter">
                             <button
                                 id="prev"
@@ -1085,7 +1086,7 @@ dialog.image-zoom[open] { display:flex; flex-direction:column; gap:12px; }
     --paper: #faf9f5;
     --green: #315b47;
     --line: #e5e6dd;
-    min-height: 100vh;
+    min-height: 100dvh;
     background: var(--paper);
     color: var(--ink);
     font: 14px 'DM Sans', 'Noto Sans KR', sans-serif;
@@ -1110,6 +1111,8 @@ header a.logo {
 .pocketbook { --bookmark-paper:rgba(247,220,118,.68);--bookmark-adhesive:rgba(216,176,67,.28);--bookmark-edge:rgba(142,111,34,.38); }
 .bookmark-manage { flex-shrink:0;font-size:11px;min-height:44px; }
 .book-stage.has-bookmarks { padding-right:80px; }
+.book-scroll-hint { display:none; margin:8px 0; color:var(--muted); font-size:12px; text-align:center; }
+.book-stage:focus-visible { outline:2px solid var(--green);outline-offset:3px; }
 .bookmark-tabs { position:absolute;left:calc(100% - 8px);top:8px;width:76px;max-height:calc(100% - 16px);padding:4px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:thin;z-index:12;box-sizing:border-box; }
 .book.closed-back .bookmark-tabs { left:calc(50% - 8px); }
 .bookmark-tab { flex-shrink:0;min-height:44px;min-width:44px;padding:8px 6px 8px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--bookmark-edge);border-radius:2px 6px 6px 2px;color:var(--ink);background:linear-gradient(90deg,var(--bookmark-adhesive) 0 9px,transparent 9px),var(--bookmark-paper);box-shadow:1px 2px 3px #293d3620;text-align:left;transition:transform 120ms ease; }
@@ -1127,8 +1130,12 @@ header a.logo {
 .bookmark-dialog input,.bookmark-dialog select { width:100%;box-sizing:border-box;margin-top:6px;min-height:44px; }
 .bookmark-actions { display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:20px; }
 @media(max-width:700px) {
+    .pocket { touch-action:auto; }
     .toolbar { flex-wrap:wrap;gap:6px; }
     .toolbar > div { flex-basis:100%;padding-right:0; }
+    .book-stage:has(.custom-book:not(.closed-front):not(.closed-back)) { overflow-x:auto; overscroll-behavior-x:contain; }
+    .book.custom-book:not(.closed-front):not(.closed-back) { min-width:520px; }
+    .binderarea:has(.custom-book:not(.closed-front):not(.closed-back)) .book-scroll-hint { display:block; }
     .book-stage.has-bookmarks { padding-right:12px;padding-bottom:calc(var(--book-depth,12px) + 80px); }
     .bookmark-tabs { top:auto;bottom:-52px;left:8px;width:calc(100% - 16px);max-height:none;flex-direction:row;overflow-x:auto;overflow-y:hidden; }
     .bookmark-tab { flex:0 0 76px; }
