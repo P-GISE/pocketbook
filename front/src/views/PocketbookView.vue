@@ -161,27 +161,37 @@
                     </aside>
                     <section class="binderarea">
                         <div class="toolbar">
-                            <div>
+                            <div class="toolbar-title">
                                 <b>{{ activeBinder.name }}</b>
                                 <span>나만의 아카이브 · 바인더별 자동 저장</span>
                             </div>
-                            <select
-                                id="layout"
-                                :value="activeBinder.cols + ',' + activeBinder.rows"
-                                aria-label="포켓 레이아웃"
-                                @change="changeLayout"
-                            >
-                                <option value="2,2">2 × 2 포켓</option>
-                                <option value="3,2">3 × 2 포켓</option>
-                                <option value="3,3">3 × 3 포켓</option>
-                            </select>
-                            <button
-                                id="renameBinder"
-                                @click="$refs.editor.open(activeBinder)"
-                            >
-                                바인더 수정
-                            </button>
-                            <button type="button" class="bookmark-manage" :disabled="Boolean(storageError)" @click="openBookmark()">페이지 북마크</button>
+                            <div class="toolbar-actions" role="group" aria-label="바인더 도구">
+                                <label class="layout-control" for="layout">
+                                    <span>포켓</span>
+                                    <select
+                                        id="layout"
+                                        :value="activeBinder.cols + ',' + activeBinder.rows"
+                                        aria-label="포켓 레이아웃"
+                                        @change="changeLayout"
+                                    >
+                                        <option value="2,2">2 × 2</option>
+                                        <option value="3,2">3 × 2</option>
+                                        <option value="3,3">3 × 3</option>
+                                    </select>
+                                </label>
+                                <button
+                                    id="renameBinder"
+                                    class="toolbar-button"
+                                    @click="$refs.editor.open(activeBinder)"
+                                >
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16v4Zm10-14 4 4" /></svg>
+                                    <span>바인더 수정</span>
+                                </button>
+                                <button type="button" class="toolbar-button bookmark-manage" :disabled="Boolean(storageError)" @click="openBookmark()">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z" /></svg>
+                                    <span>페이지 북마크</span>
+                                </button>
+                            </div>
                         </div>
                         <div class="book-stage" role="region" aria-label="바인더 페이지 · 좁은 화면에서는 좌우로 이동할 수 있습니다" tabindex="0" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
                         <div
@@ -448,13 +458,29 @@
             <img v-if="zoomOpen" :src="selectedCard?.image" :alt="selectedCard?.name" />
             <p>ESC 또는 바깥 영역을 누르면 닫힙니다.</p>
         </dialog>
-        <dialog ref="bookmarkDialog" class="bookmark-dialog" aria-labelledby="bookmark-title">
+        <dialog ref="bookmarkDialog" class="bookmark-dialog" aria-labelledby="bookmark-title" aria-describedby="bookmark-description">
             <form @submit.prevent="saveBookmark">
-                <div class="sectiontitle"><h2 id="bookmark-title">페이지 북마크</h2><button type="button" aria-label="북마크 편집 닫기" @click="$refs.bookmarkDialog.close()">✕</button></div>
-                <p class="hint">반투명 포스트잇을 누르면 이 페이지로 바로 이동해요.</p>
-                <label>페이지<select :value="bookmarkForm.page" @change="openBookmark(Number($event.target.value))"><option v-for="page in activeBinder?.pages.length || 0" :key="page" :value="page">{{ page }}쪽</option></select></label>
-                <label>북마크 이름<input ref="bookmarkLabel" v-model="bookmarkForm.label" maxlength="32" :placeholder="bookmarkForm.page+'쪽'" /></label>
-                <div class="bookmark-actions"><button v-if="editingBookmark" type="button" @click="removeBookmark(bookmarkForm.page)">북마크 삭제</button><button type="submit" class="primary" :disabled="Boolean(storageError)">북마크 저장</button></div>
+                <div class="bookmark-dialog-heading">
+                    <div>
+                        <span class="eyebrow">BINDER INDEX</span>
+                        <h2 id="bookmark-title">페이지 북마크</h2>
+                    </div>
+                    <button type="button" class="dialog-close" aria-label="북마크 편집 닫기" @click="$refs.bookmarkDialog.close()">✕</button>
+                </div>
+                <div class="bookmark-dialog-body">
+                    <p id="bookmark-description" class="hint">페이지에 이름을 붙여 원하는 컬렉션을 빠르게 다시 열 수 있어요.</p>
+                    <div class="bookmark-fields">
+                        <label><span>페이지</span><select :value="bookmarkForm.page" @change="openBookmark(Number($event.target.value))"><option v-for="page in activeBinder?.pages.length || 0" :key="page" :value="page">{{ page }}쪽</option></select></label>
+                        <label><span>북마크 이름</span><input ref="bookmarkLabel" v-model="bookmarkForm.label" maxlength="32" :placeholder="bookmarkForm.page+'쪽 컬렉션'" /></label>
+                    </div>
+                    <p class="bookmark-page-context">현재 선택: <strong>{{ bookmarkForm.page }}쪽</strong><span v-if="editingBookmark"> · 저장된 북마크를 수정 중입니다.</span></p>
+                </div>
+                <div class="bookmark-actions">
+                    <button v-if="editingBookmark" type="button" class="bookmark-delete" @click="removeBookmark(bookmarkForm.page)">삭제</button>
+                    <span class="bookmark-action-spacer"></span>
+                    <button type="button" @click="$refs.bookmarkDialog.close()">취소</button>
+                    <button type="submit" class="primary" :disabled="Boolean(storageError)">{{ editingBookmark ? '수정 저장' : '북마크 저장' }}</button>
+                </div>
             </form>
         </dialog>
         <div
@@ -557,11 +583,13 @@ export default {
             const t = this.activeBinder.theme
             const stack=binderStacks(this.activeBinder.pages.length,this.pageTurn?this.pageTurn.from+this.pageTurn.direction*.5:this.bookPosition)
             const visualPosition=this.pageTurn?(this.pageTurn.started?this.pageTurn.to:this.pageTurn.from):this.bookPosition
+            const ratio=2*this.activeBinder.cols/(this.activeBinder.rows/0.715+.55)*(t.shape==='slim'?.82:1)
             return {
                 '--binder-page': t.page,
                 '--binder-cover': t.cover,
                 '--book-depth': Math.min(42,5+this.activeBinder.pages.length*.65)+'px',
-                '--book-ratio': 2*this.activeBinder.cols/(this.activeBinder.rows/0.715+.55)*(t.shape==='slim'?.82:1),
+                '--book-ratio':ratio,
+                '--book-fit-width':ratio*100+'cqh',
                 '--book-rows':this.activeBinder.rows,
                 '--left-depth':stack.left+'px',
                 '--right-depth':stack.right+'px',
@@ -1063,7 +1091,7 @@ export default {
 .edition-copies [aria-current="true"] { border-color:#536951; font-weight:700; }
 .edition-copies small { color:#536951; }
 .detail .preview-button { display:block; border:0; background:transparent; padding:0; margin:0; cursor:zoom-in; }
-.detail .preview-button .preview { width:min(100%,180px); max-height:280px; object-fit:contain; transition:transform 160ms ease; }
+.detail .preview-button .preview { float:none; width:min(100%,180px); max-height:280px; margin:16px auto; object-fit:contain; transition:transform 160ms ease; }
 .detail .preview-button:hover .preview { transform:scale(1.035); }
 .detail .preview-button span { display:block; font-size:13px; color:#536951; }
 .detail-fields { margin:16px 0; display:grid; gap:14px; }
@@ -1093,11 +1121,15 @@ dialog.image-zoom[open] { display:flex; flex-direction:column; gap:12px; }
 @keyframes card-enlarge { from { opacity:0; transform:scale(.95); } to { opacity:1; transform:scale(1); } }
 @media(prefers-reduced-motion:reduce) { .image-zoom > img { animation:none; } .detail .preview-button .preview { transition:none; } }
 .pocketbook {
-    --ink: #293d36;
-    --muted: #89928a;
-    --paper: #faf9f5;
-    --green: #315b47;
-    --line: #e5e6dd;
+    --ink: #29322f;
+    --muted: #6f7974;
+    --paper: #fbfcfd;
+    --surface: #ffffff;
+    --surface-muted: #f5f7f6;
+    --green: #405f51;
+    --green-hover: #304a3f;
+    --line: #e1e6e3;
+    --focus: #718b7e;
     min-height: 100dvh;
     background: var(--paper);
     color: var(--ink);
@@ -1120,28 +1152,40 @@ header a.logo {
 .toolbar select {
     flex-shrink: 0;
 }
-.pocketbook { --bookmark-paper:rgba(247,220,118,.68);--bookmark-adhesive:rgba(216,176,67,.28);--bookmark-edge:rgba(142,111,34,.38); }
-.bookmark-manage { flex-shrink:0;font-size:11px;min-height:44px; }
+.pocketbook { --bookmark-paper:#f3f5f4;--bookmark-adhesive:#e1e6e3;--bookmark-edge:#c4cdc8; }
+.bookmark-manage { flex-shrink:0; }
 .book-stage.has-bookmarks { padding-right:80px; }
 .book-stage { position:relative; }
 .book-scroll-hint { display:none; margin:8px 0; color:var(--muted); font-size:12px; text-align:center; }
 .book-stage:focus-visible { outline:2px solid var(--green);outline-offset:3px; }
+.book-stage { width:100%;max-width:1120px;margin:0 auto; }
 .bookmark-tabs { position:absolute;left:calc(100% - 8px);top:8px;width:76px;max-height:calc(100% - 16px);padding:4px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:thin;z-index:12;box-sizing:border-box; }
 .book.closed-back .bookmark-tabs { left:calc(50% - 8px); }
-.bookmark-tab { flex-shrink:0;min-height:44px;min-width:44px;padding:8px 6px 8px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--bookmark-edge);border-radius:2px 6px 6px 2px;color:var(--ink);background:linear-gradient(90deg,var(--bookmark-adhesive) 0 9px,transparent 9px),var(--bookmark-paper);box-shadow:1px 2px 3px #293d3620;text-align:left;transition:transform 120ms ease; }
+.bookmark-tab { flex-shrink:0;min-height:44px;min-width:44px;padding:8px 6px 8px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--bookmark-edge);border-radius:2px 7px 7px 2px;color:var(--ink);background:linear-gradient(90deg,var(--bookmark-adhesive) 0 9px,transparent 9px),var(--bookmark-paper);box-shadow:1px 2px 4px #303a3617;text-align:left;transition:transform 120ms ease,background-color 120ms ease; }
 .bookmark-tab b,.bookmark-tab span { max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:inherit;padding:0; }
 .bookmark-tab:hover,.bookmark-tab[aria-current='page'] { background-color:var(--bookmark-paper);transform:translateX(3px);border-color:var(--green); }
 .bookmark-tab:focus-visible,.page-bookmark-add:focus-visible { outline:2px solid var(--green);outline-offset:2px; }
 .page.bookmark-target { outline:2px solid var(--green);outline-offset:-3px; }
 .custom-book .pagetop { flex-wrap:wrap;align-items:center; }
-.page-bookmark-add { min-width:44px;min-height:44px;padding:4px 6px;font-size:10px;white-space:nowrap; }
-.bookmark-dialog { width:360px;max-width:calc(100vw - 32px);box-sizing:border-box; }
-.bookmark-dialog .sectiontitle { gap:12px; }
-.bookmark-dialog h2 { margin:0;font-size:20px; }
-.bookmark-dialog .sectiontitle button,.bookmark-actions button { min-width:44px;min-height:44px; }
-.bookmark-dialog label { display:block;margin:16px 0; }
-.bookmark-dialog input,.bookmark-dialog select { width:100%;box-sizing:border-box;margin-top:6px;min-height:44px; }
-.bookmark-actions { display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:20px; }
+.page-bookmark-add { min-width:44px;min-height:44px;padding:4px 8px;font-size:10px;white-space:nowrap;background:#f4f5f1;border-color:#d7ddd8; }
+.bookmark-dialog { position:fixed;inset:0;margin:auto;width:min(480px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);padding:0;box-sizing:border-box;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:auto; }
+.bookmark-dialog form { display:flex;flex-direction:column;min-height:100%; }
+.bookmark-dialog-heading { display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:24px 24px 18px;border-bottom:1px solid var(--line); }
+.bookmark-dialog-heading .eyebrow { display:block;margin-bottom:6px;color:#708178; }
+.bookmark-dialog h2 { margin:0;font-size:22px;letter-spacing:-.4px; }
+.dialog-close,.bookmark-actions button { min-width:44px;min-height:44px; }
+.dialog-close { flex:0 0 44px;padding:0;font-size:15px; }
+.bookmark-dialog-body { padding:20px 24px 10px; }
+.bookmark-dialog-body > .hint { margin:0 0 18px;font-size:13px;line-height:1.65; }
+.bookmark-fields { display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:end; }
+.bookmark-dialog label { display:block;margin:0;color:#5f6964;font-size:12px;font-weight:600; }
+.bookmark-dialog label > span { display:block;margin-bottom:7px; }
+.bookmark-dialog input,.bookmark-dialog select { width:100%;box-sizing:border-box;margin:0;min-height:46px;background:white; }
+.bookmark-page-context { margin:14px 0 0;padding:10px 12px;border-radius:8px;background:var(--surface-muted);color:#66716c;font-size:12px; }
+.bookmark-page-context strong { color:var(--ink); }
+.bookmark-actions { display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding:16px 24px 22px;border-top:1px solid var(--line); }
+.bookmark-action-spacer { flex:1; }
+.bookmark-delete { color:#934f4b;background:#fff8f6;border-color:#ead9d4; }
 @media(max-width:700px) {
     .pocket { touch-action:auto; }
     .toolbar { flex-wrap:wrap;gap:6px; }
@@ -1155,6 +1199,13 @@ header a.logo {
     .book.closed-front .bookmark-tabs { left:calc(50% + 8px);width:calc(50% - 16px); }
     .book.closed-back .bookmark-tabs { left:8px;width:calc(50% - 16px); }
     .bookmark-tab:hover,.bookmark-tab[aria-current='page'] { transform:translateY(-2px); }
+    .bookmark-dialog-heading { padding:20px 18px 16px; }
+    .bookmark-dialog-body { padding:18px 18px 8px; }
+    .bookmark-fields { grid-template-columns:1fr; }
+    .bookmark-actions { flex-direction:column;align-items:stretch;padding:14px 18px 18px; }
+    .bookmark-action-spacer { display:none; }
+    .bookmark-actions button { width:100%;flex:none; }
+    .bookmark-delete { flex-basis:auto !important; }
 }
 @media(prefers-reduced-motion:reduce) { .bookmark-tab { transition:none; } }
 </style>

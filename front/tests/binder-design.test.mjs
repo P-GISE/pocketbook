@@ -9,6 +9,22 @@ const {normalizeTheme,binderStacks,imageLayerStyle,coverStyle}=await import(`dat
 const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3ioAAAAASUVORK5CYII='
 const parsed=parse(await readFile(new URL('../src/components/pocketbook/BinderEditor.vue',import.meta.url),'utf8'))
 const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','return')
+const layoutCss=(await readFile(new URL('../src/assets/pocketbook/style.css',import.meta.url),'utf8')).replace(/\s+/g,' ')
+const binderCss=(await readFile(new URL('../src/assets/pocketbook/binders.css',import.meta.url),'utf8')).replace(/\s+/g,' ')
+const viewCss=(await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8')).replace(/\s+/g,' ')
+
+test('desktop workspace prioritizes the binder while keeping both side panels aligned and white',()=>{
+    assert.match(layoutCss,/--paper:\s*#fbfcfd/)
+    assert.match(layoutCss,/--surface:\s*#ffffff/)
+    assert.match(viewCss,/--paper:\s*#fbfcfd/)
+    assert.match(viewCss,/--surface:\s*#ffffff/)
+    assert.match(layoutCss,/grid-template-columns:\s*minmax\(200px,\s*228px\)\s+minmax\(640px,\s*1fr\)\s+minmax\(200px,\s*228px\)/)
+    assert.match(layoutCss,/@media \(min-width:\s*1180px\).*?height:\s*clamp\(720px,\s*calc\(100vh - 160px\),\s*1020px\)/)
+    assert.match(layoutCss,/#library\s*\{[^}]*flex:\s*1/)
+    assert.match(layoutCss,/\.workspace > \.binderarea \.book-stage\s*\{[^}]*container-type:\s*size/)
+    assert.match(layoutCss,/\.workspace > \.binderarea \.book\s*\{[^}]*height:\s*auto[^}]*width:\s*min\(100%,\s*var\(--book-fit-width\)\)/)
+    assert.match(viewCss,/--book-fit-width[^:]*:\s*ratio\*100\+'cqh'/)
+})
 
 test('the first spread has few sheets on the left, the last reverses them, and page count changes thickness',()=>{
     const first=binderStacks(6,0),last=binderStacks(6,2),middle=binderStacks(6,1)
