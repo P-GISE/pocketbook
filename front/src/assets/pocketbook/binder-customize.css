@@ -3,6 +3,9 @@
     padding: 28px;
 }
 
+#binderEditor .sectiontitle > button,
+#stickerChoices > button { min-width: var(--touch-size, 44px); }
+
 .customizer-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 235px;
