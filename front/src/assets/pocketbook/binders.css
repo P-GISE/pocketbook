@@ -33,16 +33,16 @@
 
 .shelf-heading small {
     font-size: 10px;
-    color: #8b9785;
+    color: var(--muted);
     margin-left: 5px;
     font-weight: 400;
 }
 
 .shelf-heading button {
     font-size: 12px;
-    color: #315b47;
-    background: #eef2e8;
-    border-color: #d8e2d0;
+    color: var(--green);
+    background: #f5f7f6;
+    border-color: #dfe5e1;
 }
 
 #binderTabs {
@@ -66,20 +66,20 @@
     max-width: 250px;
     text-align: left;
     padding: 8px 14px;
-    background: #fffefb;
+    background: var(--surface);
     border: 1px solid var(--line);
     flex-shrink: 0;
 }
 
 .binder-tab.active {
-    border-color: #6b8c66;
-    background: #f0f4e9;
-    box-shadow: 0 0 0 1px #6b8c6644;
+    border-color: #789083;
+    background: #f4f7f5;
+    box-shadow: 0 0 0 1px #78908335;
 }
 
 .binder-icon {
     font-size: 24px;
-    color: #88a277;
+    color: #728b7d;
 }
 
 .binder-tab strong {
@@ -120,6 +120,59 @@
     padding-right: 8px;
 }
 
+.toolbar-title {
+    flex: 1 1 210px;
+}
+
+.toolbar-actions {
+    display: flex;
+    flex: 0 0 auto !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+    padding-right: 0 !important;
+}
+
+.layout-control {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.layout-control select {
+    width: auto;
+    min-width: 74px;
+    padding: 8px 10px;
+}
+
+.toolbar-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    margin: 0 !important;
+    padding: 9px 11px !important;
+    white-space: nowrap;
+    font-size: 11px !important;
+}
+
+.toolbar-button svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 .toolbar b {
     display: block;
     overflow: hidden;
@@ -127,7 +180,7 @@
     white-space: nowrap;
 }
 
-.toolbar span {
+.toolbar-title > span {
     line-height: 1.5;
 }
 
@@ -150,7 +203,7 @@
     }
 }
 
-@media (min-width: 701px) and (max-width: 1100px) {
+@media (min-width: 701px) and (max-width: 1179px) {
     .workspace > .detail {
         grid-column: 1 / -1;
         grid-row: 3;
@@ -178,8 +231,25 @@
     .shelf-heading button {
         grid-column: 2;
     }
-    .toolbar span {
+    .toolbar-title > span {
         font-size: 9px;
+    }
+    .toolbar-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: stretch;
+    }
+    .layout-control {
+        flex: 1 1 100%;
+    }
+    .toolbar-button {
+        flex: 1 1 calc(50% - 4px);
+        min-width: 0;
+    }
+    .toolbar-button span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
     .toolbar select {
         padding: 8px;
@@ -191,6 +261,15 @@
     }
     .toolbar b {
         font-size: 12px;
+    }
+    .collection {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .toolbar-button {
+        flex-basis: 100%;
     }
 }
 
@@ -208,7 +287,11 @@
 .collection {
     position: relative;
     transition: background 0.15s, outline 0.15s;
-    border-radius: 10px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
 }
 
 .collection.drag-receive {
@@ -217,13 +300,13 @@
 }
 
 .collection.drop-hover {
-    background: #e8f0df;
-    outline: 3px solid #668458;
+    background: #f0f5f2;
+    outline: 3px solid #718b7e;
 }
 
 .drawer-drop-cue {
     display: none;
-    background: #315b47;
+    background: var(--green);
     color: white;
     padding: 12px;
     border-radius: 8px;

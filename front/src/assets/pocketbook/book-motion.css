@@ -1,6 +1,6 @@
 .book.custom-book { position:relative;isolation:isolate;perspective:1800px;overflow:visible;border-width:9px;border-radius:18px;box-shadow:0 3px 0 var(--binder-cover),0 8px 0 color-mix(in srgb,var(--binder-cover),#293028 22%),0 12px 0 #dddcd2,0 14px 0 #aaa99f,0 22px 30px #26352b30,0 3px 6px #26352b22; }
 .book.custom-book::before { content:'';position:absolute;top:0;bottom:0;left:50%;width:26px;transform:translateX(-50%);z-index:4;pointer-events:none;background:linear-gradient(90deg,transparent,#222b2520 35%,#ffffff60 48%,#17251e30 54%,transparent); }
-.book.custom-book::after { content:'';position:absolute;inset:6px -5px -7px;border-radius:12px;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,#d8d6cc 0 1px,#faf9f1 1px 3px);box-shadow:0 2px 3px #27332830; }
+.book.custom-book::after { content:'';position:absolute;inset:6px -5px -7px;border-radius:12px;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,#dce1de 0 1px,#ffffff 1px 3px);box-shadow:0 2px 3px #27332824; }
 .custom-book > .page { position:relative;z-index:1;box-shadow:inset -8px 0 18px #26352b0b; }
 .custom-book > .page:nth-of-type(2) { border-radius:10px 0 0 10px; }
 .custom-book > .page:nth-of-type(3) { border-radius:0 10px 10px 0;box-shadow:inset 9px 0 18px #26352b10; }
@@ -29,9 +29,9 @@
 .book.custom-book .pocket { aspect-ratio:auto; min-height:0; }
 .book.custom-book .pagetop,.book.custom-book .pagebottom { flex-shrink:0; }
 .book.custom-book .pagebottom { padding-top:12px; }
-.book.custom-book::after { bottom:calc(-1 * var(--book-depth)); background:repeating-linear-gradient(0deg,#c5c4b9 0 1px,#faf9f1 1px 3px); }
-.book.custom-book > .page:nth-of-type(2):not(.cover-page) { box-shadow:0 var(--left-depth) 0 #dddacf,inset -8px 0 18px #26352b0b; }
-.book.custom-book > .page:nth-of-type(3):not(.cover-page) { box-shadow:0 var(--right-depth) 0 #dddacf,inset 9px 0 18px #26352b10; }
+.book.custom-book::after { bottom:calc(-1 * var(--book-depth)); background:repeating-linear-gradient(0deg,#cfd5d1 0 1px,#ffffff 1px 3px); }
+.book.custom-book > .page:nth-of-type(2):not(.cover-page) { box-shadow:0 var(--left-depth) 0 #d9ddd8,inset -8px 0 18px #26352b0b; }
+.book.custom-book > .page:nth-of-type(3):not(.cover-page) { box-shadow:0 var(--right-depth) 0 #d9ddd8,inset 9px 0 18px #26352b10; }
 .book.custom-book.closed-front,.book.custom-book.closed-back { background:transparent!important; box-shadow:none; }
 .book.custom-book.closed-front { transform:translateX(-25%); }
 .book.custom-book.closed-back { transform:translateX(25%); }
@@ -55,7 +55,7 @@ button.cover-content:hover { background:#ffffff0c; }
 /* Each stack represents only the sheets on that side of the spine. */
 .book.custom-book:not(.closed-front):not(.closed-back) { padding-bottom:var(--stack-space);box-shadow:0 4px 0 color-mix(in srgb,var(--binder-cover),#26352b 20%),0 14px 24px #26352b25; }
 .book.custom-book::after { display:none; }
-.paper-stack { position:absolute; width:50%; z-index:0; border-radius:8px; background:repeating-linear-gradient(0deg,#bcbcaf 0 1px,#faf9ef 1px 3px); box-shadow:0 2px 3px #1b2a2330; pointer-events:none; transition:top 410ms ease,bottom 410ms ease; }
+.paper-stack { position:absolute; width:50%; z-index:0; border-radius:8px; background:repeating-linear-gradient(0deg,#cdd3cf 0 1px,#ffffff 1px 3px); box-shadow:0 2px 3px #1b2a2324; pointer-events:none; transition:top 410ms ease,bottom 410ms ease; }
 .paper-stack-left { left:0; top:var(--left-depth); bottom:calc(var(--stack-space) - var(--left-depth)); }
 .paper-stack-right { right:0; top:var(--right-depth); bottom:calc(var(--stack-space) - var(--right-depth)); }
 .book.custom-book .turn-leaf { bottom:var(--stack-space); }

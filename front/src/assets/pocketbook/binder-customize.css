@@ -12,7 +12,7 @@
 .customizer-form > * { min-width: 0; }
 
 .customizer-preview {
-    background: #eff0e8;
+    background: var(--surface-muted);
     padding: 20px;
     border-radius: 12px;
     align-self: start;
@@ -183,7 +183,7 @@
 .binder-presets,.photo-layer-list { display:flex;flex-wrap:wrap;gap:6px;margin:12px 0; }
 .binder-presets button,.photo-layer-list button { font-size:12px;padding:8px 10px; }
 .photo-layer-list button[aria-pressed='true'] { background:#3e5a49;color:white; }
-.photo-layer-controls { padding:12px;background:#eef2e9;border-radius:10px;margin:10px 0; }
+.photo-layer-controls { padding:12px;background:var(--surface-muted);border-radius:10px;margin:10px 0; }
 .cover-photo-layer { position:absolute;z-index:2;display:block;max-width:none;object-fit:contain;pointer-events:none; }
 .editable-photo { height:auto;padding:0!important;margin:0;border:0;background:transparent!important;touch-action:none;cursor:move;pointer-events:auto;overflow:hidden;line-height:0; }
 .editable-photo img { display:block;width:100%;height:100%;object-fit:inherit;pointer-events:none; }
