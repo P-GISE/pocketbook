@@ -45,8 +45,8 @@ export function newBinder(name = '첫 번째 컬렉션', layout = '3,3', theme) 
     }
 }
 
-export function readCollection() {
-    try { return parseCollection(localStorage.getItem(STORAGE_KEY)) }
+export function readCollection(storage = localStorage) {
+    try { return parseCollection(storage.getItem(STORAGE_KEY)) }
     catch { throw Error('기존 컬렉션을 읽지 못했습니다. 기존 데이터를 보존하며 저장을 중단합니다. 데이터를 복구한 뒤 새로고침해 주세요.') }
 }
 

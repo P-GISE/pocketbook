@@ -426,7 +426,7 @@
             <footer>
                 POCKETBOOK
                 <span>작은 수집이 만드는 큰 즐거움.</span>
-                <span>내 컬렉션은 이 브라우저에 저장 · 카드 정보·시세는 API 직접 조회</span>
+                <span>좋아하는 카드를 한 장씩 모아보세요.</span>
             </footer>
         </main>
         <BinderEditor
@@ -490,6 +490,7 @@ import {
 } from '@/lib/pocketbook'
 export default {
     name: 'PocketbookView',
+    props: { collectionAdapter: { type: Object, default: null } },
     components: { BinderEditor, CardRegistration, CardReferenceEditor, CollectionTracker },
     data() {
         return {
@@ -606,7 +607,7 @@ export default {
     async mounted() {
         document.title = 'Pocketbook · 나의 카드 바인더'
         let saved
-        try { saved = readCollection() } catch (error) { this.storageError = error.message }
+        try { saved = this.collectionAdapter ? readCollection(this.collectionAdapter) : readCollection() } catch (error) { this.storageError = error.message }
         if (saved) {
             Object.assign(this, saved)
         } else {
@@ -680,7 +681,7 @@ export default {
         },
         exportCollection() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY)
+                const raw = (this.collectionAdapter || localStorage).getItem(STORAGE_KEY)
                 if (raw === null) throw Error('저장된 컬렉션이 없어요.')
                 const url = URL.createObjectURL(new Blob([raw], { type: 'application/json' }))
                 const link = document.createElement('a')
@@ -697,13 +698,14 @@ export default {
             if (!file || this.backupBusy) return
             this.backupBusy = true
             try {
-                const previous = localStorage.getItem(STORAGE_KEY)
+                const previous = (this.collectionAdapter || localStorage).getItem(STORAGE_KEY)
                 if (file.size > MAX_BACKUP_BYTES) throw Error('10MB 이하의 백업 파일을 선택해 주세요.')
                 const raw = await file.text()
                 const saved = parseCollectionBackup(raw)
-                if (!confirm(`바인더 ${saved.binders.length}개 · 카드 ${saved.cards.length}장을 복원할까요?\n현재 이 브라우저의 컬렉션 전체가 교체됩니다. 먼저 백업 파일을 저장해 주세요. 취소하면 변경하지 않습니다.`)) return
-                if (localStorage.getItem(STORAGE_KEY) !== previous) throw Error('다른 창에서 컬렉션이 변경됐어요. 최신 백업을 저장한 뒤 다시 시도해 주세요.')
-                localStorage.setItem(STORAGE_KEY, raw)
+                if (!confirm(`바인더 ${saved.binders.length}개 · 카드 ${saved.cards.length}장을 복원할까요?\n현재 계정의 컬렉션 전체가 교체됩니다. 먼저 백업 파일을 저장해 주세요. 취소하면 변경하지 않습니다.`)) return
+                if ((this.collectionAdapter || localStorage).getItem(STORAGE_KEY) !== previous) throw Error('다른 창에서 컬렉션이 변경됐어요. 최신 백업을 저장한 뒤 다시 시도해 주세요.')
+                ;(this.collectionAdapter || localStorage).setItem(STORAGE_KEY, raw)
+                if (this.collectionAdapter) await this.collectionAdapter.flush()
                 const selectedId = saved.cards[0]?.id || null
                 const sameSelection = selectedId === this.selectedId
                 this.priceJob++
@@ -738,7 +740,7 @@ export default {
             }
             try {
                 const b = this.activeBinder
-                localStorage.setItem(
+                ;(this.collectionAdapter || localStorage).setItem(
                     STORAGE_KEY,
                     JSON.stringify({
                         version: 2,
@@ -761,6 +763,7 @@ export default {
             }
         },
         transaction(change) {
+            if (this.backupBusy) return false
             const snapshot = JSON.stringify({
                 cards: this.cards,
                 wishlist: this.wishlist,
