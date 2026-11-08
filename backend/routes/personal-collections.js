@@ -1,0 +1,30 @@
+const express=require('express')
+function createCollectionRouter({accounts,collections,origins,tokenForRequest,limit=300}){
+    const router=express.Router(),allowed=new Set(origins),clients=new Map()
+    router.use((req,res,next)=>{
+        res.set('Cache-Control','no-store')
+        if(req.method!=='GET'&&(!allowed.has(req.headers.origin)||req.headers['x-pocketbook-request']!=='1'||!req.is('application/json')))return res.status(403).json({error:'허용된 화면에서 다시 요청해주세요.'})
+        next()
+    })
+    router.use(async(req,res,next)=>{
+        try{
+            const user=await accounts.session(tokenForRequest(req))
+            if(!user)return res.status(401).json({error:'로그인이 필요합니다.'})
+            if(req.headers['x-pocketbook-account']!==user.id)return res.status(409).json({error:'로그인 계정이 변경됐어요. 다시 열어주세요.'})
+            const time=Date.now()
+            for(const [key,value] of clients)if(value.until<=time)clients.delete(key)
+            if(clients.size>=2048&&!clients.has(user.id))return res.status(429).json({error:'요청이 많습니다. 잠시 후 다시 시도해주세요.'})
+            const entry=clients.get(user.id)||{count:0,until:time+60000};entry.count++;clients.set(user.id,entry)
+            if(entry.count>limit)return res.status(429).set('Retry-After','60').json({error:'저장 요청이 많습니다. 잠시 후 다시 시도해주세요.'})
+            req.collectionOwner=user.id;next()
+        }catch(error){next(error)}
+    })
+    router.use(express.json({limit:'12mb',strict:true}))
+    const handle=operation=>async(req,res,next)=>{
+        try{res.json(await operation(req))}catch(error){if(error.status)return res.status(error.status).json({error:error.message});next(error)}
+    }
+    router.get('/',handle(req=>collections.read(req.collectionOwner)))
+    router.put('/',handle(req=>collections.write(req.collectionOwner,tokenForRequest(req),req.body?.revision,req.body?.collection)))
+    return router
+}
+module.exports={createCollectionRouter}

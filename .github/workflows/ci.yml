@@ -14,6 +14,19 @@ jobs:
     needs: ["security"]
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_ROOT_HOST: '%'
+        ports:
+          - 127.0.0.1:3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -41,7 +54,12 @@ jobs:
         working-directory: front
       - run: npm ci --omit=dev --no-audit --no-fund
         working-directory: backend
-      - run: npm test
+      - name: Test backend with disposable MySQL, including account isolation
+        env:
+          POCKETBOOK_TEST_MYSQL_ADMIN: ${{ runner.temp }}/pocketbook-test-mysql.json
+        run: |
+          node -e "require('node:fs').writeFileSync(process.env.POCKETBOOK_TEST_MYSQL_ADMIN, JSON.stringify({host:'127.0.0.1',port:3306,user:'root',password:''}), {mode:0o600})"
+          npm test
         working-directory: backend
       - name: Build image and verify same-origin serving
         env:
