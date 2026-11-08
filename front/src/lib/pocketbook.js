@@ -4,7 +4,7 @@ export const STICKERS = ['⭐', '💗', '🌸', '🎀', '🦋', '🍀', '✨', '
 export function normalizeTheme(value = {}) {
     return {
         cover: /^#[0-9a-f]{6}$/i.test(value.cover) ? value.cover : '#bc8f94',
-        page: /^#[0-9a-f]{6}$/i.test(value.page) ? value.page : '#fcfbf7',
+        page: /^#[0-9a-f]{6}$/i.test(value.page) ? value.page : '#ffffff',
         pattern: ['plain', 'dots', 'grid', 'stripes'].includes(value.pattern)
             ? value.pattern
             : 'plain',
