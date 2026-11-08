@@ -1,5 +1,12 @@
 # PR72 account storage production plan
 
+## 2026-11-08 reviewed server-image execution update
+
+A later explicit user request authorized building and deploying on the existing server. The previous artifact-only ruling below is historical and superseded for this manual one-off execution, not for the normal automatic deployment policy. Exact source0f12809b was built without source changes, scanned and reviewed as imagea8f8a8ba; receipt at10:56:57UTC records reviewed-server-image and run_id:null. Failed CI42467590424 is only a reference, never image provenance. Nine pinned operator files and ten evidence bindings were explicitly reviewed; the old build controller was retired after its lifecycle flaw was found and its completed run reconciled. No new automation was introduced.
+
+Real public A/B UI/API account storage and isolation passed; final owned-account cleanup/data audit and guide completion are recorded in [the final report](../../accounts-server-build-20261108.md). Physical phone capture, real-card accuracy and profile/password/withdrawal UI are outside this completed public-storage scenario. Local app setup and other project DB access remain forbidden.
+
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** Verify and prepare only Pocketbook's existing server DB, then deploy PR72 and verify isolated account collections.
@@ -24,9 +31,9 @@
 - [x] Run a fresh Pocketbook backup; restore its data/DDL into an owned temporary schema and compare hashes.
 - [x] Apply and verify SQL003/004 in isolation, then only the three production tables and their DML grants; preserve original eight tables.
 - [x] Verify candidate source and full tests/build/account integration on the existing server under bounded resources; obtain independent review.
-- [ ] Resolve required defects, refresh exact-head CI and mark PR72 ready only after DB readiness. Merge and deploy the verified exact image through existing protected review.
-- [ ] Verify two synthetic users, separate sessions/devices, photos/bookmarks/revision conflict/logout; clean up only synthetic accounts and check original data/other containers.
-- [ ] Update operating guide and main source parity with final SHA/image/CI/evidence/remaining limitations.
+- [x] Confirm DB readiness, merge PR72 and deploy the exact reviewed image. The later user-authorized server-build route completed despite CI artifact upload failure; failed CI was not used as image provenance.
+- [x] Verify two synthetic users and independent browser sessions, photos/bookmarks/revision conflict/logout; clean up only synthetic accounts and verify original data/other containers. Physical devices were not tested.
+- [x] Update operating guide with final SHA/image/CI/evidence/remaining limitations. This documentation PR carries the result; source was unchanged and matched216 Git blobs/modes.
 
 ## 2026-11-08 execution checkpoint
 
