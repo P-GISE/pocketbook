@@ -28,21 +28,46 @@ test('MobileNet ranking uses cosine similarity and releases image URLs and tenso
     assert.equal(result[0].id,2);assert.equal(result[0].score,1);assert.equal(result[1].score,-1)
     assert.equal(downloads,2);assert.equal(tf.memory().numTensors,before)
 })
+
+test('candidate downloads overlap with at most three in flight',async t=>{
+    const before=tf.memory().numTensors
+    let release,entered,downloads=0,active=0,peak=0
+    const gate=new Promise(resolve=>{release=resolve})
+    const started=new Promise(resolve=>{entered=resolve})
+    surfaces(t,async()=>{
+        downloads++;active++;peak=Math.max(peak,active);entered()
+        await gate
+        active--
+        return new Response(JSON.stringify([1,0]))
+    })
+    const items=Array.from({length:7},(_,id)=>({id,thumb:String(id)}))
+    const pending=rankImages({vector:[1,0]},items)
+    try {
+        await started;await new Promise(setImmediate)
+        assert.equal(downloads,3,'a slow first download must not block the next two')
+    } finally {release();await pending}
+    assert.equal(downloads,7);assert.equal(peak,3)
+    assert.ok(items.every(item=>item.score===1))
+    assert.equal(tf.memory().numTensors,before)
+})
 test('cancelling candidate image download stops ranking and releases the query tensor',async t=>{
     const controller=new AbortController(),before=tf.memory().numTensors
-    let entered
+    let entered,downloads=0
     const started=new Promise(resolve=>{entered=resolve})
     surfaces(t,(url,{signal})=>new Promise((resolve,reject)=>{
-        entered();signal.addEventListener('abort',()=>reject(signal.reason),{once:true})
+        downloads++;entered();signal.addEventListener('abort',()=>reject(signal.reason),{once:true})
     }))
-    const pending=rankImages({vector:[1,0]},[{id:1,thumb:'pending'},{id:2,thumb:'must-not-download'}],()=>true,controller.signal)
+    const items=Array.from({length:7},(_,id)=>({id,thumb:String(id),score:0.2}))
+    const pending=rankImages({vector:[1,0]},items,()=>true,controller.signal)
     await started;controller.abort()
     assert.deepEqual(await pending,[])
+    assert.ok(downloads<=3);assert.ok(items.every(item=>item.score===0.2))
     assert.equal(tf.memory().numTensors,before)
 })
 
 test('ranking timeout releases its tensor and URL while a late image decode cannot change scores',async t=>{
-    let expire,entered,release,revoked=0
+    let expire,entered,revoked=0
+    const releases=[]
     const started=new Promise(resolve=>{entered=resolve})
     const previous=globalThis.captureVisionTimer,originalRevoke=URL.revokeObjectURL
     globalThis.captureVisionTimer=fn=>{expire=fn;return 0}
@@ -51,12 +76,12 @@ test('ranking timeout releases its tensor and URL while a late image decode cann
     const timedSource=source.replace('setTimeout(() => {','globalThis.captureVisionTimer(() => {')
     const timed=await import(`data:text/javascript;base64,${Buffer.from(timedSource).toString('base64')}`)
     surfaces(t,async()=>new Response('image'))
-    globalThis.Image=class {decode(){entered();return new Promise(resolve=>{release=resolve})}}
-    const before=tf.memory().numTensors,items=[{thumb:'pending',score:0.2}]
+    globalThis.Image=class {decode(){return new Promise(resolve=>{releases.push(resolve);if(releases.length===3)entered()})}}
+    const before=tf.memory().numTensors,items=Array.from({length:3},(_,id)=>({thumb:String(id),score:0.2}))
     const pending=timed.rankImages({vector:[1,0]},items)
     await started;expire()
     await assert.rejects(pending,/시간.*수동/)
-    assert.equal(tf.memory().numTensors,before);assert.equal(revoked,1)
-    release();await new Promise(setImmediate)
-    assert.equal(items[0].score,0.2);assert.equal(tf.memory().numTensors,before)
+    assert.equal(tf.memory().numTensors,before);assert.equal(revoked,3)
+    releases.forEach(resolve=>resolve());await new Promise(setImmediate)
+    assert.ok(items.every(item=>item.score===0.2));assert.equal(tf.memory().numTensors,before)
 })

@@ -57,32 +57,39 @@ export async function rankImages(photo, items, isCurrent = () => true, signal) {
         const vector = tf.tidy(() => model.infer(photo, true).squeeze())
 
         try {
-            for (const item of items) {
-                if (!current()) return []
-                let url
-                try {
-                    const response=await deadline.wait(fetch(item.thumb,{signal:deadline.signal}))
-                    if(!response.ok)throw Error('후보 이미지를 읽지 못했습니다.')
-                    const blob=await deadline.wait(response.blob())
-                    if(!current())return []
-                    url=URL.createObjectURL(blob)
-                    const image = new Image()
-                    image.src = url
-                    await deadline.wait(image.decode())
-                    if(!current())return []
-                    item.score = tf.tidy(() => {
-                        const v = model.infer(image, true).squeeze()
-                        return tf
-                            .sum(tf.mul(vector, v))
-                            .div(tf.norm(vector).mul(tf.norm(v)))
-                            .dataSync()[0]
-                    })
-                } catch (error) {
-                    if(error?.code==='VISION_TIMEOUT')throw error
-                    if(!current())return []
-                    item.score = null
-                } finally {if(url)URL.revokeObjectURL(url)}
+            let next = 0
+            // Overlap slow image downloads without sending every candidate at once.
+            const compare = async () => {
+                while (next < items.length) {
+                    if (!current()) return []
+                    const item = items[next++]
+                    let url
+                    try {
+                        const response=await deadline.wait(fetch(item.thumb,{signal:deadline.signal}))
+                        if(!response.ok)throw Error('후보 이미지를 읽지 못했습니다.')
+                        const blob=await deadline.wait(response.blob())
+                        if(!current())return []
+                        url=URL.createObjectURL(blob)
+                        const image = new Image()
+                        image.src = url
+                        await deadline.wait(image.decode())
+                        if(!current())return []
+                        item.score = tf.tidy(() => {
+                            const v = model.infer(image, true).squeeze()
+                            return tf
+                                .sum(tf.mul(vector, v))
+                                .div(tf.norm(vector).mul(tf.norm(v)))
+                                .dataSync()[0]
+                        })
+                    } catch (error) {
+                        if(error?.code==='VISION_TIMEOUT')throw error
+                        if(!current())return []
+                        item.score = null
+                    } finally {if(url)URL.revokeObjectURL(url)}
+                }
             }
+            await Promise.all(Array.from({ length: Math.min(3, items.length) }, compare))
+            if (!current()) return []
             return items.sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
         } finally {
             vector.dispose()
