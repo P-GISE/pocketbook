@@ -5,6 +5,31 @@ const source=await readFile(new URL('../src/lib/cardCatalog.js',import.meta.url)
 const {matchCatalog,registrationRecord,normalizeCatalog,priceSummary}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 const card={id:1,name:'Alakazam',image:'/api/cards/catalog/1/image',visualScore:.99,person:'Pokémon',clue:'Base Set · 1 · en',prices:[{amount:47.99,currency:'EUR',provider:'cardmarket',type:'trend',variant:'unspecified',observedAt:'2026-10-19T10:00:00Z'}]}
 
+test('strict server image and edge evidence skips optional neural preparation',async()=>{
+    const recognition={method:'image-candidates',ocr:{title:'noise'}}
+    const cards=[{...card,id:'pineco',visualScore:.967059,edgeScore:.946429,ocrScore:.33},
+        {...card,id:'visual-boundary',visualScore:.9,edgeScore:.75},
+        {...card,id:'weak-visual',visualScore:.899,edgeScore:.99},
+        {...card,id:'weak-edge',visualScore:.99,edgeScore:.749},
+        {...card,id:'non-finite',visualScore:Infinity,edgeScore:.99},
+        {...card,id:'over-range',visualScore:.99,edgeScore:1.1}]
+    const result=await matchCatalog({toDataURL:()=> 'photo'},{post:async()=>({data:{cards,recognition,warnings:['원천 일부 지연']}})},()=>{throw Error('strict server evidence must not load MobileNet')})
+    assert.deepEqual(result.map(c=>c.id),['pineco','visual-boundary'])
+    assert.ok(result.every(c=>c.needsReview&&c.recognition.method==='visual+edges'))
+    assert.deepEqual(result[0].recognition.ocr,recognition.ocr)
+    assert.match(result[0].warnings.join(' '),/원천 일부 지연.*직접 확인/)
+})
+
+test('incomplete neural comparison retains confidence rules and discloses compared candidate counts',async()=>{
+    const cards=[{...card,id:'matched',visualScore:.8,edgeScore:.5},{...card,id:'not-compared',visualScore:.8,edgeScore:.5},{...card,id:'low-neural',visualScore:.8,edgeScore:.5}]
+    const result=await matchCatalog({toDataURL:()=> 'photo'},{post:async()=>({data:{cards,recognition:{method:'image-candidates'}}})},async(photo,items)=>Object.assign([{...items[0],score:.92},{...items[2],score:.6}],{comparisonIncomplete:true}))
+    assert.deepEqual(result.map(c=>c.id),['matched'])
+    assert.equal(result[0].recognition.method,'mobilenet');assert.equal(result[0].needsReview,true)
+    assert.equal(result[0].recognition.candidateCount,2)
+    assert.match(result[0].warnings.join(' '),/2.*3.*직접 확인/)
+    await assert.rejects(matchCatalog({toDataURL:()=> 'photo'},{post:async()=>({data:{cards}})},async(photo,items)=>Object.assign([{...items[0],score:.6},{...items[2],score:.6}],{comparisonIncomplete:true})),/2.*3.*직접 확인/)
+})
+
 test('source and index failures survive matching instead of appearing as a clean no-match',async()=>{
     const warnings=['일부 후보 이미지를 색인하지 못했습니다.']
     const key='pokemon-korea:ko:BS2023002004'
@@ -74,9 +99,9 @@ test('OCR and edge results retain server order without being discarded by Mobile
     assert.equal(result[0].name,'Charizard');assert.equal(result[0].recognition.ocr.title,'Charizard');assert.equal(result[0].needsReview,false)
 })
 
-test('unreadable text uses MobileNet scores rather than server edge ordering',async()=>{
+test('unreadable text below strict server evidence uses MobileNet scores rather than edge ordering',async()=>{
     const recognition={method:'image-candidates',ocr:{title:'',footer:'',confidence:0},indexedCards:15617}
-    const first={...card,id:1,name:'Edge winner',visualScore:.95,edgeScore:.9,ocrScore:0}
+    const first={...card,id:1,name:'Edge winner',visualScore:.89,edgeScore:.9,ocrScore:0}
     const second={...card,id:2,name:'Neural winner',visualScore:.55,edgeScore:.2,ocrScore:0}
     const result=await matchCatalog({toDataURL:()=> 'image'},{post:async()=>({data:{cards:[first,second],recognition}})},async(photo,items)=>items.map(c=>({...c,score:c.id==='2'?.94:.79})))
     assert.equal(result[0].id,'2')
@@ -85,7 +110,7 @@ test('unreadable text uses MobileNet scores rather than server edge ordering',as
 })
 test('OCR candidates without enough text evidence also invoke MobileNet',async()=>{
     let ranked=false
-    const result=await matchCatalog({toDataURL:()=> 'image'},{post:async()=>({data:{cards:[{...card,edgeScore:.9,ocrScore:0}],recognition:{method:'ocr+edges',ocr:{title:'noise'}}}})},async(photo,items)=>{ranked=true;return items.map(c=>({...c,score:.92}))})
+    const result=await matchCatalog({toDataURL:()=> 'image'},{post:async()=>({data:{cards:[{...card,visualScore:.89,edgeScore:.9,ocrScore:0}],recognition:{method:'ocr+edges',ocr:{title:'noise'}}}})},async(photo,items)=>{ranked=true;return items.map(c=>({...c,score:.92}))})
     assert.equal(ranked,true);assert.equal(result[0].recognition.method,'mobilenet')
 })
 test('leaving during MobileNet comparison discards its result',async()=>{
@@ -117,30 +142,31 @@ test('ranking failure with weak candidates preserves the error rather than promo
     await assert.rejects(matchCatalog({toDataURL:()=> 'photo'},{post:async()=>({data:{cards:[{...card,visualScore:.74,edgeScore:.9}]}})},async()=>{throw error}),value=>value===error)
 })
 
-test('low neural scores retain strong server candidates for explicit review without hiding OCR conflicts',async()=>{
+test('strict server candidates require explicit review without hiding OCR conflicts',async()=>{
     const recognition={method:'image-candidates',ocr:{title:'noise',footer:'2/80'}}
     const strong={...card,id:'charizard',visualScore:.9452346966,edgeScore:.9522916635}
     const cards=[strong,{...card,id:'weak-visual',visualScore:.899,edgeScore:.99},{...card,id:'weak-edge',visualScore:.99,edgeScore:.749},{...card,id:'invalid',visualScore:Infinity,edgeScore:.99},{...card,id:'over-range',visualScore:.99,edgeScore:1.1}]
     const client={post:async()=>({data:{cards,recognition,warnings:['원천 일부 지연']}})},photo={toDataURL:()=> 'photo'}
     const low=async(photo,items)=>items.map(c=>({...c,score:.5}))
-    const result=await matchCatalog(photo,client,low)
+    const result=await matchCatalog(photo,client,()=>{throw Error('strict server candidates must not load MobileNet')})
     assert.deepEqual(result.map(c=>c.id),['charizard'])
     assert.equal(result[0].needsReview,true)
     assert.equal(result[0].recognition.method,'visual+edges')
     assert.deepEqual(result[0].recognition.ocr,recognition.ocr)
     assert.match(result[0].warnings.join(' '),/원천 일부 지연.*직접 확인/)
-    const neural=await matchCatalog(photo,client,async(photo,items)=>items.map(c=>({...c,score:c.id==='weak-edge'?.8:.5})))
+    const weakClient={post:async()=>({data:{cards:cards.slice(1),recognition}})}
+    const neural=await matchCatalog(photo,weakClient,async(photo,items)=>items.map(c=>({...c,score:c.id==='weak-edge'?.8:.5})))
     assert.deepEqual(neural.map(c=>c.id),['weak-edge'])
     assert.equal(neural[0].recognition.method,'mobilenet')
     let current=true
-    assert.deepEqual(await matchCatalog(photo,client,async(...args)=>{const result=await low(...args);current=false;return result},()=>current),[])
+    assert.deepEqual(await matchCatalog(photo,weakClient,async(...args)=>{const result=await low(...args);current=false;return result},()=>current),[])
     const controller=new AbortController()
-    assert.deepEqual(await matchCatalog(photo,client,async(...args)=>{const result=await low(...args);controller.abort();return result},()=>true,controller.signal),[])
+    assert.deepEqual(await matchCatalog(photo,weakClient,async(...args)=>{const result=await low(...args);controller.abort();return result},()=>true,controller.signal),[])
     assert.deepEqual(await matchCatalog(photo,{post:async()=>({data:{cards:cards.slice(1),recognition}})},low),[])
 })
 
 test('cancelled or obsolete failed ranking never publishes server fallback candidates',async()=>{
-    const client={post:async()=>({data:{cards:[{...card,edgeScore:.9}]}})},photo={toDataURL:()=> 'photo'}
+    const client={post:async()=>({data:{cards:[{...card,visualScore:.85,edgeScore:.9}]}})},photo={toDataURL:()=> 'photo'}
     const controller=new AbortController(),cancelled=Object.assign(Error('cancelled'),{code:'ERR_CANCELED'})
     await assert.rejects(matchCatalog(photo,client,async()=>{controller.abort();throw cancelled},()=>true,controller.signal),value=>value===cancelled)
     let current=true
