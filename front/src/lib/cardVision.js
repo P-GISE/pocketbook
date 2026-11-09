@@ -4,7 +4,7 @@ import visionAssets from './vision-assets.json'
 // TensorFlow는 기존 npm 패키지를 재사용하고, 무거운 모델은 필요할 때만 읽습니다.
 let mobileModel, cvPromise, cornerDetectionBusy = false
 
-function visionDeadline(message, isCurrent, signal) {
+function visionDeadline(message, isCurrent, signal, milliseconds = 15000) {
     const controller = new AbortController()
     let rejectDeadline
     const expired = new Promise((_, reject) => { rejectDeadline = reject })
@@ -15,7 +15,7 @@ function visionDeadline(message, isCurrent, signal) {
     const timer = setTimeout(() => {
         rejectDeadline(Object.assign(Error(message), { code: 'VISION_TIMEOUT' }))
         controller.abort()
-    }, 15000)
+    }, milliseconds)
     signal?.addEventListener('abort', cancel, { once: true })
     return {
         signal: controller.signal,
@@ -31,8 +31,8 @@ function visionDeadline(message, isCurrent, signal) {
 
 export async function rankImages(photo, items, isCurrent = () => true, signal) {
     if(signal?.aborted || !isCurrent())return []
-    const deadline = visionDeadline('이미지 비교 준비 시간이 초과되었습니다. 잠시 후 다시 시도하거나 카드 정보를 수동으로 입력해주세요.', isCurrent, signal)
-    const current = deadline.current
+    let deadline = visionDeadline('이미지 비교 준비 시간이 초과되었습니다. 잠시 후 다시 시도하거나 카드 정보를 수동으로 입력해주세요.', isCurrent, signal, 45000)
+    const current = () => deadline.current()
     try {
         const tf = await deadline.wait(import('@tensorflow/tfjs'))
         if(!current())return []
@@ -54,10 +54,13 @@ export async function rankImages(photo, items, isCurrent = () => true, signal) {
 
         const model = await deadline.wait(mobileModel)
         if (!current()) return []
+        deadline.finish()
+        deadline = visionDeadline('이미지 비교 시간이 초과되었습니다. 잠시 후 다시 시도하거나 카드 정보를 수동으로 입력해주세요.', isCurrent, signal)
         const vector = tf.tidy(() => model.infer(photo, true).squeeze())
 
         try {
             let next = 0
+            const completed = []
             // Overlap slow image downloads without sending every candidate at once.
             const compare = async () => {
                 while (next < items.length) {
@@ -81,6 +84,7 @@ export async function rankImages(photo, items, isCurrent = () => true, signal) {
                                 .div(tf.norm(vector).mul(tf.norm(v)))
                                 .dataSync()[0]
                         })
+                        if (Number.isFinite(item.score)) completed.push(item)
                     } catch (error) {
                         if(error?.code==='VISION_TIMEOUT')throw error
                         if(!current())return []
@@ -88,7 +92,12 @@ export async function rankImages(photo, items, isCurrent = () => true, signal) {
                     } finally {if(url)URL.revokeObjectURL(url)}
                 }
             }
-            await Promise.all(Array.from({ length: Math.min(3, items.length) }, compare))
+            try { await Promise.all(Array.from({ length: Math.min(3, items.length) }, compare)) }
+            catch (error) {
+                if(signal?.aborted || !isCurrent())return []
+                if(error?.code!=='VISION_TIMEOUT' || !completed.length)throw error
+                return Object.assign(completed.sort((a,b)=>b.score-a.score),{comparisonIncomplete:true})
+            }
             if (!current()) return []
             return items.sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
         } finally {

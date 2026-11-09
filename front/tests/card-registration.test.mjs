@@ -9,6 +9,18 @@ const {parse,compileTemplate}=require('@vue/compiler-sfc')
 const parsed=parse(await readFile(new URL('../src/components/pocketbook/CardRegistration.vue',import.meta.url),'utf8'))
 const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','return')
 
+test('web search discloses partial comparison counts while retaining the probability disclaimer',async()=>{
+    const items=[{id:'one'},{id:'two'},{id:'three'}]
+    const partial=Object.assign(items.slice(0,2),{comparisonIncomplete:true})
+    const component=new Function('rankImages','markRaw','searchQuery',script)(async()=>partial,v=>v,()=> 'Pineco')
+    const ctx={...component.data(),form:{person:'Pineco',clue:''},$axios:{get:async()=>({data:{results:items}})}}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    ctx.cropped=()=>({});ctx.invalidate=()=>{ctx.run++}
+    await ctx.webSearch()
+    assert.equal(ctx.candidates,partial)
+    assert.match(ctx.webStatus,/2.*3/);assert.match(ctx.webStatus,/확률이 아니므로 직접 확인/)
+})
+
 test('registration shows a source outage warning beside a usable comparison candidate',async()=>{
  const component=new Function('matchCatalog','rankImages','markRaw',script)(async()=>[{id:'s9',name:'리자몽 VSTAR',image:'/image',warnings:['공식 상세 메타데이터를 확인하지 못했습니다.']}],()=>{},v=>v)
  const ctx={...component.data(),step:2,photo:{},$refs:{dialog:{open:true}},$nextTick:fn=>fn()};for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)

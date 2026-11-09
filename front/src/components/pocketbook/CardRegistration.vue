@@ -787,6 +787,7 @@ export default {
                     if (run === this.run) {
                         this.candidates = ranked
                         this.webStatus =
+                            (ranked.comparisonIncomplete ? `비교 시간이 초과되어 ${ranked.length}/${items.length}장만 비교했습니다. ` : '') +
                             '시각적 특징이 가까운 순서입니다. 동일 카드 확률이 아니므로 직접 확인하세요.'
                     }
                 } catch {

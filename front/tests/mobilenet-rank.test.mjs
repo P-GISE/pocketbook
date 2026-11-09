@@ -85,3 +85,36 @@ test('ranking timeout releases its tensor and URL while a late image decode cann
     releases.forEach(resolve=>resolve());await new Promise(setImmediate)
     assert.ok(items.every(item=>item.score===0.2));assert.equal(tf.memory().numTensors,before)
 })
+
+for(const mode of ['timeout','abort','obsolete'])test(`completed scores survive only comparison timeout, never ${mode==='timeout'?'include unfinished candidates':mode}`,async t=>{
+    let expire,entered,current=true,revoked=0
+    const releases=[],controller=new AbortController(),nativeFetch=globalThis.fetch
+    const started=new Promise(resolve=>{entered=resolve})
+    const previous=globalThis.captureVisionTimer,originalRevoke=URL.revokeObjectURL
+    globalThis.captureVisionTimer=fn=>{expire=fn;return 0}
+    URL.revokeObjectURL=url=>{revoked++;originalRevoke(url)}
+    t.after(()=>{globalThis.captureVisionTimer=previous;URL.revokeObjectURL=originalRevoke})
+    const timedSource=source.replace('setTimeout(() => {','globalThis.captureVisionTimer(() => {')+`\n// partial-${mode}`
+    const timed=await import(`data:text/javascript;base64,${Buffer.from(timedSource).toString('base64')}`)
+    surfaces(t,async url=>new Response(JSON.stringify({pending:url!=='0',vector:[1,0]})))
+    globalThis.Image=class {async decode(){
+        const payload=await nativeFetch(this.src).then(r=>r.json())
+        if(payload.pending)await new Promise(resolve=>{releases.push(resolve);if(releases.length===3)entered()})
+        this.vector=payload.vector
+    }}
+    const before=tf.memory().numTensors,items=Array.from({length:7},(_,id)=>({id,thumb:String(id),score:0.2}))
+    const pending=timed.rankImages({vector:[1,0]},items,()=>current,controller.signal)
+    await started
+    if(mode==='abort')controller.abort()
+    else {if(mode==='obsolete')current=false;expire()}
+    let result,error
+    try {result=await pending}catch(value){error=value}
+    releases.forEach(resolve=>resolve());await new Promise(setImmediate)
+    assert.equal(error,undefined)
+    if(mode==='timeout'){
+        assert.deepEqual(result.map(item=>item.id),[0])
+        assert.equal(result[0].score,1);assert.equal(result.comparisonIncomplete,true)
+    }else assert.deepEqual(result,[])
+    assert.ok(items.slice(1).every(item=>item.score===0.2))
+    assert.equal(revoked,4);assert.equal(tf.memory().numTensors,before)
+})
