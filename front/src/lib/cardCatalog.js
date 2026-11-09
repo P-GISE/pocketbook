@@ -61,6 +61,12 @@ export async function matchCatalog(photo, client, rank, isCurrent=()=>true, sign
         const ocrMatches=records.filter(c=>c.ocrScore>=.6&&c.visualScore>=.6&&c.edgeScore>=.3)
         if(ocrMatches.length)return withWarnings(ocrMatches.slice(0,3).map(c=>({...c,recognition,needsReview:false})))
     }
+    const strong=records.filter(c=>Number.isFinite(c.visualScore)&&c.visualScore>=.9&&c.visualScore<=1&&Number.isFinite(c.edgeScore)&&c.edgeScore>=.75&&c.edgeScore<=1)
+        .sort((a,b)=>b.visualScore-a.visualScore).slice(0,3)
+    if(strong.length){
+        warnings.push('서버 이미지·윤곽 비교 후보입니다. 이름·번호와 사진을 직접 확인해주세요.')
+        return withWarnings(strong.map(c=>({...c,recognition:{...recognition,method:'visual+edges',candidateCount:records.length},needsReview:true})))
+    }
     const current=()=>!signal?.aborted&&isCurrent()
     let ranked
     try { ranked=await rank(photo,records.map(record=>({...record,thumb:record.image,title:record.name})),current,signal) }
@@ -74,18 +80,17 @@ export async function matchCatalog(photo, client, rank, isCurrent=()=>true, sign
         return withWarnings(fallback.map(c=>({...c,recognition:{...recognition,method:'visual+edges',candidateCount:records.length},needsReview:true})))
     }
     if(!current())return []
+    if(ranked.comparisonIncomplete)warnings.push(`추가 이미지 비교 시간이 초과되어 ${ranked.length}/${records.length}장만 비교했습니다. 이름·번호와 사진을 직접 확인해주세요.`)
     if(recognition){
         const matches=ranked.filter(c=>Number.isFinite(c.score)&&c.score>=.75)
             .sort((a,b)=>b.score-a.score).slice(0,3)
-            .map(c=>({...c,matchScore:c.score,recognition:{...recognition,method:'mobilenet',candidateCount:records.length},needsReview:true}))
+            .map(c=>({...c,matchScore:c.score,recognition:{...recognition,method:'mobilenet',candidateCount:ranked.comparisonIncomplete?ranked.length:records.length},needsReview:true}))
         if(matches.length)return withWarnings(matches)
-        const fallback=records.filter(c=>Number.isFinite(c.visualScore)&&c.visualScore>=.9&&c.visualScore<=1&&Number.isFinite(c.edgeScore)&&c.edgeScore>=.75&&c.edgeScore<=1)
-            .sort((a,b)=>b.visualScore-a.visualScore).slice(0,3)
-        if(fallback.length)warnings.push('추가 이미지 비교의 유사도가 낮아 서버 이미지·윤곽 후보를 표시했습니다. 이름·번호와 사진을 직접 확인해주세요.')
-        return withWarnings(fallback.map(c=>({...c,recognition:{...recognition,method:'visual+edges',candidateCount:records.length},needsReview:true})))
+        return withWarnings([])
     }
     const confident=ranked.filter(c=>Number.isFinite(c.score)&&c.score>=.75&&c.visualScore>=.65).map(c=>({...c,matchScore:c.score*.65+c.visualScore*.35})).sort((a,b)=>b.matchScore-a.matchScore).slice(0,3)
     if(confident.length)return withWarnings(confident)
+    if(ranked.comparisonIncomplete)return withWarnings([])
     // A low neural score is not proof that the card is absent from the DB.
     // Preserve visually close candidates, explicitly marked for manual review.
     return withWarnings(records.filter(c=>c.visualScore>=.75).sort((a,b)=>b.visualScore-a.visualScore).slice(0,3).map(c=>({...c,needsReview:true})))
