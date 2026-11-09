@@ -10,15 +10,27 @@ const source=(await readFile(new URL('../src/lib/cardVision.js',import.meta.url)
 const corners=[{x:0,y:0},{x:1,y:0},{x:1,y:1},{x:0,y:1}]
 function fixture(options={}) {
     let timer,warps=0,modelLoads=0,detects=0
+    const timers=[]
     const input={width:options.width||100,height:options.height||140,getContext:()=>({getImageData:()=>({data:[]})})}
     const api=new Function('loadScript','visionAssets','window','document','importTf','importScan','importCorners','setTimeout','clearTimeout',source+'\nreturn {straightenCard,rankImages}')(
-        async()=>{}, {opencv:{}}, {cv:{Mat:true}}, {createElement:()=>({output:true})},
+        async()=>{}, {opencv:{}}, options.window||{cv:{Mat:true}}, {createElement:()=>({output:true})},
         options.importTf||(()=>new Promise(()=>{})),
         ()=>options.scan||Promise.resolve({findUploadCardOutline:()=>options.classical===false?null:options.classicalPoints||corners,hasCardBorderEvidence:()=>options.border!==false,warpCardRegion:()=>{warps++}}),
         async()=>{modelLoads++;return {prepareCardCornerModel:async()=>({detect:async()=>{detects++;return options.detect?options.detect():{points:corners}}})}},
-        fn=>{timer=fn;return 1},()=>{})
-    return {...api,input,timeout:()=>timer?.(),counts:()=>({warps,modelLoads,detects})}
+        (fn,ms)=>{timer=fn;timers.push({ms});return timers.length},()=>{})
+    return {...api,input,timers,timeout:()=>timer?.(),counts:()=>({warps,modelLoads,detects})}
 }
+
+test('cold MobileNet preparation has 45 seconds before a fresh 15 second comparison budget',async()=>{
+    let release
+    const tf={ready:async()=>{},tidy:fn=>fn()}
+    const f=fixture({importTf:()=>new Promise(resolve=>{release=()=>resolve(tf)}),window:{mobilenet:{load:async()=>({infer:()=>{throw Error('comparison reached')}})}}})
+    const pending=f.rankImages({},[{thumb:'candidate'}])
+    const rejected=assert.rejects(pending,/comparison reached/)
+    try {assert.deepEqual(f.timers,[{ms:45000}])}
+    finally {release();await rejected}
+    assert.deepEqual(f.timers,[{ms:45000},{ms:15000}])
+})
 
 test('valid classical borders skip the optional ONNX model entirely',async()=>{
     const f=fixture()
