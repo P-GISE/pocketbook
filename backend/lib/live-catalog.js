@@ -6,6 +6,7 @@ const API = 'https://api.tcgdex.net/v2/'
 const cache = new Map()
 const koreanSources = require('./korean-reference-sources.json').filter(source=>!source.metadataFallback)
 const normalize = value=>String(value||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase()
+const isTcgSetQuery=q=>/^(?:(?:sv|sm|swsh|xy|base|dp|bw|s|m)\d+[a-z.\d]*|SVA[M-]?)$/i.test(q)
 function koreanHint(setCode,number,name) {
     return koreanSources.some(row=>normalize(row.setCode)===normalize(setCode) &&
         Number(row.number)===Number(number) && normalize(row.name)===normalize(name))
@@ -43,7 +44,7 @@ function validateImageUrl(input, provider) {
     const tcg = provider === 'tcgdex' && url.origin === 'https://assets.tcgdex.net' &&
         /^\/(en|ja|ko)\/[\w.%~-]+\/[\w.%~-]+\/[\w.%~-]+\/high\.webp$/.test(url.pathname) && !url.search
     const korean = provider === 'pokemon-korea' && url.origin === 'https://pokemoncard.co.kr' &&
-        /^\/public-assets\/home\/data\/cards\.image_www\/data\/wmimages\/[\w./+-]+\.(png|jpg|jpeg)$/i.test(url.pathname) &&
+        /^\/public-assets\/home\/data\/cards\.image_www\/data\/wmimages\/[\w./+-]+\.(png|jpg|jpeg|webp)$/i.test(url.pathname) &&
         (!url.search || /^\?w=\d{1,4}$/.test(url.search))
     if ((!tcg && !korean) || url.username || url.password || url.hash || /%(?:2e|2f|5c|25)/i.test(url.pathname))
         throw fail(502, '허용되지 않은 원본 이미지 주소입니다.')
@@ -150,7 +151,7 @@ async function tcgPage(language,q,count,signal,page=1,number='') {
         params.set('localId','eq:'+forms.join('|'))
     }
 
-    if (/^(?:(?:sv|sm|swsh|xy|base|dp|bw|s)\d+[a-z.\d]*|SVA[M-]?)$/i.test(q)) params.set('set.id','eq:'+q)
+    if (isTcgSetQuery(q)) params.set('set.id','eq:'+q)
     else if (q && !queryNumber) params.set('name','like:'+q)
     return cached(url.href,signal,async () => {
         const result = await tcgJson(url,signal)
@@ -206,10 +207,10 @@ async function searchPage({q='',number='',language='all',limit=24,offset=0,signa
     const streamsCards=streams.flat(),aliases=new Map()
     const printNumber=value=>/^\d+$/.test(String(value))?String(Number(value)):normalize(value)
     const printKey=card=>[normalize(card.setCode),printNumber(card.number),normalize(card.aliasName||card.name)].join(':')
-    const variant=card=>card.id.startsWith('pokemon-korea:')&&!/_\d+\.(?:png|jpe?g)$/i.test(new URL(card.officialImage||card.sourceImageUrl).pathname)
+    const variant=card=>card.id.startsWith('pokemon-korea:')&&!/_\d+\.(?:png|jpe?g|webp)$/i.test(new URL(card.officialImage||card.sourceImageUrl).pathname)
     async function resolveOfficial(card){
         const detail=card.resolvedDetail||await getRemoteCard(card.id,{signal})
-        if(new URL(detail.sourceImageUrl).pathname!==new URL(card.officialImage).pathname||
+        if(!korean.sameOfficialImage(detail.sourceImageUrl,card.officialImage)||
            !(card.officialQuery?korean.matchesKoreanQuery(detail,card.officialQuery):normalize(detail.name).includes(normalize(q))&&printNumber(detail.number)===printNumber(card.number)))
             throw fail(502,'한국 공식 검색 결과와 상세 카드가 일치하지 않습니다.')
         return detail
@@ -317,4 +318,4 @@ async function getSetCards({language,setCode,limit=24,offset=0,signal:requestSig
     }
 }
 
-module.exports = {searchCards,getRemoteCard,getSetCards,parseKey,present,validateImageUrl}
+module.exports = {searchCards,getRemoteCard,getSetCards,parseKey,present,validateImageUrl,isTcgSetQuery}
