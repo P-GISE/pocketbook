@@ -1169,20 +1169,21 @@ header a.logo {
 }
 .pocketbook { --bookmark-paper:#f3f5f4;--bookmark-adhesive:#e1e6e3;--bookmark-edge:#e8e8e8; }
 .bookmark-manage { flex-shrink:0; }
-.book-stage.has-bookmarks { padding-right:80px; }
+.book-stage.has-bookmarks { padding-right:64px; }
 .book-stage { position:relative; }
 .book-scroll-hint { display:none; margin:8px 0; color:var(--muted); font-size:12px; text-align:center; }
 .book-stage:focus-visible { outline:2px solid var(--green);outline-offset:3px; }
 .book-stage { width:100%;max-width:1240px;margin:0 auto; }
-.bookmark-tabs { position:absolute;left:calc(100% - 8px);top:8px;width:76px;max-height:calc(100% - 16px);padding:4px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:thin;z-index:12;box-sizing:border-box; }
+.bookmark-tabs { position:absolute;left:calc(100% - 6px);top:6px;width:60px;max-height:calc(100% - 12px);padding:3px;display:flex;flex-direction:column;gap:5px;overflow-y:auto;scrollbar-width:thin;z-index:12;box-sizing:border-box; }
 .book.closed-back .bookmark-tabs { left:calc(50% - 8px); }
-.bookmark-tab { flex-shrink:0;min-height:44px;min-width:44px;padding:8px 6px 8px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--bookmark-edge);border-radius:2px 7px 7px 2px;color:var(--ink);background:linear-gradient(90deg,var(--bookmark-adhesive) 0 9px,transparent 9px),var(--bookmark-paper);box-shadow:1px 2px 4px #303a3617;text-align:left;transition:transform 120ms ease,background-color 120ms ease; }
-.bookmark-tab b,.bookmark-tab span { max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:inherit;padding:0; }
+.bookmark-tab { flex-shrink:0;min-height:36px;min-width:36px;padding:6px 5px 6px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--bookmark-edge);border-radius:2px 6px 6px 2px;color:var(--ink);background:linear-gradient(90deg,var(--bookmark-adhesive) 0 7px,transparent 7px),var(--bookmark-paper);box-shadow:1px 2px 4px #303a3617;text-align:left;transition:transform 120ms ease,background-color 120ms ease; }
+.bookmark-tab b,.bookmark-tab span { max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:inherit;padding:0; }
 .bookmark-tab:hover,.bookmark-tab[aria-current='page'] { background-color:var(--bookmark-paper);transform:translateX(3px);border-color:var(--green); }
 .bookmark-tab:focus-visible,.page-bookmark-add:focus-visible { outline:2px solid var(--green);outline-offset:2px; }
 .page.bookmark-target { outline:2px solid var(--green);outline-offset:-3px; }
 .custom-book .pagetop { flex-wrap:wrap;align-items:center; }
-.page-bookmark-add { min-width:44px;min-height:44px;padding:4px 8px;font-size:10px;white-space:nowrap;background:#f4f5f1;border-color:var(--line); }
+.page-bookmark-add { position:relative;min-width:40px;min-height:28px;padding:2px 6px;font-size:9px;white-space:nowrap;background:#f4f5f1;border-color:var(--line);border-radius:6px; }
+.page-bookmark-add::before { content:'';position:absolute;inset:-8px -4px; }
 .bookmark-dialog { position:fixed;inset:0;margin:auto;width:min(480px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);padding:0;box-sizing:border-box;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:auto; }
 .bookmark-dialog form { display:flex;flex-direction:column;min-height:100%; }
 .bookmark-dialog-heading { display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:24px 24px 18px;border-bottom:1px solid var(--line); }
@@ -1212,9 +1213,9 @@ header a.logo {
     .book-stage:has(.custom-book:not(.closed-front):not(.closed-back)) { overflow-x:auto; overscroll-behavior-x:contain; }
     .book.custom-book:not(.closed-front):not(.closed-back) { min-width:520px; }
     .binderarea:has(.custom-book:not(.closed-front):not(.closed-back)) .book-scroll-hint { display:block; }
-    .book-stage.has-bookmarks { padding-right:12px;padding-bottom:calc(var(--book-depth,12px) + 80px); }
+    .book-stage.has-bookmarks { padding-right:6px;padding-bottom:calc(var(--book-depth,12px) + 68px); }
     .bookmark-tabs { top:auto;bottom:-52px;left:8px;width:calc(100% - 16px);max-height:none;flex-direction:row;overflow-x:auto;overflow-y:hidden; }
-    .bookmark-tab { flex:0 0 76px; }
+    .bookmark-tab { flex:0 0 64px; }
     .book.closed-front .bookmark-tabs { left:calc(50% + 8px);width:calc(50% - 16px); }
     .book.closed-back .bookmark-tabs { left:8px;width:calc(50% - 16px); }
     .bookmark-tab:hover,.bookmark-tab[aria-current='page'] { transform:translateY(-2px); }
