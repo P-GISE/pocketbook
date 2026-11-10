@@ -1,18 +1,22 @@
 .binder-shelf {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
     min-width: 0;
     margin-bottom: 0;
 }
 
 .shelf-heading {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    margin-bottom: 8px;
+    flex: 0 0 auto;
+    margin: 0;
 }
 
 .shelf-heading > div {
-    grid-column: 2;
-    text-align: center;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    text-align: left;
 }
 
 .shelf-heading button {
@@ -21,10 +25,7 @@
 }
 
 .shelf-heading .eyebrow {
-    font-size: 8px;
-    letter-spacing: 1.8px;
-    display: block;
-    margin-bottom: 6px;
+    display: none;
 }
 
 .shelf-heading h2 {
@@ -47,34 +48,34 @@
 
 #binderTabs {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     overflow-x: auto;
-    padding: 3px 2px 7px;
+    padding: 2px;
 }
 
 #binderTabs::before,
 #binderTabs::after {
-    content: '';
-    margin: auto;
+    display: none;
 }
 
 .binder-tab {
     display: flex;
     align-items: center;
     gap: 12px;
-    min-width: 175px;
+    min-width: 190px;
     max-width: 250px;
     text-align: left;
-    padding: 8px 14px;
+    padding: 6px 10px;
     background: var(--surface);
     border: 1px solid var(--line);
+    border-radius: 8px;
     flex-shrink: 0;
 }
 
 .binder-tab.active {
-    border-color: #789083;
-    background: #f4f7f5;
-    box-shadow: 0 0 0 1px #78908335;
+    border-color: #cfcfcf;
+    background: #fff;
+    box-shadow: 0 1px 4px #171a180a;
 }
 
 .binder-icon {
@@ -185,28 +186,24 @@
 }
 
 @media (min-width: 701px) {
-    .binder-shelf {
-        grid-column: 2;
-        grid-row: 1;
-    }
     .workspace > .collection {
         grid-column: 1;
-        grid-row: 2;
+        grid-row: 1;
     }
     .workspace > .binderarea {
         grid-column: 2;
-        grid-row: 2;
+        grid-row: 1;
     }
     .workspace > .detail {
         grid-column: 3;
-        grid-row: 2;
+        grid-row: 1;
     }
 }
 
 @media (min-width: 701px) and (max-width: 1179px) {
     .workspace > .detail {
         grid-column: 1 / -1;
-        grid-row: 3;
+        grid-row: 2;
     }
 }
 
@@ -219,7 +216,8 @@
         max-width: 145px;
     }
     .binder-shelf {
-        margin-bottom: -12px;
+        justify-content: flex-start;
+        width: 100%;
     }
     .shelf-heading {
         grid-template-columns: 1fr auto;
@@ -289,7 +287,7 @@
     transition: background 0.15s, outline 0.15s;
     min-width: 0;
     padding: 20px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--panel-line);
     border-radius: 12px;
     background: var(--surface);
 }

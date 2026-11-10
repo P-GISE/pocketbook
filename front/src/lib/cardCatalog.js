@@ -26,6 +26,30 @@ export async function searchCatalogPage(client,params,signal) {
     return data
 }
 
+function normalizedEvidence(evidence) {
+    const result={}
+    for(const field of ['numberMatch','numberConflict','nameConflict','setMatch','setConflict','hpMatch','bodyMatch']){
+        if(typeof evidence?.[field]==='boolean')result[field]=evidence[field]
+    }
+    if(Number.isFinite(evidence?.iconScore)&&evidence.iconScore>=0&&evidence.iconScore<=1)result.iconScore=evidence.iconScore
+    for(const field of ['queryHp','refHp'])if(Number.isSafeInteger(evidence?.[field])&&evidence[field]>0&&evidence[field]<=999)result[field]=evidence[field]
+    return result
+}
+
+export function recognitionSummary(card) {
+    if(!card)return ''
+    const evidence=normalizedEvidence(card.evidence),parts=[]
+    for(const [field,label] of [['numberMatch','번호 일치'],['setMatch','인쇄 세트 일치'],['hpMatch','HP 일치'],['bodyMatch','기술·설명 일치']])if(evidence[field])parts.push(label)
+    if(evidence.iconScore>=.9)parts.push('아이콘 영역 유사')
+    const transform=card.recognition?.transform
+    if([90,180,270].includes(transform?.rotation))parts.push(`비교용 ${transform.rotation}° 회전`)
+    if(transform?.mirrored===true)parts.push('비교용 좌우반전')
+    if(transform?.enhanced===true)parts.push('비교용 밝기·잡음 보정')
+    if(card.evidenceStatus==='limited'||card.recognition?.evidenceLimited===true)parts.push('일부 단서를 읽지 못했습니다. 흐림·픽셀·줄무늬가 심하면 다시 촬영해주세요.')
+    if(parts.length)parts.push('유사도는 일치 확률이 아닙니다. 이름·번호를 확인해주세요. 원본 사진은 유지됩니다.')
+    return parts.join(' · ')
+}
+
 export function normalizeCatalog(payload) {
     const records=Array.isArray(payload)?payload:payload?.cards
     if(!Array.isArray(records))throw Error('카드 API 응답에 cards 배열이 필요합니다.')
@@ -35,6 +59,7 @@ export function normalizeCatalog(payload) {
         source:typeof c.source==='string'&&/^https?:\/\//.test(c.source)?c.source:null
         ,prices:Array.isArray(c.prices)?c.prices:[],...printingFields(c),visualScore:Number(c.visualScore)||0,
         edgeScore:Number(c.edgeScore)||0,ocrScore:Number(c.ocrScore)||0,matchScore:Number(c.matchScore)||0,edgeImage:c.edgeImage||null,
+        evidence:normalizedEvidence(c.evidence),evidenceStatus:['complete','limited'].includes(c.evidenceStatus)?c.evidenceStatus:undefined,needsReview:c.needsReview===true,
         badgeEvidence:c.badgeEvidence?.label==='ex'&&c.badgeEvidence.method==='reference-region'&&Number.isFinite(c.badgeEvidence.visualScore)&&c.badgeEvidence.visualScore>=.95&&c.badgeEvidence.visualScore<=1&&Number.isFinite(c.badgeEvidence.edgeScore)&&c.badgeEvidence.edgeScore>=.9&&c.badgeEvidence.edgeScore<=1
             ?{label:'ex',method:'reference-region',visualScore:c.badgeEvidence.visualScore,edgeScore:c.badgeEvidence.edgeScore}:undefined
     }))
@@ -48,7 +73,7 @@ export async function matchCatalog(photo, client, rank, isCurrent=()=>true, sign
     try { response=await client.post(`${endpoint}/match`,body,{signal}) }
     catch(error){if(signal?.aborted||error.code==='ERR_CANCELED')throw error;throw Error(error.response?.data?.error||'사진 인식 서버에 연결하지 못했습니다.')}
     if(signal?.aborted||!isCurrent())return []
-    const records=normalizeCatalog(response.data).filter(c=>c.image)
+    const records=normalizeCatalog(response.data).filter(c=>c.image&&!c.evidence.nameConflict&&!c.evidence.numberConflict&&!c.evidence.setConflict)
     const warnings=Array.isArray(response.data.warnings)?response.data.warnings.filter(w=>typeof w==='string'&&w.trim()):[]
     function withWarnings(matches){
         if(!warnings.length)return matches
@@ -59,7 +84,7 @@ export async function matchCatalog(photo, client, rank, isCurrent=()=>true, sign
     const recognition=response.data.recognition
     if(recognition?.method==='ocr+edges'){
         const ocrMatches=records.filter(c=>c.ocrScore>=.6&&c.visualScore>=.6&&c.edgeScore>=.3)
-        if(ocrMatches.length)return withWarnings(ocrMatches.slice(0,3).map(c=>({...c,recognition,needsReview:false})))
+        if(ocrMatches.length)return withWarnings(ocrMatches.slice(0,3).map(c=>({...c,recognition,needsReview:c.needsReview||c.evidenceStatus==='limited'||recognition.evidenceLimited===true})))
     }
     const strong=records.filter(c=>Number.isFinite(c.visualScore)&&c.visualScore>=.9&&c.visualScore<=1&&Number.isFinite(c.edgeScore)&&c.edgeScore>=.75&&c.edgeScore<=1)
         .sort((a,b)=>b.visualScore-a.visualScore).slice(0,3)

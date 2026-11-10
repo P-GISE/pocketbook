@@ -46,7 +46,7 @@ export function hasCardBorderEvidence(rgba, width, height, points) {
 
 // Upload scanner: Otsu threshold + opening + convex quadrilateral + homography.
 // Reference workflow: https://github.com/webnautes/nudapeu/blob/master/1399-1
-export function findUploadCardOutline(cv, frame) {
+export function findUploadCardOutline(cv, frame, valid = () => true) {
     const mats = []
     try {
         const src = cv.imread(frame)
@@ -91,6 +91,8 @@ export function findUploadCardOutline(cv, frame) {
                         const shortRatio = Math.min(ratio,1/ratio)
                         if (shortRatio<0.45 || shortRatio>0.9) continue
                         if (Math.min(sides[0],sides[2])/Math.max(sides[0],sides[2])<0.45 || Math.min(sides[1],sides[3])/Math.max(sides[1],sides[3])<0.45) continue
+                        // An invalid larger patch must not hide a later physical-card boundary.
+                        if (!valid(points)) continue
                         const score = area*(1-Math.abs(shortRatio-0.7)*0.35)
                         if (score>bestScore) {best=points;bestScore=score}
                     }
