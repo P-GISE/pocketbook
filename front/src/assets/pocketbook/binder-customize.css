@@ -106,7 +106,7 @@
 
 .preview-pockets i {
     height: 48px;
-    border: 1px solid #8b8f7d55;
+    border: 1px solid var(--line);
     background: #ffffff44;
     border-radius: 3px;
 }
@@ -228,7 +228,7 @@
 }
 
 .custom-book .pocket {
-    border-color: #8b8f7d55;
+    border-color: var(--line);
 }
 
 .custom-book .pocket.empty:after {

@@ -1,7 +1,10 @@
 <template>
   <div>
-    <div class="collection-status" role="status" aria-live="polite">
-      <span>{{ message }}</span>
+    <teleport to="#collectionStatusSlot">
+      <span class="collection-status-badge" :data-status="status" role="status" aria-live="polite" :title="message">{{ message }}</span>
+    </teleport>
+    <div v-if="status==='error' || status==='conflict' || (adapter && adapter.dirty)" class="collection-status-actions" role="status" aria-live="polite">
+      <span v-if="status==='error' || status==='conflict'">{{ message }}</span>
       <button v-if="status==='error'" @click="retry">다시 저장</button>
       <button v-if="adapter && adapter.dirty" @click="backup">변경 내용 백업</button>
       <button v-if="status==='conflict' || (!adapter && status==='error')" @click="reload">최신 자료 불러오기</button>
@@ -84,6 +87,8 @@ export default {
 }
 </script>
 <style scoped>
-.collection-status{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:8px var(--page-gutter,16px);font-size:13px;overflow-wrap:anywhere;text-align:center;color:#496154;background:#f7f7f1}
-button{min-height:var(--touch-size,44px);padding:7px 12px;border:1px solid #8d9c8c;border-radius:8px;background:white;color:#294537;cursor:pointer}
+.collection-status-badge{display:inline-flex;align-items:center;max-width:170px;min-height:18px;padding:1px 6px;border:1px solid #e8e8e8;border-radius:999px;background:#fff;color:#555b57;font-size:10px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.collection-status-badge[data-status='error'],.collection-status-badge[data-status='conflict']{color:#8a3f3c;background:#fff9f8}
+.collection-status-actions{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:6px var(--page-gutter,16px);border-bottom:1px solid #e8e8e8;background:#fcfdfb;color:#343936;font-size:12px;overflow-wrap:anywhere;text-align:center}
+button{min-height:34px;padding:5px 10px;border:1px solid #e8e8e8;border-radius:7px;background:#fff;color:#171a18;cursor:pointer}
 </style>
