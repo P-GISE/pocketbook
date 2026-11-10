@@ -61,7 +61,7 @@ function imageInfo(input,brief=false){
     if(brief){if(!input.startsWith('wmimages/'))throw fail('한국 공식 검색 이미지가 올바르지 않습니다.');input='/public-assets/home/data/cards.image_www/data/'+input}
     let url
     try{url=new URL(input.replace(/&amp;/g,'&'),'https://pokemoncard.co.kr')}catch{throw fail('한국 공식 이미지 주소가 올바르지 않습니다.')}
-    const path=/^\/public-assets\/home\/data\/cards\.image_www\/data\/wmimages\/(?:[\w.+-]+\/){1,5}([\w.+-]+)\.(?:png|jpg|jpeg)$/i.exec(url.pathname)
+    const path=/^\/public-assets\/home\/data\/cards\.image_www\/data\/wmimages\/(?:[\w.+-]+\/){1,5}([\w.+-]+)\.(?:png|jpg|jpeg|webp)$/i.exec(url.pathname)
     const numeric=path&&/^(.+)_(\d{1,4})(?:_?[A-Za-z])?$/.exec(path[1])
     const symbolic=path&&!numeric&&/^(.+)_([A-Z]{3})$/.exec(path[1])
     const match=numeric||(symbolic&&energyCode.test(symbolic[2])&&symbolic)
@@ -167,9 +167,14 @@ function scanFor(query){
     if(s.users>=8)throw busy()
     return s
 }
+function sameOfficialImage(left,right){
+    const a=imageInfo(left).url,b=imageInfo(right).url
+    // Official listings can advertise PNG while the detail serves the same printing as WebP.
+    return a.pathname===b.pathname||(/\.webp$/i.test(a.pathname)!==/\.webp$/i.test(b.pathname)&&a.pathname.replace(/\.(?:png|jpe?g|webp)$/i,'')===b.pathname.replace(/\.(?:png|jpe?g|webp)$/i,''))
+}
 async function checkedDetail(row,query,signal){
     const card=await getKorean(row.id,{signal})
-    if(new URL(card.image).pathname!==new URL(row.image).pathname)throw fail('한국 공식 검색 결과와 상세 카드가 일치하지 않습니다.')
+    if(!sameOfficialImage(card.image,row.image))throw fail('한국 공식 검색 결과와 상세 카드가 일치하지 않습니다.')
     return matchesKoreanQuery(card,query)?{...card,query}:null
 }
 async function advanceScan(s,target,signal){
@@ -267,4 +272,4 @@ async function searchKorean({q='',number='',limit=24,offset=0,signal,deferDetail
 }
 function hasKoreanMatch({setCode,number,name}){return sources.some(s=>!s.metadataFallback&&s.setCode===setCode&&Number(s.number)===Number(number)&&normalize(s.name)===normalize(name))}
 async function getKoreanMatch(fields,options={}){const found=sources.find(s=>!s.metadataFallback&&s.setCode===fields.setCode&&Number(s.number)===Number(fields.number)&&normalize(s.name)===normalize(fields.name));return found?getKorean(found.id,options):null}
-module.exports={getKorean,searchKorean,hasKoreanMatch,getKoreanMatch,parseKoreanQuery,matchesKoreanQuery}
+module.exports={getKorean,searchKorean,hasKoreanMatch,getKoreanMatch,parseKoreanQuery,matchesKoreanQuery,sameOfficialImage}

@@ -59,15 +59,15 @@ test('conflicting Korean and Japanese title readings cannot exclude the correct 
 test('unfinished remote photo discovery is reported rather than a normal unmatched photo',async()=>{
  const module={exports:{}},ocr={title:'나오하',footer:'004/023'},deps={
   './card-ocr':{readCardText:async()=>ocr},'./recognition':{createRecognizer:()=>async()=>({candidates:[],ocr})},
-  './live-catalog':{searchCards:async()=>({pending:true,cards:[],partial:false})},'./reference-cache':{ensureReference:async()=>{throw Error('unexpected cache write')}},'./request-abort':{checkAbort:s=>s?.throwIfAborted()}}
- vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>name==='./ocr-evidence'?require('../lib/ocr-evidence'):deps[name]||analysisMocks[name],module,exports:module.exports,Set,Error,AbortSignal})
+  './live-catalog':{isTcgSetQuery:require('../lib/live-catalog').isTcgSetQuery,searchCards:async()=>({pending:true,cards:[],partial:false})},'./reference-cache':{ensureReference:async()=>{throw Error('unexpected cache write')}},'./request-abort':{checkAbort:s=>s?.throwIfAborted()}}
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>['./ocr-evidence','./card-text-evidence'].includes(name)?require('../lib/'+name.slice(2)):deps[name]||analysisMocks[name],module,exports:module.exports,Set,Error,AbortSignal})
  const result=await module.exports.matchRemotePhoto(Buffer.alloc(0));assert.equal(result.candidates.length,0);assert(result.warnings.some(x=>x.includes('검색이 진행 중')))
 })
 test('photo query extraction joins split Korean and Japanese without changing raw OCR',()=>{const ocr={title:'나 오 하\nHP70\nニャオハ\nSprigatito 70 HP'};const raw=ocr.title;assert.deepEqual(new Set(photoQueries(ocr)),new Set(['나오하','ニャオハ','ニャオ']));assert.equal(ocr.title,raw)})
 test('cold recognition resolves remote candidates before reading a fresh descriptor view',async()=>{
  const events=[],ocr={title:'나 오 하',footer:'004/023',confidence:80},module={exports:{}}
- const deps={'./card-ocr':{readCardText:async()=>ocr},'./recognition':{createRecognizer:()=>async(buffer,options)=>{assert.equal(options.ocr,ocr);assert.equal(options.skipOcr,true);assert.equal(options.language,'ko');events.push('recognize');return {candidates:[{id:641,visualScore:.98,edgeScore:.96}],ocr}}},'./live-catalog':{searchCards:async options=>{assert.equal(options.q,'나오하');assert.equal(options.number,'004');assert.equal(options.language,'ko');events.push('search');return {cards:[{id:'pokemon-korea:ko:BS2023002004',image:'/image'}]}}},'./reference-cache':{ensureReference:async key=>{events.push('cache');assert.equal(key,'pokemon-korea:ko:BS2023002004')}},'./request-abort':{checkAbort:signal=>signal?.throwIfAborted()}}
- vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>name==='./ocr-evidence'?require('../lib/ocr-evidence'):deps[name]||analysisMocks[name],module,exports:module.exports,Set,Error,AbortSignal})
+ const deps={'./card-ocr':{readCardText:async()=>ocr},'./recognition':{createRecognizer:()=>async(buffer,options)=>{assert.equal(options.ocr,ocr);assert.equal(options.skipOcr,true);assert.equal(options.language,'ko');events.push('recognize');return {candidates:[{id:641,visualScore:.98,edgeScore:.96}],ocr}}},'./live-catalog':{isTcgSetQuery:require('../lib/live-catalog').isTcgSetQuery,searchCards:async options=>{assert.equal(options.q,'나오하');assert.equal(options.number,'004');assert.equal(options.language,'ko');events.push('search');return {cards:[{id:'pokemon-korea:ko:BS2023002004',image:'/image'}]}}},'./reference-cache':{ensureReference:async key=>{events.push('cache');assert.equal(key,'pokemon-korea:ko:BS2023002004')}},'./request-abort':{checkAbort:signal=>signal?.throwIfAborted()}}
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>['./ocr-evidence','./card-text-evidence'].includes(name)?require('../lib/'+name.slice(2)):deps[name]||analysisMocks[name],module,exports:module.exports,Set,Error,AbortSignal})
  const result=await module.exports.matchRemotePhoto(Buffer.alloc(0));assert.equal(result.candidates[0].id,641);assert.deepEqual(events,['search','cache','recognize'])
 })
 
@@ -78,12 +78,51 @@ test('clear title scripts constrain the printed language while mixed scripts sta
 function discovery({ocr,search,prepare=async()=>{},recognize=async()=>({candidates:[],ocr})}){
  const module={exports:{}},deps={
   './card-ocr':{readCardText:async()=>ocr},'./recognition':{createRecognizer:()=>recognize},
-  './live-catalog':{searchCards:search},'./reference-cache':{ensureReference:prepare},'./request-abort':{checkAbort:signal=>signal?.throwIfAborted()}}
- vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>name==='./ocr-evidence'?require('../lib/ocr-evidence'):deps[name]||analysisMocks[name],module,exports:module.exports,Set,Error,AbortSignal})
+  './live-catalog':{isTcgSetQuery:require('../lib/live-catalog').isTcgSetQuery,searchCards:search},'./reference-cache':{ensureReference:prepare},'./request-abort':{checkAbort:signal=>signal?.throwIfAborted()}}
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>['./ocr-evidence','./card-text-evidence'].includes(name)?require('../lib/'+name.slice(2)):deps[name]||analysisMocks[name],module,exports:module.exports,Set,Error,AbortSignal})
  return module.exports.matchRemotePhoto
 }
 const advertised=id=>({id,image:'/reference/'+id})
 const strong=id=>({id,visualScore:.97,edgeScore:.95,evidence:{numberConflict:false}})
+
+for(const title of ['','Wrongname'])test('unsupported textual English set falls back to its fraction without becoming a name query '+title,async()=>{
+ const ocr={title,footer:'BRS 001/172',footerConfidence:85},queries=[]
+ const run=discovery({ocr,search:async query=>{queries.push(query);return {cards:query.q==='001/172'?[advertised('right')]:[]}},recognize:async()=>({candidates:[strong('right')],ocr})})
+ const result=await run(Buffer.alloc(0),{language:'en'})
+ assert(queries.some(query=>query.q==='001/172'));assert(!queries.some(query=>query.q==='BRS'));assert.equal(result.candidates[0].id,'right')
+})
+
+for(const [language,title,set,number,total] of [['ko','나옹오독','M3','061','080'],['ja','ニャオ誤','SV1a','005','073'],['en','Meowthwrong','swsh9','061','172']]){
+ for(const failure of ['empty','error','weak'])test(language+' printed set and number recover a '+failure+' name lookup',async()=>{
+  const ocr={title,footer:set+' '+number+'/'+total,footerConfidence:85},queries=[],prepared=[]
+  const fallback=language==='ko'?set+' '+number+'/'+total:set
+  const run=discovery({ocr,search:async query=>{
+   queries.push(query)
+   if(query.q===fallback)return {cards:[advertised('right')]}
+   if(failure==='error')throw Error('source failed')
+   return {cards:failure==='weak'?[advertised('wrong')]:[],hasMore:failure==='weak',nextOffset:8}
+  },prepare:async id=>prepared.push(id),recognize:async()=>({candidates:prepared.includes('right')?[strong('right')]:[],ocr})})
+  const result=await run(Buffer.alloc(0),{language})
+  assert.equal(queries.length,2);assert.equal(queries[1].q,fallback)
+  assert.equal(queries[1].number,language==='ko'?'':number);assert.equal(queries[1].language,language)
+  assert.equal(result.candidates[0].id,'right');assert.equal(result.ocr,ocr)
+ })
+}
+
+test('an unreadable name uses the reliable printed set before a broad fraction lookup',async()=>{
+ const ocr={title:'',footer:'M3 061/080',footerConfidence:85},queries=[]
+ const run=discovery({ocr,search:async query=>{queries.push(query);return {cards:[advertised('meowth')]}},recognize:async()=>({candidates:[strong('meowth')],ocr})})
+ const result=await run(Buffer.alloc(0),{language:'ko'})
+ assert.equal(queries.length,1);assert.equal(queries[0].q,'M3 061/080');assert.equal(result.candidates[0].id,'meowth')
+})
+
+test('a failed name without a reliable set reserves a bounded printed fraction retry',async()=>{
+ const ocr={title:'Meowthwrong',footer:'M3 061/080',footerConfidence:45},queries=[]
+ const run=discovery({ocr,search:async query=>{queries.push(query);return {cards:query.q==='061/080'?[advertised('right')]:[]}},recognize:async()=>({candidates:[strong('right')],ocr})})
+ const result=await run(Buffer.alloc(0),{language:'en'})
+ assert(queries.some(query=>query.q==='061/080'&&query.number===''));assert(queries.length<=3)
+ assert(!queries.some(query=>query.q==='M3'));assert.equal(result.candidates[0].id,'right')
+})
 
 test('only a Katakana name ending in a single Han glyph promotes its raw prefix over a second title line',()=>{
  for(const [title,queries] of [
@@ -104,7 +143,7 @@ test('an uncertain last Japanese glyph can discover the numbered printing within
   return {cards:q==='ニャオ'&&number==='005'?[advertised(key)]:[]}
  },prepare:async id=>prepared.push(id),recognize:async()=>({candidates:prepared.map(strong),ocr})})
  const result=await run(Buffer.alloc(0))
- assert.deepEqual(queries,[['ニャオ八','ja','005'],['ニャオ八','ja',''],['ニャオ','ja','005']])
+ assert.deepEqual(queries,[['ニャオ八','ja','005'],['ニャオ','ja','005']])
  assert.deepEqual(prepared,[key])
  assert.equal(result.candidates[0].id,key)
  assert.equal(result.ocr.title,title)
@@ -143,7 +182,7 @@ test('a fraction without a known language uses bounded multi-language lookup and
 test('a misread footer number does not block a name-only retry or rewrite the OCR evidence',async()=>{
  const ocr={title:'Pikachu',footer:'999/165'},numbers=[]
  const run=discovery({ocr,search:async options=>{numbers.push(options.number);return {cards:options.number?[]:[advertised('right')]}},recognize:async()=>({candidates:[{...strong('right'),evidence:{numberConflict:true}}],ocr})})
- const result=await run(Buffer.alloc(0));assert.deepEqual(numbers,['999','']);assert.equal(result.candidates[0].evidence.numberConflict,true);assert.equal(result.ocr.footer,'999/165')
+ const result=await run(Buffer.alloc(0));assert.deepEqual(numbers,['999','','']);assert.equal(result.candidates[0].evidence.numberConflict,true);assert.equal(result.ocr.footer,'999/165')
 })
 
 test('an unavailable numbered search can still retry the same name without that filter',async()=>{
