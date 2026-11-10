@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises'
 import {createRequire} from 'node:module'
 const require=createRequire(import.meta.url)
 const source=await readFile(new URL('../src/views/CatalogView.vue',import.meta.url),'utf8')
-const script=source.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace('export default','return')
+const script="const recognitionSummary=()=>'';\n"+source.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace('export default','return')
 
 function searchPage() {
     const component=new Function('normalizeCatalog','priceSummary',script)(payload=>payload.cards,()=>{})

@@ -34,7 +34,7 @@ async function worker(){
     }
     return workerPromise
 }
-async function readCardText(buffer,{signal}={}){
+async function readRegions(buffer,{signal,quick=false,details=false}={},bodyOnly=false){
     checkAbort(signal)
     // One worker, serialized jobs: concurrent uploads must not mix regions/parameters.
     const job=queue.then(async()=>{
@@ -46,10 +46,18 @@ async function readCardText(buffer,{signal}={}){
         try{
             await w.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT,user_defined_dpi:'300'})
             checkAbort(signal)
+            const readBody=async()=>{
+                checkAbort(signal)
+                // shortcut: the lower text region covers standard layouts; expand only with layout-specific fixtures.
+                const {data}=await abortable(w.recognize(normalized,{rectangle:{left:25,top:560,width:850,height:510}}),signal)
+                checkAbort(signal)
+                return {body:data.text.trim().slice(0,2000),bodyConfidence:data.confidence}
+            }
+            if(bodyOnly)return await readBody()
             const title=await abortable(w.recognize(normalized,{rectangle:{left:30,top:15,width:840,height:240}}),signal)
             checkAbort(signal)
             let outlineText='',titleHint='',resized
-            if(title.data.confidence<70){
+            if(!quick&&title.data.confidence<70){
                 // shortcut: this title crop covers the verified card layouts; evaluate new layouts before widening it.
                 resized=await sharp(buffer,{limitInputPixels:20000000}).rotate().flatten({background:'#fff'}).resize(900,1260,{fit:'fill'}).png().toBuffer()
                 const {data,info}=await sharp(resized).extract({left:150,top:40,width:450,height:80}).resize(1350,240,{fit:'fill'}).grayscale().threshold(120).raw().toBuffer({resolveWithObject:true})
@@ -95,7 +103,7 @@ async function readCardText(buffer,{signal}={}){
                     if(name.confidence>=80&&kanaCount(clean)>=3&&/^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー・ \t]+(?:ex|V(?:MAX|STAR)?)?$/iu.test(clean))titleHint=raw
                 }finally{if(!signal?.aborted)await w.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT})}
             }
-            return {title:outlineText?[title.data.text.trim().slice(0,249),outlineText].join('\n'):title.data.text.trim().slice(0,500),...(titleHint?{titleHint}:{}),footer:footerText,confidence:title.data.confidence}
+            return {title:outlineText?[title.data.text.trim().slice(0,249),outlineText].join('\n'):title.data.text.trim().slice(0,500),...(titleHint?{titleHint}:{}),footer:footerText,confidence:title.data.confidence,titleConfidence:title.data.confidence,footerConfidence:footer.data.confidence,...(details?await readBody():{})}
         }catch(error){
             if(signal?.aborted){workerPromise=null;await w.terminate()}
             throw error
@@ -104,5 +112,7 @@ async function readCardText(buffer,{signal}={}){
     queue=job.catch(()=>{})
     return abortable(job,signal)
 }
+function readCardText(buffer,options){return readRegions(buffer,options)}
+function readCardDetails(buffer,{signal}={}){return readRegions(buffer,{signal},true)}
 async function closeOcr(){await queue;if(workerPromise){const w=await workerPromise;await w.terminate();workerPromise=null}}
-module.exports={readCardText,closeOcr,eraseBoundaryBlack}
+module.exports={readCardText,readCardDetails,closeOcr,eraseBoundaryBlack}

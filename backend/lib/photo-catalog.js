@@ -4,6 +4,10 @@ const {searchCards}=require('./live-catalog')
 const {ensureReference}=require('./reference-cache')
 const {checkAbort}=require('./request-abort')
 const {eastAsian,logoOnly,hasKoreanFooter,usableTitleHint}=require('./ocr-evidence')
+const {orientFromCachedReferences,enrichRecognition}=require('./recognition-evidence')
+const {enhancePhoto}=require('./photo-variants')
+const conflict=card=>card.evidence?.numberConflict||card.evidence?.setConflict||card.evidence?.nameConflict
+const strong=card=>card.visualScore>=.95&&card.edgeScore>=.9&&!conflict(card)
 function photoQueries(ocr){
     const names=[]
     const hint=usableTitleHint(ocr),hintWords=hint.match(/\p{L}[\p{L}\p{M}'’.-]*/gu)||[]
@@ -41,11 +45,14 @@ function detectTitleLanguage(value){
     return null
 }
 async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
+    const started=Date.now(),oriented=await orientFromCachedReferences(buffer,{signal,language})
+    buffer=oriented.buffer
+    let transform=oriented.transform,evidenceLimited=Boolean(oriented.orientationLimited)
     let ocr={title:'',footer:'',confidence:0},ocrError=null
     try{ocr=await readCardText(buffer,{signal})}catch{checkAbort(signal);ocrError='글자를 읽지 못해 저장된 이미지 색인에서 비교했습니다.'}
     const fraction=String(ocr.footer||'').normalize('NFKC').match(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/)
     const number=fraction?.[1]||''
-    const expectedLanguage=language||titleLanguage(ocr)
+    let expectedLanguage=language||titleLanguage(ocr)
     const warnings=[],keys=new Set(),searched=new Set(),names=referenceCardId===undefined?photoQueries(ocr):[]
     const queries=names.map(q=>({q,number,language:expectedLanguage||(/\p{Script=Hangul}/u.test(q)?'ko':/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(q)?'ja':'en'),offset:0}))
     if(referenceCardId===undefined&&!queries.length&&fraction){
@@ -76,7 +83,7 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
         if(prepared){
             // Each batch needs a fresh descriptor view including references inserted by this request.
             result=await recognize()
-            if(result.candidates.some(card=>card.visualScore>=.95&&card.edgeScore>=.9&&!card.evidence?.numberConflict)){matched=true;break}
+            if(result.candidates.some(strong)){matched=true;break}
         }
         const next=page.hasMore&&Number.isSafeInteger(page.nextOffset)&&page.nextOffset>query.offset?{...query,offset:page.nextOffset}:null
         const broad=query.number?{...query,number:'',offset:0}:null
@@ -88,7 +95,40 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
     }
     if(!matched&&calls===3&&queries.length)warnings.push('자동 검색 범위 안에서 비교했습니다. 다른 판본은 이름·세트 검색으로 이어서 확인해주세요.')
     result=result||await recognize()
-    return {...result,detectedLanguage:expectedLanguage,ocrError:ocrError||result.ocrError,warnings:[...new Set(warnings)]}
+    if(!result.candidates.some(strong)){
+        const remaining=55000-(Date.now()-started)
+        if(remaining>=5000){
+            const extraEnds=Date.now()+Math.min(15000,remaining),deadline=AbortSignal.timeout(Math.min(15000,remaining)),extraSignal=AbortSignal.any([signal,deadline])
+            try{
+                const enhanced=await enhancePhoto(buffer,{signal:extraSignal}),enhancedOcr=await readCardText(enhanced,{signal:extraSignal,quick:true}),enhancedLanguage=language||titleLanguage(enhancedOcr)||expectedLanguage
+                let improved=await createRecognizer()(enhanced,{ocr:enhancedOcr,skipOcr:true,signal:extraSignal,language:enhancedLanguage,referenceCardId})
+                // Reuse any unused source budget when preprocessing makes a previously unreadable name searchable.
+                if(!improved.candidates.some(strong)&&referenceCardId===undefined&&calls<3){
+                    for(const q of photoQueries(enhancedOcr)){
+                        if(calls>=3)break
+                        const query={q,number:'',language:enhancedLanguage||'all',offset:0}
+                        if(searched.has(JSON.stringify(query)))continue
+                        searched.add(JSON.stringify(query));calls++
+                        const page=await searchCards({...query,limit:8,signal:extraSignal})
+                        for(const card of page.cards.slice(0,8)){
+                            if(!card.image||keys.has(card.id)||keys.size>=24)continue
+                            keys.add(card.id)
+                            try{await ensureReference(card.id,{signal:extraSignal})}catch{checkAbort(extraSignal)}
+                        }
+                        improved=await createRecognizer()(enhanced,{ocr:enhancedOcr,skipOcr:true,signal:extraSignal,language:enhancedLanguage,referenceCardId})
+                        if(improved.candidates.some(strong))break
+                    }
+                }
+                const score=value=>Math.max(0,...value.candidates.filter(card=>!conflict(card)).map(card=>card.edgeScore*.75+card.visualScore*.25))
+                if(!result.candidates.length||(improved.candidates.some(strong)&&!result.candidates.some(strong))||score(improved)>score(result)+.02){result=improved;buffer=enhanced;ocr=enhancedOcr;expectedLanguage=enhancedLanguage;transform={...transform,enhanced:true}}
+            }catch{checkAbort(signal);evidenceLimited=true}
+            if(!deadline.aborted&&!result.candidates.some(strong)){
+                result=await enrichRecognition(buffer,result,{signal,language:expectedLanguage,timeoutMs:Math.max(1,extraEnds-Date.now())})
+                evidenceLimited=evidenceLimited||result.evidenceLimited===true
+            }else if(deadline.aborted)evidenceLimited=true
+        }else evidenceLimited=true
+    }
+    return {...result,transform,evidenceLimited,detectedLanguage:expectedLanguage,ocrError:ocrError||result.ocrError,warnings:[...new Set(warnings)]}
 }
 async function matchRemotePhoto(buffer,options={}){
  const deadline=AbortSignal.timeout(60000),signal=options.signal?AbortSignal.any([options.signal,deadline]):deadline

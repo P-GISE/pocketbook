@@ -270,7 +270,7 @@ export async function straightenCard(input, isCurrent = () => true) {
             // A landscape illustration inside an upright card must not replace the whole card.
             return input.width>=input.height || side(0,1)+side(2,3)<side(1,2)+side(3,0)
         }
-        let corners = findUploadCardOutline(cv, input)
+        let corners = findUploadCardOutline(cv, input, valid)
         if (!valid(corners)) {
             corners=null
             try {

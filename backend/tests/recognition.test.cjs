@@ -3,6 +3,27 @@ const assert=require('node:assert/strict')
 const sharp=require('sharp')
 const {textEvidence}=require('../lib/recognition')
 
+test('explicit low footer confidence cannot create a number match or conflict',()=>{
+ const card={name:'Pineco',number:'2',total:162}
+ for(const footer of ['002/162','002/100']){
+  const evidence=textEvidence({title:'Pineco',footer,footerConfidence:35},card)
+  assert.equal(evidence.numberMatch,false);assert.equal(evidence.numberConflict,false)
+ }
+ assert.equal(textEvidence({title:'Pineco',footer:'002/100',footerConfidence:90},card).numberConflict,true)
+})
+test('a clear single-line different name is a conflict while low-confidence or missing titles stay neutral',()=>{
+ const card={name:'Charizard',number:'4',total:102}
+ assert.equal(textEvidence({title:'Pikachu HP70',titleConfidence:95,footer:''},card).nameConflict,true)
+ assert.equal(textEvidence({title:'Pikachu HP70',titleConfidence:30,footer:''},card).nameConflict,false)
+ assert.equal(textEvidence({title:'',titleConfidence:95,footer:''},card).nameConflict,false)
+ assert.equal(textEvidence({title:'피카츄 HP70',titleConfidence:95,footer:''},{name:'나오하',number:'4',total:23}).nameConflict,true)
+})
+test('high-confidence generic card labels and logos cannot veto visual identity as another name',()=>{
+ for(const title of ['BASIC','TRAINER','VSTAR','Stage 1','기본','진화','トレーナーズ']){
+  assert.equal(textEvidence({title,titleConfidence:95,footer:''},{name:'Pineco',number:'2',total:162}).nameConflict,false,title)
+ }
+})
+
 test('verified OCR title hints corroborate the name without rewriting the original evidence',()=>{
  const ocr={title:'HP70\nnoise',titleHint:'나 로 테',footer:'005/023'},card={name:'나로테',number:'5',total:23}
  const evidence=textEvidence(ocr,card)
