@@ -29,3 +29,9 @@ test('enhancement that already provides a strong visual match skips supplementar
  const result=await match(raw)
  assert.equal(result.candidates[0].id,1);assert.equal(result.transform.enhanced,true);assert.equal(result.method,'ocr+edges');assert.equal(enriches,0)
 })
+test('variant comparison uses the same visual scale when Japanese OCR changes the scoring method',async()=>{
+ const raw=Buffer.from('raw'),filtered=Buffer.from('filtered')
+ const match=load({read:async()=>({title:'ロズレイド',footer:'',confidence:80}),enhance:async()=>filtered,recognize:async buffer=>buffer===filtered?{method:'ocr+edges',candidates:[{id:1,visualScore:.9412785,edgeScore:.9534113,ocrScore:.68,matchScore:.7741167,evidence:{numberConflict:false}}],ocr:{title:'ロズレイド',footer:''}}:{method:'image-candidates',candidates:[{id:1,visualScore:.7100473,edgeScore:.8172266,ocrScore:0,matchScore:.7904317,evidence:{numberConflict:false}}],ocr:{title:'ロズレイド',footer:''}}})
+ const result=await match(raw)
+ assert.equal(result.transform.enhanced,true);assert.equal(result.method,'ocr+edges');assert.equal(result.candidates[0].visualScore,.9412785)
+})

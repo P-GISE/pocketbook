@@ -119,7 +119,7 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
                         if(improved.candidates.some(strong))break
                     }
                 }
-                const score=value=>Math.max(0,...value.candidates.filter(card=>!conflict(card)).map(card=>card.matchScore??card.edgeScore*.75+card.visualScore*.25))
+                const score=value=>Math.max(0,...value.candidates.filter(card=>!conflict(card)).map(card=>card.edgeScore*.75+card.visualScore*.25))
                 if(!result.candidates.length||(improved.candidates.some(strong)&&!result.candidates.some(strong))||score(improved)>score(result)+.02){result=improved;buffer=enhanced;ocr=enhancedOcr;expectedLanguage=enhancedLanguage;transform={...transform,enhanced:true}}
             }catch{checkAbort(signal);evidenceLimited=true}
             if(!deadline.aborted&&!result.candidates.some(strong)){
