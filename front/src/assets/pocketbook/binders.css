@@ -118,11 +118,11 @@
 .toolbar > div {
     flex: 1;
     min-width: 0;
-    padding-right: 8px;
+    padding-right: 4px;
 }
 
 .toolbar-title {
-    flex: 1 1 210px;
+    flex: 1 1 180px;
 }
 
 .toolbar-actions {
@@ -130,7 +130,7 @@
     flex: 0 0 auto !important;
     align-items: center;
     justify-content: flex-end;
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
     padding-right: 0 !important;
 }
@@ -138,35 +138,35 @@
 .layout-control {
     display: flex;
     align-items: center;
-    gap: 7px;
-    min-height: 44px;
+    gap: 5px;
+    min-height: 34px;
     margin: 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 10px;
 }
 
 .layout-control select {
     width: auto;
-    min-width: 74px;
-    padding: 8px 10px;
+    min-width: 68px;
+    padding: 6px 8px;
 }
 
 .toolbar-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    min-height: 44px;
+    gap: 5px;
+    min-height: 34px;
     margin: 0 !important;
-    padding: 9px 11px !important;
+    padding: 6px 9px !important;
     white-space: nowrap;
-    font-size: 11px !important;
+    font-size: 10px !important;
 }
 
 .toolbar-button svg {
-    width: 17px;
-    height: 17px;
-    flex: 0 0 17px;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.7;
@@ -250,11 +250,11 @@
         text-overflow: ellipsis;
     }
     .toolbar select {
-        padding: 8px;
+        padding: 6px;
         font-size: 10px;
     }
     #renameBinder {
-        padding: 7px;
+        padding: 6px;
         font-size: 9px;
     }
     .toolbar b {
