@@ -24,6 +24,7 @@
             <p>검색 방식: {{ matches[0].recognition.method === 'ocr+edges' ? 'OCR 글자 검색 + 이미지 확인' : matches[0].recognition.method === 'visual+edges' ? '서버 이미지·윤곽 비교 · 직접 확인 필요' : 'TensorFlow.js MobileNet 이미지 비교' }} · 인식용 색인 {{ matches[0].recognition.indexedCards }}장</p>
             <p v-if="matches[0].recognition.method === 'mobilenet'">이미지 후보 {{ matches[0].recognition.candidateCount }}장을 MobileNet으로 비교했습니다. <span v-for="card in matches" :key="card.id">{{ card.name }}: {{ card.matchScore.toFixed(3) }} </span></p>
             <p>읽은 이름 영역: {{ matches[0].recognition.ocr?.title || '읽지 못함' }}<br />읽은 번호 영역: {{ matches[0].recognition.ocr?.footer || '읽지 못함' }}</p>
+            <p v-for="card in matches" :key="card.id">{{ card.name }} · {{ recognitionSummary(card) }}</p>
             <div class="edge-proof"><figure><img :src="'data:image/png;base64,'+matches[0].recognition.queryEdge" alt="입력 사진 OpenCV 윤곽선" /><figcaption>입력 사진 윤곽선</figcaption></figure><figure v-for="card in matches" :key="card.id"><img :src="card.edgeImage" :alt="card.name+' 기준 이미지 윤곽선'" /><figcaption>{{ card.name }} · 윤곽 {{ card.edgeScore.toFixed(3) }} · OCR {{ card.ocrScore.toFixed(3) }}</figcaption></figure></div>
         </details>
         <div class="cards"><article v-for="card in cards" :key="card.id">
@@ -38,7 +39,7 @@
 </template>
 <script>
 import {fileImage,loadImage,imageCanvas} from '@/lib/pocketbook'
-import {matchCatalog,normalizeCatalog,priceSummary} from '@/lib/cardCatalog'
+import {matchCatalog,normalizeCatalog,priceSummary,recognitionSummary} from '@/lib/cardCatalog'
 import {rankImages} from '@/lib/cardVision'
 export default {
     data:()=>({cards:[],query:'',language:'all',searchParams:null,searchStatus:'',searching:false,searchPending:false,searchJob:0,searchAbort:null,nextOffset:0,hasMore:false,
@@ -47,6 +48,7 @@ export default {
     beforeUnmount(){this.searchJob++;this.searchAbort?.abort();this.job++;this.matchAbort?.abort()},
     methods:{
         priceSummary,
+        recognitionSummary,
         async load(reset){
             if(!reset&&(this.searching||!this.hasMore))return
             const job=++this.searchJob

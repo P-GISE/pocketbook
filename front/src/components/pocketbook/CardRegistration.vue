@@ -148,6 +148,7 @@
                         </button>
                     </div>
                     <p class="hint catalog-status" role="status">{{ catalogStatus }}</p>
+                    <p v-if="catalogMatch && describeRecognition(catalogMatch)" class="hint" role="status">{{ describeRecognition(catalogMatch) }}</p>
                     <fieldset v-if="catalogMatches.length > 1" class="candidate-comparison" aria-label="카드 후보 선택">
                         <legend>어느 판본인가요?</legend>
                         <button v-for="card in catalogMatches.slice(0,3)" :key="card.id" type="button"
@@ -213,7 +214,7 @@ import { markRaw } from 'vue'
 import { fileImage, imageCanvas, loadImage, searchQuery } from '@/lib/pocketbook'
 import { rankImages, straightenCard, correctCardCorners, prepareCardDetection, detectCameraCard } from '@/lib/cardVision'
 import { createCaptureTracker } from '@/lib/cardCapture'
-import { matchCatalog, normalizeCatalog, registrationRecord, priceSummary, printingLabel, searchCatalogPage } from '@/lib/cardCatalog'
+import { matchCatalog, normalizeCatalog, registrationRecord, priceSummary, printingLabel, searchCatalogPage, recognitionSummary } from '@/lib/cardCatalog'
 export default {
     emits: ['register', 'notice'],
     data() {
@@ -738,6 +739,7 @@ export default {
             if(!this.manualInfo)this.form={name:card.name,person:card.person,clue:card.clue,memo:card.memo}
         },
         describePrinting(card) { return printingLabel(card) },
+        describeRecognition(card) { return recognitionSummary(card) },
         chooseCandidate(card) {
             if(this.catalogBusy || !this.catalogMatches.includes(card))return
             this.selectCatalogCard(card)
