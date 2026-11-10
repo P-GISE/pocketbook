@@ -1,5 +1,11 @@
 # 04 API 명세
 
+## 2026-11-10 API-005 사진 비교 응답 보완
+
+기존 `/api/cards/catalog/match`에 `recognition.transform`(rotation:0/90/180/270, mirrored/enhanced:boolean), `recognition.evidenceLimited:boolean`을 추가한다. 카드별 `evidence`는 numberMatch/numberConflict/nameConflict/setMatch/setConflict/hpMatch/bodyMatch와 iconScore(0~1), queryHp/refHp를 제공할 수 있다. `evidenceStatus`는 complete/limited이며 complete도 모든 글자 판독 성공을 뜻하지 않는다. 누락 항목은 확정하지 않는다.
+
+기존 필드·원본 등록 계약은 유지한다. 전체60초·추가 분석15초·원천3페이지/24개 제한과 취소를 유지하며 후보 점수는 일치 확률이 아니다. FR-010·FLOW-001·TASK-041/CHK-053의 [실행 근거](recognition-evidence-validation-20261110.md)를 따른다.
+
 ## 2026-11-09 자동 비교 시간 초과 개선 · CHK-051 표본 범위 완료
 
 PR #88 배포 뒤 남은 초기 로딩·추가 비교 시간 초과를 PR #89로 보완해 `bddcdac6/114be052`를21:40:01 한국 시간에 기존 서버에 배포했다. 강한 서버 후보 우선 표시, 준비45초·비교15초 분리와 실제 완료 후보 경고를 서버188개 검사·성공 PR CI42616020480으로 확인했다. Aside 한일영 공개 원천3장의 등록·저장·재로그인 복원, 소유 계정 탈퇴·다른 자료 보존 및21:59:47 실제 백업 복원을 통과해 TASK-039/CHK-051을 이 표본 범위에서 완료했다. 자동 테두리 추출 실패는 TASK-040으로 남기며 실휴대폰 촬영·전체 인식 정확도를 완료한 것은 아니다. [실제 결과와 남은 한계](comparison-timeout-validation-20261109.md)를 최신 근거로 따르고 아래 날짜별 결과는 당시 이력으로 보존한다.

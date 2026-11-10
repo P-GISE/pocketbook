@@ -33,11 +33,6 @@
         </header>
         <main>
             <p v-if="storageError" role="alert">{{ storageError }}</p>
-            <div class="collection-backup" role="group" aria-label="컬렉션 백업과 복원">
-            <button type="button" :disabled="backupBusy" @click="exportCollection">백업 파일 저장</button>
-            <button type="button" :disabled="backupBusy" @click="$refs.backupFile.click()">백업 파일 복원</button>
-            <input ref="backupFile" type="file" accept="application/json,.json" hidden @change="restoreCollection" />
-            </div>
             <p
                 v-if="loading"
                 role="status"
@@ -45,7 +40,18 @@
                 카드 서랍을 준비하는 중…
             </p>
             <template v-if="activeBinder">
-                <div class="workspace">
+                <div class="collection-overview">
+                    <div class="collection-backup" role="group" aria-label="컬렉션 백업과 복원">
+                        <button type="button" :disabled="backupBusy" @click="exportCollection">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
+                            <span>백업 파일 저장</span>
+                        </button>
+                        <button type="button" :disabled="backupBusy" @click="$refs.backupFile.click()">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4-4 4M5 20h14" /></svg>
+                            <span>백업 파일 복원</span>
+                        </button>
+                        <input ref="backupFile" type="file" accept="application/json,.json" hidden @change="restoreCollection" />
+                    </div>
                 <section class="binder-shelf">
                     <div class="shelf-heading">
                         <div>
@@ -93,6 +99,8 @@
                         </button>
                     </div>
                 </section>
+                </div>
+                <div class="workspace">
                     <aside
                         class="collection"
                         :class="{
@@ -1084,11 +1092,17 @@ export default {
 <style scoped src="@/assets/pocketbook/binder-customize.css"></style>
 <style scoped src="@/assets/pocketbook/book-motion.css"></style>
 <style scoped>
-.collection-backup { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.collection-overview { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:12px; margin-bottom:10px; min-height:48px; }
+.collection-backup { display:flex; align-items:center; gap:5px; min-width:0; }
+.collection-backup button { display:inline-flex; align-items:center; gap:4px; min-height:24px; padding:3px 8px; border:1px solid #e8e8e8; border-radius:6px; background:#fff; color:#171a18; font-size:11px; line-height:1; box-shadow:none; white-space:nowrap; }
+.collection-backup button:hover { background:#f7f8f7; }
+.collection-backup button:focus-visible { outline:2px solid #555b57; outline-offset:2px; }
+.collection-backup svg { width:12px; height:12px; flex:0 0 12px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.collection-overview .binder-shelf { grid-column:2; }
 .edition-copies { display:grid; gap:8px; margin:14px 0; }
 .edition-copies ul { display:grid; gap:4px; max-height:12rem; overflow:auto; padding:0; margin:0; list-style:none; }
 .edition-copies li button { width:100%; text-align:left; overflow-wrap:anywhere; }
-.edition-copies [aria-current="true"] { border-color:#536951; font-weight:700; }
+.edition-copies [aria-current="true"] { border-color:var(--line); background:var(--surface-muted); font-weight:700; }
 .edition-copies small { color:#536951; }
 .detail .preview-button { display:block; border:0; background:transparent; padding:0; margin:0; cursor:zoom-in; }
 .detail .preview-button .preview { float:none; width:min(100%,180px); max-height:280px; margin:16px auto; object-fit:contain; transition:transform 160ms ease; }
@@ -1101,7 +1115,7 @@ export default {
 .quote-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin:14px 0; }
 .provider-selector { grid-column:1/-1; }
 .price-selector { display:block; min-width:0; margin:0; font-size:12px; color:#657464; }
-.price-selector select { box-sizing:border-box; display:block; width:100%; min-width:0; height:42px; padding:6px 8px; margin-top:5px; border:1px solid #bdc8b7; border-radius:8px; background:white; font-size:14px; color:#293d36; }
+.price-selector select { box-sizing:border-box; display:block; width:100%; min-width:0; height:42px; padding:6px 8px; margin-top:5px; border:1px solid var(--line); border-radius:8px; background:white; font-size:14px; color:#293d36; }
 .detail .price-status { color:#435b43; font-size:13px; }
 .pricebox small { display:block; line-height:1.6; }
 .pricebox .purchase-link { box-sizing:border-box; display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; padding:10px 12px; margin:14px 0 10px; border:0; border-radius:10px; background:#3e5a49; color:#fff; font-size:14px; line-height:1.5; font-weight:700; text-align:center; text-decoration:none; }
@@ -1121,15 +1135,16 @@ dialog.image-zoom[open] { display:flex; flex-direction:column; gap:12px; }
 @keyframes card-enlarge { from { opacity:0; transform:scale(.95); } to { opacity:1; transform:scale(1); } }
 @media(prefers-reduced-motion:reduce) { .image-zoom > img { animation:none; } .detail .preview-button .preview { transition:none; } }
 .pocketbook {
-    --ink: #29322f;
-    --muted: #6f7974;
-    --paper: #fbfcfd;
+    --ink: #171a18;
+    --muted: #707572;
+    --paper: #fcfdfb;
     --surface: #ffffff;
-    --surface-muted: #f5f7f6;
-    --green: #405f51;
-    --green-hover: #304a3f;
-    --line: #e1e6e3;
-    --focus: #718b7e;
+    --surface-muted: #f8f9f8;
+    --green: #171a18;
+    --green-hover: #2c302d;
+    --line: #e8e8e8;
+    --panel-line: #d8d8d8;
+    --focus: #555b57;
     min-height: 100dvh;
     background: var(--paper);
     color: var(--ink);
@@ -1152,13 +1167,13 @@ header a.logo {
 .toolbar select {
     flex-shrink: 0;
 }
-.pocketbook { --bookmark-paper:#f3f5f4;--bookmark-adhesive:#e1e6e3;--bookmark-edge:#c4cdc8; }
+.pocketbook { --bookmark-paper:#f3f5f4;--bookmark-adhesive:#e1e6e3;--bookmark-edge:#e8e8e8; }
 .bookmark-manage { flex-shrink:0; }
 .book-stage.has-bookmarks { padding-right:80px; }
 .book-stage { position:relative; }
 .book-scroll-hint { display:none; margin:8px 0; color:var(--muted); font-size:12px; text-align:center; }
 .book-stage:focus-visible { outline:2px solid var(--green);outline-offset:3px; }
-.book-stage { width:100%;max-width:1120px;margin:0 auto; }
+.book-stage { width:100%;max-width:1240px;margin:0 auto; }
 .bookmark-tabs { position:absolute;left:calc(100% - 8px);top:8px;width:76px;max-height:calc(100% - 16px);padding:4px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:thin;z-index:12;box-sizing:border-box; }
 .book.closed-back .bookmark-tabs { left:calc(50% - 8px); }
 .bookmark-tab { flex-shrink:0;min-height:44px;min-width:44px;padding:8px 6px 8px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--bookmark-edge);border-radius:2px 7px 7px 2px;color:var(--ink);background:linear-gradient(90deg,var(--bookmark-adhesive) 0 9px,transparent 9px),var(--bookmark-paper);box-shadow:1px 2px 4px #303a3617;text-align:left;transition:transform 120ms ease,background-color 120ms ease; }
@@ -1167,7 +1182,7 @@ header a.logo {
 .bookmark-tab:focus-visible,.page-bookmark-add:focus-visible { outline:2px solid var(--green);outline-offset:2px; }
 .page.bookmark-target { outline:2px solid var(--green);outline-offset:-3px; }
 .custom-book .pagetop { flex-wrap:wrap;align-items:center; }
-.page-bookmark-add { min-width:44px;min-height:44px;padding:4px 8px;font-size:10px;white-space:nowrap;background:#f4f5f1;border-color:#d7ddd8; }
+.page-bookmark-add { min-width:44px;min-height:44px;padding:4px 8px;font-size:10px;white-space:nowrap;background:#f4f5f1;border-color:var(--line); }
 .bookmark-dialog { position:fixed;inset:0;margin:auto;width:min(480px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);padding:0;box-sizing:border-box;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:auto; }
 .bookmark-dialog form { display:flex;flex-direction:column;min-height:100%; }
 .bookmark-dialog-heading { display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:24px 24px 18px;border-bottom:1px solid var(--line); }
@@ -1187,6 +1202,10 @@ header a.logo {
 .bookmark-action-spacer { flex:1; }
 .bookmark-delete { color:#934f4b;background:#fff8f6;border-color:#ead9d4; }
 @media(max-width:700px) {
+    .collection-overview { display:flex; flex-direction:column; align-items:stretch; min-height:0; margin-bottom:8px; }
+    .collection-overview .binder-shelf { order:1; }
+    .collection-backup { order:2; }
+    .collection-backup button { min-height:30px; }
     .pocket { touch-action:auto; }
     .toolbar { flex-wrap:wrap;gap:6px; }
     .toolbar > div { flex-basis:100%;padding-right:0; }
