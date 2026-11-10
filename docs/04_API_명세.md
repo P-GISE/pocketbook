@@ -1,5 +1,9 @@
 # 04 API 명세
 
+## 2026-11-11 한국 공식 검색과 사진 대체 질의 · TASK-043
+
+기존 검색·API-005 사진 비교 응답 계약을 유지한다. 한국 공식 목록/상세의 같은 인쇄본을PNG↔WebP 전환에도 대조하고, 이름 질의가 후보를 찾지 못하면 OCR 인쇄 세트·번호로 제한된 대체 질의를 수행한다. 한국어 이외의 세트가 공유 판별식에서 미지원이면 분수 번호로 대체한다. 대체 검색은 사용자가 세트와 언어를 확인하도록 기존 warnings로 알리며 이름 OCR 성공이나 자동 정답 확정을 뜻하지 않는다. 검색 최대3회·이미지24개·전체60초와 취소 상한은 유지한다. 원천 오류를 정상0건으로 숨기지 않는다. 최종5bbc의 공개3언어 사진·검색·이미지 API 통과 범위와 한계는 [CHK-055](10_파일_점검_현황.md#chk-055)를 따른다.
+
 ## 2026-11-10 API-005 사진 비교 응답 보완
 
 기존 `/api/cards/catalog/match`에 `recognition.transform`(rotation:0/90/180/270, mirrored/enhanced:boolean), `recognition.evidenceLimited:boolean`을 추가한다. 카드별 `evidence`는 numberMatch/numberConflict/nameConflict/setMatch/setConflict/hpMatch/bodyMatch와 iconScore(0~1), queryHp/refHp를 제공할 수 있다. `evidenceStatus`는 complete/limited이며 complete도 모든 글자 판독 성공을 뜻하지 않는다. 누락 항목은 확정하지 않는다.
