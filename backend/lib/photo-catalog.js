@@ -1,11 +1,12 @@
 const {readCardText}=require('./card-ocr')
 const {createRecognizer}=require('./recognition')
-const {searchCards}=require('./live-catalog')
+const {searchCards,isTcgSetQuery}=require('./live-catalog')
 const {ensureReference}=require('./reference-cache')
 const {checkAbort}=require('./request-abort')
 const {eastAsian,logoOnly,hasKoreanFooter,usableTitleHint}=require('./ocr-evidence')
 const {orientFromCachedReferences,enrichRecognition}=require('./recognition-evidence')
 const {enhancePhoto}=require('./photo-variants')
+const {extractCardEvidence}=require('./card-text-evidence')
 const conflict=card=>card.evidence?.numberConflict||card.evidence?.setConflict||card.evidence?.nameConflict
 const strong=card=>card.visualScore>=.95&&card.edgeScore>=.9&&!conflict(card)
 function photoQueries(ocr){
@@ -55,18 +56,26 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
     let expectedLanguage=language||titleLanguage(ocr)
     const warnings=[],keys=new Set(),searched=new Set(),names=referenceCardId===undefined?photoQueries(ocr):[]
     const queries=names.map(q=>({q,number,language:expectedLanguage||(/\p{Script=Hangul}/u.test(q)?'ko':/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(q)?'ja':'en'),offset:0}))
-    if(referenceCardId===undefined&&!queries.length&&fraction){
-        queries.push({q:number+'/'+fraction[2],number:'',language:expectedLanguage||'all',offset:0})
-        warnings.push('이름을 읽지 못해 카드 번호로 검색했습니다. 세트와 언어를 확인해주세요.')
-    }
+    const printed=extractCardEvidence(ocr),fallbackLanguage=expectedLanguage||queries[0]?.language||'all'
+    const printedSets=[...new Set((String(ocr.footer||'').normalize('NFKC').match(/[a-z][a-z0-9-]*/gi)||[]).filter(word=>word.toUpperCase()===printed.set))]
+    const printedSet=printedSets.length===1?printedSets[0]:null
+    const set=printedSet&&(fallbackLanguage==='ko'||(fallbackLanguage!=='all'&&isTcgSetQuery(printedSet)))?printedSet:null
+    const fallback=referenceCardId===undefined&&fraction?{
+        q:set?(fallbackLanguage==='ko'?set+' '+number+'/'+fraction[2]:set):number+'/'+fraction[2],
+        number:set&&fallbackLanguage!=='ko'?number:'',language:fallbackLanguage,offset:0
+    }:null
+    if(fallback)queries.push(fallback)
     let result,calls=0,matched=false
     const recognize=()=>createRecognizer()(buffer,{ocr,skipOcr:true,signal,language:expectedLanguage,referenceCardId})
     // shortcut: three API pages cannot cover every printing; continue with explicit name/set search for broader results.
     while(queries.length&&calls<3){
         checkAbort(signal)
-        const query=queries.shift(),identity=JSON.stringify(query)
+        // Reserve a source attempt for printed identity when an OCR name is wrong.
+        const retry=fallback&&!searched.has(JSON.stringify(fallback))&&((set&&calls>0)||calls===2)?queries.indexOf(fallback):-1
+        const query=retry>=0?queries.splice(retry,1)[0]:queries.shift(),identity=JSON.stringify(query)
         if(searched.has(identity))continue
         searched.add(identity);calls++
+        if(query===fallback)warnings.push('이름을 확인하지 못해 세트·카드 번호로 검색했습니다. 세트와 언어를 확인해주세요.')
         let page
         try{page=await searchCards({...query,limit:8,signal})}
         catch{checkAbort(signal);warnings.push('원본 카드 검색에 실패해 기존 인식 캐시를 함께 확인했습니다.');if(query.number)queries.unshift({...query,number:'',offset:0});continue}
@@ -89,7 +98,8 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
         const broad=query.number?{...query,number:'',offset:0}:null
         if(next){if(prepared)queries.unshift(next);else queries.push(next)}
         if(broad){
-            if(!prepared||!next)queries.unshift(broad)
+            if(!set&&names.length>1)queries.push(broad)
+            else if(!prepared||!next)queries.unshift(broad)
             else queries.splice(1,0,broad)
         }
     }

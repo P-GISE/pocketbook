@@ -2,8 +2,8 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 function load({orient=async buffer=>({buffer,transform:{rotation:0,mirrored:false,enhanced:false}}),enrich=async(_,result)=>result,read,recognize,enhance=async b=>b}){
  const module={exports:{}},deps={
   './card-ocr':{readCardText:read},'./recognition':{createRecognizer:()=>recognize},
-  './live-catalog':{searchCards:async()=>({cards:[]})},'./reference-cache':{ensureReference:async()=>{}},
-  './request-abort':{checkAbort:s=>s?.throwIfAborted()},'./ocr-evidence':require('../lib/ocr-evidence'),
+  './live-catalog':{isTcgSetQuery:require('../lib/live-catalog').isTcgSetQuery,searchCards:async()=>({cards:[]})},'./reference-cache':{ensureReference:async()=>{}},
+  './request-abort':{checkAbort:s=>s?.throwIfAborted()},'./ocr-evidence':require('../lib/ocr-evidence'),'./card-text-evidence':require('../lib/card-text-evidence'),
   './recognition-evidence':{orientFromCachedReferences:orient,enrichRecognition:enrich},'./photo-variants':{enhancePhoto:enhance}}
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:n=>deps[n],module,exports:module.exports,Set,Error,AbortSignal,Date,Buffer})
  return module.exports.matchRemotePhoto
