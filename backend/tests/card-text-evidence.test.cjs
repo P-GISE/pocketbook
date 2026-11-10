@@ -34,6 +34,22 @@ test('body evidence is bounded, multilingual and excludes shared boilerplate',()
  assert.ok(read('','','Distinctive Move\n'.repeat(10000)).bodyTokens.length<=32)
  assert.equal(compareCardEvidence(read('','','Explosive Fire\nStar Blaze'),read('','','Explosive Fire\nStar Blaze',30)).bodyMatch,false)
 })
+
+test('Japanese description words above the printed fraction cannot become a set conflict',()=>{
+ const footer='Illus. 00000\nか ぐ わ し い to Hot 相手 を Boe\n\nいばら の ムチ で 涼し < 打ち つけ る 。\n\n回 002/071 U'
+ const query=read('',footer),reference=read('','SV5K G 002/071 U')
+ assert.equal(query.set,null);assert.equal(query.number,'2');assert.equal(query.total,'71')
+ assert.equal(compareCardEvidence(query,reference).numberMatch,true);assert.equal(compareCardEvidence(query,reference).setConflict,false)
+})
+
+test('illustrator names and descriptive text are not printed set metadata',()=>{
+ for(const footer of ['Illus. Soyo Ota\n002/071 U','かぐわしい to Hot 相手 を Boe 002/071 U'])assert.equal(read('',footer).set,null)
+})
+
+test('same-line printing metadata keeps regulation marks, language tags and set identity',()=>{
+ for(const [footer,set] of [['G SV5K 002/071 U','SV5K'],['s9 F 015/100 RRR','S9'],['TEF EN 015/100','TEF'],['M3 061/080 RR','M3'],['swsh9 061/172','SWSH9'],['回 SV5K G 002/071 U','SV5K'],['BRS EN 001/172','BRS']])assert.equal(read('',footer).set,set)
+ assert.equal(compareCardEvidence(read('','M3 061/080'),read('','M4 061/080')).setConflict,true)
+})
 test('missing evidence remains neutral and matching HP never removes a printed conflict',()=>{
  const result=compareCardEvidence(read('HP280','s9 015/100'),read('HP280','s9 016/100'))
  assert.equal(result.hpMatch,true);assert.equal(result.numberConflict,true)
