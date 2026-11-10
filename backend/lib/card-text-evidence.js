@@ -9,10 +9,11 @@ function extractCardEvidence(ocr={}){
     const [number=null,total=null]=unique.length===1?unique[0].split('/'):[]
     let set=null
     if(number!==null){
-        const prefix=footer.slice(0,fractions[0].index).slice(-45)
-        const words=(prefix.match(/[a-z][a-z0-9-]*/gi)||[]).filter(word=>!/^(?:[a-z]|en|jp|ja|ko|kr)$/i.test(word))
-        const last=words.at(-1)||''
-        if(/^(?:[a-z]{1,4}\d[a-z0-9-]{0,5}|[a-z]{2,4}|[a-z]{1,4}-[a-z]{1,2})$/i.test(last))set=last.toUpperCase()
+        // Only the fraction's metadata line can identify a set, not nearby body or illustrator text.
+        const prefix=footer.slice(0,fractions[0].index).split(/\r?\n/).at(-1)
+        const words=prefix.trim().split(/\s+/).filter(word=>word&&!/^(?:[a-z]|en|jp|ja|ko|kr|\p{Script=Han})$/iu.test(word))
+        const last=words.length===1?words[0]:''
+        if(/^(?:[a-z]{1,4}\d[a-z0-9-]{0,5}|[a-z]{1,4}-[a-z]{1,2})$/i.test(last)||/^[A-Z]{2,4}$/.test(last))set=last.toUpperCase()
     }
     const bodyTokens=[]
     if(reliable(ocr.bodyConfidence,75)){
