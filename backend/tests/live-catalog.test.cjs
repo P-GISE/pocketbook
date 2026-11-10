@@ -2,6 +2,20 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const { searchCards, getRemoteCard } = require('../lib/live-catalog')
 
+test('modern Japanese set and printed number constrain the live provider request',async t=>{
+ let params
+ t.mock.method(global,'fetch',async request=>{params=new URL(request).searchParams;return Response.json([])})
+ await searchCards({q:'M3',number:'061',language:'ja',limit:2})
+ assert.equal(params.get('set.id'),'eq:M3');assert.equal(params.get('name'),null);assert.match(params.get('localId'),/061/)
+})
+
+test('official Korean detail accepts its trusted WebP rendition',async t=>{
+ const korean=require('../lib/korean-live-provider')
+ t.mock.method(korean,'getKorean',async()=>({id:'BS2026002061',name:'나옹 ex',localId:'061',set:{id:'M3',cardCount:{official:80}},image:'https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M3/M3_061.webp?w=512'}))
+ const card=await getRemoteCard('pokemon-korea:ko:BS2026002061',{refresh:true})
+ assert.match(card.sourceImageUrl,/M3_061\.webp/)
+})
+
 test('search requests only a bounded provider page and returns remote identities', async t => {
     let url
     t.mock.method(global, 'fetch', async request => {

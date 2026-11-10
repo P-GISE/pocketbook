@@ -17,6 +17,24 @@ function officialHtml(name='피카츄',number='017/103',file='MEGA/M6a/M6a_017.p
 }
 function officialPage(rows,next=1){return new Response(JSON.stringify({status:true,count:rows.length,limit:next,msg:'',result:Object.fromEntries(rows.map((x,i)=>[i+1,x]))}),{headers:{'content-type':'text/html; charset=UTF-8'}})}
 
+test('official PNG listing resolves the same Meowth printing in WebP detail',async t=>{
+ t.mock.method(global,'fetch',async url=>String(url).endsWith('/v2/ajax2_dev2')?officialPage([{CardNum:'BS2026002061',feature_image:'wmimages/MEGA/M3/M3_061.png?w=400'}]):new Response(officialHtml('나옹 ex','061/080','MEGA/M3/M3_061.webp'),{headers:{'content-type':'text/html'}}))
+ const rows=await freshKorean().searchKorean({q:'M3 061/080',limit:1});assert.equal(rows.length,1);assert.equal(rows[0].name,'나옹 ex');assert.match(rows[0].image,/M3_061\.webp/)
+})
+
+test('WebP rendition cannot replace a different official printing',async t=>{
+ t.mock.method(global,'fetch',async url=>String(url).endsWith('/v2/ajax2_dev2')?officialPage([{CardNum:'BS2026002061',feature_image:'wmimages/MEGA/M3/M3_061.png?w=400'}]):new Response(officialHtml('나옹 ex','061/080','MEGA/OTHER/M3_061.webp'),{headers:{'content-type':'text/html'}}))
+ await assert.rejects(freshKorean().searchKorean({q:'M3 061/080',limit:1}))
+})
+
+test('official rendition equality preserves origin, directory and variant identity',()=>{
+ const {sameOfficialImage}=freshKorean(),base='https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M3/M3_061'
+ assert.equal(sameOfficialImage(base+'.png?w=400',base+'.webp?w=512'),true)
+ assert.equal(sameOfficialImage(base+'.png',base+'m.webp'),false)
+ assert.equal(sameOfficialImage(base+'.png',base+'.jpg'),false)
+ assert.throws(()=>sameOfficialImage(base+'.png',base.replace('pokemoncard.co.kr','evil.invalid')+'.webp'))
+})
+
 test('Korean names outside the curated references use the public name search and real detail',async t=>{
  const calls=[];t.mock.method(global,'fetch',async(url,options)=>{
   calls.push(String(url))
