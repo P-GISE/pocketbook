@@ -724,7 +724,20 @@ export default {
             this.catalogStatus='API 후보와 인식 캐시의 이미지를 비교하는 중…'
             this.catalogMatch=null;this.catalogMatches=[];this.selectedImage='scan'
             try {
-                const matches=await matchCatalog(this.cropped(900,1260),this.$axios,rankImages,current,controller.signal,referenceId)
+                let matches
+                let noMatch
+                try {
+                    matches=await matchCatalog(this.cropped(900,1260),this.$axios,rankImages,current,controller.signal,referenceId)
+                } catch(error) {
+                    if(error.code!=='NO_CATALOG_MATCH')throw error
+                    noMatch=error
+                }
+                if(!current()||controller.signal.aborted)return
+                if(!matches?.length&&this.sourcePhoto&&(this.sourcePhoto!==this.photo||this.box)){
+                    this.catalogStatus='편집한 사진에서 후보를 찾지 못해 원본 사진으로 다시 비교하는 중…'
+                    matches=await matchCatalog(imageCanvas(this.sourcePhoto,900,1260),this.$axios,rankImages,current,controller.signal,referenceId)
+                }
+                if(!matches?.length&&noMatch)throw noMatch
                 if(!current())return
                 const candidates=referenceId?matches.filter(card=>card.id===referenceId):matches
                 this.catalogMatches=candidates

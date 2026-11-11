@@ -77,7 +77,7 @@ export async function matchCatalog(photo, client, rank, isCurrent=()=>true, sign
     const warnings=Array.isArray(response.data.warnings)?response.data.warnings.filter(w=>typeof w==='string'&&w.trim()):[]
     function withWarnings(matches){
         if(!warnings.length)return matches
-        if(!matches.length)throw Error(warnings.join(' '))
+        if(!matches.length)throw Object.assign(Error(warnings.join(' ')),{code:'NO_CATALOG_MATCH'})
         return matches.map(card=>({...card,warnings}))
     }
     if(!records.length)return withWarnings([])

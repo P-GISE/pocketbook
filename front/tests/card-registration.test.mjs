@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import { test } from 'node:test'
 const require=createRequire(import.meta.url)
 const catalogSource=await readFile(new URL('../src/lib/cardCatalog.js',import.meta.url),'utf8')
-const {searchCatalogPage}=await import(`data:text/javascript;base64,${Buffer.from(catalogSource).toString('base64')}`)
+const {matchCatalog,searchCatalogPage}=await import(`data:text/javascript;base64,${Buffer.from(catalogSource).toString('base64')}`)
 const {parse,compileTemplate}=require('@vue/compiler-sfc')
 const parsed=parse(await readFile(new URL('../src/components/pocketbook/CardRegistration.vue',import.meta.url),'utf8'))
 const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','return')
@@ -33,6 +33,25 @@ test('registration identifies server visual fallback without claiming a MobileNe
  ctx.cropped=()=>({toDataURL:()=> 'photo'});ctx.draw=()=>{};await ctx.findCatalogCard()
  assert.match(ctx.catalogStatus,/서버 이미지·윤곽/);assert.doesNotMatch(ctx.catalogStatus,/MobileNet/)
  assert.match(ctx.catalogStatus,/직접 확인/)
+})
+
+test('registration retries the original when the edited photo yields no candidate',async()=>{
+    const original={toDataURL:()=> 'original-photo'},edited={toDataURL:()=> 'edited-photo'},calls=[]
+    const card={id:'pokemon-korea:ko:BS2026002061',name:'나옹 ex',image:'/image',visualScore:.97,edgeScore:.94}
+    const component=new Function('matchCatalog','rankImages','imageCanvas',script)(matchCatalog,()=>{},image=>image)
+    const client={post:async(endpoint,{image})=>{
+        calls.push(image)
+        return {data:image==='edited-photo'
+            ?{cards:[],warnings:['자동 검색 범위 안에서 비교했습니다.']}
+            :{cards:[card]}}
+    }}
+    const ctx={...component.data(),step:2,photo:{},sourcePhoto:original,$axios:client,$refs:{dialog:{open:true}}}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    ctx.cropped=()=>edited
+    await ctx.findCatalogCard()
+    assert.deepEqual(calls,['edited-photo','original-photo'])
+    assert.equal(ctx.catalogMatch.id,card.id)
+    assert.equal(ctx.scanPreview,'edited-photo')
 })
 
 test('leaving registration cancels the request and stale results cannot clear a newer request',async()=>{
