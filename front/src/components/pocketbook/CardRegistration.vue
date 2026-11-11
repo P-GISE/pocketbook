@@ -727,7 +727,7 @@ export default {
                 let matches
                 let noMatch
                 try {
-                    matches=await matchCatalog(this.cropped(900,1260),this.$axios,rankImages,current,controller.signal,referenceId)
+                    matches=await matchCatalog(this.cropped(900,1260),this.$axios,rankImages,current,controller.signal,referenceId,true)
                 } catch(error) {
                     if(error.code!=='NO_CATALOG_MATCH')throw error
                     noMatch=error
@@ -735,7 +735,7 @@ export default {
                 if(!current()||controller.signal.aborted)return
                 if(!matches?.length&&this.sourcePhoto&&(this.sourcePhoto!==this.photo||this.box)){
                     this.catalogStatus='편집한 사진에서 후보를 찾지 못해 원본 사진으로 다시 비교하는 중…'
-                    matches=await matchCatalog(imageCanvas(this.sourcePhoto,900,1260),this.$axios,rankImages,current,controller.signal,referenceId)
+                    matches=await matchCatalog(imageCanvas(this.sourcePhoto,900,1260),this.$axios,rankImages,current,controller.signal,referenceId,true)
                 }
                 if(!matches?.length&&noMatch)throw noMatch
                 if(!current())return

@@ -65,10 +65,12 @@ export function normalizeCatalog(payload) {
     }))
 }
 
-export async function matchCatalog(photo, client, rank, isCurrent=()=>true, signal, referenceId=null) {
+export async function matchCatalog(photo, client, rank, isCurrent=()=>true, signal, referenceId=null, preferLossless=false) {
     const endpoint=import.meta.env?.VITE_CARD_CATALOG_URL || '/cards/catalog'
     let response
-    const body={image:photo.toDataURL('image/jpeg',.9)}
+    const png=preferLossless?photo.toDataURL('image/png'):''
+    const pngPrefix='data:image/png;base64,'
+    const body={image:png.startsWith(pngPrefix)&&png.length-pngPrefix.length<=2500000?png:photo.toDataURL('image/jpeg',.9)}
     if(referenceId)body.referenceId=referenceId
     try { response=await client.post(`${endpoint}/match`,body,{signal}) }
     catch(error){if(signal?.aborted||error.code==='ERR_CANCELED')throw error;throw Error(error.response?.data?.error||'사진 인식 서버에 연결하지 못했습니다.')}

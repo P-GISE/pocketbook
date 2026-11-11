@@ -5,6 +5,19 @@ const source=await readFile(new URL('../src/lib/cardCatalog.js',import.meta.url)
 const {matchCatalog,registrationRecord,normalizeCatalog,priceSummary}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 const card={id:1,name:'Alakazam',image:'/api/cards/catalog/1/image',visualScore:.99,person:'Pokémon',clue:'Base Set · 1 · en',prices:[{amount:47.99,currency:'EUR',provider:'cardmarket',type:'trend',variant:'unspecified',observedAt:'2026-10-19T10:00:00Z'}]}
 
+test('registration sends lossless pixels when they fit the catalog image limit',async()=>{
+    const prefix='data:image/png;base64,',jpeg='data:image/jpeg;base64,abcd'
+    for(const length of [2500000,2500004]){
+        const png=prefix+'A'.repeat(length)
+        const photo={toDataURL:type=>type==='image/png'?png:jpeg}
+        const client={post:async(url,{image})=>{
+            assert.equal(image,length===2500000?png:jpeg)
+            return {data:{cards:[]}}
+        }}
+        await matchCatalog(photo,client,()=>{},undefined,undefined,null,true)
+    }
+})
+
 test('evidence labels report only observed matches and disclose comparison-only correction',async()=>{
     const {recognitionSummary}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
     const label=recognitionSummary({evidence:{numberMatch:true,hpMatch:true,bodyMatch:false,iconScore:.9},recognition:{transform:{rotation:90,mirrored:true,enhanced:true},evidenceLimited:true}})
