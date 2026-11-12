@@ -13,7 +13,7 @@
     "sync:watch": "node scripts/sync-pokemon.cjs --watch"
   },
   "dependencies": {
-    "debug": "~2.6.9",
+    "debug": "~4.4.3",
     "express": "~4.22.3",
     "morgan": "~1.12.1",
     "@tesseract.js-data/eng": "^1.0.0",
