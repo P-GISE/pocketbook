@@ -3,7 +3,14 @@
   "private": true,
   "dependencies": {
     "@colbymchenry/codegraph": "1.6.2",
-    "omniroute": "3.8.51",
-    "oh-my-openagent": "5.1.24"
+    "oh-my-openagent": "5.1.69",
+    "omniroute": "3.8.53"
+  },
+  "overrides": {
+    "dompurify": "3.4.17",
+    "katex": "0.18.2",
+    "glob": "14.0.2",
+    "minimatch": "11.0.1",
+    "seroval": "1.6.11"
   }
 }
