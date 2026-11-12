@@ -28,7 +28,9 @@ async function cancelQuery(connection){
     // Use a separate control connection so a saturated pool cannot block cancellation.
     let control
     try{
-        if(Number.isSafeInteger(connection.threadId)){
+        if(connection.cancelQuery){
+            await connection.cancelQuery()
+        }else if(Number.isSafeInteger(connection.threadId)){
             const {mysql,options}=require('./db')
             control=await mysql.createConnection(options)
             await control.query(`KILL QUERY ${connection.threadId}`)

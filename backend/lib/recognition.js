@@ -1,4 +1,5 @@
 const {getPool}=require('./db')
+const {postgres,now:sqlNow,upsert,officialTotal}=require('./catalog-sql')
 const {edgeDescriptor,edgeSimilarity,VERSION}=require('./card-edges')
 const {fingerprint,similarity}=require('./image-features')
 const {readCardText}=require('./card-ocr')
@@ -41,7 +42,7 @@ function textEvidence(ocr,card){
 }
 async function storeRecognition(connection,id,image,imageHash){
     const edges=await edgeDescriptor(image)
-    await connection.execute('INSERT INTO card_recognition_features(card_id,image_hash,feature_version,edge_bits,edge_png,generated_at) VALUES(?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE image_hash=VALUES(image_hash),feature_version=VALUES(feature_version),edge_bits=VALUES(edge_bits),edge_png=VALUES(edge_png),generated_at=UTC_TIMESTAMP()',[id,imageHash,VERSION,edges.bits,edges.png])
+    await connection.execute('INSERT INTO card_recognition_features(card_id,image_hash,feature_version,edge_bits,edge_png,generated_at) VALUES(?,?,?,?,?,'+sqlNow+')'+upsert(['card_id'],['image_hash','feature_version','edge_bits','edge_png','generated_at']),[id,imageHash,VERSION,edges.bits,edges.png])
 }
 async function rebuildFeatures(){
     const [images]=await getPool().execute('SELECT i.card_id,i.image_data,i.content_hash FROM card_images i LEFT JOIN card_recognition_features f ON f.card_id=i.card_id WHERE f.card_id IS NULL OR f.image_hash<>i.content_hash OR f.feature_version<>?',[VERSION])
@@ -51,7 +52,7 @@ async function rebuildFeatures(){
 }
 function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
     const query=(sql,args,signal)=>dbQuery(pool||getPool(),sql,args,signal)
-    const select=`SELECT c.id,c.official_name AS name,c.set_code AS setCode,c.language_code AS language,c.card_number AS number,i.fingerprint,JSON_EXTRACT(l.raw_payload,'$.set.cardCount.official') AS total FROM catalog_cards c JOIN card_images i ON i.card_id=c.id JOIN card_recognition_features f ON f.card_id=c.id AND f.image_hash=i.content_hash AND f.feature_version=? LEFT JOIN card_source_links l ON l.card_id=c.id`
+    const select=`SELECT c.id,c.official_name AS name,c.set_code AS ${postgres?'"setCode"':'setCode'},c.language_code AS language,c.card_number AS number,i.fingerprint,${officialTotal} AS total FROM catalog_cards c JOIN card_images i ON i.card_id=c.id JOIN card_recognition_features f ON f.card_id=c.id AND f.image_hash=i.content_hash AND f.feature_version=? LEFT JOIN card_source_links l ON l.card_id=c.id`
     const prepare=rows=>Array.from(new Map(rows.map(card=>[card.id,{...card,fingerprint:compact(parse(card.fingerprint))}])).values())
     const descriptors=descriptorCache(async signal=>{
         // One sequential read, without repeatedly sorting all remaining JSON descriptors.
@@ -74,8 +75,8 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
             rows=prepare(candidates).filter(card=>!language||card.language===language)
         }else if(hints.names.length||hints.numbers.length){
             const where=[],args=[VERSION]
-            if(hints.names.length){where.push('c.official_name IN (?)');args.push(hints.names)}
-            if(hints.numbers.length){where.push('c.card_number IN (?)');args.push(hints.numbers)}
+            if(hints.names.length){where.push(postgres?'c.official_name = ANY(?::text[])':'c.official_name IN (?)');args.push(hints.names)}
+            if(hints.numbers.length){where.push(postgres?'c.card_number = ANY(?::text[])':'c.card_number IN (?)');args.push(hints.numbers)}
             const [candidates]=await dbQuery(pool||getPool(),`${select} WHERE (${where.join(' OR ')})`,args,signal)
             rows=prepare(candidates).filter(card=>!language||card.language===language)
         }
@@ -116,7 +117,7 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
             const text=batch.filter(c=>c.ocrScore>0).sort((a,b)=>b.ocrScore-a.ocrScore||b.visualScore-a.visualScore||a.id-b.id).slice(0,128)
             const scored=Array.from(new Map(visual.concat(text).map(c=>[c.id,c])).values())
             if(scored.length){
-                const [features]=await dbQuery(pool||getPool(),'SELECT card_id,edge_bits FROM card_recognition_features WHERE card_id IN (?)',[scored.map(c=>c.id)],signal)
+                const [features]=await dbQuery(pool||getPool(),'SELECT card_id,edge_bits FROM card_recognition_features WHERE '+(postgres?'card_id = ANY(?::bigint[])':'card_id IN (?)'),[scored.map(c=>c.id)],signal)
                 const bits=new Map(features.map(f=>[f.card_id,f.edge_bits]))
                 for(const c of scored){await new Promise(resolve=>setImmediate(resolve));checkAbort(signal);c.edgeScore=bits.has(c.id)?edgeSimilarity(edges.bits,bits.get(c.id)):0}
             }

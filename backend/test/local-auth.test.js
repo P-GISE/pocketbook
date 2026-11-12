@@ -12,11 +12,17 @@ const {createAccountRouter} = require('../routes/accounts')
 const password = 'a-strong-local-password-2026'
 
 const adminFile=process.env.POCKETBOOK_TEST_MYSQL_ADMIN || path.join(__dirname,'../../.tools/mysql-local/admin.json')
-const enabled=fs.existsSync(adminFile)
+const postgresAdmin=process.env.POCKETBOOK_TEST_POSTGRES_ADMIN
+const enabled=Boolean(postgresAdmin)||fs.existsSync(adminFile)
 const test=enabled?nodeTest:nodeTest.skip
-let pool,admin,schema,settings,created=false
+let pool,admin,schema,settings,created=false,postgres
 before(async()=>{
     if(!enabled)return
+    if(postgresAdmin){
+        postgres=await require('./postgres-fixture').postgresFixture(postgresAdmin)
+        pool=postgres.pool
+        return
+    }
     settings=JSON.parse(fs.readFileSync(adminFile,'utf8'))
     schema='pocketbook_test_'+crypto.randomBytes(8).toString('hex')
     admin=await mysql.createConnection(settings)
@@ -27,11 +33,35 @@ before(async()=>{
     for(const statement of sql.split(';').map(s=>s.trim()).filter(Boolean))await pool.query(statement)
 })
 after(async()=>{
+    if(postgres)return postgres.close()
     if(pool)await pool.end()
     if(admin){
         if(created&&/^pocketbook_test_[0-9a-f]{16}$/.test(schema))await admin.query('DROP DATABASE `'+schema+'`')
         await admin.end()
     }
+})
+
+nodeTest('PostgreSQL binds quoted values and cancels an in-flight query', {skip:!postgresAdmin},async()=>{
+    const {query}=require('../lib/request-abort')
+    const [[bound]]=await pool.execute("SELECT '?' AS literal, ?::text AS bound",["test '?'"])
+    assert.deepEqual(bound,{literal:'?',bound:"test '?'"})
+    const connection=await pool.getConnection()
+    const [[{pid}]]=await connection.execute('SELECT pg_backend_pid() AS pid')
+    const controller=new AbortController()
+    const reason=Error('test abort')
+    const started=query({getConnection:async()=>connection},'SELECT pg_sleep(20)',[],controller.signal)
+    const rejected=assert.rejects(started,error=>error===reason)
+    const active=async()=>Boolean((await pool.execute("SELECT 1 FROM pg_stat_activity WHERE pid=? AND state='active'",[pid]))[0].length)
+    const pause=()=>new Promise(resolve=>setTimeout(resolve,25))
+    try {
+        for(let attempt=0;attempt<80&&!await active();attempt++)await pause()
+        assert.equal(await active(),true)
+    } finally {
+        controller.abort(reason)
+        await rejected
+    }
+    for(let attempt=0;attempt<80&&await active();attempt++)await pause()
+    assert.equal(await active(),false)
 })
 
 
@@ -165,10 +195,10 @@ test('expired sessions are refused and authentication requests have an IP limit'
     assert.ok(Number(limited.headers.get('retry-after'))>0)
 })
 
-test('MySQL account data survives opening a new connection pool',async()=>{
+test('Account data survives opening a new connection pool',async()=>{
     await pool.execute('DELETE FROM app_users')
     const user=await createAccountStore({pool}).register({email:'persistent@example.com',nickname:'보존',password})
-    const otherPool=mysql.createPool({...settings,database:schema,connectionLimit:2})
+    const otherPool=postgres?postgres.openPool():mysql.createPool({...settings,database:schema,connectionLimit:2})
     try{assert.equal((await createAccountStore({pool:otherPool}).authenticate('persistent@example.com',password)).id,user.id)}
     finally{await otherPool.end()}
 })

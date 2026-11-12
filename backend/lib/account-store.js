@@ -3,7 +3,8 @@ const security=require('./account-security')
 const {emailValue,nicknameValue,passwordValue,hashPassword,publicUser,tokenHash,SESSION_MS,fail}=security
 
 function createAccountStore({pool,now=Date.now}={}) {
-    if(!pool)throw Error('MySQL 연결 풀이 필요합니다.')
+    if(!pool)throw Error('데이터베이스 연결 풀이 필요합니다.')
+    const duplicate=error=>error.code==='ER_DUP_ENTRY'||error.code==='23505'
     const select=async(db,sql,args=[])=>{const [rows]=await db.execute(sql,args);return rows}
     const byId=async(id,db=pool,lock=false)=>(await select(db,'SELECT * FROM app_users WHERE id=?'+(lock?' FOR UPDATE':''),[id]))[0]
     const unchanged=(a,b)=>a&&b&&a.password_hash===b.password_hash&&a.email===b.email&&Number(a.auth_version)===Number(b.auth_version)
@@ -15,7 +16,7 @@ function createAccountStore({pool,now=Date.now}={}) {
             try {const result=await operation(conn);await conn.commit();return result}
             catch(error){await conn.rollback();throw error}
         } catch(error) {
-            if(error.code==='ER_DUP_ENTRY')throw fail(409,'이미 사용 중인 이메일입니다.')
+            if(duplicate(error))throw fail(409,'이미 사용 중인 이메일입니다.')
             throw error
         } finally {conn.release()}
     }
@@ -59,7 +60,7 @@ function createAccountStore({pool,now=Date.now}={}) {
             if((await select(pool,'SELECT id FROM app_users WHERE email=?',[email])).length)throw fail(409,'이미 사용 중인 이메일입니다.')
             const hash=await hashPassword(password),id=randomUUID()
             try {await pool.execute('INSERT INTO app_users(id,email,nickname,password_hash,created_at) VALUES(?,?,?,?,?)',[id,email,nickname,hash,now()])}
-            catch(error){if(error.code==='ER_DUP_ENTRY')throw fail(409,'이미 사용 중인 이메일입니다.');throw error}
+            catch(error){if(duplicate(error))throw fail(409,'이미 사용 중인 이메일입니다.');throw error}
             return publicUser(await byId(id))
         },
         async authenticate(email,password) {return publicUser(await verifiedRow(email,password))},

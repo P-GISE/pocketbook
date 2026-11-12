@@ -1,4 +1,5 @@
 const {getPool}=require('./db')
+const {postgres}=require('./catalog-sql')
 const {query,checkAbort}=require('./request-abort')
 const {readCardText,readCardDetails}=require('./card-ocr')
 const {extractCardEvidence,compareCardEvidence}=require('./card-text-evidence')
@@ -50,7 +51,7 @@ async function enrichRecognition(buffer,result,{signal,language,pool,readText,re
     const readReference=readText?createReferenceEvidenceCache(readText):referenceEvidence
     const ids=candidates.slice(0,2).map(card=>card.id)
     try{
-        const [references]=await query(pool||getPool(),'SELECT i.card_id,i.image_data,i.content_hash,c.language_code AS language FROM card_images i JOIN catalog_cards c ON c.id=i.card_id WHERE i.card_id IN (?) AND c.language_code=? LIMIT 2',[ids,language],bounded)
+        const [references]=await query(pool||getPool(),'SELECT i.card_id,i.image_data,i.content_hash,c.language_code AS language FROM card_images i JOIN catalog_cards c ON c.id=i.card_id WHERE '+(postgres?'i.card_id = ANY(?::bigint[])':'i.card_id IN (?)')+' AND c.language_code=? LIMIT 2',[ids,language],bounded)
         if(!references.length)return limited()
         const ocr={...result.ocr,...await readDetails(buffer,{signal:bounded})},queryEvidence=extractCardEvidence(ocr)
         for(const reference of references.slice(0,2)){

@@ -3,6 +3,14 @@ const path = require('node:path')
 const db = require('../lib/db')
 async function initialize() {
     db.validateDatabase()
+    if (db.dialect === 'postgres') {
+        try {
+            const sql = await fs.readFile(path.join(__dirname, '../sql/postgres/001-schema.sql'), 'utf8')
+            await db.getPool().query(sql)
+            console.log(`Database ready: ${db.database}`)
+        } finally { await db.close() }
+        return
+    }
     const connection = await db.mysql.createConnection(db.options)
     try {
         await connection.query(`CREATE DATABASE IF NOT EXISTS \`${db.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`)

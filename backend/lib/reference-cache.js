@@ -1,3 +1,4 @@
+const {postgres,now:sqlNow,returningId,officialTotal,upsert,acquireCatalogLock,releaseCatalogLock}=require('./catalog-sql')
 const crypto = require('node:crypto')
 const sharp = require('sharp')
 const {getPool} = require('./db')
@@ -10,7 +11,7 @@ const {query,checkAbort} = require('./request-abort')
 const failure = (status,message)=>Object.assign(new Error(message),{status})
 const hash = bytes=>crypto.createHash('sha256').update(bytes).digest('hex')
 const cachedSQL = `SELECT c.id,c.official_name AS name,c.set_code,c.set_name,c.card_number,
-    i.source_url,JSON_EXTRACT(l.raw_payload,'$.set.cardCount.official') AS total
+    i.source_url,${officialTotal} AS total
     FROM card_source_links l JOIN data_sources s ON s.id=l.source_id
     JOIN catalog_cards c ON c.id=l.card_id
     JOIN card_images i ON i.card_id=c.id AND i.feature_version=?
@@ -67,17 +68,20 @@ async function downloadReference(card,{signal}={}) {
 const CACHE_LIMIT = 128
 const legacyIds = Object.keys(require('./legacy-catalog-keys.json')).map(Number)
 const legacySet = new Set(legacyIds)
+const minimalPayload=postgres?`(l.raw_payload='{}'::jsonb OR (
+    l.raw_payload=jsonb_build_object('set',jsonb_build_object('cardCount',jsonb_build_object('official',${officialTotal})))
+    AND (${officialTotal})::text ~ '^-?[0-9]+$'))`:`JSON_TYPE(l.raw_payload)='OBJECT'
+      AND (JSON_LENGTH(l.raw_payload)=0 OR
+          (JSON_LENGTH(l.raw_payload)=1 AND JSON_LENGTH(l.raw_payload,'$.set')=1
+           AND JSON_LENGTH(l.raw_payload,'$.set.cardCount')=1
+           AND JSON_TYPE(JSON_EXTRACT(l.raw_payload,'$.set.cardCount.official'))='INTEGER'))`
 const cacheCandidatesSQL = `SELECT l.card_id FROM card_source_links l
     JOIN data_sources s ON s.id=l.source_id
     JOIN card_images i ON i.card_id=l.card_id
     JOIN card_recognition_features f ON f.card_id=l.card_id AND f.image_hash=i.content_hash
     WHERE l.card_id NOT IN (${legacyIds.map(()=>'?').join(',')})
       AND s.code IN ('tcgdex','pokemon-korea')
-      AND JSON_TYPE(l.raw_payload)='OBJECT'
-      AND (JSON_LENGTH(l.raw_payload)=0 OR
-          (JSON_LENGTH(l.raw_payload)=1 AND JSON_LENGTH(l.raw_payload,'$.set')=1
-           AND JSON_LENGTH(l.raw_payload,'$.set.cardCount')=1
-           AND JSON_TYPE(JSON_EXTRACT(l.raw_payload,'$.set.cardCount.official'))='INTEGER'))
+      AND ${minimalPayload}
       AND NOT EXISTS (SELECT 1 FROM card_source_links other WHERE other.card_id=l.card_id AND other.id<>l.id)
     ORDER BY i.checked_at,l.card_id LIMIT ${CACHE_LIMIT} FOR UPDATE`
 
@@ -116,8 +120,7 @@ async function ensureReference(key,{signal}={}) {
         let locked=false,transaction=false,reusable=true
         try {
             checkAbort(signal)
-            const [[lock]] = await conn.execute("SELECT GET_LOCK('cardbook-catalog-sync',3) AS acquired")
-            if(Number(lock.acquired)!==1)throw failure(503,'카드 색인을 갱신하고 있습니다.')
+            if(!await acquireCatalogLock(conn,3))throw failure(503,'카드 색인을 갱신하고 있습니다.')
             locked=true
             checkAbort(signal)
             const [[existing]] = await conn.execute(cachedSQL,match)
@@ -131,19 +134,17 @@ async function ensureReference(key,{signal}={}) {
             let id = link?.card_id
             if(!id) {
                 await makeCacheRoom(conn,signal)
-                const [insert] = await conn.execute("INSERT INTO catalog_cards(official_name,language_code,set_code,set_name,card_number,variants) VALUES(?,?,?,?,?,JSON_OBJECT())",identityFields)
+                const [insert] = await conn.execute("INSERT INTO catalog_cards(official_name,language_code,set_code,set_name,card_number,variants) VALUES(?,?,?,?,?,"+(postgres?"'{}'::jsonb":"JSON_OBJECT()")+")"+returningId,identityFields)
                 id=insert.insertId
             } else {
                 await conn.execute('UPDATE catalog_cards SET official_name=?,language_code=?,set_code=?,set_name=?,card_number=? WHERE id=?',[...identityFields,id])
             }
             const minimal = JSON.stringify(card.setTotal?{set:{cardCount:{official:card.setTotal}}}:{})
             await conn.execute(`INSERT INTO card_source_links(card_id,source_id,external_card_id,language_code,payload_hash,raw_payload,last_seen_at)
-                VALUES(?,?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE payload_hash=VALUES(payload_hash),raw_payload=VALUES(raw_payload),last_seen_at=UTC_TIMESTAMP()`,
+                VALUES(?,?,?,?,?,?,${sqlNow})`+upsert(["source_id","language_code","external_card_id"],["payload_hash","raw_payload","last_seen_at"]),
                 [id,source.id,externalId,language,hash(minimal),minimal])
             await conn.execute(`INSERT INTO card_images(card_id,source_url,image_data,mime_type,file_size,width,height,content_hash,fingerprint,feature_version,checked_at)
-                VALUES(?,?,?,?,?,?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE source_url=VALUES(source_url),image_data=VALUES(image_data),
-                mime_type=VALUES(mime_type),file_size=VALUES(file_size),width=VALUES(width),height=VALUES(height),content_hash=VALUES(content_hash),
-                fingerprint=VALUES(fingerprint),feature_version=VALUES(feature_version),checked_at=UTC_TIMESTAMP()`,
+                VALUES(?,?,?,?,?,?,?,?,?,?,${sqlNow})`+upsert(["card_id"],["source_url","image_data","mime_type","file_size","width","height","content_hash","fingerprint","feature_version","checked_at"]),
                 [id,card.sourceImageUrl,image.bytes,image.mime,image.bytes.length,image.width,image.height,imageHash,feature,FEATURE_VERSION])
             checkAbort(signal)
             await require('./recognition').storeRecognition(conn,id,image.bytes,imageHash)
@@ -154,7 +155,7 @@ async function ensureReference(key,{signal}={}) {
         } finally {
             try {
                 if(transaction)await conn.rollback()
-                if(locked)await conn.execute("SELECT RELEASE_LOCK('cardbook-catalog-sync')")
+                if(locked)await releaseCatalogLock(conn)
             } catch {reusable=false}
             if(reusable)conn.release()
             else conn.destroy()

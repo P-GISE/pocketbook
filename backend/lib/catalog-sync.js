@@ -1,3 +1,4 @@
+const {now:sqlNow,returningId,upsert,acquireCatalogLock,releaseCatalogLock}=require('./catalog-sql')
 const crypto = require('node:crypto')
 const sharp = require('sharp')
 const { getPool } = require('./db')
@@ -51,12 +52,11 @@ async function syncCatalog({language=process.env.TCG_LANGUAGE||'en',sets=(proces
     let runId,sourceId,locked=false
     const stats={added:0,updated:0,unchanged:0,missingImages:0,failed:0,errors:[]}
     try {
-        const [[lock]]=await connection.query("SELECT GET_LOCK('cardbook-catalog-sync', 0) AS acquired")
-        if(!lock.acquired)throw Error('Another catalog sync is running')
+        if(!await acquireCatalogLock(connection,0))throw Error('Another catalog sync is running')
         locked=true
-        await connection.execute('INSERT INTO data_sources(code,name,base_url,attribution) VALUES(?,?,?,?) ON DUPLICATE KEY UPDATE name=VALUES(name)', ['tcgdex','TCGdex',API,'TCGdex community database. Pokémon images © their respective rights holders. Not affiliated with The Pokémon Company.'])
+        await connection.execute(`INSERT INTO data_sources(code,name,base_url,attribution) VALUES(?,?,?,?)`+upsert(["code"],["name"]), ['tcgdex','TCGdex',API,'TCGdex community database. Pokémon images © their respective rights holders. Not affiliated with The Pokémon Company.'])
         const [[source]]=await connection.execute('SELECT id FROM data_sources WHERE code=?',['tcgdex']);sourceId=source.id
-        const [run]=await connection.execute("INSERT INTO sync_runs(source_id,status) VALUES(?,'running')",[sourceId]);runId=run.insertId
+        const [run]=await connection.execute("INSERT INTO sync_runs(source_id,status) VALUES(?,'running')"+returningId,[sourceId]);runId=run.insertId
         let processed=0
         for(const setId of sets) {
             const set=await download(`${API}/${language}/sets/${setId}`)
@@ -82,15 +82,15 @@ async function syncCatalog({language=process.env.TCG_LANGUAGE||'en',sets=(proces
                     const feature=!image||existing?.content_hash===imageHash?null:JSON.stringify(await fingerprint(image))
                     await connection.beginTransaction()
                     let id=existing?.card_id
-                    if(!id){const [row]=await connection.execute('INSERT INTO catalog_cards(official_name,language_code,set_code,set_name,card_number,rarity,variants) VALUES(?,?,?,?,?,?,?)',[card.name,language,card.set.id,card.set.name,String(card.localId),card.rarity||null,JSON.stringify(card.variants||{})]);id=row.insertId}
+                    if(!id){const [row]=await connection.execute('INSERT INTO catalog_cards(official_name,language_code,set_code,set_name,card_number,rarity,variants) VALUES(?,?,?,?,?,?,?)'+returningId,[card.name,language,card.set.id,card.set.name,String(card.localId),card.rarity||null,JSON.stringify(card.variants||{})]);id=row.insertId}
                     else if(changed)await connection.execute('UPDATE catalog_cards SET official_name=?,set_code=?,set_name=?,card_number=?,rarity=?,variants=? WHERE id=?',[card.name,card.set.id,card.set.name,String(card.localId),card.rarity||null,JSON.stringify(card.variants||{}),id])
-                    await connection.execute('INSERT INTO card_source_links(card_id,source_id,external_card_id,language_code,payload_hash,raw_payload,external_updated_at,last_seen_at) VALUES(?,?,?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE payload_hash=VALUES(payload_hash),raw_payload=VALUES(raw_payload),external_updated_at=VALUES(external_updated_at),last_seen_at=UTC_TIMESTAMP()',[id,sourceId,card.id,language,payloadHash,payload,card.updated||null])
-                    if(feature)await connection.execute('INSERT INTO card_images(card_id,source_url,image_data,mime_type,file_size,width,height,content_hash,fingerprint,feature_version,checked_at) VALUES(?,?,?,?,?,?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE source_url=VALUES(source_url),image_data=VALUES(image_data),mime_type=VALUES(mime_type),file_size=VALUES(file_size),width=VALUES(width),height=VALUES(height),content_hash=VALUES(content_hash),fingerprint=VALUES(fingerprint),feature_version=VALUES(feature_version),checked_at=UTC_TIMESTAMP()',[id,imageUrl,image,'image/webp',image.length,metadata.width,metadata.height,imageHash,feature,FEATURE_VERSION])
-                    else await connection.execute('UPDATE card_images SET checked_at=UTC_TIMESTAMP() WHERE card_id=?',[id])
+                    await connection.execute(`INSERT INTO card_source_links(card_id,source_id,external_card_id,language_code,payload_hash,raw_payload,external_updated_at,last_seen_at) VALUES(?,?,?,?,?,?,?,${sqlNow})`+upsert(["source_id","language_code","external_card_id"],["payload_hash","raw_payload","external_updated_at","last_seen_at"]),[id,sourceId,card.id,language,payloadHash,payload,card.updated||null])
+                    if(feature)await connection.execute(`INSERT INTO card_images(card_id,source_url,image_data,mime_type,file_size,width,height,content_hash,fingerprint,feature_version,checked_at) VALUES(?,?,?,?,?,?,?,?,?,?,${sqlNow})`+upsert(["card_id"],["source_url","image_data","mime_type","file_size","width","height","content_hash","fingerprint","feature_version","checked_at"]),[id,imageUrl,image,'image/webp',image.length,metadata.width,metadata.height,imageHash,feature,FEATURE_VERSION])
+                    else await connection.execute(`UPDATE card_images SET checked_at=${sqlNow} WHERE card_id=?`,[id])
                     // Index new/changed reference images before committing them.
                     const [[indexed]]=await connection.execute('SELECT image_hash FROM card_recognition_features WHERE card_id=?',[id])
                     if(image&&indexed?.image_hash!==imageHash)await storeRecognition(connection,id,image,imageHash)
-                    for(const p of priceRows(card))await connection.execute('INSERT INTO price_quotes(card_id,source_id,provider,variant,price_type,currency,amount,observed_at,fetched_at) VALUES(?,?,?,?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE amount=VALUES(amount),fetched_at=UTC_TIMESTAMP()',[id,sourceId,p.provider,p.variant,p.type,p.currency,p.amount,p.date])
+                    for(const p of priceRows(card))await connection.execute(`INSERT INTO price_quotes(card_id,source_id,provider,variant,price_type,currency,amount,observed_at,fetched_at) VALUES(?,?,?,?,?,?,?,?,${sqlNow})`+upsert(["card_id","provider","variant","price_type","observed_at"],["amount","fetched_at"]),[id,sourceId,p.provider,p.variant,p.type,p.currency,p.amount,p.date])
                     await connection.commit()
                     stats[!existing?'added':changed?'updated':'unchanged']++
                     if(!image)stats.missingImages++
@@ -103,11 +103,11 @@ async function syncCatalog({language=process.env.TCG_LANGUAGE||'en',sets=(proces
                 }
             }
         }
-        if(!stats.failed)await connection.execute('UPDATE data_sources SET last_success_at=UTC_TIMESTAMP() WHERE id=?',[sourceId])
+        if(!stats.failed)await connection.execute(`UPDATE data_sources SET last_success_at=${sqlNow} WHERE id=?`,[sourceId])
         await finish(stats.failed?'partial':'success')
         return stats
     }catch(error){if(runId){stats.errors.push({error:error.code||error.message});await finish('failed')}throw error}
-    finally {if(locked)await connection.query("SELECT RELEASE_LOCK('cardbook-catalog-sync')");connection.release()}
-    async function finish(status){await connection.execute('UPDATE sync_runs SET status=?,finished_at=UTC_TIMESTAMP(),added_count=?,updated_count=?,unchanged_count=?,failed_count=?,errors=? WHERE id=?',[status,stats.added,stats.updated,stats.unchanged,stats.failed,JSON.stringify(stats.errors),runId])}
+    finally {try{if(locked)await releaseCatalogLock(connection);connection.release()}catch(error){connection.destroy();throw error}}
+    async function finish(status){await connection.execute(`UPDATE sync_runs SET status=?,finished_at=${sqlNow},added_count=?,updated_count=?,unchanged_count=?,failed_count=?,errors=? WHERE id=?`,[status,stats.added,stats.updated,stats.unchanged,stats.failed,JSON.stringify(stats.errors),runId])}
 }
 module.exports={syncCatalog,priceRows,download}

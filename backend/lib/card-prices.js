@@ -1,9 +1,10 @@
+const {postgres,now:sqlNow,upsert}=require('./catalog-sql')
 const {getPool}=require('./db')
 const {download,priceRows}=require('./catalog-sync')
 const {withPurchaseLinks}=require('./market-links')
 const pending=new Map()
 async function storedPrices(id){
-    const [rows]=await getPool().execute(`SELECT p.provider,p.variant,p.price_type AS type,p.currency,p.amount,p.observed_at AS observedAt FROM price_quotes p JOIN (SELECT provider,variant,price_type,MAX(observed_at) AS latest FROM price_quotes WHERE card_id=? GROUP BY provider,variant,price_type) last ON p.provider=last.provider AND p.variant=last.variant AND p.price_type=last.price_type AND p.observed_at=last.latest WHERE p.card_id=?`,[id,id])
+    const [rows]=await getPool().execute(`SELECT p.provider,p.variant,p.price_type AS type,p.currency,p.amount,p.observed_at AS ${postgres?'"observedAt"':'observedAt'} FROM price_quotes p JOIN (SELECT provider,variant,price_type,MAX(observed_at) AS latest FROM price_quotes WHERE card_id=? GROUP BY provider,variant,price_type) last ON p.provider=last.provider AND p.variant=last.variant AND p.price_type=last.price_type AND p.observed_at=last.latest WHERE p.card_id=?`,[id,id])
     return rows.map(p=>({...p,amount:Number(p.amount)}))
 }
 async function getCardPrices(id,{force=false}={}){
@@ -38,13 +39,13 @@ async function refresh(id,force){
         const connection=await pool.getConnection()
         try {
             await connection.beginTransaction()
-            for(const p of quotes)await connection.execute('INSERT INTO price_quotes(card_id,source_id,provider,variant,price_type,currency,amount,observed_at,fetched_at) VALUES(?,?,?,?,?,?,?,?,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE amount=VALUES(amount),fetched_at=UTC_TIMESTAMP()',[id,card.source_id,p.provider,p.variant,p.type,p.currency,p.amount,p.date])
-            await connection.execute('INSERT INTO card_price_status(card_id,checked_at,last_success_at,status) VALUES(?,UTC_TIMESTAMP(),UTC_TIMESTAMP(),?) ON DUPLICATE KEY UPDATE checked_at=UTC_TIMESTAMP(),last_success_at=UTC_TIMESTAMP(),status=VALUES(status)',[id,noData?'no_data':'success'])
+            for(const p of quotes)await connection.execute(`INSERT INTO price_quotes(card_id,source_id,provider,variant,price_type,currency,amount,observed_at,fetched_at) VALUES(?,?,?,?,?,?,?,?,${sqlNow})`+upsert(["card_id","provider","variant","price_type","observed_at"],["amount","fetched_at"]),[id,card.source_id,p.provider,p.variant,p.type,p.currency,p.amount,p.date])
+            await connection.execute(`INSERT INTO card_price_status(card_id,checked_at,last_success_at,status) VALUES(?,${sqlNow},${sqlNow},?)`+upsert(["card_id"],["checked_at","last_success_at","status"]),[id,noData?'no_data':'success'])
             await connection.commit()
         }catch(error){await connection.rollback();throw error}finally{connection.release()}
     }catch{
         stale=true
-        await pool.execute("INSERT INTO card_price_status(card_id,checked_at,status) VALUES(?,UTC_TIMESTAMP(),'failed') ON DUPLICATE KEY UPDATE checked_at=UTC_TIMESTAMP(),status='failed'",[id])
+        await pool.execute(`INSERT INTO card_price_status(card_id,checked_at,status) VALUES(?,${sqlNow},'failed')`+upsert(["card_id"],["checked_at","status"]),[id])
     }
     return {prices:noData?[]:await linkedPrices(),checkedAt,lastSuccessAt:stale?check?.last_success_at||null:checkedAt,stale,cached:false,preferredVariant}
 }

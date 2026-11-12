@@ -10,10 +10,16 @@ const {createAccountStore}=require('../lib/account-store')
 const {createAccountRouter}=require('../routes/accounts')
 const {createCollectionStore,validateCollection}=require('../lib/personal-collections')
 const adminFile=process.env.POCKETBOOK_TEST_MYSQL_ADMIN||path.join(__dirname,'../../.tools/mysql-local/admin.json')
-const enabled=fs.existsSync(adminFile),integration=enabled?nodeTest:nodeTest.skip
-let pool,admin,schema,created=false
+const postgresAdmin=process.env.POCKETBOOK_TEST_POSTGRES_ADMIN
+const enabled=Boolean(postgresAdmin)||fs.existsSync(adminFile),integration=enabled?nodeTest:nodeTest.skip
+let pool,admin,schema,created=false,postgres
 before(async()=>{
     if(!enabled)return
+    if(postgresAdmin){
+        postgres=await require('./postgres-fixture').postgresFixture(postgresAdmin)
+        pool=postgres.pool
+        return
+    }
     const settings=JSON.parse(fs.readFileSync(adminFile,'utf8'))
     admin=await mysql.createConnection(settings)
     schema='pocketbook_test_'+crypto.randomBytes(8).toString('hex')
@@ -21,7 +27,7 @@ before(async()=>{
     pool=mysql.createPool({...settings,database:schema,connectionLimit:5})
     for(const file of ['003-accounts.sql','004-personal-collections.sql'])for(const sql of fs.readFileSync(path.join(__dirname,'../sql',file),'utf8').split(';').map(s=>s.trim()).filter(Boolean))await pool.query(sql)
 })
-after(async()=>{if(pool)await pool.end();if(admin){if(created&&/^pocketbook_test_[a-f0-9]{16}$/.test(schema))await admin.query('DROP DATABASE `'+schema+'`');await admin.end()}})
+after(async()=>{if(postgres)return postgres.close();if(pool)await pool.end();if(admin){if(created&&/^pocketbook_test_[a-f0-9]{16}$/.test(schema))await admin.query('DROP DATABASE `'+schema+'`');await admin.end()}})
 const password='personal-collection-test-password'
 const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRZkAAAAASUVORK5CYII='
 function collection(name='내 카드'){
