@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises'
 import {test} from 'node:test'
 
 const source=await readFile(new URL('../src/components/pocketbook/CardRegistration.vue',import.meta.url),'utf8')
-const script=source.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace('export default','return')
+const script=source.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}; return')
 function fixture(fileImage=async()=>{}){
  const component=new Function('markRaw','fileImage',script)(v=>v,fileImage),notices=[]
  const ctx={...component.data(),$refs:{file:{value:''},video:{srcObject:null},dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn?.(),$emit:(event,message)=>notices.push({event,message})}

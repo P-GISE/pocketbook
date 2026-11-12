@@ -41,17 +41,6 @@
             </p>
             <template v-if="activeBinder">
                 <div class="collection-overview">
-                    <div class="collection-backup" role="group" aria-label="컬렉션 백업과 복원">
-                        <button type="button" :disabled="backupBusy" @click="exportCollection">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
-                            <span>백업 파일 저장</span>
-                        </button>
-                        <button type="button" :disabled="backupBusy" @click="$refs.backupFile.click()">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4-4 4M5 20h14" /></svg>
-                            <span>백업 파일 복원</span>
-                        </button>
-                        <input ref="backupFile" type="file" accept="application/json,.json" hidden @change="restoreCollection" />
-                    </div>
                 <section class="binder-shelf">
                     <div class="shelf-heading">
                         <div>
@@ -354,86 +343,15 @@
                                 <h2>카드 들여다보기</h2>
                                 <span>↗</span>
                             </div>
-                            <button type="button" class="preview-button" :aria-label="selectedCard.name + ' 이미지 확대'" @click="openImageZoom">
+                            <button type="button" class="preview-button" :aria-label="selectedCard.name + ' 상세 보기'" @click="openImageZoom">
                                 <img class="preview" :src="selectedCard.image" :alt="selectedCard.name" />
-                                <span>눌러서 크게 보기 ⤢</span>
+                                <span>카드 상세보기 ↗</span>
                             </button>
-                            <span class="tag">
-                                MY COLLECTION
-                            </span>
-                            <h3>{{ selectedCard.name }}</h3>
-                            <section class="edition-copies" aria-label="보유 수량과 위치">
-                                <strong>보유 {{ selectedCopies.length }}장</strong>
-                                <ul><li v-for="(copy,index) in selectedCopies" :key="copy.id">
-                                    <button type="button" :aria-current="copy.id === selectedId ? 'true' : undefined" @click="selectedId=copy.id">{{ index+1 }}번째 카드 · {{ copy.location }}</button>
-                                </li></ul>
-                                <button type="button" :disabled="Boolean(storageError)" @click="addCopy">같은 카드 1장 추가</button>
-                                <button type="button" :disabled="Boolean(storageError)" @click="$refs.referenceEditor.open(selectedCard)">기준 카드 정정</button>
-                            </section>
                             <dl class="detail-fields">
                                 <div><dt>인물·그룹·캐릭터</dt><dd>{{ selectedCard.person || '미입력' }}</dd></div>
                                 <div><dt>앨범·특전·세트</dt><dd>{{ selectedCard.clue || '미입력' }}</dd></div>
                                 <div><dt>메모</dt><dd>{{ selectedCard.memo || '미입력' }}</dd></div>
                             </dl>
-                            <div class="pricebox">
-                                <div class="price-heading"><span>해외 시세</span><span>{{ providerLabel(currentQuote?.provider) }}</span></div>
-                                <strong>{{ currentQuote ? formatQuote(currentQuote) : priceBusy ? '가격 조회 중…' : '가격 정보 없음' }}</strong>
-                                <template v-if="currentQuote">
-                                    <div class="quote-controls">
-                                        <label v-if="quoteProviders.length>1" class="price-selector provider-selector">거래처<select :value="currentQuote.provider" aria-label="시세 거래처" @change="selectQuote('provider',$event.target.value)"><option v-for="provider in quoteProviders" :key="provider" :value="provider">{{ providerLabel(provider) }}</option></select></label>
-                                        <label class="price-selector">카드 버전<select :value="currentQuote.variant" aria-label="카드 버전" @change="selectQuote('variant',$event.target.value)"><option v-for="variant in quoteVariants" :key="variant" :value="variant">{{ variantLabel(variant) }}</option></select></label>
-                                        <label class="price-selector">가격 기준<select :value="currentQuote.type" aria-label="가격 기준" @change="selectQuote('type',$event.target.value)"><option v-for="type in quoteTypes" :key="type" :value="type">{{ priceTypeLabel(type) }}</option></select></label>
-                                    </div>
-                                    <a v-if="currentQuote.purchaseUrl" class="purchase-link" :href="currentQuote.purchaseUrl" target="_blank" rel="noopener noreferrer">해외에서 구매하기 ↗</a>
-                                    <small class="price-note">해외 시장 참고가 · 같은 언어·상태의 카드 가격을 보장하지 않으며, 원화·일본 내수 시세가 아닙니다. 인쇄판·언어·상태·판매가·배송비는 구매처에서 확인해주세요.</small>
-                                </template>
-                                <p v-if="!currentQuote || priceStale || priceCached" class="price-status" role="status">{{ priceMessage }}</p>
-                                <small v-if="currentQuote?.observedAt" class="price-updated" :title="formatPriceTime(currentQuote.observedAt)">{{ compactPriceTime(currentQuote.observedAt) }} 가격 기준</small>
-                                <small v-if="priceCheckedAt" class="price-updated" :title="formatPriceTime(priceCheckedAt)">최근 확인 {{ compactPriceTime(priceCheckedAt) }} · {{ priceStatus==='unsupported_source' ? '자동 갱신 안 함' : '1분 자동 갱신' }}</small>
-                            </div>
-                            <h2>국내에서 찾아보기</h2>
-                            <div
-                                v-for="market in marketLinks"
-                                :key="market.name"
-                                class="market"
-                            >
-                                <span>{{ market.name }}</span>
-                                <a
-                                    :href="market.url"
-                                    target="_blank"
-                                    rel="noopener"
-                                >
-                                    {{ market.action || '검색' }} ↗
-                                </a>
-                            </div>
-                            <p v-if="selectedCard.source">
-                                <a
-                                    :href="selectedCard.source"
-                                    target="_blank"
-                                    rel="noopener"
-                                >
-                                    이미지 출처 ↗
-                                </a>
-                            </p>
-                            <button
-                                id="rename"
-                                @click="renameCard"
-                            >
-                                이름 수정
-                            </button>
-                            <button
-                                id="remove"
-                                @click="removeFromBinder(selectedCard.id)"
-                            >
-                                북에서 꺼내기
-                            </button>
-                            <button
-                                id="deleteCard"
-                                class="danger"
-                                @click="deleteCard"
-                            >
-                                카드 삭제
-                            </button>
                         </template>
                         <template v-else>
                             <h2>나의 카드</h2>
@@ -461,10 +379,54 @@
             @register="registerCard"
             @notice="notify"
         />
-        <dialog ref="imageZoom" class="image-zoom" aria-labelledby="zoom-title" @click="onZoomBackdrop" @close="zoomOpen = false">
-            <div class="zoom-heading"><h2 id="zoom-title">{{ selectedCard?.name }}</h2><button type="button" aria-label="확대 이미지 닫기" @click="$refs.imageZoom.close()">✕</button></div>
-            <img v-if="zoomOpen" :src="selectedCard?.image" :alt="selectedCard?.name" />
-            <p>ESC 또는 바깥 영역을 누르면 닫힙니다.</p>
+        <dialog ref="imageZoom" class="image-zoom" aria-labelledby="zoom-title" @click="onZoomBackdrop" @close="zoomOpen = false; detailDraft = null">
+            <div class="zoom-heading">
+                <h2 id="zoom-title">카드 상세보기</h2>
+                <button type="button" aria-label="카드 상세보기 닫기" @click="$refs.imageZoom.close()">✕</button>
+            </div>
+            <div v-if="zoomOpen && selectedCard" class="card-detail-grid">
+                <div class="card-detail-photo">
+                    <img :src="selectedCard.image" :alt="selectedCard.name" />
+                </div>
+                <div class="card-detail-info">
+                    <form v-if="detailDraft" class="detail-edit" @submit.prevent="saveDetailEdit">
+                        <CardInfoFields :form="detailDraft" id-prefix="detail-" />
+                        <div class="detail-edit-actions">
+                            <button type="button" @click="detailDraft = null">취소</button>
+                            <button type="submit" class="primary">저장</button>
+                        </div>
+                    </form>
+                    <template v-else>
+                        <dl class="detail-fields detail-summary">
+                            <div><dt>카드 이름</dt><dd>{{ selectedCard.name }}</dd></div>
+                            <div><dt>인물·그룹</dt><dd>{{ selectedCard.person || '등록 정보 없음' }}</dd></div>
+                            <div><dt>앨범·세트</dt><dd>{{ selectedCard.clue || '등록 정보 없음' }}</dd></div>
+                            <div><dt>메모</dt><dd>{{ selectedCard.memo || '등록 정보 없음' }}</dd></div>
+                        </dl>
+                        <button type="button" :disabled="Boolean(storageError)" @click="startDetailEdit">수정하기</button>
+                    </template>
+                <div class="pricebox">
+                    <div class="price-heading"><span>해외 시세</span><span>{{ providerLabel(currentQuote?.provider) }}</span></div>
+                    <strong>{{ currentQuote ? formatQuote(currentQuote) : priceBusy ? '가격 조회 중…' : '가격 정보 없음' }}</strong>
+                    <template v-if="currentQuote">
+                        <div class="quote-controls">
+                            <label v-if="quoteProviders.length>1" class="price-selector provider-selector">거래처<select :value="currentQuote.provider" aria-label="시세 거래처" @change="selectQuote('provider',$event.target.value)"><option v-for="provider in quoteProviders" :key="provider" :value="provider">{{ providerLabel(provider) }}</option></select></label>
+                            <label class="price-selector">카드 버전<select :value="currentQuote.variant" aria-label="카드 버전" @change="selectQuote('variant',$event.target.value)"><option v-for="variant in quoteVariants" :key="variant" :value="variant">{{ variantLabel(variant) }}</option></select></label>
+                            <label class="price-selector">가격 기준<select :value="currentQuote.type" aria-label="가격 기준" @change="selectQuote('type',$event.target.value)"><option v-for="type in quoteTypes" :key="type" :value="type">{{ priceTypeLabel(type) }}</option></select></label>
+                        </div>
+                        <a v-if="currentQuote.purchaseUrl" class="purchase-link" :href="currentQuote.purchaseUrl" target="_blank" rel="noopener noreferrer">해외에서 구매하기 ↗</a>
+                        <small class="price-note">해외 시장 참고가 · 같은 언어·상태의 카드 가격을 보장하지 않으며, 원화·일본 내수 시세가 아닙니다. 인쇄판·언어·상태·판매가·배송비는 구매처에서 확인해주세요.</small>
+                    </template>
+                    <p v-if="!currentQuote || priceStale || priceCached" class="price-status" role="status">{{ priceMessage }}</p>
+                    <small v-if="currentQuote?.observedAt" class="price-updated" :title="formatPriceTime(currentQuote.observedAt)">{{ compactPriceTime(currentQuote.observedAt) }} 가격 기준</small>
+                    <small v-if="priceCheckedAt" class="price-updated" :title="formatPriceTime(priceCheckedAt)">최근 확인 {{ compactPriceTime(priceCheckedAt) }} · {{ priceStatus==='unsupported_source' ? '자동 갱신 안 함' : '1분 자동 갱신' }}</small>
+                </div>
+                <div class="pricebox">
+                    <div class="price-heading">국내 시세</div>
+                    <strong>가격 정보 없음</strong>
+                </div>
+                </div>
+            </div>
         </dialog>
         <dialog ref="bookmarkDialog" class="bookmark-dialog" aria-labelledby="bookmark-title" aria-describedby="bookmark-description">
             <form @submit.prevent="saveBookmark">
@@ -503,6 +465,7 @@
 
 <script>
 import BinderEditor from '@/components/pocketbook/BinderEditor.vue'
+import CardInfoFields from '@/components/pocketbook/CardInfoFields.vue'
 import CardRegistration from '@/components/pocketbook/CardRegistration.vue'
 import CardReferenceEditor from '@/components/pocketbook/CardReferenceEditor.vue'
 import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
@@ -517,7 +480,6 @@ import {
     validCopyGroupId,
     parseCollectionBackup,
     MAX_BACKUP_BYTES,
-    searchQuery,
     coverStyle,
     contrastColor,
     patternBackground
@@ -526,7 +488,7 @@ import {
 export default {
     name: 'PocketbookView',
     props: { collectionAdapter: { type: Object, default: null } },
-    components: { BinderEditor, CardRegistration, CardReferenceEditor, CollectionTracker },
+    components: { BinderEditor, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker },
     data() {
         return {
             cards: [],
@@ -546,6 +508,7 @@ export default {
             loading: true,
             storageError: '',
             backupBusy: false,
+            detailDraft: null,
             livePrices: [], selectedPriceKey: '', priceBusy: false, priceMessage: '', priceStale:false,
             priceCheckedAt: null, priceJob: 0, priceTimer: null, zoomOpen: false,
             priceStatus: '', priceCached: false, unsupportedPriceId: null, priceLoadingId: null, priceLoadingSelection: null
@@ -611,20 +574,6 @@ export default {
                     t.pattern === 'dots' ? '12px 12px' : t.pattern === 'grid' ? '14px 14px' : 'auto'
             }
         },
-        marketLinks() {
-            if (!this.selectedCard) return []
-            const c = this.selectedCard,
-                q = encodeURIComponent(searchQuery(c)),
-                links = [
-                    { name: '🥕 당근', url: 'https://www.daangn.com/search/' + q + '/' },
-                    { name: '⚡ 번개장터', url: 'https://m.bunjang.co.kr/search/products?q=' + q }
-                ]
-            if (!/포켓몬|pok[eé]mon/i.test(searchQuery(c))) {
-                links.push({name:'𝕏 X',url:'https://x.com/search?q='+q+'&f=live'})
-                if(c.person||/포카|포토카드|photocard/i.test(c.name))links.push({name:'포카마켓',url:'https://phocamarket.com/',action:'열기'})
-            }
-            return links
-        }
     },
     watch: {
         activeBinderId(){this.cancelPageTurn();this.bookPosition=-1;this.bookmarkTargetPage=null;this.$refs?.bookmarkDialog?.close()},
@@ -638,7 +587,6 @@ export default {
             this.priceStatus='';this.priceCached=false;this.unsupportedPriceId=null
             this.livePrices=this.selectedCard?.prices||[]
             this.selectedPriceKey=''
-            this.loadSelectedPrices()
         }
     },
     async mounted() {
@@ -655,7 +603,7 @@ export default {
         this.selectedId = this.cards[10]?.id || this.cards[0]?.id || null
         this.loading = false
         if (!this.storageError) this.save()
-        this.priceTimer=setInterval(()=>{if(!document.hidden)this.loadSelectedPrices()},60000)
+        this.priceTimer=setInterval(()=>{if(this.zoomOpen && !document.hidden)this.loadSelectedPrices()},60000)
     },
     beforeUnmount() {
         this.cancelPageTurn()
@@ -705,7 +653,26 @@ export default {
             }catch(error){if(job===this.priceJob&&selected===this.selectedId&&id===this.selectedCatalogId){this.priceStale=true;this.priceMessage=this.livePrices.length?'연결 오류로 저장된 가격을 표시합니다.':error.response?.data?.error||'가격을 불러오지 못했습니다.'}}
             finally{if(job===this.priceJob)this.priceBusy=false}
         },
-        openImageZoom() { this.zoomOpen=true;this.$refs.imageZoom.showModal() },
+        startDetailEdit() {
+            const { id, name, person, clue, memo } = this.selectedCard
+            this.detailDraft = { id, name, person: person ?? '', clue: clue ?? '', memo: memo ?? '' }
+        },
+        saveDetailEdit() {
+            const { id, name, person, clue, memo } = this.detailDraft
+            if (!name.trim()) {
+                this.notify('카드 이름을 입력해주세요.')
+                return
+            }
+            const card = this.cardById[id]
+            if (!card || id !== this.selectedId) return
+            if (this.transaction(() => Object.assign(card, {
+                name: name.trim(), person: person.trim(), clue: clue.trim(), memo: memo.trim()
+            }))) {
+                this.detailDraft = null
+                this.notify('카드 정보를 수정했어요.')
+            }
+        },
+        openImageZoom() { this.$refs.imageZoom.showModal();this.zoomOpen=true;this.loadSelectedPrices() },
         onZoomBackdrop(event) { if(event.target===this.$refs.imageZoom){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close()} },
         coverStyle,
         currency(n) {
@@ -948,11 +915,6 @@ export default {
             catch(error){this.notify(error.message);return false}
             return this.transaction(()=>{this[key]=value})
         },
-        renameCard() {
-            const name = prompt('카드 이름', this.selectedCard.name)
-            if (name?.trim())
-                this.transaction(() => (this.selectedCard.name = name.trim().slice(0, 100)))
-        },
         deleteCard() {
             const card = this.selectedCard
             if (
@@ -1123,14 +1085,28 @@ export default {
 .pricebox .price-updated { margin-top:8px; }
 .purchase-link:hover { background:#2c4435; }
 .purchase-link:focus-visible { outline:3px solid #8b9f72; outline-offset:3px; }
-dialog.image-zoom { position:fixed; inset:0; margin:auto; width:min(900px,calc(100vw - 32px)); height:min(900px,calc(100dvh - 32px)); max-width:calc(100vw - 32px); max-height:calc(100dvh - 32px); padding:20px; background:#17241e; color:white; border:0; border-radius:18px; overflow:hidden; }
-dialog.image-zoom[open] { display:flex; flex-direction:column; gap:12px; }
-.image-zoom::backdrop { background:#0b130fc9; }
-.image-zoom .zoom-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; }
-.zoom-heading h2 { font-size:20px; margin:0; }
-.zoom-heading button { min-width:var(--touch-size,44px); color:white; background:#ffffff18; border:1px solid #ffffff44; padding:8px 14px; border-radius:8px; }
-.image-zoom > img { width:100%; flex:1; min-height:0; object-fit:contain; animation:card-enlarge 180ms ease-out; }
-.image-zoom > p { margin:0; text-align:center; font-size:13px; color:#d3ded1; flex-shrink:0; }
+dialog.image-zoom { position:fixed; inset:0; margin:auto; width:min(1120px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); padding:clamp(16px, 3vw, 28px); background:#fff; color:#293d36; overflow:auto; }
+.zoom-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; }
+.zoom-heading h2 { margin:0; }
+.image-zoom .zoom-heading button { color:#293d36; background:#fff; border:1px solid #dce1d7; }
+.image-zoom::backdrop { background:#253d3266; }
+.card-detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px, 3vw, 32px); }
+.card-detail-photo { display:grid; place-items:center; min-width:0; padding:16px; border:1px solid #e0e4db; border-radius:12px; background:#f5f6f2; }
+.card-detail-photo img { display:block; width:100%; max-height:68dvh; object-fit:contain; }
+.card-detail-info { min-width:0; overflow-wrap:anywhere; }
+.detail-edit :deep(.manual-fields) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px; }
+.detail-edit :deep(label) { display:block; margin:0; min-width:0; color:#191e1b; font-size:14px; font-weight:400; }
+.detail-edit :deep(input) { display:block; box-sizing:border-box; width:100%; height:44px; margin-top:4px; padding:8px 10px; border:1px solid #e2e4e2; border-radius:8px; background:#fff; color:#191e1b; font-size:16px; }
+.detail-edit :deep(input:focus-visible) { outline:2px solid #829682; outline-offset:1px; }
+.detail-edit-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+.detail-edit-actions .primary { background:#405847; color:#fff; }
+.detail-summary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px; margin:0 0 16px; }
+.detail-summary dt { color:#657464; font-size:14px; margin-bottom:6px; }
+.detail-summary dd { color:#191e1b; font-size:16px; font-weight:700; line-height:1.5; }
+@media (max-width: 680px) {
+    .card-detail-grid { grid-template-columns:1fr; }
+    .card-detail-photo img { max-height:45dvh; }
+}
 :global(html:has(dialog.image-zoom[open])), :global(body:has(dialog.image-zoom[open])) { overflow:hidden !important; }
 @keyframes card-enlarge { from { opacity:0; transform:scale(.95); } to { opacity:1; transform:scale(1); } }
 @media(prefers-reduced-motion:reduce) { .image-zoom > img { animation:none; } .detail .preview-button .preview { transition:none; } }

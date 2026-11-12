@@ -180,12 +180,7 @@
                         <button type="button" :aria-expanded="manualInfo" :class="{ primary: manualInfo }" @click="toggleManualInfo">카드 정보 수동 입력</button>
                         <span class="hint">{{ manualInfo ? '찾은 정보를 수정하거나 직접 입력하세요.' : '수정하지 않으면 선택한 카드 정보를 사용해요.' }}</span>
                     </div>
-                    <div v-if="manualInfo" class="manual-fields">
-                        <label>카드 이름<input id="cardname" v-model="form.name" required maxlength="100" /></label>
-                        <label>인물·그룹·캐릭터<input id="person" v-model="form.person" maxlength="80" /></label>
-                        <label>앨범·특전·세트<input id="clue" v-model="form.clue" maxlength="80" /></label>
-                        <label>메모<input id="memo" v-model="form.memo" maxlength="200" /></label>
-                    </div>
+                    <CardInfoFields v-if="manualInfo" :form="form" />
                     <dl v-else-if="catalogMatch" class="catalog-info">
                         <div><dt>카드 이름</dt><dd>{{ catalogMatch.name }}</dd></div>
                         <div><dt>인물·그룹</dt><dd>{{ catalogMatch.person || '등록 정보 없음' }}</dd></div>
@@ -210,12 +205,14 @@
 </template>
 
 <script>
+import CardInfoFields from './CardInfoFields.vue'
 import { markRaw } from 'vue'
 import { fileImage, imageCanvas, loadImage, searchQuery } from '@/lib/pocketbook'
 import { rankImages, straightenCard, correctCardCorners, prepareCardDetection, detectCameraCard } from '@/lib/cardVision'
 import { createCaptureTracker } from '@/lib/cardCapture'
 import { matchCatalog, normalizeCatalog, registrationRecord, priceSummary, printingLabel, searchCatalogPage, recognitionSummary } from '@/lib/cardCatalog'
 export default {
+    components: { CardInfoFields },
     emits: ['register', 'notice'],
     data() {
         return {
