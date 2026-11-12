@@ -140,14 +140,23 @@
                             <b>편집한 사진</b>
                             <span>{{ selectedImage === 'scan' ? '선택됨' : '이 이미지 사용' }}</span>
                         </button>
-                        <button type="button" class="image-option" :class="{ selected: selectedImage === 'reference' }" :aria-pressed="selectedImage === 'reference'" :disabled="!catalogMatch" @click="selectedImage = 'reference'">
+                        <button type="button" class="image-option" :class="{ selected: selectedImage === 'reference', 'is-searching': catalogBusy && !catalogMatch }" :aria-pressed="selectedImage === 'reference'" :disabled="!catalogMatch" @click="selectedImage = 'reference'">
                             <img v-if="catalogMatch" :src="catalogMatch.image" :alt="catalogMatch.name + ' 찾은 이미지'" />
-                            <span v-else class="reference-empty">{{ catalogBusy ? 'API 카드 비교 중…' : '자동 비교 후보 없음' }}</span>
+                            <span v-else-if="catalogBusy" class="reference-empty">
+                                <span class="catalog-search">
+                                    <span class="catalog-search-caption">
+                                        <strong>카드 찾는 중</strong>
+                                        <small class="catalog-elapsed">{{ catalogElapsed }}초</small>
+                                    </span>
+                                    <span class="catalog-search-track" aria-hidden="true"></span>
+                                </span>
+                            </span>
+                            <span v-else class="reference-empty">자동 비교 후보 없음</span>
                             <b>찾은 이미지</b>
                             <span>{{ selectedImage === 'reference' ? '선택됨' : '이 이미지 사용' }}</span>
                         </button>
                     </div>
-                    <p class="hint catalog-status" role="status">{{ catalogStatus }}</p>
+                    <p class="hint catalog-status" :class="{ 'catalog-status-busy': catalogBusy && !catalogMatch }" role="status">{{ catalogStatus }}</p>
                     <p v-if="catalogMatch && describeRecognition(catalogMatch)" class="hint" role="status">{{ describeRecognition(catalogMatch) }}</p>
                     <fieldset v-if="catalogMatches.length > 1" class="candidate-comparison" aria-label="카드 후보 선택">
                         <legend>어느 판본인가요?</legend>
@@ -235,6 +244,8 @@ export default {
             catalogMatch: null,
             catalogMatches: [],
             catalogBusy: false,
+            catalogElapsed: 0,
+            catalogElapsedTimer: null,
             catalogStatus: '',
             catalogJob: 0,
             catalogAbort: null,
@@ -269,11 +280,25 @@ export default {
             abort: null
         }
     },
+    watch: {
+        catalogBusy(busy) {
+            clearInterval(this.catalogElapsedTimer)
+            this.catalogElapsedTimer = null
+            this.catalogElapsed = 0
+            if (!busy) return
+
+            const startedAt = Date.now()
+            this.catalogElapsedTimer = setInterval(() => {
+                this.catalogElapsed = Math.floor((Date.now() - startedAt) / 1000)
+            }, 1000)
+        }
+    },
     mounted() {
         this.cropResizeObserver = new ResizeObserver(() => this.fitCrop())
         this.cropResizeObserver.observe(this.$refs.cropFrame)
     },
     beforeUnmount() {
+        clearInterval(this.catalogElapsedTimer)
         this.cropResizeObserver?.disconnect()
         this.stopCamera()
         this.invalidate()
@@ -721,7 +746,7 @@ export default {
             const current=()=>job===this.catalogJob&&this.step===2&&this.$refs.dialog.open
             this.scanPreview=this.cropped(1800,2400).toDataURL('image/jpeg',.94)
             this.catalogBusy=true
-            this.catalogStatus='API 후보와 인식 캐시의 이미지를 비교하는 중…'
+            this.catalogStatus='카드 찾는 중…'
             this.catalogMatch=null;this.catalogMatches=[];this.selectedImage='scan'
             try {
                 let matches
@@ -734,7 +759,7 @@ export default {
                 }
                 if(!current()||controller.signal.aborted)return
                 if(!matches?.length&&this.sourcePhoto&&(this.sourcePhoto!==this.photo||this.box)){
-                    this.catalogStatus='편집한 사진에서 후보를 찾지 못해 원본 사진으로 다시 비교하는 중…'
+                    this.catalogStatus='원본 사진으로 카드 찾는 중…'
                     matches=await matchCatalog(imageCanvas(this.sourcePhoto,900,1260),this.$axios,rankImages,current,controller.signal,referenceId,true)
                 }
                 if(!matches?.length&&noMatch)throw noMatch
