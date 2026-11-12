@@ -24,7 +24,7 @@ test('registration renders the three comparison choices with printing details an
     const {parse}=require('@vue/compiler-sfc'),{compile}=require('@vue/compiler-dom')
     const Vue=require('vue'),{renderToString}=require('@vue/server-renderer')
     const parsed=parse(file)
-    const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','return')
+    const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}; return')
     const component=new Function(...Object.keys(catalog),script)(...Object.values(catalog))
     component.render=new Function('Vue',compile(parsed.descriptor.template.content,{mode:'function',prefixIdentifiers:true}).code)(Vue)
     const initial=component.data
@@ -66,7 +66,7 @@ async function editor(overrides={}) {
     const parsed=parse(file)
     assert.deepEqual(parsed.errors,[])
     assert.deepEqual(compileTemplate({source:parsed.descriptor.template.content,filename:'CardReferenceEditor.vue',id:'editor-test'}).errors,[])
-    const script=parsed.descriptor.script.content.replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','return')
+    const script=parsed.descriptor.script.content.replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CardInfoFields = {}; return')
     const injections={...catalog,loadImage:async src=>src,imageCanvas:image=>({input:image}),rankImages:()=>{},...overrides}
     const component=new Function(...Object.keys(injections),script)(...Object.values(injections))
     const events=[]
