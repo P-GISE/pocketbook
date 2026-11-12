@@ -34,6 +34,11 @@ router.get('/set',handle(async(req,res)=>forResponse(res,async signal=>{
  const limit=req.query.limit===undefined?24:Number(req.query.limit),offset=req.query.offset===undefined?0:Number(req.query.offset)
  res.set('Cache-Control','no-store').json(await getSetCards({language:req.query.language,setCode:req.query.setCode,limit,offset,signal}))
 })))
+router.get('/index-image/:key',handle(async(req,res)=>forResponse(res,async signal=>{
+ const image=await require('../lib/catalog-photo-index').getIndexImage(req.params.key,{signal})
+ if(!image)return res.sendStatus(404)
+ checkAbort(signal);sendImage(req,res,image.bytes,image.mime,image.hash)
+})))
 router.get('/remote/:key/image',handle(async(req,res)=>forResponse(res,async signal=>{const image=await proxyImage(req.params.key,signal);checkAbort(signal);sendImage(req,res,image.bytes,image.mime,image.hash)})))
 router.get('/remote/:key/edges',handle(async(req,res)=>forResponse(res,async signal=>{const reference=await ensureReference(req.params.key,{signal});const [[feature]]=await query(getPool(),'SELECT edge_png FROM card_recognition_features WHERE card_id=?',[reference.id],signal);if(!feature)return res.sendStatus(404);sendImage(req,res,feature.edge_png,'image/png')})))
 router.get('/remote/:key/prices',handle(async(req,res)=>forResponse(res,async signal=>res.set('Cache-Control','no-store').json(await priceResponse(req.params.key,signal,req.query.refresh==='1')))))
@@ -50,9 +55,13 @@ router.post('/match',handle(async(req,res)=>forResponse(res,async signal=>{
  const match=/^data:image\/(?:jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(req.body?.image||'')
  if(!match||match[1].length>2500000)return res.status(400).json({error:'2MB 이하 카드 이미지를 보내주세요.'})
  const image=Buffer.from(match[1],'base64');try{await fingerprint(image)}catch{return res.status(400).json({error:'이미지를 읽지 못했습니다.'})}
- let selectedReference
- if(req.body.referenceId!==undefined){if(typeof req.body.referenceId!=='string'||req.body.referenceId.length>160)return res.status(400).json({error:'카드 식별자가 올바르지 않습니다.'});selectedReference=await ensureReference(req.body.referenceId,{signal})}
- const result=await matchRemotePhoto(image,{signal,language:typeof req.body.referenceId==='string'?req.body.referenceId.split(':')[1]:undefined,referenceCardId:selectedReference?.id}),cards=[],expectedLanguage=typeof req.body.referenceId==='string'?req.body.referenceId.split(':')[1]:result.detectedLanguage
+ let selectedReference,indexResult
+ if(typeof req.body.referenceId==='string'&&req.body.referenceId.length<=160){
+  const {compareCatalogIndex}=require('../lib/catalog-photo-index')
+  try{indexResult=await compareCatalogIndex(image,{referenceKey:req.body.referenceId,signal})}catch{checkAbort(signal)}
+ }
+ if(!indexResult&&req.body.referenceId!==undefined){if(typeof req.body.referenceId!=='string'||req.body.referenceId.length>160)return res.status(400).json({error:'카드 식별자가 올바르지 않습니다.'});selectedReference=await ensureReference(req.body.referenceId,{signal})}
+ const result=indexResult||await matchRemotePhoto(image,{signal,language:typeof req.body.referenceId==='string'?req.body.referenceId.split(':')[1]:undefined,referenceCardId:selectedReference?.id}),cards=[...(result.indexCards||[])],expectedLanguage=typeof req.body.referenceId==='string'?req.body.referenceId.split(':')[1]:result.detectedLanguage
  for(const candidate of result.candidates){if(selectedReference&&candidate.id!==selectedReference.id)continue;const key=await resolveCachedKey(candidate.id,{signal});if(!key||(expectedLanguage&&key.split(':')[1]!==expectedLanguage))continue;const reference=await ensureReference(key,{signal});const {id,...scores}=candidate;cards.push({...reference.card,...scores})}
  const {ocr,method,ocrError,queryEdge,indexedCards,transform,evidenceLimited}=result,warnings=[...(result.warnings||[])];if(!cards.length&&result.candidates.length&&expectedLanguage)warnings.push(selectedReference?'선택한 기준 이미지의 비교 후보를 찾지 못했습니다. 다른 카드를 선택하거나 수동 입력해주세요.':'대상 언어와 다른 카드 후보는 제외했습니다. 카드 이름·번호로 검색해주세요.');checkAbort(signal)
  res.set('Cache-Control','no-store').json({cards,recognition:{ocr,method,ocrError,queryEdge,indexedCards,transform,evidenceLimited},warnings,message:cards.length?(method==='ocr+edges'?'API에서 찾은 OCR 후보입니다. 카드 번호와 언어를 확인해주세요.':'인식 캐시의 이미지 비교 후보입니다.'):'원격 검색과 인식 캐시에서 후보를 찾지 못했습니다. 이름·번호로 검색하거나 수동 입력해주세요.'})

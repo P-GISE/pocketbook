@@ -34,7 +34,7 @@ async function worker(){
     }
     return workerPromise
 }
-async function readRegions(buffer,{signal,quick=false,details=false}={},bodyOnly=false){
+async function readRegions(buffer,{signal,quick=false,details=false,readTitleLine=false}={},bodyOnly=false){
     checkAbort(signal)
     // One worker, serialized jobs: concurrent uploads must not mix regions/parameters.
     const job=queue.then(async()=>{
@@ -103,7 +103,19 @@ async function readRegions(buffer,{signal,quick=false,details=false}={},bodyOnly
                     if(name.confidence>=80&&kanaCount(clean)>=3&&/^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー・ \t]+(?:ex|V(?:MAX|STAR)?)?$/iu.test(clean))titleHint=raw
                 }finally{if(!signal?.aborted)await w.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT})}
             }
-            return {title:outlineText?[title.data.text.trim().slice(0,249),outlineText].join('\n'):title.data.text.trim().slice(0,500),...(titleHint?{titleHint}:{}),footer:footerText,confidence:title.data.confidence,titleConfidence:title.data.confidence,footerConfidence:footer.data.confidence,...(details?await readBody():{})}
+            let titleLine
+            if(readTitleLine&&!quick&&!titleHint&&title.data.confidence<70){
+                resized=resized||await sharp(buffer,{limitInputPixels:20000000}).rotate().flatten({background:'#fff'}).resize(900,1260,{fit:'fill'}).png().toBuffer()
+                const pixels=await sharp(resized).extract({left:140,top:51,width:540,height:70})
+                    .resize({width:1080}).grayscale().normalize().sharpen().threshold(140).png().toBuffer()
+                checkAbort(signal)
+                await w.setParameters({tessedit_pageseg_mode:PSM.SINGLE_LINE})
+                try{
+                    const {data}=await abortable(w.recognize(pixels),signal)
+                    if(data.confidence>=70)titleLine=data.text.trim().slice(0,160)
+                }finally{if(!signal?.aborted)await w.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT})}
+            }
+            return {title:outlineText?[title.data.text.trim().slice(0,249),outlineText].join('\n'):title.data.text.trim().slice(0,500),...(titleHint?{titleHint}:{}),...(titleLine?{titleLine}:{}),footer:footerText,confidence:title.data.confidence,titleConfidence:title.data.confidence,footerConfidence:footer.data.confidence,...(details?await readBody():{})}
         }catch(error){
             if(signal?.aborted){workerPromise=null;await w.terminate()}
             throw error

@@ -50,7 +50,14 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
     buffer=oriented.buffer
     let transform=oriented.transform,evidenceLimited=Boolean(oriented.orientationLimited)
     let ocr={title:'',footer:'',confidence:0},ocrError=null
-    try{ocr=await readCardText(buffer,{signal})}catch{checkAbort(signal);ocrError='글자를 읽지 못해 저장된 이미지 색인에서 비교했습니다.'}
+    const readIndex=typeof process!=='undefined'&&Boolean(require('./catalog-photo-index').catalogIndexPath())&&referenceCardId===undefined
+    try{ocr=await readCardText(buffer,{signal,...(readIndex?{readTitleLine:true}:{})})}catch{checkAbort(signal);ocrError='글자를 읽지 못해 저장된 이미지 색인에서 비교했습니다.'}
+    if(readIndex){
+        try{
+            const indexed=await require('./catalog-photo-index').compareCatalogIndex(buffer,{ocr,signal})
+            if(indexed)return {...indexed,transform,detectedLanguage:indexed.indexCards[0].language,warnings:[]}
+        }catch{checkAbort(signal)}
+    }
     const fraction=String(ocr.footer||'').normalize('NFKC').match(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/)
     const number=fraction?.[1]||''
     let expectedLanguage=language||titleLanguage(ocr)
@@ -67,8 +74,15 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
     if(fallback)queries.push(fallback)
     let result,calls=0,matched=false
     const recognize=()=>createRecognizer()(buffer,{ocr,skipOcr:true,signal,language:expectedLanguage,referenceCardId})
+    if(queries.length){
+        result=await recognize()
+        checkAbort(signal)
+        const first=result.candidates[0]
+        // Require printed identity too: similar artwork can be reused across printings.
+        matched=Boolean(first&&strong(first)&&first.evidence?.numberMatch===true&&first.evidence.nameScore>=.78)
+    }
     // shortcut: three API pages cannot cover every printing; continue with explicit name/set search for broader results.
-    while(queries.length&&calls<3){
+    while(!matched&&queries.length&&calls<3){
         checkAbort(signal)
         // Reserve a source attempt for printed identity when an OCR name is wrong.
         const retry=fallback&&!searched.has(JSON.stringify(fallback))&&((set&&calls>0)||calls===2)?queries.indexOf(fallback):-1

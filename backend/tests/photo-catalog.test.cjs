@@ -64,11 +64,11 @@ test('unfinished remote photo discovery is reported rather than a normal unmatch
  const result=await module.exports.matchRemotePhoto(Buffer.alloc(0));assert.equal(result.candidates.length,0);assert(result.warnings.some(x=>x.includes('검색이 진행 중')))
 })
 test('photo query extraction joins split Korean and Japanese without changing raw OCR',()=>{const ocr={title:'나 오 하\nHP70\nニャオハ\nSprigatito 70 HP'};const raw=ocr.title;assert.deepEqual(new Set(photoQueries(ocr)),new Set(['나오하','ニャオハ','ニャオ']));assert.equal(ocr.title,raw)})
-test('cold recognition resolves remote candidates before reading a fresh descriptor view',async()=>{
+test('cold recognition reads a fresh descriptor view after remote candidates are indexed',async()=>{
  const events=[],ocr={title:'나 오 하',footer:'004/023',confidence:80},module={exports:{}}
- const deps={'./card-ocr':{readCardText:async()=>ocr},'./recognition':{createRecognizer:()=>async(buffer,options)=>{assert.equal(options.ocr,ocr);assert.equal(options.skipOcr,true);assert.equal(options.language,'ko');events.push('recognize');return {candidates:[{id:641,visualScore:.98,edgeScore:.96}],ocr}}},'./live-catalog':{isTcgSetQuery:require('../lib/live-catalog').isTcgSetQuery,searchCards:async options=>{assert.equal(options.q,'나오하');assert.equal(options.number,'004');assert.equal(options.language,'ko');events.push('search');return {cards:[{id:'pokemon-korea:ko:BS2023002004',image:'/image'}]}}},'./reference-cache':{ensureReference:async key=>{events.push('cache');assert.equal(key,'pokemon-korea:ko:BS2023002004')}},'./request-abort':{checkAbort:signal=>signal?.throwIfAborted()}}
+ const deps={'./card-ocr':{readCardText:async()=>ocr},'./recognition':{createRecognizer:()=>async(buffer,options)=>{assert.equal(options.ocr,ocr);assert.equal(options.skipOcr,true);assert.equal(options.language,'ko');events.push('recognize');return {candidates:events.includes('cache')?[{id:641,visualScore:.98,edgeScore:.96}]:[],ocr}}},'./live-catalog':{isTcgSetQuery:require('../lib/live-catalog').isTcgSetQuery,searchCards:async options=>{assert.equal(options.q,'나오하');assert.equal(options.number,'004');assert.equal(options.language,'ko');events.push('search');return {cards:[{id:'pokemon-korea:ko:BS2023002004',image:'/image'}]}}},'./reference-cache':{ensureReference:async key=>{events.push('cache');assert.equal(key,'pokemon-korea:ko:BS2023002004')}},'./request-abort':{checkAbort:signal=>signal?.throwIfAborted()}}
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>['./ocr-evidence','./card-text-evidence'].includes(name)?require('../lib/'+name.slice(2)):deps[name]||analysisMocks[name],module,exports:module.exports,Set,Error,AbortSignal})
- const result=await module.exports.matchRemotePhoto(Buffer.alloc(0));assert.equal(result.candidates[0].id,641);assert.deepEqual(events,['search','cache','recognize'])
+ const result=await module.exports.matchRemotePhoto(Buffer.alloc(0));assert.equal(result.candidates[0].id,641);assert.deepEqual(events,['recognize','search','cache','recognize'])
 })
 
 test('a low-confidence Japanese last glyph can search a bounded raw prefix without rewriting OCR',()=>{const ocr={title:'TE uta.\nニャ オル\nニャ オ 八'},raw=ocr.title;const queries=photoQueries(ocr);assert.equal(queries.length,3);assert(queries.includes('ニャオ'));assert(!queries.includes('TE uta.'));assert.equal(ocr.title,raw)})
@@ -151,8 +151,8 @@ test('an uncertain last Japanese glyph can discover the numbered printing within
 
 for(const [language,title] of [['ko','피카츄'],['ja','ピカチュウ'],['en','Pikachu']])test('uncached '+language+' cards are prepared from API before comparison',async()=>{
  const ocr={title,footer:'025/165',confidence:80},cached=new Set(),events=[]
- const run=discovery({ocr,search:async options=>{events.push('api');assert.equal(options.language,language);assert.equal(options.number,'025');return {cards:[advertised(language)]}},prepare:async id=>{cached.add(id);events.push('prepare')},recognize:async(buffer,options)=>{events.push('compare');assert.equal(options.ocr,ocr);assert.equal(options.language,language);assert(cached.has(language));return {candidates:[strong(language)],ocr}}})
- const result=await run(Buffer.alloc(0));assert.equal(result.candidates[0].id,language);assert.deepEqual(events,['api','prepare','compare'])
+ const run=discovery({ocr,search:async options=>{events.push('api');assert.equal(options.language,language);assert.equal(options.number,'025');return {cards:[advertised(language)]}},prepare:async id=>{cached.add(id);events.push('prepare')},recognize:async(buffer,options)=>{events.push('compare');assert.equal(options.ocr,ocr);assert.equal(options.language,language);return {candidates:cached.has(language)?[strong(language)]:[],ocr}}})
+ const result=await run(Buffer.alloc(0));assert.equal(result.candidates[0].id,language);assert.deepEqual(events,['compare','api','prepare','compare'])
 })
 
 test('a weak first page cannot hide a visually strong reference on the next API page',async()=>{
@@ -212,7 +212,7 @@ test('duplicate advertised references are not downloaded twice across pages',asy
 test('aborting an image preparation cannot start another API page or comparison',async()=>{
  const controller=new AbortController(),reason=Error('stop photo');let calls=0,compares=0
  const run=discovery({ocr:{title:'Pikachu',footer:''},search:async()=>{calls++;return {cards:[advertised('one'),advertised('two')],hasMore:true,nextOffset:8}},prepare:async()=>{controller.abort(reason);throw reason},recognize:async()=>{compares++;return {candidates:[]}}})
- await assert.rejects(run(Buffer.alloc(0),{signal:controller.signal}),error=>error===reason);assert.equal(calls,1);assert.equal(compares,0)
+ await assert.rejects(run(Buffer.alloc(0),{signal:controller.signal}),error=>error===reason);assert.equal(calls,1);assert.equal(compares,1)
 })
 
 test('source failures retain warnings and the existing visual cache without inventing a match',async()=>{
@@ -229,8 +229,8 @@ test('a failed first OCR name cannot spend every page attempt ahead of the next 
 
 test('a later scoring failure is surfaced instead of returning stale candidates from an earlier page',async()=>{
  let scored=0;const failure=Error('database scoring failed'),ocr={title:'Pikachu',footer:''}
- const run=discovery({ocr,search:async options=>({cards:[advertised(String(options.offset))],hasMore:true,nextOffset:options.offset+8}),recognize:async()=>{if(++scored===2)throw failure;return {candidates:[{id:'weak',visualScore:.5,edgeScore:.4}],ocr}}})
- await assert.rejects(run(Buffer.alloc(0)),error=>error===failure);assert.equal(scored,2)
+ const run=discovery({ocr,search:async options=>({cards:[advertised(String(options.offset))],hasMore:true,nextOffset:options.offset+8}),recognize:async()=>{if(++scored===3)throw failure;return {candidates:[{id:'weak',visualScore:.5,edgeScore:.4}],ocr}}})
+ await assert.rejects(run(Buffer.alloc(0)),error=>error===failure);assert.equal(scored,3)
 })
 
 test('an explicitly selected reference skips unrelated API discovery and scores the original photo',async()=>{
@@ -238,3 +238,23 @@ test('an explicitly selected reference skips unrelated API discovery and scores 
  const run=discovery({ocr,search:async()=>{throw Error('must not search')},prepare:async()=>{throw Error('route already prepared selected reference')},recognize:async(buffer,options)=>{comparisons++;assert.equal(buffer,photo);assert.equal(options.referenceCardId,900);assert.equal(options.language,'ko');assert.equal(options.ocr,ocr);return {candidates:[{id:900,visualScore:.4,edgeScore:.3}],ocr}}})
  const result=await run(photo,{language:'ko',referenceCardId:900});assert.equal(comparisons,1);assert.equal(result.candidates[0].visualScore,.4);assert.equal(result.detectedLanguage,'ko');assert.equal(result.warnings.length,0)
 })
+
+test('strong cached artwork with matching name and number skips remote discovery',async()=>{
+ const ocr={title:'Pikachu',footer:'025/165'},card={...strong('cached'),evidence:{nameScore:.9,numberMatch:true}}
+ let searched=0
+ const run=discovery({ocr,search:async()=>{searched++;return {cards:[]}},
+  prepare:async()=>assert.fail('unexpected reference preparation'),recognize:async()=>({candidates:[card],ocr})})
+ assert.equal((await run(Buffer.alloc(0))).candidates[0].id,'cached')
+ assert.equal(searched,0)
+})
+
+for(const evidence of [{nameScore:.9},{nameScore:.7,numberMatch:true},{nameScore:.9,numberMatch:true,setConflict:true}]){
+ test('strong artwork alone cannot skip source lookup '+JSON.stringify(evidence),async()=>{
+  const ocr={title:'Pikachu',footer:'025/165'}
+  let searched=0
+  const run=discovery({ocr,search:async()=>{searched++;return {cards:[]}},
+   recognize:async()=>({candidates:[{...strong('cached'),evidence}],ocr})})
+  await run(Buffer.alloc(0))
+  assert(searched>0)
+ })
+}
