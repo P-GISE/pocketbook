@@ -7,7 +7,7 @@ const catalogSource=await readFile(new URL('../src/lib/cardCatalog.js',import.me
 const {matchCatalog,searchCatalogPage}=await import(`data:text/javascript;base64,${Buffer.from(catalogSource).toString('base64')}`)
 const {parse,compileTemplate}=require('@vue/compiler-sfc')
 const parsed=parse(await readFile(new URL('../src/components/pocketbook/CardRegistration.vue',import.meta.url),'utf8'))
-const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','return')
+const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}; return')
 
 test('web search discloses partial comparison counts while retaining the probability disclaimer',async()=>{
     const items=[{id:'one'},{id:'two'},{id:'three'}]
