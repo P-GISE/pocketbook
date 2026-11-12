@@ -17,10 +17,12 @@ function validateCollection(value){
     if(!raw||Buffer.byteLength(raw)>MAX_COLLECTION_BYTES)throw fail(413,'사진을 포함한 컬렉션은 10MB 이하로 저장해주세요.')
     const invalid=()=>{throw fail(400,'카드·바인더 데이터가 올바르지 않습니다.')}
     let nodes=0
+    const validJsonText=value=>!value.includes('\0')&&value.isWellFormed()
     function inspect(item,depth=0){
         if(++nodes>250000||depth>20)invalid()
+        if(typeof item==='string'&&!validJsonText(item))invalid()
         if(item&&typeof item==='object')for(const key of Object.keys(item)){
-            if(['__proto__','constructor','prototype'].includes(key))invalid()
+            if(!validJsonText(key)||['__proto__','constructor','prototype'].includes(key))invalid()
             inspect(item[key],depth+1)
         }
     }

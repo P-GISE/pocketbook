@@ -1,12 +1,13 @@
 const assert=require('node:assert/strict')
-const {getPool,close}=require('../lib/db')
+const {getPool,close,dialect}=require('../lib/db')
 const {LANGUAGES}=require('./import-all-pokemon.cjs')
 async function main(){
     const [languages]=await getPool().query('SELECT DISTINCT language_code FROM catalog_import_sets')
     assert.deepEqual(languages.map(l=>l.language_code).sort(),[...LANGUAGES].sort())
     const [[manifest]]=await getPool().query('SELECT COUNT(*) AS sets,SUM(expected_cards) AS cards FROM catalog_import_sets')
     assert.ok(manifest.sets>1000);assert.ok(Number(manifest.cards)>100000)
-    const [[missing]]=await getPool().query("SELECT COUNT(*) AS count FROM card_source_links l LEFT JOIN card_images i ON i.card_id=l.card_id WHERE l.language_code='en' AND JSON_EXTRACT(l.raw_payload,'$.image') IS NULL AND i.card_id IS NULL")
+    const image=dialect==='postgres'?"l.raw_payload -> 'image'":"JSON_EXTRACT(l.raw_payload,'$.image')"
+    const [[missing]]=await getPool().query(`SELECT COUNT(*) AS count FROM card_source_links l LEFT JOIN card_images i ON i.card_id=l.card_id WHERE l.language_code='en' AND (${image}) IS NULL AND i.card_id IS NULL`)
     assert.ok(missing.count>0,'Metadata must survive a missing reference image')
     const [[unindexed]]=await getPool().query('SELECT COUNT(*) AS count FROM card_images i LEFT JOIN card_recognition_features f ON f.card_id=i.card_id AND f.image_hash=i.content_hash WHERE f.card_id IS NULL')
     assert.equal(unindexed.count,0,'New images and edge indexes commit atomically')

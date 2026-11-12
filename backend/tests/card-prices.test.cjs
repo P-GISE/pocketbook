@@ -14,6 +14,7 @@ function fixture({exists=true,linked=false,cached=false,dbError=null}={}){
   throw Error('Unexpected SQL: '+sql)
  }}
  const dependencies={
+  './catalog-sql':require('../lib/catalog-sql'),
   './db':{getPool:()=>{if(dbError)throw dbError;return pool}},
   './catalog-sync':{download:async url=>{downloads.push(url);throw Error('upstream unavailable')},priceRows:()=>[]},
   './market-links':{withPurchaseLinks:prices=>prices.map(p=>({...p,purchaseUrl:null}))}

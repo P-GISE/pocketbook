@@ -51,6 +51,11 @@ async function fixture(t){
 }
 nodeTest('collection validation rejects broken references, dangerous images and oversized documents',()=>{
     assert.doesNotThrow(()=>validateCollection(collection()))
+    for(const invalid of ['\0','\uD800']){
+        const malformed=collection()
+        malformed.binders[0].theme.cover=invalid
+        assert.throws(()=>validateCollection(malformed),{status:400})
+    }
     const broken=collection();broken.binders[0].pages[0][0]='not-owned'
     assert.throws(()=>validateCollection(broken),error=>error.status===400)
     const bad=collection();bad.cards[0].image='javascript:alert(1)'
