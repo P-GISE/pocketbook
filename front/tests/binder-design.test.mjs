@@ -8,7 +8,7 @@ const source=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),
 const {normalizeTheme,binderStacks,imageLayerStyle,coverStyle}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3ioAAAAASUVORK5CYII='
 const parsed=parse(await readFile(new URL('../src/components/pocketbook/BinderEditor.vue',import.meta.url),'utf8'))
-const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','return')
+const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}; return')
 const layoutCss=(await readFile(new URL('../src/assets/pocketbook/style.css',import.meta.url),'utf8')).replace(/\s+/g,' ')
 const binderCss=(await readFile(new URL('../src/assets/pocketbook/binders.css',import.meta.url),'utf8')).replace(/\s+/g,' ')
 const motionCss=(await readFile(new URL('../src/assets/pocketbook/book-motion.css',import.meta.url),'utf8')).replace(/\s+/g,' ')
@@ -39,13 +39,14 @@ test('the app uses one neutral background and quiet one-pixel boundaries',()=>{
     assert.match(viewCss,/\.page-bookmark-add\s*\{[^}]*border-color:\s*var\(--line\)/)
 })
 
-test('the status, backup controls and binder choice form one compact upper interface',()=>{
+test('the compact binder header keeps normal saves from moving the workspace',()=>{
     assert.match(accountNav,/id="collectionStatusSlot"/)
     assert.match(accountNav,/min-height:\s*32px/)
     assert.match(workspaceView,/<teleport to="#collectionStatusSlot">/)
     assert.match(workspaceView,/class="collection-status-badge"/)
-    assert.match(viewSource,/class="collection-overview"[\s\S]*class="collection-backup"[\s\S]*class="binder-shelf"/)
-    assert.match(viewCss,/\.collection-backup button\s*\{[^}]*min-height:\s*24px[^}]*font-size:\s*11px/)
+    assert.match(viewSource,/class="collection-overview"[\s\S]*class="binder-shelf"/)
+    assert.doesNotMatch(viewSource,/백업 파일 저장|백업 파일 복원/)
+    assert.match(workspaceView,/v-if="status==='error' \|\| status==='conflict'" class="collection-status-actions"/)
     assert.match(layoutCss,/header\s*\{[^}]*min-height:\s*68px[^}]*background:\s*var\(--paper\)/)
 })
 
