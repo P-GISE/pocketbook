@@ -1,7 +1,7 @@
 name: Pocketbook application CI
 on:
   pull_request:
-    branches: [feature/cardbook]
+    branches: [main, feature/cardbook]
   push:
     branches: [feature/cardbook, codex/deployment-prep-20261024]
   workflow_dispatch:
@@ -38,6 +38,10 @@ jobs:
           cache-dependency-path: |
             front/package-lock.json
             backend/package-lock.json
+      - name: Audit backend and development tool lockfiles
+        run: |
+          npm --prefix backend audit --package-lock-only
+          npm --prefix tools/node audit --package-lock-only
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
