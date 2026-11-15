@@ -63,6 +63,17 @@ test('strict server image and edge evidence skips optional neural preparation',a
     assert.match(result[0].warnings.join(' '),/원천 일부 지연.*직접 확인/)
 })
 
+test('a server-verified printing is displayed without loading MobileNet',async()=>{
+    const candidate={...card,id:'official-printing:ko:M6a-160',visualScore:.806,edgeScore:.601}
+    let ranked=false
+    const result=await matchCatalog({toDataURL:()=> 'photo'},{post:async()=>({data:{
+        cards:[candidate],recognition:{method:'printing+edges'}
+    }})},async()=>{ranked=true;return []})
+    assert.equal(ranked,false)
+    assert.equal(result[0].id,candidate.id)
+    assert.equal(result[0].needsReview,true)
+})
+
 test('incomplete neural comparison retains confidence rules and discloses compared candidate counts',async()=>{
     const cards=[{...card,id:'matched',visualScore:.8,edgeScore:.5},{...card,id:'not-compared',visualScore:.8,edgeScore:.5},{...card,id:'low-neural',visualScore:.8,edgeScore:.5}]
     const result=await matchCatalog({toDataURL:()=> 'photo'},{post:async()=>({data:{cards,recognition:{method:'image-candidates'}}})},async(photo,items)=>Object.assign([{...items[0],score:.92},{...items[2],score:.6}],{comparisonIncomplete:true}))

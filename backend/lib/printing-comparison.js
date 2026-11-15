@@ -52,7 +52,7 @@ async function compareM6aPrinting(buffer,{ocr,signal}){
     const [best,other]=scores.sort((a,b)=>b.name-a.name)
     // shortcut: calibrated for this shared-art pair, widen only with labeled printings.
     if(best.name<.40||best.name-other.name<.20||best.rules<.35||best.rules-other.rules<.15||best.number<.45)return null
-    return {...matches[best.i],ocr}
+    return {...matches[best.i],ocr,method:'printing+edges'}
 }
 
 module.exports={compareM6aPrinting}

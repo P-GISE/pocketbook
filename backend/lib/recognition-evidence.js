@@ -49,7 +49,9 @@ async function enrichRecognition(buffer,result,{signal,language,pool,readText,re
     if(!language||!result.candidates.length)return limited()
     const deadline=AbortSignal.timeout(Math.max(1,Math.floor(timeoutMs))),bounded=signal?AbortSignal.any([signal,deadline]):deadline
     const readReference=readText?createReferenceEvidenceCache(readText):referenceEvidence
-    const ids=candidates.slice(0,2).map(card=>card.id)
+    // Additional evidence cannot clear a printing conflict already observed.
+    const ids=candidates.slice(0,2).filter(({evidence})=>!evidence.numberConflict&&!evidence.setConflict&&!evidence.nameConflict).map(card=>card.id)
+    if(!ids.length)return limited()
     try{
         const [references]=await query(pool||getPool(),'SELECT i.card_id,i.image_data,i.content_hash,c.language_code AS language FROM card_images i JOIN catalog_cards c ON c.id=i.card_id WHERE '+(postgres?'i.card_id = ANY(?::bigint[])':'i.card_id IN (?)')+' AND c.language_code=? LIMIT 2',[ids,language],bounded)
         if(!references.length)return limited()

@@ -61,6 +61,16 @@ test('OCR failure falls back to cached full descriptors and refreshes after expi
     await recognize(image)
     assert.equal(calls.filter(sql=>sql.includes('/* full catalog */')).length,2)
 })
+test('rescoring with the same photo features preserves visual fallback',async()=>{
+    const {image,card,edges}=await fixture(),{pool,calls}=database(card,edges)
+    const readFeatures=()=>[card.fingerprint,edges]
+    for(let i=0;i<2;i++){
+        const result=await createRecognizer({pool})(image,{skipOcr:true,readFeatures})
+        assert.equal(result.method,'image-candidates')
+        assert.equal(result.candidates[0].id,card.id)
+    }
+    assert.equal(calls.filter(sql=>sql.includes('/* full catalog */')).length,2)
+})
 test('aborted recognition never starts OCR or database work',async()=>{
     const controller=new AbortController();controller.abort()
     const recognize=createRecognizer({pool:{getConnection(){throw Error('must not query')}},readText(){throw Error('must not OCR')}})

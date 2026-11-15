@@ -7,6 +7,8 @@ const {eastAsian,logoOnly,hasKoreanFooter,usableTitleHint}=require('./ocr-eviden
 const {orientFromCachedReferences,enrichRecognition}=require('./recognition-evidence')
 const {enhancePhoto}=require('./photo-variants')
 const {extractCardEvidence}=require('./card-text-evidence')
+const {fingerprint}=require('./image-features')
+const {edgeDescriptor}=require('./card-edges')
 const conflict=card=>card.evidence?.numberConflict||card.evidence?.setConflict||card.evidence?.nameConflict
 const strong=card=>card.visualScore>=.95&&card.edgeScore>=.9&&!conflict(card)
 function photoQueries(ocr){
@@ -45,17 +47,22 @@ function detectTitleLanguage(value){
     if(!hangul&&!kana&&!/\p{Script=Han}/u.test(title)&&/[a-z]{4}/i.test(title))return 'en'
     return null
 }
-async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
-    const started=Date.now(),oriented=await orientFromCachedReferences(buffer,{signal,language})
+async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={}){
+    const stage=async(name,run)=>{
+        if(!measure)return run()
+        const started=performance.now()
+        try{return await run()}finally{measure(name,performance.now()-started)}
+    }
+    const started=Date.now(),oriented=await stage('orientation',()=>orientFromCachedReferences(buffer,{signal,language}))
     buffer=oriented.buffer
     let transform=oriented.transform,evidenceLimited=Boolean(oriented.orientationLimited)
     let ocr={title:'',footer:'',confidence:0},ocrError=null
     const readIndex=typeof process!=='undefined'&&Boolean(require('./catalog-photo-index').catalogIndexPath())&&referenceCardId===undefined
-    try{ocr=await readCardText(buffer,{signal,...(readIndex?{readTitleLine:true}:{})})}catch{checkAbort(signal);ocrError='글자를 읽지 못해 저장된 이미지 색인에서 비교했습니다.'}
+    try{ocr=await stage('ocr',()=>readCardText(buffer,{signal,...(readIndex?{readTitleLine:true}:{})}))}catch{checkAbort(signal);ocrError='글자를 읽지 못해 저장된 이미지 색인에서 비교했습니다.'}
     if(readIndex){
         try{
-            const indexed=await require('./catalog-photo-index').compareCatalogIndex(buffer,{ocr,signal})
-                ||await require('./printing-comparison').compareM6aPrinting(buffer,{ocr,signal})
+            const indexed=await stage('image-index',()=>require('./catalog-photo-index').compareCatalogIndex(buffer,{ocr,signal}))
+                ||await stage('printing-comparison',()=>require('./printing-comparison').compareM6aPrinting(buffer,{ocr,signal}))
             if(indexed)return {...indexed,transform,detectedLanguage:indexed.indexCards[0].language,warnings:[]}
         }catch{checkAbort(signal)}
     }
@@ -74,7 +81,9 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
     }:null
     if(fallback)queries.push(fallback)
     let result,calls=0,matched=false
-    const recognize=()=>createRecognizer()(buffer,{ocr,skipOcr:true,signal,language:expectedLanguage,referenceCardId})
+    let originalFeatures
+    const readFeatures=()=>originalFeatures??=Promise.all([fingerprint(buffer),edgeDescriptor(buffer)])
+    const recognize=()=>stage('candidate-scoring',()=>createRecognizer()(buffer,{ocr,skipOcr:true,signal,language:expectedLanguage,referenceCardId,readFeatures}))
     if(queries.length){
         result=await recognize()
         checkAbort(signal)
@@ -92,7 +101,7 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
         searched.add(identity);calls++
         if(query===fallback)warnings.push('이름을 확인하지 못해 세트·카드 번호로 검색했습니다. 세트와 언어를 확인해주세요.')
         let page
-        try{page=await searchCards({...query,limit:8,signal})}
+        try{page=await stage('upstream-search',()=>searchCards({...query,limit:8,signal}))}
         catch{checkAbort(signal);warnings.push('원본 카드 검색에 실패해 기존 인식 캐시를 함께 확인했습니다.');if(query.number)queries.unshift({...query,number:'',offset:0});continue}
         if(page.pending){warnings.push('원본 카드 검색이 진행 중입니다. 이름·번호 검색에서 이어서 확인해주세요.');continue}
         if(page.cards.some(card=>card.metadataFallback))warnings.push('공식 상세를 조회할 수 없어 별도로 검증한 기준 이미지를 사용했습니다. 카드 정보를 확인해주세요.')
@@ -101,7 +110,7 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
         for(const card of page.cards.slice(0,8)){
             if(!card.image||keys.has(card.id)||keys.size>=24)continue
             keys.add(card.id);checkAbort(signal)
-            try{await ensureReference(card.id,{signal});prepared++}
+            try{await stage('reference-image',()=>ensureReference(card.id,{signal}));prepared++}
             catch{checkAbort(signal);warnings.push('일부 후보 이미지를 색인하지 못했습니다.')}
         }
         if(prepared){
@@ -125,8 +134,11 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
         if(remaining>=5000){
             const extraEnds=Date.now()+Math.min(15000,remaining),deadline=AbortSignal.timeout(Math.min(15000,remaining)),extraSignal=AbortSignal.any([signal,deadline])
             try{
-                const enhanced=await enhancePhoto(buffer,{signal:extraSignal}),enhancedOcr=await readCardText(enhanced,{signal:extraSignal,quick:true}),enhancedLanguage=language||titleLanguage(enhancedOcr)||expectedLanguage
-                let improved=await createRecognizer()(enhanced,{ocr:enhancedOcr,skipOcr:true,signal:extraSignal,language:enhancedLanguage,referenceCardId})
+                const enhanced=await stage('enhance',()=>enhancePhoto(buffer,{signal:extraSignal})),enhancedOcr=await stage('enhanced-ocr',()=>readCardText(enhanced,{signal:extraSignal,quick:true})),enhancedLanguage=language||titleLanguage(enhancedOcr)||expectedLanguage
+                let enhancedFeatures
+                const readEnhancedFeatures=()=>enhancedFeatures??=Promise.all([fingerprint(enhanced),edgeDescriptor(enhanced)])
+                const recognizeEnhanced=()=>stage('candidate-scoring',()=>createRecognizer()(enhanced,{ocr:enhancedOcr,skipOcr:true,signal:extraSignal,language:enhancedLanguage,referenceCardId,readFeatures:readEnhancedFeatures}))
+                let improved=await recognizeEnhanced()
                 // Reuse any unused source budget when preprocessing makes a previously unreadable name searchable.
                 if(!improved.candidates.some(strong)&&referenceCardId===undefined&&calls<3){
                     for(const q of photoQueries(enhancedOcr)){
@@ -134,13 +146,13 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
                         const query={q,number:'',language:enhancedLanguage||'all',offset:0}
                         if(searched.has(JSON.stringify(query)))continue
                         searched.add(JSON.stringify(query));calls++
-                        const page=await searchCards({...query,limit:8,signal:extraSignal})
+                        const page=await stage('upstream-search',()=>searchCards({...query,limit:8,signal:extraSignal}))
                         for(const card of page.cards.slice(0,8)){
                             if(!card.image||keys.has(card.id)||keys.size>=24)continue
                             keys.add(card.id)
-                            try{await ensureReference(card.id,{signal:extraSignal})}catch{checkAbort(extraSignal)}
+                            try{await stage('reference-image',()=>ensureReference(card.id,{signal:extraSignal}))}catch{checkAbort(extraSignal)}
                         }
-                        improved=await createRecognizer()(enhanced,{ocr:enhancedOcr,skipOcr:true,signal:extraSignal,language:enhancedLanguage,referenceCardId})
+                        improved=await recognizeEnhanced()
                         if(improved.candidates.some(strong))break
                     }
                 }
@@ -148,7 +160,7 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
                 if(!result.candidates.length||(improved.candidates.some(strong)&&!result.candidates.some(strong))||score(improved)>score(result)+.02){result=improved;buffer=enhanced;ocr=enhancedOcr;expectedLanguage=enhancedLanguage;transform={...transform,enhanced:true}}
             }catch{checkAbort(signal);evidenceLimited=true}
             if(!deadline.aborted&&!result.candidates.some(strong)){
-                result=await enrichRecognition(buffer,result,{signal,language:expectedLanguage,timeoutMs:Math.max(1,extraEnds-Date.now())})
+                result=await stage('evidence',()=>enrichRecognition(buffer,result,{signal,language:expectedLanguage,timeoutMs:Math.max(1,extraEnds-Date.now())}))
                 evidenceLimited=evidenceLimited||result.evidenceLimited===true
             }else if(deadline.aborted)evidenceLimited=true
         }else evidenceLimited=true
@@ -157,6 +169,6 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
 }
 async function matchRemotePhoto(buffer,options={}){
  const deadline=AbortSignal.timeout(60000),signal=options.signal?AbortSignal.any([options.signal,deadline]):deadline
- try{return await recognizePhoto(buffer,{signal,language:options.language,referenceCardId:options.referenceCardId})}catch(error){if(deadline.aborted&&!options.signal?.aborted)throw Object.assign(Error('사진 인식 시간이 초과되었습니다. 이름·번호로 검색해주세요.'),{status:504});throw error}
+ try{return await recognizePhoto(buffer,{signal,language:options.language,referenceCardId:options.referenceCardId,measure:options.measure})}catch(error){if(deadline.aborted&&!options.signal?.aborted)throw Object.assign(Error('사진 인식 시간이 초과되었습니다. 이름·번호로 검색해주세요.'),{status:504});throw error}
 }
 module.exports={matchRemotePhoto,photoQueries,titleLanguage}

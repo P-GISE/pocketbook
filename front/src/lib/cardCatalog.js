@@ -84,6 +84,9 @@ export async function matchCatalog(photo, client, rank, isCurrent=()=>true, sign
     }
     if(!records.length)return withWarnings([])
     const recognition=response.data.recognition
+    if(recognition?.method==='printing+edges'&&records.length===1){
+        return withWarnings([{...records[0],recognition:{...recognition,method:'visual+edges'},needsReview:true}])
+    }
     if(recognition?.method==='ocr+edges'){
         const ocrMatches=records.filter(c=>c.ocrScore>=.6&&c.visualScore>=.6&&c.edgeScore>=.3)
         if(ocrMatches.length)return withWarnings(ocrMatches.slice(0,3).map(c=>({...c,recognition,needsReview:c.needsReview||c.evidenceStatus==='limited'||recognition.evidenceLimited===true})))

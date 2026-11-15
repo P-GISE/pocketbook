@@ -15,7 +15,8 @@ const normalize = text => String(text || '').normalize('NFKC').toLowerCase().rep
 
 function catalogIndexPath() {
     const bundled = join(__dirname, 'catalog-photo-index.sqlite3')
-    return process.env.POCKETBOOK_CATALOG_INDEX || (existsSync(bundled) ? bundled : null)
+    const configured = process.env.POCKETBOOK_CATALOG_INDEX
+    return configured && existsSync(configured) ? configured : existsSync(bundled) ? bundled : null
 }
 
 function referenceImage(value) {

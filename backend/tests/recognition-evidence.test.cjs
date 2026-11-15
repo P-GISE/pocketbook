@@ -1,6 +1,21 @@
 const {test}=require('node:test')
 const assert=require('node:assert/strict')
 const {createReferenceEvidenceCache,mergeEvidence,enrichRecognition}=require('../lib/recognition-evidence')
+
+test('already conflicting candidates do not repeat reference OCR',async()=>{
+    const result={candidates:[{id:1,evidence:{numberConflict:true}},{id:2,evidence:{setConflict:true}}]}
+    let lookups=0,ocrRuns=0
+    const enriched=await enrichRecognition(Buffer.alloc(0),result,{
+        language:'ko',
+        pool:{getConnection:async()=>{lookups++;throw Error('unexpected lookup')}},
+        readDetails:async()=>{ocrRuns++;throw Error('unexpected OCR')}
+    })
+    assert.equal(lookups,0)
+    assert.equal(ocrRuns,0)
+    assert.equal(enriched.evidenceLimited,true)
+    assert.equal(enriched.candidates[0].evidence.numberConflict,true)
+    assert.equal(enriched.candidates[1].evidence.setConflict,true)
+})
 test('completed reference OCR is keyed by content hash and version, bounded to128 without sharing inflight cancellation',async()=>{
  let calls=0;const cache=createReferenceEvidenceCache(async(buffer,{signal})=>{signal?.throwIfAborted();calls++;return {title:String(buffer)}})
  await cache('a',Buffer.from('one'));await cache('a',Buffer.from('one'));assert.equal(calls,1)
