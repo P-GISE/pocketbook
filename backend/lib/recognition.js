@@ -32,7 +32,7 @@ function textEvidence(ocr,card){
         if(stem.length>=4&&title.includes(stem)){nameScore=.85;badgeBackedName=true}
     }
     if(nameScore<.78)nameScore=0
-    const fractions=ocr.footerConfidence!==undefined&&(!Number.isFinite(ocr.footerConfidence)||ocr.footerConfidence<70)?[]:Array.from(String(ocr.footer||'').normalize('NFKC').matchAll(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/g))
+    const fractions=ocrFractions(ocr)
     const numberMatch=fractions.some(m=>Number(m[1])===Number(card.number)&&Number(m[2])===Number(card.total))
     const numberConflict=fractions.length>0&&!numberMatch
     const lines=titleText.split('\n').map(line=>normalize(withoutHp(line))).filter(Boolean)
@@ -66,7 +66,7 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
         let ocr=providedOcr||{title:'',footer:'',confidence:0},ocrError=null
         if(!providedOcr&&!skipOcr)try{ocr=await readText(buffer,{signal})}catch(error){checkAbort(signal);ocrError='글자를 읽지 못해 MobileNet 이미지 비교용 후보를 찾았습니다.'}
         checkAbort(signal)
-        const [query,edges]=await Promise.all([fingerprint(buffer),edgeDescriptor(buffer)])
+        const [queryFingerprint,edges]=await Promise.all([fingerprint(buffer),edgeDescriptor(buffer)])
         checkAbort(signal)
         const hints=ocrHints(ocr)
         let rows=[]
@@ -81,6 +81,33 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
             rows=prepare(candidates).filter(card=>!language||card.language===language)
         }
         let scored=await score(rows)
+        if(postgres&&referenceCardId===undefined&&!scored.some(confidentOcrCandidate)){
+            const fractions=ocrFractions(ocr)
+            if(fractions.length===1&&hints.names.length){
+                const [,number,total]=fractions[0]
+                try{
+                    const [matches]=await query(`${select}
+                        JOIN data_sources s ON s.id=l.source_id
+                        JOIN pocketbook_ocr.reference_text r ON r.provider=s.code
+                            AND r.language=l.language_code AND r.external_id=l.external_card_id
+                        WHERE r.language=c.language_code AND lower(r.set_code)=lower(c.set_code)
+                            AND r.name_key=ANY(?::text[]) AND ltrim(r.printed_number::text,'0')=?
+                            AND ltrim(split_part(r.printed_total,'.',1),'0')=?
+                            AND r.printed_total ~ '^[0-9]+([.]0+)?$'
+                            AND ltrim(c.card_number,'0')=ltrim(coalesce(r.listing_number::text,r.printed_number::text),'0')
+                            AND (?::text IS NULL OR r.language=?)
+                        LIMIT 2`,[VERSION,hints.names.map(normalize),String(Number(number)),String(Number(total)),language??null,language??null],signal)
+                    if(matches.length===1){
+                        const reference=prepare(matches).map(card=>({...card,number:Number(number),total:Number(total)}))
+                        const referenceScores=await score(reference)
+                        if(referenceScores.some(confidentOcrCandidate)){
+                            rows=reference
+                            scored=referenceScores
+                        }
+                    }
+                }catch{checkAbort(signal)}
+            }
+        }
         // Require visual corroboration; unreliable OCR must retain the full visual fallback.
         if(referenceCardId===undefined&&!scored.some(confidentOcrCandidate)){
             rows=(await descriptors(signal)).filter(card=>!language||card.language===language)
@@ -111,7 +138,7 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
             for(let i=0;i<cards.length;i++){
                 if(i%256===0){await new Promise(resolve=>setImmediate(resolve));checkAbort(signal)}
                 const card=cards[i],evidence=textEvidence(ocr,card)
-                batch.push({id:card.id,visualScore:similarity(query,card.fingerprint),ocrScore:evidence.score,evidence})
+                batch.push({id:card.id,visualScore:similarity(queryFingerprint,card.fingerprint),ocrScore:evidence.score,evidence})
             }
             const visual=[...batch].sort((a,b)=>b.visualScore-a.visualScore||a.id-b.id).slice(0,128)
             const text=batch.filter(c=>c.ocrScore>0).sort((a,b)=>b.ocrScore-a.ocrScore||b.visualScore-a.visualScore||a.id-b.id).slice(0,128)
@@ -148,6 +175,10 @@ function ocrHints(ocr){
         const value=String(Number(fraction[1]));numbers.add(value);numbers.add(value.padStart(2,'0'));numbers.add(value.padStart(3,'0'))
     }
     return {names:[...names].slice(0,128),numbers:[...numbers]}
+}
+function ocrFractions(ocr){
+    if(ocr.footerConfidence!==undefined&&(!Number.isFinite(ocr.footerConfidence)||ocr.footerConfidence<70))return []
+    return Array.from(String(ocr.footer||'').normalize('NFKC').matchAll(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/g))
 }
 const recognizeCard=createRecognizer()
 module.exports={textEvidence,recognizeCard,createRecognizer,rebuildFeatures,storeRecognition}

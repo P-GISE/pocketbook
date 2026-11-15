@@ -55,6 +55,7 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId}={}){
     if(readIndex){
         try{
             const indexed=await require('./catalog-photo-index').compareCatalogIndex(buffer,{ocr,signal})
+                ||await require('./printing-comparison').compareM6aPrinting(buffer,{ocr,signal})
             if(indexed)return {...indexed,transform,detectedLanguage:indexed.indexCards[0].language,warnings:[]}
         }catch{checkAbort(signal)}
     }
