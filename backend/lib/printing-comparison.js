@@ -10,9 +10,9 @@ const name=[67,19,115,23],number=[24,466,89,24],rules=[20,370,316,72]
 
 const pixels=buffer=>sharp(buffer,{limitInputPixels:20000000}).resize(width,height,{fit:'fill'}).greyscale().raw().toBuffer()
 
-function correlation(photo,reference,[left,top,w,h]){
+function correlation(photo,reference,[left,top,w,h],horizontal=10,vertical=8){
     let best=0
-    for(let dy=-8;dy<=8;dy++)for(let dx=-10;dx<=10;dx++){
+    for(let dy=-vertical;dy<=vertical;dy++)for(let dx=-horizontal;dx<=horizontal;dx++){
         let product=0,photoEnergy=0,referenceEnergy=0
         for(let y=top;y<top+h;y++)for(let x=left;x<left+w;x++){
             const i=y*width+x,j=i+dy*width+dx
@@ -58,4 +58,4 @@ async function compareM6aPrinting(buffer,{ocr,signal}){
     return {...matches[best.i],ocr,method:'printing+edges'}
 }
 
-module.exports={compareM6aPrinting}
+module.exports={compareM6aPrinting,correlation,pixels}

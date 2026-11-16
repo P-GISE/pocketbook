@@ -29,16 +29,22 @@ function distanceMap(mask){
     for(let y=HEIGHT-1;y>=0;y--)for(let x=WIDTH-1;x>=0;x--){const i=y*WIDTH+x;if(x<WIDTH-1)d[i]=Math.min(d[i],d[i+1]+1);if(y<HEIGHT-1)d[i]=Math.min(d[i],d[i+WIDTH]+1)}
     return d
 }
-function edgeSimilarity(aBits,bBits){
-    if(aBits.length!==2880||bBits.length!==2880)return 0
-    const a=unpack(aBits),b=unpack(bBits),ad=distanceMap(a),bd=distanceMap(b)
-    const region=(top,bottom)=>{
-        let sa=0,sb=0,na=0,nb=0
-        for(let y=top;y<bottom;y++)for(let x=7;x<WIDTH-7;x++){const i=y*WIDTH+x;if(a[i]){na++;sa+=Math.exp(-bd[i]/1.5)}if(b[i]){nb++;sb+=Math.exp(-ad[i]/1.5)}}
-        if(na<12||nb<12)return 0
-        return (sa/na+sb/nb)/2
+const edgeWeights=Float64Array.from({length:1001},(_,distance)=>Math.exp(-distance/1.5))
+function compareEdges(aBits){
+    if(aBits.length!==2880)return ()=>0
+    const a=unpack(aBits),ad=distanceMap(a)
+    return bBits=>{
+        if(bBits.length!==2880)return 0
+        const b=unpack(bBits),bd=distanceMap(b)
+        const region=(top,bottom)=>{
+            let sa=0,sb=0,na=0,nb=0
+            for(let y=top;y<bottom;y++)for(let x=7;x<WIDTH-7;x++){const i=y*WIDTH+x;if(a[i]){na++;sa+=edgeWeights[bd[i]]}if(b[i]){nb++;sb+=edgeWeights[ad[i]]}}
+            if(na<12||nb<12)return 0
+            return (sa/na+sb/nb)/2
+        }
+        // Artwork is more discriminative than the nearly identical printed frame.
+        return .65*region(35,105)+.35*region(8,HEIGHT-8)
     }
-    // Artwork is more discriminative than the nearly identical printed frame.
-    return .65*region(35,105)+.35*region(8,HEIGHT-8)
 }
-module.exports={edgeDescriptor,edgeSimilarity,VERSION,WIDTH,HEIGHT}
+function edgeSimilarity(aBits,bBits){return compareEdges(aBits)(bBits)}
+module.exports={edgeDescriptor,edgeSimilarity,compareEdges,VERSION,WIDTH,HEIGHT}

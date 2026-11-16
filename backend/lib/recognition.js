@@ -1,6 +1,6 @@
 const {getPool}=require('./db')
 const {postgres,now:sqlNow,upsert,officialTotal}=require('./catalog-sql')
-const {edgeDescriptor,edgeSimilarity,VERSION}=require('./card-edges')
+const {edgeDescriptor,compareEdges,VERSION}=require('./card-edges')
 const {fingerprint,similarity}=require('./image-features')
 const {readCardText}=require('./card-ocr')
 const {exBadgeEvidence}=require('./card-badges')
@@ -67,6 +67,7 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
         if(!providedOcr&&!skipOcr)try{ocr=await readText(buffer,{signal})}catch(error){checkAbort(signal);ocrError='글자를 읽지 못해 MobileNet 이미지 비교용 후보를 찾았습니다.'}
         checkAbort(signal)
         const [queryFingerprint,edges]=await (readFeatures?readFeatures():Promise.all([fingerprint(buffer),edgeDescriptor(buffer)]))
+        const compareQueryEdges=compareEdges(edges.bits)
         checkAbort(signal)
         const hints=ocrHints(ocr)
         let rows=[]
@@ -146,7 +147,7 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
             if(scored.length){
                 const [features]=await dbQuery(pool||getPool(),'SELECT card_id,edge_bits FROM card_recognition_features WHERE '+(postgres?'card_id = ANY(?::bigint[])':'card_id IN (?)'),[scored.map(c=>c.id)],signal)
                 const bits=new Map(features.map(f=>[f.card_id,f.edge_bits]))
-                for(const c of scored){await new Promise(resolve=>setImmediate(resolve));checkAbort(signal);c.edgeScore=bits.has(c.id)?edgeSimilarity(edges.bits,bits.get(c.id)):0}
+                for(const c of scored){await new Promise(resolve=>setImmediate(resolve));checkAbort(signal);c.edgeScore=bits.has(c.id)?compareQueryEdges(bits.get(c.id)):0}
             }
             return scored
         }

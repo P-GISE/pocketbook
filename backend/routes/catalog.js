@@ -39,6 +39,11 @@ router.get('/index-image/:key',handle(async(req,res)=>forResponse(res,async sign
  if(!image)return res.sendStatus(404)
  checkAbort(signal);sendImage(req,res,image.bytes,image.mime,image.hash)
 })))
+router.get('/compact-image/:key',handle(async(req,res)=>forResponse(res,async signal=>{
+ const image=require('../lib/compact-photo-index').getCompactImage(req.params.key)
+ if(!image)return res.sendStatus(404)
+ checkAbort(signal);sendImage(req,res,image.bytes,image.mime,image.hash)
+})))
 router.get('/remote/:key/image',handle(async(req,res)=>forResponse(res,async signal=>{const image=await proxyImage(req.params.key,signal);checkAbort(signal);sendImage(req,res,image.bytes,image.mime,image.hash)})))
 router.get('/remote/:key/edges',handle(async(req,res)=>forResponse(res,async signal=>{const reference=await ensureReference(req.params.key,{signal});const [[feature]]=await query(getPool(),'SELECT edge_png FROM card_recognition_features WHERE card_id=?',[reference.id],signal);if(!feature)return res.sendStatus(404);sendImage(req,res,feature.edge_png,'image/png')})))
 router.get('/remote/:key/prices',handle(async(req,res)=>forResponse(res,async signal=>res.set('Cache-Control','no-store').json(await priceResponse(req.params.key,signal,req.query.refresh==='1')))))

@@ -123,7 +123,12 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
     let transform=oriented.transform,evidenceLimited=Boolean(oriented.orientationLimited)
     let ocr={title:'',footer:'',confidence:0},ocrError=null
     const readIndex=typeof process!=='undefined'&&Boolean(require('./catalog-photo-index').catalogIndexPath())&&referenceCardId===undefined
-    if(readIndex){
+    if(referenceCardId===undefined&&process.env.POCKETBOOK_COMPACT_INDEX){
+        try{
+            const indexed=await stage('compact-image-index',()=>require('./compact-photo-index').compareCompactIndex(buffer,{signal}))
+            if(indexed)return {...indexed,transform,detectedLanguage:indexed.indexCards[0].language,warnings:[]}
+        }catch{checkAbort(signal)}
+    }else if(readIndex){
         try{
             const indexed=await stage('preindexed-image',()=>require('./catalog-photo-index').compareCatalogIndex(buffer,{imageFirst:true,signal}))
             if(indexed)return {...indexed,transform,detectedLanguage:indexed.indexCards[0].language,warnings:[]}

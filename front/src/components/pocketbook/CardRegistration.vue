@@ -390,7 +390,7 @@ export default {
                 accepted = true
                 this.setPhoto(image)
                 this.goStep(1)
-                await this.straighten()
+                await this.straighten({ defer: true })
             } catch (error) {
                 if (accepted || (request === this.cameraRequest && this.$refs.dialog?.open))
                     this.$emit('notice', error.message)
@@ -638,7 +638,7 @@ export default {
                 this.capturing = false
             }
         },
-        async straighten() {
+        async straighten({ defer = false } = {}) {
             this.cornerPoints = null
             this.activeCorner = null
             this.draw()
@@ -657,7 +657,11 @@ export default {
             this.visionBusy = true
             this.visionStatus = '테두리 검출 도구를 준비하는 중…'
             try {
-                const output = await straightenCard(image, () => run === this.run && job === this.scanJob && this.$refs.dialog.open)
+                const current = () => run === this.run && job === this.scanJob && this.$refs.dialog?.open
+                // Let the original-photo action cancel before loading the vision runtime.
+                if (defer) await new Promise(resolve => setTimeout(resolve, 1200))
+                if (!current()) return
+                const output = await straightenCard(image, current)
                 if (run !== this.run || job !== this.scanJob || !this.$refs.dialog.open) return
                 this.setPhoto(output, true)
                 this.visionStatus =
