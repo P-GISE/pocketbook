@@ -1,26 +1,71 @@
 const { DatabaseSync } = require('node:sqlite')
 const { createHash } = require('node:crypto')
 const { delimiter } = require('node:path')
+const { readFileSync } = require('node:fs')
 const { FEATURE_VERSION, fingerprint, similarity } = require('./image-features')
 const { VERSION, edgeDescriptor, compareEdges } = require('./card-edges')
 const { checkAbort } = require('./request-abort')
 
 const validKey = /^(?:tcgdex:ja:[A-Za-z0-9_-]{1,120}|tcgdex:en:[A-Za-z0-9_.!%-]{1,120}|(?:pokemon-korea|official-printing):ko:[A-Za-z0-9_-]+(?: [A-Za-z0-9_-]+)?)$/
 const paths = value => value?.split(delimiter).filter(Boolean) || []
+const visualFiles = new Map()
+const visualRowBytes = 4 + 64 + 1152
 
-async function compareCompactIndex(buffer, { signal, databasePath = process.env.POCKETBOOK_COMPACT_INDEX } = {}) {
+function packedVisuals(path) {
+    if (!visualFiles.has(path)) {
+        try {
+            const bytes = readFileSync(path + '.visual-v1')
+            visualFiles.set(path, bytes.length % visualRowBytes === 0 ? bytes : null)
+        } catch (error) {
+            if (error.code !== 'ENOENT') throw error
+            visualFiles.set(path, null)
+        }
+    }
+    return visualFiles.get(path)
+}
+
+for (const path of paths(process.env.POCKETBOOK_COMPACT_INDEX)) {
+    try { packedVisuals(path) } catch { visualFiles.set(path, null) }
+}
+
+function* visualMatches(bytes, color, signal) {
+    for (let offset = 0; offset < bytes.length; offset += visualRowBytes) {
+        checkAbort(signal)
+        const hashOffset = offset + 4
+        let distance = 0
+        for (let i = 0; i < 64 && distance <= 19; i++) distance += color.hash[i] !== bytes[hashOffset + i] ? 1 : 0
+        if (distance > 19) continue
+        const visualScore = similarity(color, {
+            hash: bytes.subarray(hashOffset, hashOffset + 64),
+            rgb: bytes.subarray(hashOffset + 64, offset + visualRowBytes),
+        })
+        if (visualScore >= .88) yield [bytes.readUInt32LE(offset), visualScore]
+    }
+}
+
+async function compareCompactIndex(buffer, { signal, databasePath = process.env.POCKETBOOK_COMPACT_INDEX,
+    readColor = () => fingerprint(buffer), readEdges = () => edgeDescriptor(buffer) } = {}) {
     if (!databasePath) return null
     checkAbort(signal)
-    const color = await fingerprint(buffer)
+    const color = await readColor()
     const shortlist = []
     for (const path of paths(databasePath)) {
         const db = new DatabaseSync(path, { readOnly: true })
         try {
+            const features = db.prepare(`SELECT provider,language,external_id,name,set_code,printed_number,printed_total,
+                image_url,edge_bits FROM verified_photo WHERE rowid=?`)
+            const packed = packedVisuals(path)
+            if (packed) {
+                for (const [rowid, visualScore] of visualMatches(packed, color, signal)) {
+                    const card = features.get(rowid)
+                    if (card) shortlist.push({ card, visualScore, path })
+                    if (shortlist.length > 32) return null
+                }
+                continue
+            }
             const hashes = db.prepare(`SELECT rowid, hash FROM verified_photo
                 WHERE fingerprint_version=? AND edge_version=?`)
             const colors = db.prepare('SELECT rgb,hash FROM verified_photo WHERE rowid=?')
-            const features = db.prepare(`SELECT provider,language,external_id,name,set_code,printed_number,printed_total,
-                image_url,edge_bits FROM verified_photo WHERE rowid=?`)
             const similarHashes = []
             for (const row of hashes.iterate(FEATURE_VERSION, VERSION)) {
                 checkAbort(signal)
@@ -42,7 +87,7 @@ async function compareCompactIndex(buffer, { signal, databasePath = process.env.
         }
     }
     if (!shortlist.length) return null
-    const edges = await edgeDescriptor(buffer)
+    const edges = await readEdges()
     const compareQueryEdges = compareEdges(edges.bits)
     const ranked = shortlist.map(({ card, visualScore, path }) => {
         const edgeScore = compareQueryEdges(card.edge_bits)

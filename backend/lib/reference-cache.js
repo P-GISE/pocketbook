@@ -100,7 +100,7 @@ async function makeCacheRoom(conn, signal) {
 }
 
 let preparing = 0
-async function ensureReference(key,{signal,expectedImageHash,preparedImage}={}) {
+async function ensureReference(key,{signal,expectedImageHash,expectedImageUrl,preparedImage}={}) {
     const identity = parseKey(key)
     const {provider,language,externalId} = identity
     const match = [FEATURE_VERSION,EDGE_VERSION,provider,language,externalId]
@@ -113,7 +113,14 @@ async function ensureReference(key,{signal,expectedImageHash,preparedImage}={}) 
     if(preparing>=2)throw failure(429,'이미지 색인 처리 중입니다. 잠시 후 다시 시도해주세요.')
     preparing++
     try {
-        const card = await getRemoteCard(key,{signal})
+        const [card,earlyImage] = await Promise.all([
+            getRemoteCard(key,{signal}),
+            !preparedImage && expectedImageHash && expectedImageUrl && provider==='tcgdex' && language==='en'
+                ? downloadReference({id:key,sourceImageUrl:expectedImageUrl,metadataFallback:true,verifiedImageSha256:expectedImageHash},{signal})
+                    .then(image=>({...image,sourceUrl:expectedImageUrl})).catch(()=>null)
+                : null
+        ])
+        preparedImage ||= earlyImage
         const image = preparedImage&&expectedImageHash&&preparedImage.sourceUrl===card.sourceImageUrl
             ? preparedImage : await downloadReference(card,{signal})
         checkAbort(signal)

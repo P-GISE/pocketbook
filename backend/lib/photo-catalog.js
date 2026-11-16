@@ -1,4 +1,4 @@
-const {readCardText}=require('./card-ocr')
+const {readCardText,prepareOcr}=require('./card-ocr')
 const {createRecognizer,ocrHints,textEvidence}=require('./recognition')
 const {getPool,dialect}=require('./db')
 const {searchCards,isTcgSetQuery}=require('./live-catalog')
@@ -9,7 +9,12 @@ const {orientFromCachedReferences,enrichRecognition}=require('./recognition-evid
 const {enhancePhoto}=require('./photo-variants')
 const {extractCardEvidence}=require('./card-text-evidence')
 const {fingerprint,similarity}=require('./image-features')
-const {edgeDescriptor,edgeSimilarity}=require('./card-edges')
+const {edgeDescriptor,edgeSimilarity,loadCv}=require('./card-edges')
+const {compareCompactIndex}=require('./compact-photo-index')
+if(process.env.POCKETBOOK_COMPACT_INDEX){
+    loadCv().catch(()=>{})
+    prepareOcr().catch(()=>{})
+}
 const conflict=card=>card.evidence?.numberConflict||card.evidence?.setConflict||card.evidence?.nameConflict
 const strong=card=>card.visualScore>=.95&&card.edgeScore>=.9&&!conflict(card)
 function photoQueries(ocr){
@@ -122,16 +127,51 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
     buffer=oriented.buffer
     let transform=oriented.transform,evidenceLimited=Boolean(oriented.orientationLimited)
     let ocr={title:'',footer:'',confidence:0},ocrError=null
+    let colorPromise,edgePromise
+    const readColor=()=>colorPromise??=fingerprint(buffer)
+    const readEdges=()=>edgePromise??=edgeDescriptor(buffer)
+    const readFeatures=()=>Promise.all([readColor(),readEdges()])
     const readIndex=typeof process!=='undefined'&&Boolean(require('./catalog-photo-index').catalogIndexPath())&&referenceCardId===undefined
     if(referenceCardId===undefined&&process.env.POCKETBOOK_COMPACT_INDEX){
         try{
-            const indexed=await stage('compact-image-index',()=>require('./compact-photo-index').compareCompactIndex(buffer,{signal}))
+            const indexed=await stage('compact-image-index',()=>compareCompactIndex(buffer,{signal,readColor,readEdges}))
             if(indexed)return {...indexed,transform,detectedLanguage:indexed.indexCards[0].language,warnings:[]}
-        }catch{checkAbort(signal)}
+        }catch{colorPromise=edgePromise=undefined;checkAbort(signal)}
     }else if(readIndex){
         try{
             const indexed=await stage('preindexed-image',()=>require('./catalog-photo-index').compareCatalogIndex(buffer,{imageFirst:true,signal}))
             if(indexed)return {...indexed,transform,detectedLanguage:indexed.indexCards[0].language,warnings:[]}
+        }catch{checkAbort(signal)}
+    }
+    async function matchVerifiedPrinting(ocr,printed,fallbackLanguage){
+        if(dialect!=='postgres'||referenceCardId!==undefined||!printed.number||!printed.total||
+            !['ko','ja','en'].includes(fallbackLanguage))return null
+        const warnings=[]
+        const fastSignal=AbortSignal.any([signal,AbortSignal.timeout(3500)])
+        try{
+            const direct=await stage('verified-printing',async()=>{
+                const rows=await verifiedPrintingReferences(ocr,printed,fallbackLanguage,fastSignal)
+                const selected=rows.length===1?{row:rows[0]}:fallbackLanguage==='ko'
+                    ? await compareKoreanVariants(rows,readFeatures,fastSignal):null
+                if(!selected)return null
+                const row=selected.row,key=[row.provider,fallbackLanguage,row.external_id].join(':')
+                const [reference]=await Promise.all([ensureReference(key,{signal:fastSignal,expectedImageHash:row.image_sha256,expectedImageUrl:row.image_url,preparedImage:selected.image}),readFeatures()])
+                const candidate=await createRecognizer()(buffer,{
+                    ocr,skipOcr:true,signal:fastSignal,language:fallbackLanguage,referenceCardId:reference.id,readFeatures
+                })
+                const first=candidate.candidates[0]
+                if(!first||candidate.method!=='ocr+edges'||!first.evidence.numberMatch||conflict(first)||
+                    first.visualScore<.9||first.edgeScore<.75)return null
+                return candidate
+            })
+            if(direct)return {...direct,transform,detectedLanguage:fallbackLanguage,evidenceLimited,ocrError,warnings}
+        }catch{checkAbort(signal)}
+    }
+    if(readIndex&&process.env.POCKETBOOK_COMPACT_INDEX&&dialect==='postgres'){
+        try{
+            const quick=await stage('quick-ocr',()=>readCardText(buffer,{signal,quick:true,printingQuick:true}))
+            const direct=await matchVerifiedPrinting(quick,extractCardEvidence(quick),language||titleLanguage(quick))
+            if(direct)return direct
         }catch{checkAbort(signal)}
     }
     try{ocr=await stage('ocr',()=>readCardText(buffer,{signal,...(readIndex?{readTitleLine:true}:{})}))}catch{checkAbort(signal);ocrError='글자를 읽지 못해 저장된 이미지 색인에서 비교했습니다.'}
@@ -184,30 +224,9 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
         }
         return prepared
     }
-    let originalFeatures
-    const readFeatures=()=>originalFeatures??=Promise.all([fingerprint(buffer),edgeDescriptor(buffer)])
     const recognize=()=>stage('candidate-scoring',()=>createRecognizer()(buffer,{ocr,skipOcr:true,signal,language:expectedLanguage,referenceCardId,readFeatures}))
-    if(dialect==='postgres'&&referenceCardId===undefined&&printed.number&&printed.total&&['ko','ja','en'].includes(fallbackLanguage)){
-        const fastSignal=AbortSignal.any([signal,AbortSignal.timeout(3500)])
-        try{
-            const direct=await stage('verified-printing',async()=>{
-                const rows=await verifiedPrintingReferences(ocr,printed,fallbackLanguage,fastSignal)
-                const selected=rows.length===1?{row:rows[0]}:fallbackLanguage==='ko'
-                    ? await compareKoreanVariants(rows,readFeatures,fastSignal):null
-                if(!selected)return null
-                const row=selected.row,key=[row.provider,fallbackLanguage,row.external_id].join(':')
-                const reference=await ensureReference(key,{signal:fastSignal,expectedImageHash:row.image_sha256,preparedImage:selected.image})
-                const candidate=await createRecognizer()(buffer,{
-                    ocr,skipOcr:true,signal:fastSignal,language:fallbackLanguage,referenceCardId:reference.id,readFeatures
-                })
-                const first=candidate.candidates[0]
-                if(!first||candidate.method!=='ocr+edges'||!first.evidence.numberMatch||conflict(first)||
-                    first.visualScore<.9||first.edgeScore<.75)return null
-                return candidate
-            })
-            if(direct)return {...direct,transform,detectedLanguage:fallbackLanguage,evidenceLimited,ocrError,warnings}
-        }catch{checkAbort(signal)}
-    }
+    const direct=await matchVerifiedPrinting(ocr,printed,fallbackLanguage)
+    if(direct)return direct
     if(queries.length){
         result=await recognize()
         checkAbort(signal)

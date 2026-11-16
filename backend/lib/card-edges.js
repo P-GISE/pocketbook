@@ -47,4 +47,4 @@ function compareEdges(aBits){
     }
 }
 function edgeSimilarity(aBits,bBits){return compareEdges(aBits)(bBits)}
-module.exports={edgeDescriptor,edgeSimilarity,compareEdges,VERSION,WIDTH,HEIGHT}
+module.exports={edgeDescriptor,edgeSimilarity,compareEdges,loadCv,VERSION,WIDTH,HEIGHT}

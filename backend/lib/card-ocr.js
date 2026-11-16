@@ -35,7 +35,7 @@ async function worker(){
     }
     return workerPromise
 }
-async function readRegions(buffer,{signal,quick=false,details=false,readTitleLine=false}={},bodyOnly=false){
+async function readRegions(buffer,{signal,quick=false,details=false,readTitleLine=false,printingQuick=false}={},bodyOnly=false){
     checkAbort(signal)
     // One worker, serialized jobs: concurrent uploads must not mix regions/parameters.
     const job=queue.then(async()=>{
@@ -55,7 +55,9 @@ async function readRegions(buffer,{signal,quick=false,details=false,readTitleLin
                 return {body:data.text.trim().slice(0,2000),bodyConfidence:data.confidence}
             }
             if(bodyOnly)return await readBody()
-            const title=await abortable(w.recognize(normalized,{rectangle:{left:30,top:15,width:840,height:240}}),signal)
+            const title=await abortable(w.recognize(normalized,{rectangle:printingQuick
+                ? {left:130,top:30,width:585,height:125}
+                : {left:30,top:15,width:840,height:240}}),signal)
             checkAbort(signal)
             let outlineText='',titleHint='',resized
             if(!quick&&title.data.confidence<70){
@@ -89,7 +91,9 @@ async function readRegions(buffer,{signal,quick=false,details=false,readTitleLin
                 }finally{if(!signal?.aborted)await w.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT})}
             }
             checkAbort(signal)
-            const footer=await abortable(w.recognize(normalized,{rectangle:{left:20,top:1080,width:860,height:175}}),signal)
+            const footer=await abortable(w.recognize(normalized,{rectangle:printingQuick
+                ? {left:20,top:1135,width:505,height:120}
+                : {left:20,top:1080,width:860,height:175}}),signal)
             const footerText=footer.data.text.trim().slice(0,500)
             if(resized&&!outlineText&&!titleHint&&hasJapaneseFooter(footerText)){
                 checkAbort(signal)
@@ -130,4 +134,4 @@ async function readRegions(buffer,{signal,quick=false,details=false,readTitleLin
 function readCardText(buffer,options){return readRegions(buffer,options)}
 function readCardDetails(buffer,{signal}={}){return readRegions(buffer,{signal},true)}
 async function closeOcr(){await queue;if(workerPromise){const w=await workerPromise;await w.terminate();workerPromise=null}}
-module.exports={readCardText,readCardDetails,closeOcr,eraseBoundaryBlack}
+module.exports={readCardText,readCardDetails,closeOcr,eraseBoundaryBlack,prepareOcr:worker}
