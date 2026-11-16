@@ -28,7 +28,7 @@ function referenceImage(value) {
     return null
 }
 
-async function compareCatalogIndex(buffer, {ocr = {}, signal, referenceKey, databasePath = catalogIndexPath()} = {}) {
+async function compareCatalogIndex(buffer, {ocr = {}, signal, referenceKey, imageFirst = false, databasePath = catalogIndexPath()} = {}) {
     if (!databasePath || referenceKey && !validKey.test(referenceKey)) return null
     checkAbort(signal)
     const printed = extractCardEvidence(ocr)
@@ -42,26 +42,30 @@ async function compareCatalogIndex(buffer, {ocr = {}, signal, referenceKey, data
     const koreanTagName = !referenceKey && !number
         ? normalize(String(ocr.titleLine || '').match(/(?:[가-힣]\s*){2,}&\s*(?:[가-힣]\s*){2,}/u)?.[0])
         : ''
-    if (!referenceKey && !number && !name && !koreanTagName) return null
+    if (!imageFirst && !referenceKey && !number && !name && !koreanTagName) return null
 
     const db = new DatabaseSync(databasePath, { readOnly: true })
     let rows
     try {
-        const filter = referenceKey ? 'provider=? AND language=? AND external_id=?' : number
+        const filter = imageFirst ? '1=1' : referenceKey ? 'provider=? AND language=? AND external_id=?' : number
             ? 'printed_number = ? AND printed_total = ?'
             : koreanTagName ? "language='ko' AND name_key>=? AND name_key<?" : 'name_key = ?'
-        const values = referenceKey ? referenceKey.split(':') : number ? [number, Number(total)] : koreanTagName ? [koreanTagName, koreanTagName + '\u{10ffff}'] : [name]
+        const values = imageFirst ? [] : referenceKey ? referenceKey.split(':') : number ? [number, Number(total)] : koreanTagName ? [koreanTagName, koreanTagName + '\u{10ffff}'] : [name]
         rows = db.prepare(`SELECT provider,language,external_id,name,set_code,printed_number,printed_total,image_url,
             image_blob IS NOT NULL AS has_blob,rgb,hash,edge_bits FROM photo_index WHERE ${filter}
-            AND fingerprint_version = ? AND edge_version = ? ORDER BY external_id LIMIT 65`)
+            AND fingerprint_version = ? AND edge_version = ? ORDER BY external_id LIMIT ${imageFirst ? 2049 : 65}`)
             .all(...values, FEATURE_VERSION, VERSION)
     } finally {
         db.close()
     }
     // A broad identity can match multiple sets; defer to the existing discovery path.
-    if (!rows.length || rows.length > 64) return null
+    if (!rows.length || rows.length > (imageFirst ? 2048 : 64)) return null
 
     const [color, edges] = await Promise.all([fingerprint(buffer), edgeDescriptor(buffer)])
+    if (imageFirst) {
+        rows = rows.filter(row => similarity(color, row) >= .88)
+        if (!rows.length || rows.length > 32) return null
+    }
     const candidates = []
     for (const row of rows) {
         checkAbort(signal)
@@ -71,14 +75,16 @@ async function compareCatalogIndex(buffer, {ocr = {}, signal, referenceKey, data
         const evidence = textEvidence(ocr, {
             name: row.name, number: row.printed_number, total: row.printed_total,
         })
-        const setConflict = Boolean(printed.set && printed.set !== row.set_code.toUpperCase())
+        const setCode = row.set_code.toUpperCase()
+        const printedAlias = { SV05: 'TEF', SVAM: 'SVA' }[setCode]
+        const setConflict = Boolean(printed.set && printed.set !== setCode && printed.set !== printedAlias)
         if (setConflict || evidence.numberConflict || evidence.nameConflict) continue
         const visualScore = similarity(color, { rgb: row.rgb, hash: row.hash })
         const edgeScore = edgeSimilarity(edges.bits, row.edge_bits)
         if (koreanTagName && normalize(row.name).replace(/gx$/, '') !== koreanTagName) continue
         const minimumVisual = referenceKey ? .75 : koreanTagName ? .78 : tentative.length ? .92 : .9
         const minimumEdge = referenceKey ? .3 : koreanTagName ? .58 : tentative.length ? .9 : .75
-        if (visualScore < minimumVisual || edgeScore < minimumEdge) continue
+        if (!imageFirst && (visualScore < minimumVisual || edgeScore < minimumEdge)) continue
         candidates.push({
             id: key,
             name: row.name, language: row.language, setCode: row.set_code,
@@ -92,7 +98,19 @@ async function compareCatalogIndex(buffer, {ocr = {}, signal, referenceKey, data
     }
     candidates.sort((a, b) => b.matchScore - a.matchScore)
     const [first, second] = candidates
-    if (!referenceKey && (!first || second && first.matchScore - second.matchScore < .05)) return null
+    if (imageFirst) {
+        const verified = first && rows.find(row => first.id === [row.provider, row.language, row.external_id].join(':'))
+        const scoped = verified?.has_blob && ['pokemon-korea:ko:SVAM', 'tcgdex:ja:SV5K', 'tcgdex:en:SV05']
+            .includes([verified.provider, verified.language, verified.set_code.toUpperCase()].join(':'))
+        if (!scoped || first.visualScore < .92 || first.edgeScore < .9
+            || candidates.slice(1).some(other => first.visualScore - other.visualScore < .02 || first.edgeScore - other.edgeScore < .025)) return null
+    }
+    const separatedVariant = first && second && first.language === 'ko' && second.language === 'ko'
+        && first.setCode === 'SVAM' && second.setCode === first.setCode
+        && first.number === second.number && first.evidence.numberMatch
+        && first.visualScore >= .9 && first.edgeScore >= .9
+        && first.visualScore - second.visualScore >= .02 && first.edgeScore - second.edgeScore >= .025
+    if (!imageFirst && !referenceKey && (!first || second && first.matchScore - second.matchScore < .05 && !separatedVariant)) return null
     return { indexCards: first ? [first] : [], candidates: [], ocr, method: 'image-candidates',
         queryEdge: edges.png.toString('base64'), indexedCards: rows.length, evidenceLimited: true }
 }
@@ -110,11 +128,13 @@ async function getIndexImage(key, {signal, databasePath = catalogIndexPath()} = 
     if (!row) return null
     const url = row.image_blob ? null : referenceImage(row.image_url)
     if (!row.image_blob && !url) return null
-    const image = row.image_blob ? {bytes: Buffer.from(row.image_blob), type: 'image/png'}
+    const embedded = row.image_blob && Buffer.from(row.image_blob)
+    const image = embedded ? {bytes: embedded, type: embedded.toString('ascii', 8, 12) === 'WEBP'
+        ? 'image/webp' : embedded[0] === 0xff ? 'image/jpeg' : 'image/png'}
         : await fetchBounded(url, {signal, timeoutMs: 8000, maxBytes: 8 * 1024 * 1024,
             contentType: /^image\/(jpeg|png|webp)(?:;|$)/i})
     if (createHash('sha256').update(image.bytes).digest('hex') !== row.image_sha256) return null
     return {bytes: image.bytes, mime: image.type.split(';')[0], hash: row.image_sha256}
 }
 
-module.exports = { catalogIndexPath, compareCatalogIndex, getIndexImage }
+module.exports = { catalogIndexPath, compareCatalogIndex, getIndexImage, referenceImage }

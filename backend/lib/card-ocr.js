@@ -3,6 +3,7 @@ const fs=require('node:fs')
 const sharp=require('sharp')
 const {createWorker,PSM}=require('tesseract.js')
 const {checkAbort,abortable}=require('./request-abort')
+const {extractCardEvidence}=require('./card-text-evidence')
 let workerPromise,queue=Promise.resolve()
 const kanaCount=text=>(text.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu)||[]).length
 function hasJapaneseFooter(text){
@@ -104,7 +105,9 @@ async function readRegions(buffer,{signal,quick=false,details=false,readTitleLin
                 }finally{if(!signal?.aborted)await w.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT})}
             }
             let titleLine
-            if(readTitleLine&&!quick&&!titleHint&&title.data.confidence<70){
+            // The index only uses the extra title line when it has no reliable printing number.
+            if(readTitleLine&&!quick&&!titleHint&&title.data.confidence<70&&
+                extractCardEvidence({footer:footerText,footerConfidence:footer.data.confidence}).number===null){
                 resized=resized||await sharp(buffer,{limitInputPixels:20000000}).rotate().flatten({background:'#fff'}).resize(900,1260,{fit:'fill'}).png().toBuffer()
                 const pixels=await sharp(resized).extract({left:140,top:51,width:540,height:70})
                     .resize({width:1080}).grayscale().normalize().sharpen().threshold(140).png().toBuffer()

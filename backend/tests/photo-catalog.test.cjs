@@ -1,9 +1,23 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm'),path=require('path')
-const {photoQueries}=require('../lib/photo-catalog')
+const {photoQueries,correctedJapaneseName}=require('../lib/photo-catalog')
 const analysisMocks={
+ './db':{dialect:'mysql'},
+ './image-features':{fingerprint:async()=>null},
+ './card-edges':{edgeDescriptor:async()=>null},
  './recognition-evidence':{orientFromCachedReferences:async buffer=>({buffer,transform:{rotation:0,mirrored:false,enhanced:false}}),enrichRecognition:async(_,result)=>result},
  './photo-variants':{enhancePhoto:async()=>{throw Error('quality preprocessing is covered separately')}}
 }
+
+test('Japanese OCR correction adds only a unique one-edit catalog name',async()=>{
+ const term='ロスズレイド'
+ const pool=names=>({getConnection:async()=>({
+  query:async(_sql,args)=>{assert.deepEqual(args,[term,term]);return [names.map(name_key=>({name_key}))]},
+  release(){}
+ })})
+ assert.equal(await correctedJapaneseName(term,undefined,pool(['エルレイド','ロズレイド'])),'ロズレイド')
+ assert.equal(await correctedJapaneseName(term,undefined,pool([term,'ロズレイド'])),null)
+ assert.equal(await correctedJapaneseName(term,undefined,pool(['ロズレイド','ロスズレード'])),null)
+})
 
 test('a single Hangul card name remains searchable without making arbitrary one-letter queries',()=>{
  assert(photoQueries({title:'뮤 HP70',footer:'001/025'}).includes('뮤'))
@@ -75,15 +89,88 @@ test('a low-confidence Japanese last glyph can search a bounded raw prefix witho
 
 test('clear title scripts constrain the printed language while mixed scripts stay uncertain',()=>{const {titleLanguage}=require('../lib/photo-catalog');assert.equal(titleLanguage({title:'나 오 하 HP70'}),'ko');assert.equal(titleLanguage({title:'ニャ オル\nニャ オ 八'}),'ja');assert.equal(titleLanguage({title:'Sprigatito 70HP'}),'en');assert.equal(titleLanguage({title:'나오하 ニャオハ'}),null);assert.equal(titleLanguage({title:'博士的研究 VSTAR'}),null)})
 
-function discovery({ocr,search,prepare=async()=>{},recognize=async()=>({candidates:[],ocr})}){
+function discovery({ocr,search,prepare=async()=>{},recognize=async()=>({candidates:[],ocr}),extraDeps={}}){
  const module={exports:{}},deps={
   './card-ocr':{readCardText:async()=>ocr},'./recognition':{createRecognizer:()=>recognize},
   './live-catalog':{isTcgSetQuery:require('../lib/live-catalog').isTcgSetQuery,searchCards:search},'./reference-cache':{ensureReference:prepare},'./request-abort':{checkAbort:signal=>signal?.throwIfAborted()}}
- vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>['./ocr-evidence','./card-text-evidence'].includes(name)?require('../lib/'+name.slice(2)):deps[name]||analysisMocks[name],module,exports:module.exports,Set,Error,AbortSignal})
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>['./ocr-evidence','./card-text-evidence'].includes(name)?require('../lib/'+name.slice(2)):extraDeps[name]||deps[name]||analysisMocks[name],module,exports:module.exports,Set,Error,AbortSignal})
  return module.exports.matchRemotePhoto
 }
 const advertised=id=>({id,image:'/reference/'+id})
 const strong=id=>({id,visualScore:.97,edgeScore:.95,evidence:{numberConflict:false}})
+
+test('a single verified printing skips external discovery only after visual and printed confirmation',async()=>{
+ const ocr={title:'Pineco',footer:'002/162',footerConfidence:90},hash='a'.repeat(64)
+ let searches=0
+ const recognition=async(_buffer,options)=>options.referenceCardId?
+  {ocr,method:'ocr+edges',candidates:[{...strong(42),evidence:{numberMatch:true,nameScore:1}}]}:{ocr,candidates:[]}
+ const run=discovery({ocr,search:async()=>{searches++;return {cards:[]}},
+  prepare:async(key,options)=>{assert.equal(key,'tcgdex:en:sv05-002');assert.equal(options.expectedImageHash,hash);return {id:42}},
+  extraDeps:{
+   './db':{dialect:'postgres',getPool:()=>({})},
+   './recognition':{ocrHints:()=>({names:['Pineco']}),createRecognizer:()=>recognition},
+   './request-abort':{checkAbort:signal=>signal?.throwIfAborted(),query:async()=>[[{provider:'tcgdex',external_id:'sv05-002',name_key:'pineco',image_sha256:hash}]]}
+  }})
+ assert.equal((await run(Buffer.alloc(0))).candidates[0].id,42)
+ assert.equal(searches,0)
+})
+
+test('an ambiguous printed identity keeps normal discovery available',async()=>{
+ const ocr={title:'Pineco',footer:'002/162',footerConfidence:90}
+ let searches=0,prepared=0
+ const run=discovery({ocr,search:async()=>{searches++;return {cards:[]}},prepare:async()=>{prepared++},
+  extraDeps:{
+   './db':{dialect:'postgres',getPool:()=>({})},
+   './recognition':{ocrHints:()=>({names:['Pineco']}),createRecognizer:()=>async()=>({ocr,candidates:[]})},
+   './request-abort':{checkAbort:signal=>signal?.throwIfAborted(),query:async()=>[[1,2].map(id=>({
+    provider:'tcgdex',external_id:'set-'+id,name_key:'pineco',image_sha256:'a'.repeat(64)
+   }))]}
+  }})
+ await run(Buffer.alloc(0))
+ assert.equal(prepared,0)
+ assert.ok(searches>0)
+})
+
+test('verified Korean variants reuse the winning image only when both comparisons agree',async()=>{
+ const ocr={title:'나로테',footer:'005/023',footerConfidence:90}
+ const rows=['card','cardm'].map((external_id,i)=>({provider:'pokemon-korea',external_id,
+  name_key:'나로테',set_code:'SVA',image_url:'https://fixture/'+external_id,image_sha256:String(i+1).repeat(64)}))
+ for(const clear of [true,false]){
+  let searches=0
+  const prepared=[]
+  const run=discovery({ocr,search:async()=>{searches++;return {cards:[]}},extraDeps:{
+   './db':{dialect:'postgres',getPool:()=>({})},
+   './request-abort':{checkAbort:s=>s?.throwIfAborted(),query:async()=>[rows]},
+   './recognition':{ocrHints:()=>({names:['나로테']}),createRecognizer:()=>async(_,options)=>options.referenceCardId?
+    {ocr,method:'ocr+edges',candidates:[{...strong(42),evidence:{numberMatch:true,nameScore:1}}]}:{ocr,candidates:[]}},
+   './image-features':{fingerprint:async b=>b,similarity:(_,b)=>b[0]===1?.98:.94},
+   './card-edges':{edgeDescriptor:async b=>({bits:b}),edgeSimilarity:(_,b)=>b[0]===1?.98:clear?.94:.97},
+   './reference-cache':{getCachedImage:async()=>null,
+    downloadReference:async card=>({bytes:Buffer.from([card.id.endsWith('m')?2:1])}),
+    ensureReference:async(id,options)=>{prepared.push([id,options]);return {id:42}}}
+  }})
+  const match=await run(Buffer.from([0]))
+  assert.equal(searches>0,!clear)
+  assert.equal(prepared.length,clear?1:0)
+  if(clear){
+   assert.equal(match.candidates[0].id,42)
+   assert.equal(prepared[0][0],'pokemon-korea:ko:card')
+   assert.equal(prepared[0][1].preparedImage.sourceUrl,rows[0].image_url)
+  }
+ }
+})
+
+test('a remote page prepares two references at a time before rescoring',async()=>{
+ const ocr={title:'Pineco',footer:'002/162'},ids=['a','b','c','d']
+ let active=0,peak=0,completed=0
+ const run=discovery({ocr,search:async()=>({cards:ids.map(advertised)}),
+  prepare:async()=>{active++;peak=Math.max(peak,active);await Promise.resolve();active--;completed++},
+  recognize:async()=>({candidates:completed===ids.length?[strong('a')]:[],ocr})})
+ const result=await run(Buffer.alloc(0))
+ assert.equal(peak,2)
+ assert.equal(completed,ids.length)
+ assert.equal(result.candidates[0].id,'a')
+})
 
 for(const title of ['','Wrongname'])test('unsupported textual English set falls back to its fraction without becoming a name query '+title,async()=>{
  const ocr={title,footer:'BRS 001/172',footerConfidence:85},queries=[]

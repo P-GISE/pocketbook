@@ -2,6 +2,7 @@ const sharp=require('sharp')
 const {getPool,dialect}=require('./db')
 const {checkAbort,query}=require('./request-abort')
 const {compareCatalogIndex,getIndexImage}=require('./catalog-photo-index')
+const {extractCardEvidence}=require('./card-text-evidence')
 
 const keys=['official-printing:ko:M6a-160','tcgdex:ja:M6a-160']
 const width=360,height=504
@@ -28,6 +29,8 @@ function correlation(photo,reference,[left,top,w,h]){
 
 async function compareM6aPrinting(buffer,{ocr,signal}){
     if(dialect!=='postgres')return null
+    const printed=extractCardEvidence(ocr)
+    if(printed.number!==null&&(printed.number!=='160'||printed.total!=='103'))return null
     const {data,info}=await sharp(buffer,{limitInputPixels:20000000}).trim({threshold:80}).png().toBuffer({resolveWithObject:true})
     const aspect=info.width/info.height
     if(aspect<.68||aspect>.76)return null

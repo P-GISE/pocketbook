@@ -82,3 +82,11 @@ test('an already indexed TCGdex Korean printing can reuse an official PNG withou
     assert.equal(saved.card.sourceImageUrl,url)
     assert.equal(upstream.mock.callCount(),0)
 })
+
+test('a cached reference with a different OCR digest cannot take the verified fast path',async t=>{
+ const conn={release(){},query:async()=>[[{content_hash:'a'.repeat(64)}]]}
+ t.mock.method(db,'getPool',()=>({getConnection:async()=>conn}))
+ delete require.cache[require.resolve('../lib/reference-cache')]
+ const {ensureReference}=require('../lib/reference-cache')
+ await assert.rejects(ensureReference('tcgdex:en:sv05-002',{expectedImageHash:'b'.repeat(64)}),{status:409})
+})

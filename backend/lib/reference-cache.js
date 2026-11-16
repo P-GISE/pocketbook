@@ -11,7 +11,7 @@ const {query,checkAbort} = require('./request-abort')
 const failure = (status,message)=>Object.assign(new Error(message),{status})
 const hash = bytes=>crypto.createHash('sha256').update(bytes).digest('hex')
 const cachedSQL = `SELECT c.id,c.official_name AS name,c.set_code,c.set_name,c.card_number,
-    i.source_url,${officialTotal} AS total
+    i.source_url,i.content_hash,${officialTotal} AS total
     FROM card_source_links l JOIN data_sources s ON s.id=l.source_id
     JOIN catalog_cards c ON c.id=l.card_id
     JOIN card_images i ON i.card_id=c.id AND i.feature_version=?
@@ -100,21 +100,26 @@ async function makeCacheRoom(conn, signal) {
 }
 
 let preparing = 0
-async function ensureReference(key,{signal}={}) {
+async function ensureReference(key,{signal,expectedImageHash,preparedImage}={}) {
     const identity = parseKey(key)
     const {provider,language,externalId} = identity
     const match = [FEATURE_VERSION,EDGE_VERSION,provider,language,externalId]
     const pool = getPool()
     const [[hit]] = await query(pool,cachedSQL,match,signal)
-    if(hit)return savedCard(hit,identity)
+    const verify=imageHash=>{
+        if(expectedImageHash&&imageHash!==expectedImageHash)throw failure(409,'OCR 참조 이미지와 현재 기준 이미지가 일치하지 않습니다.')
+    }
+    if(hit){verify(hit.content_hash);return savedCard(hit,identity)}
     if(preparing>=2)throw failure(429,'이미지 색인 처리 중입니다. 잠시 후 다시 시도해주세요.')
     preparing++
     try {
         const card = await getRemoteCard(key,{signal})
-        const image = await downloadReference(card,{signal})
+        const image = preparedImage&&expectedImageHash&&preparedImage.sourceUrl===card.sourceImageUrl
+            ? preparedImage : await downloadReference(card,{signal})
         checkAbort(signal)
-        const feature = JSON.stringify(await fingerprint(image.bytes))
         const imageHash = hash(image.bytes)
+        verify(imageHash)
+        const feature = JSON.stringify(await fingerprint(image.bytes))
         checkAbort(signal)
         const conn = await pool.getConnection()
         let locked=false,transaction=false,reusable=true
@@ -124,7 +129,7 @@ async function ensureReference(key,{signal}={}) {
             locked=true
             checkAbort(signal)
             const [[existing]] = await conn.execute(cachedSQL,match)
-            if(existing)return savedCard(existing,identity)
+            if(existing){verify(existing.content_hash);return savedCard(existing,identity)}
             await conn.beginTransaction()
             transaction=true
             const [[source]] = await conn.execute('SELECT id FROM data_sources WHERE code=?',[provider])

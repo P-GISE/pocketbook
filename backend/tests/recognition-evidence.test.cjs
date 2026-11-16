@@ -79,6 +79,19 @@ test('timeout after one reference restores order and scores, retaining only alre
   }finally{clearTimeout(keepAlive)}
  }
 })
+test('an unreadable query keeps its visual candidate without rereading reference text',async()=>{
+ const image=await require('sharp')({create:{width:40,height:56,channels:3,background:'green'}}).png().toBuffer()
+ const result={ocr:{footer:'002/162',footerConfidence:35},method:'image-candidates',
+  candidates:[{id:1,matchScore:.5,visualScore:.8,edgeScore:.6,evidence:{nameScore:0,score:0}}]}
+ const pool={getConnection:async()=>({query:async()=>[[{card_id:1,language:'en',content_hash:'hash',image_data:image}]],release(){},destroy(){}})}
+ let reads=0
+ const checked=await enrichRecognition(image,result,{language:'en',pool,
+  readDetails:async()=>({body:'',bodyConfidence:0}),readText:async()=>{reads++;return {}}})
+ assert.equal(reads,0)
+ assert.equal(checked.method,'image-candidates')
+ assert.equal(checked.candidates[0].id,1)
+ assert.equal(checked.candidates[0].matchScore,.5)
+})
 test('one supported reference cannot promote unrelated weak candidates through the global OCR method',async()=>{
  const image=await require('sharp')({create:{width:40,height:56,channels:3,background:'green'}}).png().toBuffer()
  const ocr={title:'Pineco HP70',titleConfidence:90,footer:'002/162',footerConfidence:90}

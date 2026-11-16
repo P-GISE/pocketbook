@@ -56,11 +56,30 @@ async function enrichRecognition(buffer,result,{signal,language,pool,readText,re
         const [references]=await query(pool||getPool(),'SELECT i.card_id,i.image_data,i.content_hash,c.language_code AS language FROM card_images i JOIN catalog_cards c ON c.id=i.card_id WHERE '+(postgres?'i.card_id = ANY(?::bigint[])':'i.card_id IN (?)')+' AND c.language_code=? LIMIT 2',[ids,language],bounded)
         if(!references.length)return limited()
         const ocr={...result.ocr,...await readDetails(buffer,{signal:bounded})},queryEvidence=extractCardEvidence(ocr)
+        const needsReferenceText=queryEvidence.hp!==null||queryEvidence.number!==null||queryEvidence.bodyTokens.length>=2
+        const storedEvidence=new Map()
+        if(needsReferenceText&&postgres&&!readText)try{
+            const [rows]=await query(pool||getPool(),`SELECT i.card_id,r.title,r.footer,r.body,
+                r.title_confidence AS "titleConfidence",r.footer_confidence AS "footerConfidence",r.body_confidence AS "bodyConfidence"
+                FROM card_images i JOIN card_source_links l ON l.card_id=i.card_id JOIN data_sources s ON s.id=l.source_id
+                JOIN pocketbook_ocr.reference_text r ON r.provider=s.code AND r.language=l.language_code
+                    AND r.external_id=l.external_card_id AND r.image_sha256=i.content_hash
+                WHERE i.card_id=ANY(?::bigint[]) AND r.language=?`,[references.map(r=>r.card_id),language],bounded)
+            for(const row of rows){
+                const fields=extractCardEvidence(row)
+                const hasPrinting=queryEvidence.number===null||fields.number!==null
+                const hasHp=queryEvidence.hp===null||fields.hp!==null
+                const hasBody=queryEvidence.bodyTokens.length<2||fields.bodyTokens.length>=2
+                if(hasPrinting&&hasHp&&hasBody)storedEvidence.set(row.card_id,fields)
+            }
+        }catch{checkAbort(bounded)}
         for(const reference of references.slice(0,2)){
             checkAbort(bounded)
             const card=candidates.find(candidate=>candidate.id===reference.card_id)
             if(!card||reference.language!==language||!Buffer.isBuffer(reference.image_data))continue
-            const printed=await readReference(reference.content_hash,reference.image_data,{signal:bounded}),referenceFields=extractCardEvidence(printed)
+            const referenceFields=needsReferenceText
+                ? storedEvidence.get(reference.card_id)||extractCardEvidence(await readReference(reference.content_hash,reference.image_data,{signal:bounded}))
+                : extractCardEvidence()
             const iconScore=await iconSimilarity(buffer,reference.image_data,{signal:bounded})
             card.evidence=mergeEvidence(card.evidence,compareCardEvidence(queryEvidence,referenceFields),iconScore)
             card.evidence.queryHp=queryEvidence.hp;card.evidence.refHp=referenceFields.hp

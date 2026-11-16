@@ -181,4 +181,4 @@ function ocrFractions(ocr){
     return Array.from(String(ocr.footer||'').normalize('NFKC').matchAll(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/g))
 }
 const recognizeCard=createRecognizer()
-module.exports={textEvidence,recognizeCard,createRecognizer,rebuildFeatures,storeRecognition}
+module.exports={textEvidence,ocrHints,recognizeCard,createRecognizer,rebuildFeatures,storeRecognition}

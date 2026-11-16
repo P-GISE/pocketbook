@@ -1,14 +1,15 @@
 const {readCardText}=require('./card-ocr')
-const {createRecognizer}=require('./recognition')
+const {createRecognizer,ocrHints,textEvidence}=require('./recognition')
+const {getPool,dialect}=require('./db')
 const {searchCards,isTcgSetQuery}=require('./live-catalog')
-const {ensureReference}=require('./reference-cache')
-const {checkAbort}=require('./request-abort')
+const {ensureReference,downloadReference,getCachedImage}=require('./reference-cache')
+const {checkAbort,query:dbQuery}=require('./request-abort')
 const {eastAsian,logoOnly,hasKoreanFooter,usableTitleHint}=require('./ocr-evidence')
 const {orientFromCachedReferences,enrichRecognition}=require('./recognition-evidence')
 const {enhancePhoto}=require('./photo-variants')
 const {extractCardEvidence}=require('./card-text-evidence')
-const {fingerprint}=require('./image-features')
-const {edgeDescriptor}=require('./card-edges')
+const {fingerprint,similarity}=require('./image-features')
+const {edgeDescriptor,edgeSimilarity}=require('./card-edges')
 const conflict=card=>card.evidence?.numberConflict||card.evidence?.setConflict||card.evidence?.nameConflict
 const strong=card=>card.visualScore>=.95&&card.edgeScore>=.9&&!conflict(card)
 function photoQueries(ocr){
@@ -47,6 +48,70 @@ function detectTitleLanguage(value){
     if(!hangul&&!kana&&!/\p{Script=Han}/u.test(title)&&/[a-z]{4}/i.test(title))return 'en'
     return null
 }
+async function correctedJapaneseName(term,signal,pool){
+    if(!/^[\p{Script=Katakana}ー]{5,20}$/u.test(term))return null
+    const [rows]=await dbQuery(pool||getPool(),`SELECT DISTINCT name_key FROM pocketbook_ocr.reference_text
+        WHERE language='ja' AND (left(name_key,3)=left(?,3) OR right(name_key,3)=right(?,3))
+        LIMIT 129`,[term,term],signal)
+    if(rows.length>128||rows.some(row=>row.name_key===term))return null
+    const names=rows.map(row=>row.name_key).filter(name=>textEvidence({title:term},{name}).fuzzyName)
+    return names.length===1?names[0]:null
+}
+async function japaneseNameForPrinting(printed,signal){
+    if(!printed.number||!printed.total)return null
+    const fraction=`[[:<:]]0*${printed.number}[[:space:]]*/[[:space:]]*0*${printed.total}[[:>:]]`
+    const [rows]=await dbQuery(getPool(),`SELECT DISTINCT name_key FROM pocketbook_ocr.reference_text
+        WHERE language='ja' AND name_key IS NOT NULL AND footer_confidence>=70
+          AND footer ~ ? AND (?::text IS NULL OR upper(set_code)=?)
+        LIMIT 2`,[fraction,printed.set,printed.set],signal)
+    return rows.length===1?rows[0].name_key:null
+}
+async function verifiedPrintingReferences(ocr,printed,language,signal){
+    const names=new Set(ocrHints(ocr).names.map(name=>name.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'')))
+    if(language!=='ja'&&!names.size)return []
+    const fraction=`[[:<:]]0*${printed.number}[[:space:]]*/[[:space:]]*0*${printed.total}[[:>:]]`
+    const [rows]=await dbQuery(getPool(),`SELECT provider,external_id,name_key,set_code,image_url,image_sha256
+        FROM pocketbook_ocr.reference_text WHERE language=?
+        AND provider=? AND image_sha256 ~ '^[0-9a-f]{64}$'
+        AND (?::text='ja' OR name_key=ANY(?::text[]))
+        AND (?::text IS NULL OR upper(set_code)=?)
+        AND ((ltrim(printed_number,'0')=? AND ltrim(split_part(printed_total,'.',1),'0')=?)
+             OR (footer_confidence>=70 AND footer ~ ?))
+        LIMIT 33`,[language,language==='ko'?'pokemon-korea':'tcgdex',language,[...names],printed.set,printed.set,
+        printed.number,printed.total,fraction],signal)
+    if(rows.length>32)return []
+    const exact=rows.filter(row=>names.has(row.name_key))
+    return exact.length?exact:rows.length===1?rows:[]
+}
+async function compareKoreanVariants(rows,readFeatures,signal){
+    // shortcut: require both color and edge agreement for a pair of verified variants.
+    if(rows.length!==2||!rows[0].name_key||rows[0].name_key!==rows[1].name_key||
+        !rows[0].set_code||rows[0].set_code!==rows[1].set_code||rows[0].image_sha256===rows[1].image_sha256)return null
+    const [a,b]=rows.map(row=>row.external_id).sort()
+    if(b!==a+'m')return null
+    const [[photo,edges],references]=await Promise.all([readFeatures(),Promise.all(rows.map(async row=>{
+        const id='pokemon-korea:ko:'+row.external_id
+        const cached=await getCachedImage(id,{signal})
+        const image=cached?.hash===row.image_sha256?cached:await downloadReference({
+            id,sourceImageUrl:row.image_url,metadataFallback:true,verifiedImageSha256:row.image_sha256
+        },{signal})
+        const [visual,shape]=await Promise.all([fingerprint(image.bytes),edgeDescriptor(image.bytes)])
+        checkAbort(signal)
+        return {row,image:cached?.hash===row.image_sha256?undefined:{...image,sourceUrl:row.image_url},visual,shape}
+    }))])
+    const candidates=references.map(reference=>({...reference,visual:similarity(photo,reference.visual),
+        edge:edgeSimilarity(edges.bits,reference.shape.bits)}))
+    const [best,other]=candidates.sort((a,b)=>b.edge-a.edge)
+    return best.visual>=.9&&best.edge>=.9&&best.visual-other.visual>=.02&&best.edge-other.edge>=.025?best:null
+}
+async function cachedReferenceHasVerifiedImage(id,signal){
+    const [rows]=await dbQuery(getPool(),`SELECT 1 FROM card_images i
+        JOIN card_source_links l ON l.card_id=i.card_id JOIN data_sources s ON s.id=l.source_id
+        JOIN pocketbook_ocr.reference_text r ON r.provider=s.code AND r.language=l.language_code
+            AND r.external_id=l.external_card_id AND r.image_sha256=i.content_hash
+        WHERE i.card_id=? LIMIT 1`,[id],signal)
+    return rows.length===1
+}
 async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={}){
     const stage=async(name,run)=>{
         if(!measure)return run()
@@ -58,6 +123,12 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
     let transform=oriented.transform,evidenceLimited=Boolean(oriented.orientationLimited)
     let ocr={title:'',footer:'',confidence:0},ocrError=null
     const readIndex=typeof process!=='undefined'&&Boolean(require('./catalog-photo-index').catalogIndexPath())&&referenceCardId===undefined
+    if(readIndex){
+        try{
+            const indexed=await stage('preindexed-image',()=>require('./catalog-photo-index').compareCatalogIndex(buffer,{imageFirst:true,signal}))
+            if(indexed)return {...indexed,transform,detectedLanguage:indexed.indexCards[0].language,warnings:[]}
+        }catch{checkAbort(signal)}
+    }
     try{ocr=await stage('ocr',()=>readCardText(buffer,{signal,...(readIndex?{readTitleLine:true}:{})}))}catch{checkAbort(signal);ocrError='글자를 읽지 못해 저장된 이미지 색인에서 비교했습니다.'}
     if(readIndex){
         try{
@@ -80,16 +151,79 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
         number:set&&fallbackLanguage!=='ko'?number:'',language:fallbackLanguage,offset:0
     }:null
     if(fallback)queries.push(fallback)
-    let result,calls=0,matched=false
+    let result,calls=0,matched=false,correctedQuery
+    async function preparePage(cards,signal,onFailure){
+        const candidates=[]
+        for(const card of cards.slice(0,8)){
+            if(!card.image||keys.has(card.id)||keys.size>=24)continue
+            keys.add(card.id)
+            candidates.push(card.id)
+        }
+        const prepare=async id=>{
+            checkAbort(signal)
+            return stage('reference-image',()=>ensureReference(id,{signal}))
+        }
+        let prepared=0
+        for(let i=0;i<candidates.length;i+=2){
+            checkAbort(signal)
+            const batch=candidates.slice(i,i+2)
+            const outcomes=await Promise.allSettled(batch.map(prepare))
+            for(const [index,outcome] of outcomes.entries()){
+                checkAbort(signal)
+                if(outcome.status==='fulfilled'){prepared++;continue}
+                if(outcome.reason?.status===429){
+                    try{await prepare(batch[index]);prepared++;continue}catch{checkAbort(signal)}
+                }
+                onFailure?.()
+            }
+        }
+        return prepared
+    }
     let originalFeatures
     const readFeatures=()=>originalFeatures??=Promise.all([fingerprint(buffer),edgeDescriptor(buffer)])
     const recognize=()=>stage('candidate-scoring',()=>createRecognizer()(buffer,{ocr,skipOcr:true,signal,language:expectedLanguage,referenceCardId,readFeatures}))
+    if(dialect==='postgres'&&referenceCardId===undefined&&printed.number&&printed.total&&['ko','ja','en'].includes(fallbackLanguage)){
+        const fastSignal=AbortSignal.any([signal,AbortSignal.timeout(3500)])
+        try{
+            const direct=await stage('verified-printing',async()=>{
+                const rows=await verifiedPrintingReferences(ocr,printed,fallbackLanguage,fastSignal)
+                const selected=rows.length===1?{row:rows[0]}:fallbackLanguage==='ko'
+                    ? await compareKoreanVariants(rows,readFeatures,fastSignal):null
+                if(!selected)return null
+                const row=selected.row,key=[row.provider,fallbackLanguage,row.external_id].join(':')
+                const reference=await ensureReference(key,{signal:fastSignal,expectedImageHash:row.image_sha256,preparedImage:selected.image})
+                const candidate=await createRecognizer()(buffer,{
+                    ocr,skipOcr:true,signal:fastSignal,language:fallbackLanguage,referenceCardId:reference.id,readFeatures
+                })
+                const first=candidate.candidates[0]
+                if(!first||candidate.method!=='ocr+edges'||!first.evidence.numberMatch||conflict(first)||
+                    first.visualScore<.9||first.edgeScore<.75)return null
+                return candidate
+            })
+            if(direct)return {...direct,transform,detectedLanguage:fallbackLanguage,evidenceLimited,ocrError,warnings}
+        }catch{checkAbort(signal)}
+    }
     if(queries.length){
         result=await recognize()
         checkAbort(signal)
         const first=result.candidates[0]
         // Require printed identity too: similar artwork can be reused across printings.
         matched=Boolean(first&&strong(first)&&first.evidence?.numberMatch===true&&first.evidence.nameScore>=.78)
+        if(!matched&&dialect==='postgres'&&referenceCardId===undefined&&!printed.number&&
+            result.method==='ocr+edges'&&result.candidates.length===1&&strong(first)&&first.evidence?.nameScore>=.78){
+            try{matched=await stage('verified-cached-printing',()=>cachedReferenceHasVerifiedImage(first.id,signal))}
+            catch{checkAbort(signal)}
+        }
+    }
+    if(!matched&&dialect==='postgres'&&queries[0]?.language==='ja'&&referenceCardId===undefined){
+        try{
+            const corrected=await stage('ocr-name-lookup',async()=>
+                await correctedJapaneseName(queries[0].q,signal)||await japaneseNameForPrinting(printed,signal))
+            if(corrected&&!queries.some(query=>query.q===corrected)){
+                correctedQuery={...queries[0],q:corrected}
+                queries.unshift(correctedQuery)
+            }
+        }catch{checkAbort(signal)}
     }
     // shortcut: three API pages cannot cover every printing; continue with explicit name/set search for broader results.
     while(!matched&&queries.length&&calls<3){
@@ -98,7 +232,8 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
         const retry=fallback&&!searched.has(JSON.stringify(fallback))&&((set&&calls>0)||calls===2)?queries.indexOf(fallback):-1
         const query=retry>=0?queries.splice(retry,1)[0]:queries.shift(),identity=JSON.stringify(query)
         if(searched.has(identity))continue
-        searched.add(identity);calls++
+        searched.add(identity)
+        if(query!==correctedQuery)calls++
         if(query===fallback)warnings.push('이름을 확인하지 못해 세트·카드 번호로 검색했습니다. 세트와 언어를 확인해주세요.')
         let page
         try{page=await stage('upstream-search',()=>searchCards({...query,limit:8,signal}))}
@@ -106,13 +241,7 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
         if(page.pending){warnings.push('원본 카드 검색이 진행 중입니다. 이름·번호 검색에서 이어서 확인해주세요.');continue}
         if(page.cards.some(card=>card.metadataFallback))warnings.push('공식 상세를 조회할 수 없어 별도로 검증한 기준 이미지를 사용했습니다. 카드 정보를 확인해주세요.')
         if(page.partial)warnings.push('일부 원본 카드 검색에 실패했습니다.')
-        let prepared=0
-        for(const card of page.cards.slice(0,8)){
-            if(!card.image||keys.has(card.id)||keys.size>=24)continue
-            keys.add(card.id);checkAbort(signal)
-            try{await stage('reference-image',()=>ensureReference(card.id,{signal}));prepared++}
-            catch{checkAbort(signal);warnings.push('일부 후보 이미지를 색인하지 못했습니다.')}
-        }
+        const prepared=await preparePage(page.cards,signal,()=>warnings.push('일부 후보 이미지를 색인하지 못했습니다.'))
         if(prepared){
             // Each batch needs a fresh descriptor view including references inserted by this request.
             result=await recognize()
@@ -147,11 +276,7 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
                         if(searched.has(JSON.stringify(query)))continue
                         searched.add(JSON.stringify(query));calls++
                         const page=await stage('upstream-search',()=>searchCards({...query,limit:8,signal:extraSignal}))
-                        for(const card of page.cards.slice(0,8)){
-                            if(!card.image||keys.has(card.id)||keys.size>=24)continue
-                            keys.add(card.id)
-                            try{await stage('reference-image',()=>ensureReference(card.id,{signal:extraSignal}))}catch{checkAbort(extraSignal)}
-                        }
+                        await preparePage(page.cards,extraSignal)
                         improved=await recognizeEnhanced()
                         if(improved.candidates.some(strong))break
                     }
@@ -171,4 +296,4 @@ async function matchRemotePhoto(buffer,options={}){
  const deadline=AbortSignal.timeout(60000),signal=options.signal?AbortSignal.any([options.signal,deadline]):deadline
  try{return await recognizePhoto(buffer,{signal,language:options.language,referenceCardId:options.referenceCardId,measure:options.measure})}catch(error){if(deadline.aborted&&!options.signal?.aborted)throw Object.assign(Error('사진 인식 시간이 초과되었습니다. 이름·번호로 검색해주세요.'),{status:504});throw error}
 }
-module.exports={matchRemotePhoto,photoQueries,titleLanguage}
+module.exports={matchRemotePhoto,photoQueries,titleLanguage,correctedJapaneseName}
