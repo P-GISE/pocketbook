@@ -160,4 +160,4 @@ function readPromoTitle(buffer,{signal,cropped=false,reframed=false}={}){
 function readCardText(buffer,options){return readRegions(buffer,options)}
 function readCardDetails(buffer,{signal}={}){return readRegions(buffer,{signal},true)}
 async function closeOcr(){await queue;if(workerPromise){const w=await workerPromise;await w.terminate();workerPromise=null}if(promoWorkerPromise){const w=await promoWorkerPromise;await w.terminate();promoWorkerPromise=null}}
-module.exports={readCardText,readPromoTitle,readCardDetails,closeOcr,eraseBoundaryBlack,prepareOcr:worker}
+module.exports={readCardText,readPromoTitle,readCardDetails,closeOcr,eraseBoundaryBlack,prepareOcr:()=>Promise.all([worker(),promoWorker()])}

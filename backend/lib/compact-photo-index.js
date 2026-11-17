@@ -3,7 +3,7 @@ const { createHash } = require('node:crypto')
 const { delimiter } = require('node:path')
 const { readFileSync } = require('node:fs')
 const { FEATURE_VERSION, fingerprint, similarity } = require('./image-features')
-const { VERSION, edgeDescriptor, compareEdges } = require('./card-edges')
+const { VERSION, edgeDescriptor, compareEdges, loadCv } = require('./card-edges')
 const { checkAbort } = require('./request-abort')
 
 const validKey = /^(?:tcgdex:ja:[A-Za-z0-9_-]{1,120}|tcgdex:en:[A-Za-z0-9_.!%-]{1,120}|(?:pokemon-korea|official-printing):ko:[A-Za-z0-9_-]+(?: [A-Za-z0-9_-]+)?)$/
@@ -71,7 +71,8 @@ async function compareKoreanPrintings(buffer, {signal, readColor, readEdges}) {
         }
         const rivals=[...groups.values()].filter(group=>new Set(group.map(({card})=>card.set_code)).size>1).flat()
         if(rivals.length<2||rivals.length>16)return null
-        const {pixels,correlation}=require('./printing-comparison')
+        const {pixels,createCorrelation}=require('./printing-comparison')
+        const correlation=createCorrelation((await loadCv()).cv)
         const photo=await pixels(buffer)
         const scores=[]
         for(const hit of rivals){
@@ -151,7 +152,8 @@ async function compareCompactIndex(buffer, { signal, databasePath = process.env.
         const edgeScore = compareQueryEdges(card.edge_bits)
         return { card, visualScore, edgeScore, matchScore: .75 * edgeScore + .25 * visualScore, path }
     }).sort((a, b) => b.matchScore - a.matchScore)
-    const { pixels, correlation } = require('./printing-comparison')
+    const { pixels, createCorrelation } = require('./printing-comparison')
+    const correlation=createCorrelation((await loadCv()).cv)
     const photo = await pixels(buffer)
     let [match] = ranked
     const rivals = ranked.slice(1).filter(other => {
@@ -180,7 +182,8 @@ async function compareCompactIndex(buffer, { signal, databasePath = process.env.
 }
 
 async function comparePhotographedPrinting(buffer,{signal}){
-    const {pixels,correlation}=require('./printing-comparison')
+    const {pixels,createCorrelation}=require('./printing-comparison')
+    const correlation=createCorrelation((await loadCv()).cv)
     const [color,photo,edges]=await Promise.all([fingerprint(buffer),pixels(buffer),edgeDescriptor(buffer)])
     const candidates=[]
     for(const path of paths(process.env.POCKETBOOK_COMPACT_INDEX)){
@@ -206,8 +209,9 @@ async function comparePhotographedPrinting(buffer,{signal}){
             const title=correlation(photo,ref,[40,16,155,29],15,12,2)
             if(title<.47)continue
             const footer=correlation(photo,ref,[22,466,90,25],15,12,2)
-            if(footer<.43)continue
+            if(footer<.28)continue
             const art=correlation(photo,ref,[62,105,220,150],22,18,3)
+            if(footer<.43&&(title<.65||art<.45))continue
             if(art>=.18){
                 scores.push({card,id,edgeScore,footer,ref,visualScore:hit.visualScore,matchScore:.3*title+.3*footer+.2*art+.1*edgeScore+.1*hit.visualScore})
             }
@@ -263,7 +267,8 @@ async function distinguishPrinting(photo, candidates, signal) {
         || candidates[0].card.set_code === candidates[1].card.set_code) return null
     const names = candidates.map(({card}) => card.name.normalize('NFKC').replace(/[^\p{L}\p{N}]/gu, ''))
     if (names[0] !== names[1]) return null
-    const { pixels, correlation } = require('./printing-comparison')
+    const { pixels, createCorrelation } = require('./printing-comparison')
+    const correlation=createCorrelation((await loadCv()).cv)
     const scores = []
     for (const candidate of candidates) {
         checkAbort(signal)

@@ -9,6 +9,12 @@ const width=360,height=504
 const name=[67,19,115,23],number=[24,466,89,24],rules=[20,370,316,72]
 
 const pixels=buffer=>sharp(buffer,{limitInputPixels:20000000}).resize(width,height,{fit:'fill'}).greyscale().raw().toBuffer()
+async function artHash(data){
+    const gray=await sharp(data,{raw:{width,height,channels:1}})
+        .extract({left:62,top:105,width:220,height:150}).resize(9,8,{fit:'fill'}).greyscale().raw().toBuffer()
+    if(gray.length!==72)throw Error('Invalid artwork hash channels')
+    return Array.from({length:64},(_,i)=>gray[Math.floor(i/8)*9+i%8]>gray[Math.floor(i/8)*9+i%8+1]?1:0)
+}
 
 function correlation(photo,reference,[left,top,w,h],horizontal=10,vertical=8,step=1){
     let best=0
@@ -25,6 +31,38 @@ function correlation(photo,reference,[left,top,w,h],horizontal=10,vertical=8,ste
         best=Math.max(best,product/(Math.sqrt(photoEnergy*referenceEnergy)||1))
     }
     return best
+}
+
+function createCorrelation(cv){
+    return (photo,reference,[left,top,w,h],horizontal=10,vertical=8,step=1)=>{
+        if(step>=3)return correlation(photo,reference,[left,top,w,h],horizontal,vertical,step)
+        const cols=Math.ceil(w/step),rows=Math.ceil(h/step),sample=new Float32Array(cols*rows*2)
+        let energy=0
+        for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+            const i=(top+y*step)*width+left+x*step,j=(y*cols+x)*2
+            const dx=photo[i+1]-photo[i-1],dy=photo[i+width]-photo[i-width]
+            sample[j]=dx;sample[j+1]=dy;energy+=dx*dx+dy*dy
+        }
+        if(!energy)return 0
+        const template=cv.matFromArray(rows,cols,cv.CV_32FC2,sample),output=new cv.Mat()
+        let best=0
+        try{
+            for(let py=0;py<step&&py<=vertical*2;py++)for(let px=0;px<step&&px<=horizontal*2;px++){
+                const nx=Math.floor((horizontal*2-px)/step)+1,ny=Math.floor((vertical*2-py)/step)+1
+                const sw=cols+nx-1,sh=rows+ny-1,data=new Float32Array(sw*sh*2)
+                for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){
+                    const i=(top-vertical+py+y*step)*width+left-horizontal+px+x*step,j=(y*sw+x)*2
+                    data[j]=reference[i+1]-reference[i-1];data[j+1]=reference[i+width]-reference[i-width]
+                }
+                const search=cv.matFromArray(sh,sw,cv.CV_32FC2,data)
+                try{
+                    cv.matchTemplate(search,template,output,cv.TM_CCORR_NORMED)
+                    best=Math.max(best,cv.minMaxLoc(output).maxVal)
+                }finally{search.delete()}
+            }
+            return Math.min(1,best)
+        }finally{template.delete();output.delete()}
+    }
 }
 
 async function compareM6aPrinting(buffer,{ocr,signal}){
@@ -58,4 +96,4 @@ async function compareM6aPrinting(buffer,{ocr,signal}){
     return {...matches[best.i],ocr,method:'printing+edges'}
 }
 
-module.exports={compareM6aPrinting,correlation,pixels}
+module.exports={compareM6aPrinting,correlation,pixels,artHash,createCorrelation}

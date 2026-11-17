@@ -1,11 +1,16 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
 function load({orient=async buffer=>({buffer,transform:{rotation:0,mirrored:false,enhanced:false}}),enrich=async(_,result)=>result,read,recognize,enhance=async b=>b}){
  const module={exports:{}},deps={
+  './db':{dialect:'mysql'},
+  './image-features':{fingerprint:async()=>null},'./card-edges':{edgeDescriptor:async()=>null},
+  './english-promos':{searchPromos:async()=>[],preloadPromos:async()=>{},rememberPreview:()=>{}},
+  './compact-photo-index':{compareCompactIndex:async()=>null,compareKoreanPrintings:async()=>null,comparePhotographedPrinting:async()=>null},
+  './catalog-photo-index':{catalogIndexPath:()=>null},
   './card-ocr':{readCardText:read},'./recognition':{createRecognizer:()=>recognize},
   './live-catalog':{isTcgSetQuery:require('../lib/live-catalog').isTcgSetQuery,searchCards:async()=>({cards:[]})},'./reference-cache':{ensureReference:async()=>{}},
   './request-abort':{checkAbort:s=>s?.throwIfAborted()},'./ocr-evidence':require('../lib/ocr-evidence'),'./card-text-evidence':require('../lib/card-text-evidence'),
   './recognition-evidence':{orientFromCachedReferences:orient,enrichRecognition:enrich},'./photo-variants':{enhancePhoto:enhance}}
- vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:n=>deps[n],module,exports:module.exports,Set,Error,AbortSignal,Date,Buffer})
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:n=>deps[n],module,exports:module.exports,process:{env:{}},Set,Error,AbortSignal,Date,Buffer})
  return module.exports.matchRemotePhoto
 }
 test('orientation precedes OCR and search, and OCR/color/edges consume the same selected buffer',async()=>{
