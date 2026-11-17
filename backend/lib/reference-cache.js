@@ -20,7 +20,8 @@ const cachedSQL = `SELECT c.id,c.official_name AS name,c.set_code,c.set_name,c.c
 
 function savedCard(row,{provider,language,externalId}) {
     if (!row) return null
-    const imageProvider=provider==='tcgdex' && language==='ko' && row.source_url?.startsWith('https://pokemoncard.co.kr/') ? 'pokemon-korea' : provider
+    const imageProvider=provider==='tcgdex' && language==='en' && row.source_url?.startsWith('https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEP/') ? 'limitless-mep'
+        : provider==='tcgdex' && language==='ko' && row.source_url?.startsWith('https://pokemoncard.co.kr/') ? 'pokemon-korea' : provider
     const raw = {id:externalId,name:row.name,localId:row.card_number,
         set:{id:row.set_code,name:row.set_name,cardCount:{official:row.total}},
         image:imageProvider==='tcgdex'? row.source_url.replace(/\/high\.webp$/,'') : row.source_url}
@@ -46,7 +47,8 @@ async function resolveCachedKey(id,{signal}={}) {
 async function downloadReference(card,{signal}={}) {
     const {provider,language} = parseKey(card.id)
     if (!card.sourceImageUrl) throw failure(404,'이 카드에는 원본 이미지가 없습니다.')
-    const imageProvider=provider==='tcgdex' && language==='ko' && card.imageProvider==='pokemon-korea' ? 'pokemon-korea' : provider
+    const imageProvider=provider==='tcgdex' && language==='en' && card.imageProvider==='limitless-mep' ? 'limitless-mep'
+        : provider==='tcgdex' && language==='ko' && card.imageProvider==='pokemon-korea' ? 'pokemon-korea' : provider
     const url = validateImageUrl(card.sourceImageUrl,imageProvider)
     let result,metadata
     try {

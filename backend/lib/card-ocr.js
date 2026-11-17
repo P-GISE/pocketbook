@@ -4,7 +4,7 @@ const sharp=require('sharp')
 const {createWorker,PSM}=require('tesseract.js')
 const {checkAbort,abortable}=require('./request-abort')
 const {extractCardEvidence}=require('./card-text-evidence')
-let workerPromise,queue=Promise.resolve()
+let workerPromise,promoWorkerPromise,queue=Promise.resolve()
 const kanaCount=text=>(text.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu)||[]).length
 function hasJapaneseFooter(text){
     const kana=kanaCount(text),hangul=(text.match(/\p{Script=Hangul}/gu)||[]).length
@@ -34,6 +34,13 @@ async function worker(){
         workerPromise=createWorker(languages,1,{langPath,...(localPath?{gzip:false}:{}),cacheMethod:'none',logger:()=>{}}).catch(error=>{workerPromise=null;throw error})
     }
     return workerPromise
+}
+function promoWorker(){
+    if((process.env.OCR_LANGUAGES||'eng')==='eng')return worker()
+    const langPath=process.env.OCR_LANG_PATH
+    if(!langPath||!path.isAbsolute(langPath))throw Error('OCR models require an absolute local path')
+    return promoWorkerPromise??=createWorker('eng',1,{langPath,gzip:false,cacheMethod:'none'})
+        .catch(error=>{promoWorkerPromise=null;throw error})
 }
 async function readRegions(buffer,{signal,quick=false,details=false,readTitleLine=false,printingQuick=false}={},bodyOnly=false){
     checkAbort(signal)
@@ -124,14 +131,31 @@ async function readRegions(buffer,{signal,quick=false,details=false,readTitleLin
             }
             return {title:outlineText?[title.data.text.trim().slice(0,249),outlineText].join('\n'):title.data.text.trim().slice(0,500),...(titleHint?{titleHint}:{}),...(titleLine?{titleLine}:{}),footer:footerText,confidence:title.data.confidence,titleConfidence:title.data.confidence,footerConfidence:footer.data.confidence,...(details?await readBody():{})}
         }catch(error){
-            if(signal?.aborted){workerPromise=null;await w.terminate()}
+            if(signal?.aborted){workerPromise=null;await w.terminate();if(promoWorkerPromise){const p=promoWorkerPromise;promoWorkerPromise=null;await (await p).terminate()}}
             throw error
         }
     })
     queue=job.catch(()=>{})
     return abortable(job,signal)
 }
+function readPromoTitle(buffer,{signal}={}){
+    const job=queue.then(async()=>{
+        checkAbort(signal)
+        const resized=await sharp(buffer,{limitInputPixels:20000000}).rotate().resize(450,630,{fit:'fill'}).png().toBuffer()
+        const crop=await sharp(resized).extract({left:72,top:41,width:135,height:44})
+            .resize(540).grayscale().normalize().sharpen().png().toBuffer()
+        const english=await promoWorker()
+        checkAbort(signal)
+        await english.setParameters({tessedit_pageseg_mode:PSM.SINGLE_LINE})
+        const {data}=await english.recognize(crop)
+        checkAbort(signal)
+        const clean=data.text.trim().replace(/^[^a-z]+|[^a-z]+$/gi,'')
+        return data.confidence>=45&&/^[a-z][a-z .'-]{3,39}$/i.test(clean)?{title:clean,titleConfidence:data.confidence}:null
+    })
+    queue=job.catch(()=>{})
+    return abortable(job,signal)
+}
 function readCardText(buffer,options){return readRegions(buffer,options)}
 function readCardDetails(buffer,{signal}={}){return readRegions(buffer,{signal},true)}
-async function closeOcr(){await queue;if(workerPromise){const w=await workerPromise;await w.terminate();workerPromise=null}}
-module.exports={readCardText,readCardDetails,closeOcr,eraseBoundaryBlack,prepareOcr:worker}
+async function closeOcr(){await queue;if(workerPromise){const w=await workerPromise;await w.terminate();workerPromise=null}if(promoWorkerPromise){const w=await promoWorkerPromise;await w.terminate();promoWorkerPromise=null}}
+module.exports={readCardText,readPromoTitle,readCardDetails,closeOcr,eraseBoundaryBlack,prepareOcr:worker}

@@ -46,7 +46,9 @@ function validateImageUrl(input, provider) {
     const korean = provider === 'pokemon-korea' && url.origin === 'https://pokemoncard.co.kr' &&
         /^\/public-assets\/home\/data\/cards\.image_www\/data\/wmimages\/[\w./+-]+\.(png|jpg|jpeg|webp)$/i.test(url.pathname) &&
         (!url.search || /^\?w=\d{1,4}$/.test(url.search))
-    if ((!tcg && !korean) || url.username || url.password || url.hash || /%(?:2e|2f|5c|25)/i.test(url.pathname))
+    const promo = provider === 'limitless-mep' && url.origin === 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com' &&
+        /^\/tpci\/MEP\/MEP_\d{3}_R_EN_SM\.png$/.test(url.pathname) && !url.search
+    if ((!tcg && !korean && !promo) || url.username || url.password || url.hash || /%(?:2e|2f|5c|25)/i.test(url.pathname))
         throw fail(502, '허용되지 않은 원본 이미지 주소입니다.')
     return url.href
 }
@@ -69,7 +71,7 @@ function present(provider, language, raw, imageProvider=provider) {
     const imageAvailable=sourceImageUrl || (language==='ko' && koreanHint(setCode,number,raw.name))
     return {id,name:raw.name,language,setCode,setName,number,setTotal,externalId:raw.id,sourceImageUrl,imageProvider,
         ...(provider==='pokemon-korea'&&raw.metadataFallback?{metadataFallback:true,verifiedImageSha256:raw.verifiedImageSha256,referenceVerifiedAt:raw.referenceVerifiedAt}:{}),
-        ...(raw.discoveryOnly?{discoveryOnly:true}:{}),...(provider==='pokemon-korea'&&raw.printedDenominator!==undefined?{printedDenominator:raw.printedDenominator}:{}),source:provider==='tcgdex'?'https://tcgdex.net':'https://pokemoncard.co.kr/cards',
+        ...(raw.discoveryOnly?{discoveryOnly:true}:{}),...(provider==='pokemon-korea'&&raw.printedDenominator!==undefined?{printedDenominator:raw.printedDenominator}:{}),source:imageProvider==='limitless-mep'?'https://limitlesstcg.com/cards/MEP/'+number:provider==='tcgdex'?'https://tcgdex.net':'https://pokemoncard.co.kr/cards',
         image:imageAvailable ? base+'/image' : null,edgeImage:imageAvailable ? base+'/edges' : null,
         prices:[],person:'Pokémon',clue:[setName,number,language].join(' · '),memo:''}
 }
@@ -78,7 +80,7 @@ async function tcgJson(url, signal) {
     let bytes
     for(let attempt=0;attempt<2;attempt++){
         try{({bytes}=await fetchBounded(url,{maxBytes:512*1024,timeoutMs:6500,signal,contentType:/^application\/json\b/i}));break}
-        catch(error){checkAbort(signal);if(attempt||error.status===429)throw error;await new Promise(resolve=>setTimeout(resolve,150))}
+        catch(error){checkAbort(signal);if(attempt||error.status===429||error.upstreamStatus===404)throw error;await new Promise(resolve=>setTimeout(resolve,150))}
     }
     return JSON.parse(bytes.toString('utf8'))
 }
@@ -134,6 +136,11 @@ async function getRemoteCard(key, {signal,refresh=false,withCacheInfo=false} = {
             return card
         } catch (error) {
             checkAbort(signal)
+            const promo=provider==='tcgdex'&&language==='en'&&(error.upstreamStatus===404||error.status===404)&&/^mep-(\d{3})$/.exec(externalId)
+            if(promo){
+                const row=await require('./english-promos').readPromo(promo[1],signal)
+                if(row)return present(provider,language,row,'limitless-mep')
+            }
             throw error.status ? error : fail(502,'원본 카드 조회에 실패했습니다.')
         }
     },{refresh,withCacheInfo})

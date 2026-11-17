@@ -9,6 +9,7 @@ const { checkAbort } = require('./request-abort')
 const validKey = /^(?:tcgdex:ja:[A-Za-z0-9_-]{1,120}|tcgdex:en:[A-Za-z0-9_.!%-]{1,120}|(?:pokemon-korea|official-printing):ko:[A-Za-z0-9_-]+(?: [A-Za-z0-9_-]+)?)$/
 const paths = value => value?.split(delimiter).filter(Boolean) || []
 const visualFiles = new Map()
+const imagePaths = new Map()
 const visualRowBytes = 4 + 64 + 1152
 
 function packedVisuals(path) {
@@ -28,19 +29,76 @@ for (const path of paths(process.env.POCKETBOOK_COMPACT_INDEX)) {
     try { packedVisuals(path) } catch { visualFiles.set(path, null) }
 }
 
-function* visualMatches(bytes, color, signal) {
+function* visualMatches(bytes, color, signal, relaxed=false) {
+    const minimum=relaxed?.70:.88
+    const maxDistance=relaxed?48:19
     for (let offset = 0; offset < bytes.length; offset += visualRowBytes) {
         checkAbort(signal)
         const hashOffset = offset + 4
-        let distance = 0
-        for (let i = 0; i < 64 && distance <= 19; i++) distance += color.hash[i] !== bytes[hashOffset + i] ? 1 : 0
-        if (distance > 19) continue
-        const visualScore = similarity(color, {
-            hash: bytes.subarray(hashOffset, hashOffset + 64),
-            rgb: bytes.subarray(hashOffset + 64, offset + visualRowBytes),
-        })
-        if (visualScore >= .88) yield [bytes.readUInt32LE(offset), visualScore]
+        let distance=0
+        for(let i=0;i<64&&distance<=maxDistance;i++)distance+=color.hash[i]!==bytes[hashOffset+i]?1:0
+        if(distance>maxDistance)continue
+        const structure=(1-distance/64)*.4
+        const limit=1152*(255*(1-(minimum-structure)/.6))**2
+        let sum=0
+        for(let i=0;i<1152&&sum<=limit;i++)sum+=(color.rgb[i]-bytes[hashOffset+64+i])**2
+        if(sum<=limit){
+            const visualScore=(1-Math.sqrt(sum/1152)/255)*.6+structure
+            if(visualScore>=minimum)yield [bytes.readUInt32LE(offset),visualScore]
+        }
     }
+}
+
+async function compareKoreanPrintings(buffer, {signal, readColor, readEdges}) {
+    const color=await readColor()
+    const candidates=[]
+    const dbs=new Map()
+    try{
+        for(const path of paths(process.env.POCKETBOOK_COMPACT_INDEX)){
+            const bytes=packedVisuals(path)
+            if(!bytes)continue
+            for(const [rowid,visualScore] of visualMatches(bytes,color,signal,true))candidates.push({path,rowid,visualScore})
+        }
+        const groups=new Map()
+        for(const hit of candidates.sort((a,b)=>b.visualScore-a.visualScore).slice(0,80)){
+            if(!dbs.has(hit.path))dbs.set(hit.path,new DatabaseSync(hit.path,{readOnly:true}))
+            const card=dbs.get(hit.path).prepare(`SELECT provider,language,external_id,name,set_code,printed_number,printed_total,
+                image_url,edge_bits FROM verified_photo WHERE rowid=? AND language='ko'`).get(hit.rowid)
+            if(card?.name&&card.printed_number&&card.printed_total){
+                if(!groups.has(card.name))groups.set(card.name,[])
+                groups.get(card.name).push({...hit,card})
+            }
+        }
+        const rivals=[...groups.values()].filter(group=>new Set(group.map(({card})=>card.set_code)).size>1).flat()
+        if(rivals.length<2||rivals.length>16)return null
+        const {pixels,correlation}=require('./printing-comparison')
+        const photo=await pixels(buffer)
+        const scores=[]
+        for(const hit of rivals){
+            checkAbort(signal)
+            const {card}=hit,id=[card.provider,card.language,card.external_id].join(':')
+            const ref=getCompactImage(id,hit.path)
+            if(!ref)continue
+            const printing=await pixels(ref.bytes)
+            if(correlation(photo,printing,[75,105,200,150],15,12,3)<.52 ||
+                correlation(photo,printing,[40,16,155,29],12,9,2)<.40)continue
+            const number=correlation(photo,printing,[273,474,43,16],8,7)
+            const badge=correlation(photo,printing,[314,472,22,18],8,7)
+            scores.push({...hit,id,number,badge,score:(number+badge)/2})
+        }
+        scores.sort((a,b)=>b.score-a.score)
+        const [best,next]=scores
+        // shortcut: this footer layout applies to older Korean printings with distinct set badges.
+        if(!best||!next||next.card.name!==best.card.name||best.number<.5||best.badge<.55||best.score-next.score<.12)return null
+        const {card,id,visualScore}=best
+        const edges=await readEdges()
+        const edgeScore=compareEdges(edges.bits)(card.edge_bits)
+        if(edgeScore<.60||!validKey.test(id))return null
+        return {indexCards:[{id,name:card.name,language:'ko',setCode:card.set_code,number:card.printed_number,
+            setTotal:card.printed_total,source:card.image_url,image:'/api/cards/catalog/compact-image/'+encodeURIComponent(id),
+            prices:[],person:'Pokémon',visualScore,edgeScore,matchScore:best.score,needsReview:true}],
+            candidates:[],ocr:{},method:'printing+edges',queryEdge:edges.png.toString('base64'),evidenceLimited:true}
+    }finally{for(const db of dbs.values())db.close()}
 }
 
 async function compareCompactIndex(buffer, { signal, databasePath = process.env.POCKETBOOK_COMPACT_INDEX,
@@ -120,7 +178,9 @@ async function compareCompactIndex(buffer, { signal, databasePath = process.env.
 
 function getCompactImage(key, databasePath = process.env.POCKETBOOK_COMPACT_INDEX) {
     if (!databasePath || !validKey.test(key)) return null
-    for (const path of paths(databasePath)) {
+    const files=paths(databasePath), remembered=imagePaths.get(key)
+    if(files.includes(remembered))files.unshift(...files.splice(files.indexOf(remembered),1))
+    for (const path of files) {
         const db = new DatabaseSync(path, { readOnly: true })
         try {
             const row = db.prepare(`SELECT thumbnail,thumbnail_sha256 FROM verified_photo
@@ -128,6 +188,8 @@ function getCompactImage(key, databasePath = process.env.POCKETBOOK_COMPACT_INDE
             if (!row) continue
             const bytes = Buffer.from(row.thumbnail)
             if (createHash('sha256').update(bytes).digest('hex') !== row.thumbnail_sha256) return null
+            if(imagePaths.size>=128&&!imagePaths.has(key))imagePaths.delete(imagePaths.keys().next().value)
+            imagePaths.set(key,path)
             return { bytes, mime: 'image/webp', hash: row.thumbnail_sha256 }
         } finally {
             db.close()
@@ -156,4 +218,4 @@ async function distinguishJapanesePrinting(photo, candidates, signal) {
         ? scores[0].candidate : null
 }
 
-module.exports = { compareCompactIndex, getCompactImage }
+module.exports = { compareCompactIndex, compareKoreanPrintings, getCompactImage }

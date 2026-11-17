@@ -136,12 +136,12 @@
                 <section class="scan-step info-step" :class="{ current: step === 2 }" :inert="step !== 2 ? '' : null">
                     <div class="image-options" aria-label="등록할 이미지 선택">
                         <button type="button" class="image-option" :class="{ selected: selectedImage === 'scan' }" :aria-pressed="selectedImage === 'scan'" @click="selectedImage = 'scan'">
-                            <img v-if="scanPreview" :src="scanPreview" alt="이미지 편집에서 보정한 카드" />
+                            <img v-if="scanPreview" :src="scanPreview" decoding="async" alt="이미지 편집에서 보정한 카드" />
                             <b>편집한 사진</b>
                             <span>{{ selectedImage === 'scan' ? '선택됨' : '이 이미지 사용' }}</span>
                         </button>
                         <button type="button" class="image-option" :class="{ selected: selectedImage === 'reference', 'is-searching': catalogBusy && !catalogMatch }" :aria-pressed="selectedImage === 'reference'" :disabled="!catalogMatch" @click="selectedImage = 'reference'">
-                            <img v-if="catalogMatch" :src="catalogMatch.image" :alt="catalogMatch.name + ' 찾은 이미지'" />
+                            <img v-if="catalogMatch" :src="catalogMatch.image" decoding="async" fetchpriority="high" :alt="catalogMatch.name + ' 찾은 이미지'" />
                             <span v-else-if="catalogBusy" class="reference-empty">
                                 <span class="catalog-search">
                                     <span class="catalog-search-caption">
@@ -322,7 +322,7 @@ export default {
             const request = this.cameraRequest
             this.$nextTick(() => {
                 if (request !== this.cameraRequest || this.step !== step || !this.$refs.dialog?.open) return
-                this.draw()
+                if (step === 1) this.draw()
                 const heading = this.$refs.dialog.querySelector('.scan-step.current h3')
                 heading?.setAttribute('tabindex', '-1')
                 heading?.focus({ preventScroll: true })
@@ -745,7 +745,7 @@ export default {
             const controller=new AbortController()
             this.catalogAbort=controller
             const current=()=>job===this.catalogJob&&this.step===2&&this.$refs.dialog.open
-            this.scanPreview=this.cropped(1800,2400).toDataURL('image/jpeg',.94)
+            this.scanPreview=this.cropped().toDataURL('image/jpeg',.9)
             this.catalogBusy=true
             this.catalogStatus='카드 찾는 중…'
             this.catalogMatch=null;this.catalogMatches=[];this.selectedImage='scan'
@@ -873,7 +873,8 @@ export default {
         submit() {
             if (this.step !== 2 || this.visionBusy || this.imageBusy || this.catalogBusy) return
             try {
-                this.$emit('register', registrationRecord({form:this.form,manual:this.manualInfo,match:this.catalogMatch,selectedImage:this.selectedImage,scan:this.scanPreview,original:this.original,id:crypto.randomUUID()}))
+                const scan=this.cropped(1800,2400).toDataURL('image/jpeg',.94)
+                this.$emit('register', registrationRecord({form:this.form,manual:this.manualInfo,match:this.catalogMatch,selectedImage:this.selectedImage,scan,original:this.original,id:crypto.randomUUID()}))
             } catch (error) {
                 this.$emit('notice', error.message)
             }

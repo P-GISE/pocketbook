@@ -3,6 +3,7 @@ const {getPool}=require('../lib/db'),{fingerprint}=require('../lib/image-feature
 const {searchCards,getRemoteCard,getSetCards}=require('../lib/live-catalog')
 const {ensureReference,resolveCachedKey,downloadReference,getCachedImage}=require('../lib/reference-cache')
 const {matchRemotePhoto}=require('../lib/photo-catalog')
+const {getPreview}=require('../lib/english-promos')
 const {query,checkAbort}=require('../lib/request-abort'),{forResponse}=require('../lib/upstream')
 const legacyKeys=require('../lib/legacy-catalog-keys.json'),router=express.Router()
 let imageRunning=false
@@ -16,6 +17,8 @@ async function imageSlot(signal,load){
  try{checkAbort(signal);return await load()}finally{const next=imageQueue.shift();if(next)next.resolve();else imageRunning=false}
 }
 async function proxyImage(key,signal){
+ const preview=getPreview(key)
+ if(preview){checkAbort(signal);return preview}
  let cached
  try{cached=await getCachedImage(key,{signal})}catch(error){checkAbort(signal);if(error.status)throw error}
  if(cached)return cached

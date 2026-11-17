@@ -10,11 +10,11 @@ const name=[67,19,115,23],number=[24,466,89,24],rules=[20,370,316,72]
 
 const pixels=buffer=>sharp(buffer,{limitInputPixels:20000000}).resize(width,height,{fit:'fill'}).greyscale().raw().toBuffer()
 
-function correlation(photo,reference,[left,top,w,h],horizontal=10,vertical=8){
+function correlation(photo,reference,[left,top,w,h],horizontal=10,vertical=8,step=1){
     let best=0
     for(let dy=-vertical;dy<=vertical;dy++)for(let dx=-horizontal;dx<=horizontal;dx++){
         let product=0,photoEnergy=0,referenceEnergy=0
-        for(let y=top;y<top+h;y++)for(let x=left;x<left+w;x++){
+        for(let y=top;y<top+h;y+=step)for(let x=left;x<left+w;x+=step){
             const i=y*width+x,j=i+dy*width+dx
             const px=photo[i+1]-photo[i-1],py=photo[i+width]-photo[i-width]
             const rx=reference[j+1]-reference[j-1],ry=reference[j+width]-reference[j-width]
