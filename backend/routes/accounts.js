@@ -1,10 +1,12 @@
 const express=require('express')
+const {createHmac,randomBytes}=require('node:crypto')
 const {getPool}=require('../lib/db')
 const {createAccountStore,SESSION_MS}=require('../lib/account-store')
 const COOKIE='pocketbook_session'
 
 function createAccountRouter({store,collections,origins,now=Date.now,limit=30,secure=false}={}) {
-    const router=express.Router(),allowed=new Set(origins),attempts=new Map()
+    const router=express.Router(),allowed=new Set(origins),attempts=new Map(),bucketSecret=randomBytes(32)
+    let globalBudget={count:0,until:0}
     const token=req=>/(?:^|;\s*)pocketbook_session=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie||'')?.[1]
     if(collections)router.use('/collection',require('./personal-collections').createCollectionRouter({accounts:store,collections,origins,tokenForRequest:token}))
     router.use((req,res,next)=>{res.set('Cache-Control','no-store');next()})
@@ -18,10 +20,18 @@ function createAccountRouter({store,collections,origins,now=Date.now,limit=30,se
         const identity=/^\/(?:login|register)\/?$/i.test(req.path)
             ? (typeof req.body.email==='string'?req.body.email.trim().toLowerCase().slice(0,254):'invalid')
             : (token(req)||'anonymous')
-        const time=now(),ip=(req.socket.remoteAddress||'unknown')+':'+identity
-        for(const [key,value] of attempts)if(value.until<=time)attempts.delete(key)
-        if(attempts.size>=2048 && !attempts.has(ip))return res.status(429).set('Retry-After','60').json({error:'요청이 많습니다. 잠시 후 다시 시도해주세요.'})
-        const entry=attempts.get(ip)||{count:0,until:time+15*60*1000}
+        const time=now()
+        if(globalBudget.until<=time)globalBudget={count:0,until:time+1000}
+        if(globalBudget.count>=100)return res.status(429).set('Retry-After','1').json({error:'요청이 많습니다. 잠시 후 다시 시도해주세요.'})
+        globalBudget.count++
+        const peerKey='peer:'+createHmac('sha256',bucketSecret).update(req.socket.remoteAddress||'unknown').digest().readUInt32BE(0)%65536
+        const peer=attempts.get(peerKey)
+        if(peer && peer.until>time && peer.count>=20)return res.status(429).set('Retry-After','1').json({error:'요청이 많습니다. 잠시 후 다시 시도해주세요.'})
+        attempts.set(peerKey,peer && peer.until>time?{count:peer.count+1,until:peer.until}:{count:1,until:time+1000})
+        // shortcut: fixed buckets may share quotas; use shared storage before scaling replicas.
+        const ip=createHmac('sha256',bucketSecret).update((req.socket.remoteAddress||'unknown')+':'+identity).digest().readUInt32BE(0)%65536
+        const existing=attempts.get(ip)
+        const entry=existing && existing.until>time?existing:{count:0,until:time+15*60*1000}
         entry.count++;attempts.set(ip,entry)
         if(entry.count>limit)return res.status(429).set('Retry-After',String(Math.max(1,Math.ceil((entry.until-time)/1000)))).json({error:'요청이 많습니다. 잠시 후 다시 시도해주세요.'})
         next()
