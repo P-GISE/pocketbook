@@ -138,20 +138,21 @@ async function readRegions(buffer,{signal,quick=false,details=false,readTitleLin
     queue=job.catch(()=>{})
     return abortable(job,signal)
 }
-function readPromoTitle(buffer,{signal,cropped=false}={}){
+function readPromoTitle(buffer,{signal,cropped=false,reframed=false}={}){
     const job=queue.then(async()=>{
         checkAbort(signal)
         const resized=await sharp(buffer,{limitInputPixels:20000000}).rotate().resize(450,630,{fit:'fill'}).png().toBuffer()
-        const titleRegion=cropped?{left:80,top:16,width:130,height:44}:{left:72,top:41,width:135,height:44}
+        const titleRegion=reframed?{left:73,top:12,width:136,height:48}
+            :cropped?{left:80,top:16,width:130,height:44}:{left:72,top:41,width:135,height:44}
         const crop=await sharp(resized).extract(titleRegion)
-            .resize(titleRegion.width*4).grayscale().normalize().sharpen().png().toBuffer()
+            .resize(titleRegion.width*(reframed?5:4)).grayscale().normalize().sharpen().png().toBuffer()
         const english=await promoWorker()
         checkAbort(signal)
         await english.setParameters({tessedit_pageseg_mode:PSM.SINGLE_LINE})
         const {data}=await english.recognize(crop)
         checkAbort(signal)
         const clean=data.text.trim().replace(/^[^a-z]+|[^a-z]+$/gi,'')
-        return data.confidence>=45&&/^[a-z][a-z .'-]{3,39}$/i.test(clean)?{title:clean,titleConfidence:data.confidence}:null
+        return data.confidence>=(cropped?40:45)&&/^[a-z][a-z .'-]{3,39}$/i.test(clean)?{title:clean,titleConfidence:data.confidence}:null
     })
     queue=job.catch(()=>{})
     return abortable(job,signal)

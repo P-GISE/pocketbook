@@ -21,7 +21,7 @@ async function edgeDescriptor(buffer){
     const png=await sharp(pixels,{raw:{width:WIDTH,height:HEIGHT,channels:1}}).png().toBuffer()
     return {bits,png}
 }
-async function cropUprightCard(buffer){
+async function cropUprightCard(buffer,{nested=false}={}){
     const {cv}=await loadCv()
     const {data,info}=await sharp(buffer,{limitInputPixels:20000000}).rotate()
         .resize(480,640,{fit:'inside',withoutEnlargement:true}).greyscale().raw().toBuffer({resolveWithObject:true})
@@ -31,23 +31,62 @@ async function cropUprightCard(buffer){
     let best
     try{
         cv.threshold(gray,mask,0,255,cv.THRESH_BINARY_INV|cv.THRESH_OTSU)
-        cv.findContours(mask,contours,hierarchy,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE)
+        cv.findContours(mask,contours,hierarchy,nested?cv.RETR_LIST:cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE)
         for(let i=0;i<contours.size();i++){
             const contour=contours.get(i)
             try{
                 const rect=cv.boundingRect(contour),area=rect.width*rect.height
                 const ratio=rect.width/rect.height
+                const ink=Math.abs(cv.contourArea(contour))/area
+                const frame=rect.width>width*.85&&rect.height>height*.85
                 if(rect.x<4||rect.y<4||rect.x+rect.width>width-4||rect.y+rect.height>height-4||
                     ratio<.68||ratio>.78||area<width*height*.25||
-                    Math.abs(cv.contourArea(contour))<area*.85)continue
+                    ink<(nested?(frame ? .05 : .60):.85))continue
                 if(!best||area>best.width*best.height)best=rect
             }finally{contour.delete()}
         }
     }finally{gray.delete();mask.delete();hierarchy.delete();contours.delete()}
-    if(!best)return null
+    if(!best)return nested?cropYellowBorder(buffer,width,height,cv):null
     return sharp(buffer,{limitInputPixels:20000000}).rotate()
         .resize(width,height,{fit:'fill'}).extract({left:best.x,top:best.y,width:best.width,height:best.height})
         .png().toBuffer()
+}
+
+async function cropYellowBorder(buffer,width,height,cv){
+    const rgb=await sharp(buffer,{limitInputPixels:20000000}).rotate().resize(width,height,{fit:'fill'})
+        .toColourspace('srgb').removeAlpha().raw().toBuffer()
+    const yellow=new Uint8Array(width*height)
+    for(let i=0;i<yellow.length;i++){
+        const r=rgb[i*3],g=rgb[i*3+1],b=rgb[i*3+2]
+        yellow[i]=r>100&&r>b+40&&g>b+30?255:0
+    }
+    const src=cv.matFromArray(height,width,cv.CV_8UC3,rgb),mask=cv.matFromArray(height,width,cv.CV_8UC1,yellow)
+    const contours=new cv.MatVector(),hierarchy=new cv.Mat(),quad=new cv.Mat(),warped=new cv.Mat()
+    let points,largest=width*height*.25
+    try{
+        cv.findContours(mask,contours,hierarchy,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE)
+        for(let i=0;i<contours.size();i++){
+            const contour=contours.get(i)
+            try{
+                const area=Math.abs(cv.contourArea(contour)),box=cv.boundingRect(contour)
+                if(area<=largest||box.width/box.height<.65||box.width/box.height>.8||
+                    box.x<3||box.y<3||box.x+box.width>width-3||box.y+box.height>height-3)continue
+                cv.approxPolyDP(contour,quad,.02*cv.arcLength(contour,true),true)
+                if(quad.rows!==4||!cv.isContourConvex(quad))continue
+                const corners=Array.from({length:4},(_,j)=>[quad.data32S[j*2],quad.data32S[j*2+1]]).sort((a,b)=>a[1]-b[1])
+                const top=corners.slice(0,2).sort((a,b)=>a[0]-b[0]),bottom=corners.slice(2).sort((a,b)=>a[0]-b[0])
+                points=[top[0],top[1],bottom[1],bottom[0]].flat()
+                largest=area
+            }finally{contour.delete()}
+        }
+        if(!points)return null
+        const from=cv.matFromArray(4,1,cv.CV_32FC2,points),to=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,359,0,359,503,0,503])
+        const transform=cv.getPerspectiveTransform(from,to)
+        try{
+            cv.warpPerspective(src,warped,transform,new cv.Size(360,504))
+            return await sharp(Buffer.from(warped.data),{raw:{width:360,height:504,channels:3}}).png().toBuffer()
+        }finally{from.delete();to.delete();transform.delete()}
+    }finally{[src,mask,contours,hierarchy,quad,warped].forEach(mat=>mat.delete())}
 }
 function unpack(bits){const result=new Uint8Array(WIDTH*HEIGHT);for(let i=0;i<result.length;i++)result[i]=(bits[i>>3]>>(i&7))&1;return result}
 function distanceMap(mask){

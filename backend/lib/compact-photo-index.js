@@ -179,6 +179,62 @@ async function compareCompactIndex(buffer, { signal, databasePath = process.env.
     }
 }
 
+async function comparePhotographedPrinting(buffer,{signal}){
+    const {pixels,correlation}=require('./printing-comparison')
+    const [color,photo,edges]=await Promise.all([fingerprint(buffer),pixels(buffer),edgeDescriptor(buffer)])
+    const candidates=[]
+    for(const path of paths(process.env.POCKETBOOK_COMPACT_INDEX)){
+        const packed=packedVisuals(path)
+        if(!packed)continue
+        for(const [rowid,visualScore] of visualMatches(packed,color,signal,true)){
+            if(visualScore>=.76)candidates.push({path,rowid,visualScore})
+        }
+    }
+    const compare=compareEdges(edges.bits),scores=[],dbs=new Map()
+    try{
+        for(const hit of candidates.sort((a,b)=>b.visualScore-a.visualScore).slice(0,24)){
+            checkAbort(signal)
+            if(!dbs.has(hit.path))dbs.set(hit.path,new DatabaseSync(hit.path,{readOnly:true}))
+            const card=dbs.get(hit.path).prepare(`SELECT provider,language,external_id,name,set_code,printed_number,printed_total,
+                image_url,edge_bits FROM verified_photo WHERE rowid=?`).get(hit.rowid)
+            if(!card?.name)continue
+            const id=[card.provider,card.language,card.external_id].join(':'),edgeScore=compare(card.edge_bits)
+            if(edgeScore<.49||!validKey.test(id))continue
+            const image=getCompactImage(id,hit.path)
+            if(!image)continue
+            const ref=await pixels(image.bytes)
+            const title=correlation(photo,ref,[40,16,155,29],15,12,2)
+            if(title<.47)continue
+            const footer=correlation(photo,ref,[22,466,90,25],15,12,2)
+            if(footer<.43)continue
+            const art=correlation(photo,ref,[62,105,220,150],22,18,3)
+            if(art>=.18){
+                scores.push({card,id,edgeScore,footer,ref,visualScore:hit.visualScore,matchScore:.3*title+.3*footer+.2*art+.1*edgeScore+.1*hit.visualScore})
+            }
+        }
+    }finally{for(const db of dbs.values())db.close()}
+    let [best,other]=scores.sort((a,b)=>b.matchScore-a.matchScore)
+    // shortcut: this regional verification is calibrated on re-framed upright photos; uncertain finishes fall through to OCR.
+    if(!best)return null
+    const sameNumber=other&&best.card.language==='ko'&&other.card.language==='ko'&&
+        best.card.set_code===other.card.set_code&&best.card.printed_number&&best.card.printed_number===other.card.printed_number
+    const strongerFinish=sameNumber&&best.visualScore-other.visualScore>=.055&&best.footer-other.footer>=.05
+    if(other&&best.matchScore-other.matchScore<.07&&!strongerFinish){
+        // shortcut: these early sets place their symbol to the right of the artwork caption.
+        if(!scores.every(({card})=>card.language==='en'&&card.name===best.card.name&&
+            ['base1','base4','lc'].includes(card.set_code)))return null
+        const choices=scores.map(candidate=>({candidate,mark:correlation(photo,candidate.ref,[326,272,22,23],8,8)}))
+            .sort((a,b)=>b.mark-a.mark)
+        if(choices[0].mark<.45||choices[0].mark-choices[1].mark<.09)return null
+        best=choices[0].candidate
+    }
+    const {card,id,visualScore,edgeScore,matchScore}=best
+    return {indexCards:[{id,name:card.name,language:card.language,setCode:card.set_code,number:card.printed_number,
+        setTotal:card.printed_total,source:card.image_url,image:'/api/cards/catalog/compact-image/'+encodeURIComponent(id),
+        prices:[],person:'Pokémon',visualScore,edgeScore,matchScore,needsReview:true}],
+        candidates:[],ocr:{},method:'printing+edges',queryEdge:edges.png.toString('base64'),evidenceLimited:true}
+}
+
 function getCompactImage(key, databasePath = process.env.POCKETBOOK_COMPACT_INDEX) {
     if (!databasePath || !validKey.test(key)) return null
     const files=paths(databasePath), remembered=imagePaths.get(key)
@@ -222,4 +278,4 @@ async function distinguishPrinting(photo, candidates, signal) {
         ? scores[0].candidate : null
 }
 
-module.exports = { compareCompactIndex, compareKoreanPrintings, getCompactImage }
+module.exports = { compareCompactIndex, compareKoreanPrintings, comparePhotographedPrinting, getCompactImage }

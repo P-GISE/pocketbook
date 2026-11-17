@@ -11,7 +11,7 @@ const {enhancePhoto}=require('./photo-variants')
 const {extractCardEvidence}=require('./card-text-evidence')
 const {fingerprint,similarity}=require('./image-features')
 const {edgeDescriptor,edgeSimilarity,loadCv,cropUprightCard}=require('./card-edges')
-const {compareCompactIndex,compareKoreanPrintings}=require('./compact-photo-index')
+const {compareCompactIndex,compareKoreanPrintings,comparePhotographedPrinting}=require('./compact-photo-index')
 if(process.env.POCKETBOOK_COMPACT_INDEX){
     loadCv().catch(()=>{})
     prepareOcr().catch(()=>{})
@@ -171,10 +171,19 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
     }
     let promoTitle
     if(referenceCardId===undefined&&process.env.POCKETBOOK_COMPACT_INDEX&&dialect==='postgres'){
+        let reframe
+        try{
+            reframe=await stage('photo-boundary',()=>cropUprightCard(buffer,{nested:true}))
+            if(reframe){
+                const printing=await stage('reframed-printing',()=>comparePhotographedPrinting(reframe,{signal}))
+                if(printing)return {...printing,transform,detectedLanguage:printing.indexCards[0].language,warnings:[]}
+            }
+        }catch{checkAbort(signal)}
         const prospect=(!language||language==='en')?stage('promo-title',async()=>{
-            const cropped=await cropUprightCard(buffer)
+            const exactCrop=await cropUprightCard(buffer)
+            const cropped=exactCrop||reframe
             const input=cropped||buffer
-            return {promo:await readPromoTitle(input,{signal,cropped:Boolean(cropped)}),input}
+            return {promo:await readPromoTitle(input,{signal,cropped:Boolean(cropped),reframed:!exactCrop&&Boolean(reframe)}),input}
         }).catch(()=>null):null
         if(!language||language==='ko'){
             try{
@@ -197,15 +206,17 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
                         const reference=await downloadReference(card,{signal:promoSignal})
                         const [visual,grey,shape]=await Promise.all([fingerprint(reference.bytes),pixels(reference.bytes),edgeDescriptor(reference.bytes)])
                         checkAbort(promoSignal)
+                        const title=input!==buffer?correlation(photo,grey,[78,20,108,43],15,14,2):0
+                        const footer=input!==buffer?correlation(photo,grey,[22,468,90,20],15,15,2):0
                         return {card,reference,visualScore:similarity(color,visual),edgeScore:edgeSimilarity(edges.bits,shape.bits),
                             art:correlation(photo,grey,[75,105,200,150],22,18,3),
-                            printing:input!==buffer&&correlation(photo,grey,[78,20,108,43],15,14,2)>=.60&&
-                                correlation(photo,grey,[22,468,90,20],15,15,2)>=.5}
+                            title,footer}
                     }))
                     if(scores.some(result=>result.status!=='fulfilled'))return null
                     const [best,next]=scores.map(result=>result.value).sort((a,b)=>b.art-a.art)
                     // shortcut: this threshold covers skewed promo photos with an exact English title; widen with labeled fixtures.
-                    const verifiedCrop=best.printing&&best.visualScore>=.68&&best.art>=.42
+                    const verifiedCrop=best.visualScore>=.68&&best.title>=.60&&best.footer>=.5&&
+                        (best.art>=.42||(best.edgeScore>=.65&&best.title>=.74&&best.footer>=.74))
                     if((best.visualScore<.78&&!verifiedCrop)||best.edgeScore<.5||best.art<.30||(next&&best.art-next.art<.08))return null
                     const {card,visualScore,edgeScore}=best
                     rememberPreview(card.id,best.reference)
