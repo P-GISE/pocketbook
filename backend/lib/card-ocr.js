@@ -138,12 +138,13 @@ async function readRegions(buffer,{signal,quick=false,details=false,readTitleLin
     queue=job.catch(()=>{})
     return abortable(job,signal)
 }
-function readPromoTitle(buffer,{signal}={}){
+function readPromoTitle(buffer,{signal,cropped=false}={}){
     const job=queue.then(async()=>{
         checkAbort(signal)
         const resized=await sharp(buffer,{limitInputPixels:20000000}).rotate().resize(450,630,{fit:'fill'}).png().toBuffer()
-        const crop=await sharp(resized).extract({left:72,top:41,width:135,height:44})
-            .resize(540).grayscale().normalize().sharpen().png().toBuffer()
+        const titleRegion=cropped?{left:80,top:16,width:130,height:44}:{left:72,top:41,width:135,height:44}
+        const crop=await sharp(resized).extract(titleRegion)
+            .resize(titleRegion.width*4).grayscale().normalize().sharpen().png().toBuffer()
         const english=await promoWorker()
         checkAbort(signal)
         await english.setParameters({tessedit_pageseg_mode:PSM.SINGLE_LINE})

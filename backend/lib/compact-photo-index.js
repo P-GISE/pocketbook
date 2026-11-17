@@ -154,9 +154,12 @@ async function compareCompactIndex(buffer, { signal, databasePath = process.env.
     const { pixels, correlation } = require('./printing-comparison')
     const photo = await pixels(buffer)
     let [match] = ranked
-    if (ranked.slice(1).some(other => match.visualScore - other.visualScore < .02 || match.edgeScore - other.edgeScore < .025)) {
-        const rivals = ranked.filter(other => match.visualScore - other.visualScore < .02 || match.edgeScore - other.edgeScore < .025)
-        match = await distinguishJapanesePrinting(photo, rivals, signal)
+    const rivals = ranked.slice(1).filter(other => {
+        if (match.card.language !== other.card.language && match.edgeScore >= .94 && match.edgeScore - other.edgeScore >= .05) return false
+        return match.visualScore - other.visualScore < .02 || match.edgeScore - other.edgeScore < .025
+    })
+    if (rivals.length) {
+        match = await distinguishPrinting(photo, [match,...rivals], signal)
     }
     if (!match?.card.name || match.visualScore < .92 || match.edgeScore < .9) return null
     const { card, visualScore, edgeScore, matchScore } = match
@@ -198,8 +201,9 @@ function getCompactImage(key, databasePath = process.env.POCKETBOOK_COMPACT_INDE
     return null
 }
 
-async function distinguishJapanesePrinting(photo, candidates, signal) {
-    if (candidates.length !== 2 || candidates.some(({card}) => card.language !== 'ja' || !card.name)
+async function distinguishPrinting(photo, candidates, signal) {
+    const language=candidates[0].card.language
+    if (candidates.length !== 2 || !['ja','ko'].includes(language) || candidates.some(({card}) => card.language !== language || !card.name)
         || candidates[0].card.set_code === candidates[1].card.set_code) return null
     const names = candidates.map(({card}) => card.name.normalize('NFKC').replace(/[^\p{L}\p{N}]/gu, ''))
     if (names[0] !== names[1]) return null
@@ -210,7 +214,7 @@ async function distinguishJapanesePrinting(photo, candidates, signal) {
         const { card } = candidate
         const image = getCompactImage([card.provider, card.language, card.external_id].join(':'), candidate.path)
         if (!image) return null
-        const printedRegion = correlation(photo, await pixels(image.bytes), [22, 464, 120, 25], 15, 12)
+        const printedRegion = correlation(photo, await pixels(image.bytes), language==='ko'?[22,468,85,20]:[22,464,120,25], 15, 12)
         scores.push({ candidate, printedRegion })
     }
     scores.sort((a,b) => b.printedRegion - a.printedRegion)

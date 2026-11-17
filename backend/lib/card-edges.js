@@ -21,6 +21,34 @@ async function edgeDescriptor(buffer){
     const png=await sharp(pixels,{raw:{width:WIDTH,height:HEIGHT,channels:1}}).png().toBuffer()
     return {bits,png}
 }
+async function cropUprightCard(buffer){
+    const {cv}=await loadCv()
+    const {data,info}=await sharp(buffer,{limitInputPixels:20000000}).rotate()
+        .resize(480,640,{fit:'inside',withoutEnlargement:true}).greyscale().raw().toBuffer({resolveWithObject:true})
+    const {width,height}=info
+    const gray=cv.matFromArray(height,width,cv.CV_8UC1,data)
+    const mask=new cv.Mat(),hierarchy=new cv.Mat(),contours=new cv.MatVector()
+    let best
+    try{
+        cv.threshold(gray,mask,0,255,cv.THRESH_BINARY_INV|cv.THRESH_OTSU)
+        cv.findContours(mask,contours,hierarchy,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE)
+        for(let i=0;i<contours.size();i++){
+            const contour=contours.get(i)
+            try{
+                const rect=cv.boundingRect(contour),area=rect.width*rect.height
+                const ratio=rect.width/rect.height
+                if(rect.x<4||rect.y<4||rect.x+rect.width>width-4||rect.y+rect.height>height-4||
+                    ratio<.68||ratio>.78||area<width*height*.25||
+                    Math.abs(cv.contourArea(contour))<area*.85)continue
+                if(!best||area>best.width*best.height)best=rect
+            }finally{contour.delete()}
+        }
+    }finally{gray.delete();mask.delete();hierarchy.delete();contours.delete()}
+    if(!best)return null
+    return sharp(buffer,{limitInputPixels:20000000}).rotate()
+        .resize(width,height,{fit:'fill'}).extract({left:best.x,top:best.y,width:best.width,height:best.height})
+        .png().toBuffer()
+}
 function unpack(bits){const result=new Uint8Array(WIDTH*HEIGHT);for(let i=0;i<result.length;i++)result[i]=(bits[i>>3]>>(i&7))&1;return result}
 function distanceMap(mask){
     const d=new Float32Array(mask.length)
@@ -47,4 +75,4 @@ function compareEdges(aBits){
     }
 }
 function edgeSimilarity(aBits,bBits){return compareEdges(aBits)(bBits)}
-module.exports={edgeDescriptor,edgeSimilarity,compareEdges,loadCv,VERSION,WIDTH,HEIGHT}
+module.exports={edgeDescriptor,edgeSimilarity,compareEdges,loadCv,cropUprightCard,VERSION,WIDTH,HEIGHT}

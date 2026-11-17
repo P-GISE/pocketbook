@@ -10,7 +10,7 @@ const {orientFromCachedReferences,enrichRecognition}=require('./recognition-evid
 const {enhancePhoto}=require('./photo-variants')
 const {extractCardEvidence}=require('./card-text-evidence')
 const {fingerprint,similarity}=require('./image-features')
-const {edgeDescriptor,edgeSimilarity,loadCv}=require('./card-edges')
+const {edgeDescriptor,edgeSimilarity,loadCv,cropUprightCard}=require('./card-edges')
 const {compareCompactIndex,compareKoreanPrintings}=require('./compact-photo-index')
 if(process.env.POCKETBOOK_COMPACT_INDEX){
     loadCv().catch(()=>{})
@@ -171,7 +171,11 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
     }
     let promoTitle
     if(referenceCardId===undefined&&process.env.POCKETBOOK_COMPACT_INDEX&&dialect==='postgres'){
-        const prospect=(!language||language==='en')?stage('promo-title',()=>readPromoTitle(buffer,{signal})).catch(()=>null):null
+        const prospect=(!language||language==='en')?stage('promo-title',async()=>{
+            const cropped=await cropUprightCard(buffer)
+            const input=cropped||buffer
+            return {promo:await readPromoTitle(input,{signal,cropped:Boolean(cropped)}),input}
+        }).catch(()=>null):null
         if(!language||language==='ko'){
             try{
                 const printing=await stage('korean-printing-regions',()=>compareKoreanPrintings(buffer,{signal,readColor,readEdges}))
@@ -179,7 +183,7 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
             }catch{checkAbort(signal)}
         }
         try{
-            const promo=await prospect
+            const {promo,input}=await prospect||{}
             if(promo){
                 promoTitle=promo.title
                 const promoSignal=AbortSignal.any([signal,AbortSignal.timeout(5500)])
@@ -187,19 +191,22 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
                     const rows=await searchPromos(promo.title,null,promoSignal)
                     if(!rows.length)return null
                     const {pixels,correlation}=require('./printing-comparison')
-                    const [photo,[color,edges]]=await Promise.all([pixels(buffer),readFeatures()])
+                    const [photo,[color,edges]]=await Promise.all([pixels(input),input===buffer?readFeatures():Promise.all([fingerprint(input),edgeDescriptor(input)])])
                     const scores=await Promise.allSettled(rows.map(async row=>{
                         const card=present('tcgdex','en',row,'limitless-mep')
                         const reference=await downloadReference(card,{signal:promoSignal})
                         const [visual,grey,shape]=await Promise.all([fingerprint(reference.bytes),pixels(reference.bytes),edgeDescriptor(reference.bytes)])
                         checkAbort(promoSignal)
                         return {card,reference,visualScore:similarity(color,visual),edgeScore:edgeSimilarity(edges.bits,shape.bits),
-                            art:correlation(photo,grey,[75,105,200,150],22,18,3)}
+                            art:correlation(photo,grey,[75,105,200,150],22,18,3),
+                            printing:input!==buffer&&correlation(photo,grey,[78,20,108,43],15,14,2)>=.60&&
+                                correlation(photo,grey,[22,468,90,20],15,15,2)>=.5}
                     }))
                     if(scores.some(result=>result.status!=='fulfilled'))return null
                     const [best,next]=scores.map(result=>result.value).sort((a,b)=>b.art-a.art)
                     // shortcut: this threshold covers skewed promo photos with an exact English title; widen with labeled fixtures.
-                    if(best.visualScore<.78||best.edgeScore<.5||best.art<.30||(next&&best.art-next.art<.08))return null
+                    const verifiedCrop=best.printing&&best.visualScore>=.68&&best.art>=.42
+                    if((best.visualScore<.78&&!verifiedCrop)||best.edgeScore<.5||best.art<.30||(next&&best.art-next.art<.08))return null
                     const {card,visualScore,edgeScore}=best
                     rememberPreview(card.id,best.reference)
                     return {...card,visualScore,edgeScore,ocrScore:textEvidence(promo,card).score}
