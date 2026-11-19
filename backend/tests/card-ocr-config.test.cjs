@@ -7,7 +7,7 @@ function fixture(env={}){
     for(const method of ['rotate','flatten','resize','grayscale','normalize','sharpen','png'])chain[method]=()=>chain
     chain.toBuffer=async()=>Buffer.from('normalized')
     const worker={setParameters:async()=>{},recognize:async()=>({data:{text:'Card',confidence:90}}),terminate:async()=>{}}
-    const requireMock=name=>name==='sharp'?()=>chain:name==='tesseract.js'?{PSM:{SPARSE_TEXT:11},createWorker:async(...args)=>{calls.push(args);return worker}}:name==='node:fs'?{constants:fs.constants,accessSync:file=>files.push(file)}:require(name==='./request-abort'?'../lib/request-abort':name)
+    const requireMock=name=>name==='sharp'?()=>chain:name==='tesseract.js'?{PSM:{SPARSE_TEXT:11},createWorker:async(...args)=>{calls.push(args);return worker}}:name==='node:fs'?{constants:fs.constants,accessSync:file=>files.push(file)}:require(name.startsWith('./')?'../lib/'+name.slice(2):name)
     vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/card-ocr.js'),'utf8'),{require:requireMock,module,exports:module.exports,Buffer,process:{env},__dirname:path.join(__dirname,'../lib')})
     return {...module.exports,calls,files}
 }

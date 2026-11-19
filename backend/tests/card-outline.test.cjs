@@ -21,7 +21,7 @@ function fixture(responses,{bright=false}={}){
  }
  const requireMock=name=>name==='sharp'?sharp:name==='tesseract.js'?{PSM:{SPARSE_TEXT:11,SINGLE_LINE:7},createWorker:async()=>{
   const id=++workerId;return {setParameters:async p=>parameters.push(p.tessedit_pageseg_mode),terminate:async()=>terminations.push(id),recognize:async(...args)=>{calls.push(args);const response=responses.shift();return typeof response==='function'?response():{data:response}}}
- }}:require(name==='./request-abort'?'../lib/request-abort':name)
+ }}:require(name.startsWith('./')?'../lib/'+name.slice(2):name)
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/card-ocr.js'),'utf8'),{require:requireMock,module,exports:module.exports,Buffer,Uint32Array,process:{env:{}},__dirname:path.join(__dirname,'../lib')})
  return {...module.exports,calls,parameters,terminations}
 }

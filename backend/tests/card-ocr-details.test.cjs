@@ -8,7 +8,7 @@ function fixture(reads){
  const requireMock=name=>name==='sharp'?()=>chain:name==='tesseract.js'?{PSM:{SPARSE_TEXT:11},createWorker:async()=>{
   const id=workers.push(true)
   return {setParameters:async()=>{},recognize:async(buffer,options)=>{calls.push(options?.rectangle);const next=reads.shift();return typeof next==='function'?next():{data:next}},terminate:async()=>{terminations.push(id)}}
- }}:require(name==='./request-abort'?'../lib/request-abort':name)
+ }}:require(name==='./request-abort'?'../lib/request-abort':name==='./card-text-evidence'?'../lib/card-text-evidence':name)
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/card-ocr.js'),'utf8'),{require:requireMock,module,exports:module.exports,Buffer,process:{env:{}},__dirname:path.join(__dirname,'../lib')})
  return {...module.exports,calls,terminations,workers}
 }
