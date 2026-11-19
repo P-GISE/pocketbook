@@ -4,10 +4,128 @@ import { createRequire } from 'node:module'
 import { test } from 'node:test'
 const require=createRequire(import.meta.url)
 const catalogSource=await readFile(new URL('../src/lib/cardCatalog.js',import.meta.url),'utf8')
-const {matchCatalog,searchCatalogPage}=await import(`data:text/javascript;base64,${Buffer.from(catalogSource).toString('base64')}`)
+const {matchCatalog,searchCatalogPage,priceSummary}=await import(`data:text/javascript;base64,${Buffer.from(catalogSource).toString('base64')}`)
+const detailSource=await readFile(new URL('../src/lib/cardDetail.js',import.meta.url),'utf8')
+const {catalogIdFor}=await import(`data:text/javascript;base64,${Buffer.from(detailSource).toString('base64')}`)
 const {parse,compileTemplate}=require('@vue/compiler-sfc')
 const parsed=parse(await readFile(new URL('../src/components/pocketbook/CardRegistration.vue',import.meta.url),'utf8'))
-const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}; return')
+const script=`const catalogIdFor=${catalogIdFor.toString()};\n`+parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}; return')
+
+function registrationPrices() {
+    const component=new Function('priceSummary',script)(priceSummary),requests=[]
+    const ctx={...component.data(),step:2,$refs:{dialog:{open:true}},$axios:{get:(url,options)=>new Promise((resolve,reject)=>requests.push({url,...options,resolve,reject}))}}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    ctx.stopCamera=()=>{}
+    return {component,ctx,requests}
+}
+const priceCandidate=id=>({id,name:'Pikachu',image:'/api/cards/catalog/compact-image/'+encodeURIComponent(id),prices:[]})
+const quote={provider:'cardmarket',variant:'unspecified',type:'trend',amount:12,currency:'EUR',observedAt:'2026-11-18T00:00:00Z'}
+
+test('registration support hint follows a completed no-match result, not an outage or cancelled search',async()=>{
+    let outcome=[]
+    const component=new Function('matchCatalog','rankImages',script)(async()=>{if(outcome instanceof Error)throw outcome;return outcome},()=>{})
+    const ctx={...component.data(),step:2,$refs:{dialog:{open:true}}}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    ctx.cropped=()=>({toDataURL:()=> 'photo'})
+    assert.equal(ctx.catalogNoMatch,false)
+    const search=ctx.findCatalogCard()
+    assert.equal(ctx.catalogNoMatch,false);assert.equal(ctx.catalogBusy,true)
+    await search;assert.equal(ctx.catalogNoMatch,true)
+    ctx.cancelCatalog();assert.equal(ctx.catalogNoMatch,false)
+    outcome=Error('offline');await ctx.findCatalogCard();assert.equal(ctx.catalogNoMatch,false)
+    outcome=Object.assign(Error('no verified candidate'),{code:'NO_CATALOG_MATCH'})
+    await ctx.findCatalogCard();assert.equal(ctx.catalogNoMatch,false)
+    outcome=[priceCandidate('unknown-card')];await ctx.findCatalogCard();assert.equal(ctx.catalogNoMatch,false)
+})
+
+test('HTTP 200 empty matches with warnings preserve the warning without claiming unsupported scope',async()=>{
+    const warning='일부 원본 조회를 완료하지 못했습니다.'
+    let data={cards:[],warnings:[]}
+    const component=new Function('matchCatalog','rankImages',script)(matchCatalog,()=>{throw Error('empty matches must not rank images')})
+    const ctx={...component.data(),step:2,$refs:{dialog:{open:true}},$axios:{post:async()=>({status:200,data})}}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    ctx.cropped=()=>({toDataURL:()=> 'photo'})
+    await ctx.findCatalogCard();assert.equal(ctx.catalogNoMatch,true)
+    data={cards:[],warnings:[warning],partial:true,pending:true}
+    await assert.rejects(()=>matchCatalog(ctx.cropped(),ctx.$axios,()=>{}),error=>error.code==='NO_CATALOG_MATCH')
+    await ctx.findCatalogCard()
+    assert.equal(ctx.catalogNoMatch,false);assert.equal(ctx.catalogBusy,false)
+    assert.deepEqual(ctx.catalogMatches,[]);assert.equal(ctx.catalogMatch,null)
+    assert.ok(ctx.catalogStatus.includes(warning))
+})
+
+test('only a completed empty search renders general support limits and manual registration',async()=>{
+    const Vue=require('vue'),{compile}=require('@vue/compiler-dom'),{renderToString}=require('@vue/server-renderer')
+    for(const [catalogNoMatch,catalogBusy] of [[false,false],[false,true],[true,true],[true,false]]){
+        const component=new Function(script)(),initial=component.data
+        component.render=new Function('Vue',compile(parsed.descriptor.template.content,{mode:'function',prefixIdentifiers:true}).code)(Vue)
+        component.data=()=>({...initial(),step:catalogNoMatch?2:0,catalogNoMatch,catalogBusy})
+        const html=await renderToString(Vue.createSSRApp(component))
+        if(catalogNoMatch&&!catalogBusy){
+            assert.match(html,/한국어·일본어·영어 실물 TCG/);assert.match(html,/Pocket·커스텀·비공식 카드/)
+            assert.match(html,/수동으로 등록할 수 있어요/);assert.match(html,/카드 정보 수동 입력/)
+        }else assert.doesNotMatch(html,/Pocket·커스텀·비공식 카드/)
+        assert.doesNotMatch(html,/가짜 카드|위조 카드|이 사진은/)
+    }
+})
+
+test('registration displays the selected name and image before exact-card prices arrive',async()=>{
+    for(const id of ['tcgdex:en:base1-58','tcgdex:ja:SV1a-004','618','tcgdex:en:A1-001']){
+        const {ctx,requests}=registrationPrices(),card=priceCandidate(id)
+        assert.equal(ctx.selectCatalogCard(card),undefined)
+        assert.equal(ctx.catalogMatch,card);assert.equal(ctx.form.name,card.name);assert.equal(ctx.catalogMatch.image,card.image)
+        assert.equal(ctx.catalogBusy,false);assert.equal(ctx.catalogPriceBusy,true);assert.match(ctx.catalogPriceMessage,/확인하고/)
+        assert.equal(requests.length,1)
+        assert.equal(requests[0].url,'/cards/catalog/'+(/^\d+$/.test(id)?id:'remote/'+encodeURIComponent(id))+'/prices')
+        assert.equal(requests[0].signal.aborted,false)
+        requests[0].resolve({data:{prices:[quote],status:'live'}});await new Promise(setImmediate)
+        assert.deepEqual(ctx.catalogMatch.prices,[quote]);assert.match(ctx.priceSummary(ctx.catalogMatch),/12 EUR/)
+        assert.equal(ctx.catalogPriceBusy,false)
+    }
+})
+
+test('reselecting the same card cannot revive obsolete price responses or errors',async()=>{
+    const {ctx,requests}=registrationPrices(),first=priceCandidate('tcgdex:en:base1-58'),second=priceCandidate('tcgdex:en:base2-87')
+    ctx.selectCatalogCard(first);ctx.selectCatalogCard(second);ctx.selectCatalogCard(first)
+    assert.equal(requests[0].signal.aborted,true);assert.equal(requests[1].signal.aborted,true)
+    requests[2].resolve({data:{prices:[quote],status:'live'}});await new Promise(setImmediate)
+    const message=ctx.catalogPriceMessage
+    requests[0].resolve({data:{prices:[{...quote,amount:999}],status:'live'}})
+    requests[1].reject(Error('obsolete failure'));await new Promise(setImmediate)
+    assert.equal(ctx.catalogMatch,first);assert.deepEqual(first.prices,[quote]);assert.deepEqual(second.prices,[])
+    assert.equal(ctx.catalogPriceMessage,message);assert.equal(ctx.catalogPriceBusy,false)
+})
+
+test('cancel, reset and unmount abort registration prices and ignore late responses',async()=>{
+    for(const action of ['cancelCatalog','invalidate','beforeUnmount']){
+        const {component,ctx,requests}=registrationPrices(),card=priceCandidate('tcgdex:ja:SV1a-004')
+        ctx.selectCatalogCard(card)
+        if(action==='beforeUnmount'){component.beforeUnmount.call(ctx);ctx.$refs={}}
+        else ctx[action]()
+        assert.equal(requests[0].signal.aborted,true);assert.equal(ctx.catalogPriceBusy,false)
+        requests[0].resolve({data:{prices:[quote],status:'live'}});await new Promise(setImmediate)
+        assert.deepEqual(card.prices,[]);assert.equal(ctx.catalogPriceMessage,'')
+    }
+})
+
+test('registration distinguishes unsupported Korean prices, empty data and failed requests',async()=>{
+    for(const status of ['unsupported_source','no_data','error','stale']){
+        const {ctx,requests}=registrationPrices(),card=priceCandidate(status==='unsupported_source'?'pokemon-korea:ko:BS2023002004':'tcgdex:en:base1-58')
+        if(status==='stale')card.prices=[quote]
+        ctx.selectCatalogCard(card)
+        if(status==='error'||status==='stale')requests[0].reject(Error('offline'))
+        else requests[0].resolve({data:{prices:[],status}})
+        await new Promise(setImmediate)
+        assert.match(ctx.catalogPriceMessage,{unsupported_source:/한국 공식.*제공하지/,no_data:/가격 정보가 없/,error:/불러오지 못/,stale:/연결 오류.*저장된 가격/}[status])
+        assert.deepEqual(card.prices,status==='stale'?[quote]:[]);assert.equal(ctx.catalogPriceBusy,false)
+    }
+    const {ctx,requests}=registrationPrices()
+    ctx.selectCatalogCard({...priceCandidate('fake-card'),name:'Charizard'})
+    assert.equal(requests.length,0);assert.match(ctx.catalogPriceMessage,/연결되면/)
+    ctx.selectCatalogCard(priceCandidate('official-printing:ko:M6a-160'))
+    assert.equal(requests.length,0);assert.match(ctx.catalogPriceMessage,/시세 원천이 연결되어 있지/)
+    assert.match(parsed.descriptor.template.content,/class="hint price-info"[^>]*role="status"/)
+})
 
 test('web search discloses partial comparison counts while retaining the probability disclaimer',async()=>{
     const items=[{id:'one'},{id:'two'},{id:'three'}]

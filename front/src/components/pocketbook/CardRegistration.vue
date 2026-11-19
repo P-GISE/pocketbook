@@ -156,6 +156,7 @@
                             <span>{{ selectedImage === 'reference' ? '선택됨' : '이 이미지 사용' }}</span>
                         </button>
                     </div>
+                    <div class="registration-result">
                     <p class="hint catalog-status" :class="{ 'catalog-status-busy': catalogBusy && !catalogMatch }" role="status">{{ catalogStatus }}</p>
                     <p v-if="catalogMatch && describeRecognition(catalogMatch)" class="hint" role="status">{{ describeRecognition(catalogMatch) }}</p>
                     <fieldset v-if="catalogMatches.length > 1" class="candidate-comparison" aria-label="카드 후보 선택">
@@ -197,8 +198,13 @@
                         <div><dt>메모</dt><dd>{{ catalogMatch.memo || '등록 정보 없음' }}</dd></div>
                     </dl>
                     <p v-if="catalogMatch?.badgeEvidence" class="hint">ex 배지 영역이 기준 이미지와 유사합니다. 카드명과 번호도 함께 확인하세요.</p>
-                    <p v-if="catalogMatch" class="hint price-info">{{ priceSummary(catalogMatch) }}</p>
-                    <p v-else class="hint">API에서 카드를 찾지 못했다면 수동 입력으로 등록할 수 있어요.</p>
+                    <p v-if="catalogMatch" class="hint price-info" role="status" :aria-busy="catalogPriceBusy">
+                        {{ catalogPriceMessage }}<br v-if="catalogPriceMessage && catalogMatch.prices?.length" />
+                        <template v-if="catalogMatch.prices?.length || !catalogPriceMessage">{{ priceSummary(catalogMatch) }}</template>
+                    </p>
+                    <p v-else class="hint">카드를 찾지 못했다면 수동 입력으로 등록할 수 있어요.</p>
+                    <p v-if="(catalogNoMatch || catalogStatus) && !catalogBusy && !catalogMatch" class="hint">자동 검색은 한국어·일본어·영어 실물 TCG 카드를 지원합니다. Pocket·커스텀·비공식 카드는 현재 자동 검색과 시세 조회를 지원하지 않지만 수동으로 등록할 수 있어요.</p>
+                    </div>
                 </section>
             </div>
             </div>
@@ -219,6 +225,7 @@ import { markRaw } from 'vue'
 import { fileImage, imageCanvas, loadImage, searchQuery } from '@/lib/pocketbook'
 import { rankImages, straightenCard, correctCardCorners, prepareCardDetection, detectCameraCard } from '@/lib/cardVision'
 import { createCaptureTracker } from '@/lib/cardCapture'
+import { catalogIdFor } from '@/lib/cardDetail'
 import { matchCatalog, normalizeCatalog, registrationRecord, priceSummary, printingLabel, searchCatalogPage, recognitionSummary } from '@/lib/cardCatalog'
 export default {
     components: { CardInfoFields },
@@ -241,11 +248,16 @@ export default {
             catalogMatch: null,
             catalogMatches: [],
             catalogBusy: false,
+            catalogNoMatch: false,
             catalogElapsed: 0,
             catalogElapsedTimer: null,
             catalogStatus: '',
             catalogJob: 0,
             catalogAbort: null,
+            catalogPriceJob: 0,
+            catalogPriceAbort: null,
+            catalogPriceBusy: false,
+            catalogPriceMessage: '',
             referenceQuery: '',
             referenceLanguage: 'all',
             referenceCards: [],
@@ -691,6 +703,8 @@ export default {
         },
         priceSummary(card) { return priceSummary(card) },
         cancelCatalog() {
+            this.cancelCatalogPrices()
+            this.catalogNoMatch=false
             this.catalogJob++
             this.catalogAbort?.abort()
             this.catalogAbort=null
@@ -767,15 +781,49 @@ export default {
                 if(!current())return
                 const candidates=referenceId?matches.filter(card=>card.id===referenceId):matches
                 this.catalogMatches=candidates
+                this.catalogNoMatch=!candidates.length
                 if(candidates.length)this.selectCatalogCard(candidates[0])
                 this.catalogStatus=candidates.length?`${candidates[0].name} · ${candidates[0].recognition?.method==='ocr+edges'?'OCR 글자 검색':candidates[0].recognition?.method==='visual+edges'?'서버 이미지·윤곽':'MobileNet 이미지'} 비교에서 가장 가까운 카드의 이미지와 정보를 불러왔어요. 같은 카드인지 확인해주세요.`:referenceId?'선택한 카드와 사진의 유사도가 충분하지 않습니다. 다른 판본이나 카드 번호를 확인해주세요.':'가까운 후보가 없습니다. API에서 이름·번호로 찾거나 수동으로 카드 정보를 입력해주세요.'
                 if(candidates[0]?.warnings?.length)this.catalogStatus+=' '+candidates[0].warnings.join(' ')
-            } catch(error) {if(current()&&!controller.signal.aborted)this.catalogStatus=error.message}
+            } catch(error) {if(current()&&!controller.signal.aborted){this.catalogStatus=error.message;this.catalogNoMatch=false}}
             finally {if(current()){this.catalogBusy=false;this.catalogAbort=null}}
         },
         selectCatalogCard(card) {
             this.catalogMatch=card
             if(!this.manualInfo)this.form={name:card.name,person:card.person,clue:card.clue,memo:card.memo}
+            this.loadCatalogPrices(card)
+        },
+        cancelCatalogPrices() {
+            this.catalogPriceJob++
+            this.catalogPriceAbort?.abort()
+            this.catalogPriceAbort=null
+            this.catalogPriceBusy=false
+            this.catalogPriceMessage=''
+        },
+        async loadCatalogPrices(card) {
+            this.cancelCatalogPrices()
+            if(String(card.id).startsWith('official-printing:ko:')){
+                this.catalogPriceMessage='이 한국어판은 시세 원천이 연결되어 있지 않습니다. 국내 거래처에서 직접 확인해주세요.'
+                return
+            }
+            const id=catalogIdFor({catalogId:card.id}),job=this.catalogPriceJob
+            if(!id){this.catalogPriceMessage='카탈로그 카드가 연결되면 가격을 조회할 수 있어요.';return}
+            const controller=new AbortController()
+            this.catalogPriceAbort=controller
+            this.catalogPriceBusy=true
+            this.catalogPriceMessage=card.prices?.length?'저장된 가격을 표시하며 최신 정보를 확인 중입니다.':'최신 가격을 확인하고 있어요.'
+            const current=()=>job===this.catalogPriceJob&&!controller.signal.aborted&&this.catalogMatch?.id===card.id&&this.step===2&&this.$refs.dialog?.open
+            try {
+                const segment=/^\d+$/.test(id)?id:'remote/'+encodeURIComponent(id)
+                const {data}=await this.$axios.get(`/cards/catalog/${segment}/prices`,{params:{refresh:'0'},signal:controller.signal,timeout:90000})
+                if(!current())return
+                this.catalogMatch.prices=Array.isArray(data.prices)?data.prices:[]
+                this.catalogPriceMessage=data.stale?'최신 조회에 실패해 마지막 저장 가격을 표시합니다.':data.status==='unsupported_source'?'한국 공식 카드 원천은 가격을 제공하지 않습니다. 국내 거래처에서 직접 확인해주세요.':this.catalogMatch.prices.length?(data.cached?'최근 조회한 캐시 가격입니다(최대 45초). 가격 기준 시각을 확인해주세요.':'제공처에서 조회했습니다. 가격 기준 시각을 확인해주세요.'):'제공처에 이 카드의 가격 정보가 없습니다.'
+            } catch(error) {
+                if(current())this.catalogPriceMessage=this.catalogMatch.prices?.length?'연결 오류로 저장된 가격을 표시합니다.':error.response?.data?.error||'가격을 불러오지 못했습니다.'
+            } finally {
+                if(current()){this.catalogPriceBusy=false;this.catalogPriceAbort=null}
+            }
         },
         describePrinting(card) { return printingLabel(card) },
         describeRecognition(card) { return recognitionSummary(card) },
@@ -910,7 +958,6 @@ export default {
 .candidate-pick b {
     display: block;
 }
-.info-step.current { overflow-y:auto; }
 .reference-search { min-width:0; }
 .reference-search summary { cursor:pointer; }
 .reference-search-controls { display:flex; flex-wrap:wrap; align-items:end; gap:8px; margin:8px 0; }
@@ -922,5 +969,4 @@ export default {
 .reference-results img { width:48px; height:68px; object-fit:contain; }
 .reference-results li div { flex:1; min-width:0; font-size:13px; overflow-wrap:anywhere; }
 .reference-results span,.reference-results a { display:block; }
-@media (max-width:899px) { .info-step .image-options { flex:none; min-height:180px; max-height:300px; } }
 </style>
