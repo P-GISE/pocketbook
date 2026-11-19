@@ -5,13 +5,13 @@ import {createRequire} from 'node:module'
 const require=createRequire(import.meta.url)
 const {parse,compileTemplate}=require('@vue/compiler-sfc')
 const source=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),'utf8')
-const {newBinder,readCollection,parseCollectionBackup,STORAGE_KEY,MAX_BACKUP_BYTES,coverStyle}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
+const {newBinder,readCollection,parseCollectionBackup,STORAGE_KEY,MAX_BACKUP_BYTES,coverStyle,BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 const viewSource=await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8')
 const parsed=parse(viewSource)
 const script=parsed.descriptor.script.content.replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CardInfoFields = {}; return')
 const collection=binder=>({version:2,cards:[],binders:[binder],activeBinderId:binder.id})
 function fixture(){
- const component=new Function('BinderEditor','CardRegistration','CardReferenceEditor','CollectionTracker','coverStyle','parseCollectionBackup','MAX_BACKUP_BYTES','STORAGE_KEY',script)({}, {}, {}, {},coverStyle,parseCollectionBackup,MAX_BACKUP_BYTES,STORAGE_KEY)
+ const component=new Function('BinderEditor','CardRegistration','CardReferenceEditor','CollectionTracker','coverStyle','BOOKMARK_COLORS','parseCollectionBackup','MAX_BACKUP_BYTES','STORAGE_KEY',script)({}, {}, {}, {},coverStyle,BOOKMARK_COLORS,parseCollectionBackup,MAX_BACKUP_BYTES,STORAGE_KEY)
  const binder=newBinder('북마크 바인더'),next=newBinder('다른 바인더'),ctx={...component.data(),binders:[binder,next],activeBinderId:binder.id,notices:[],$refs:{bookmarkDialog:{open:false,showModal(){this.open=true},close(){this.open=false}},editor:{close(){}}},$nextTick:fn=>fn()}
  for(const [name,method] of Object.entries(component.methods))ctx[name]=method.bind(ctx)
  Object.defineProperty(ctx,'activeBinder',{get:()=>component.computed.activeBinder.call(ctx)})
@@ -21,19 +21,23 @@ function fixture(){
  return {component,ctx,binder,next,saved:()=>saved}
 }
 
-test('page bookmarks round trip through storage and v2 backups while old binders gain an empty list',()=>{
+test('five opaque bookmark colors round trip while legacy marks normalize to rose',()=>{
+ const colors={rose:'#e7a0a0',sage:'#a9c68f',sky:'#8fc8e8',lavender:'#b9a4df',yellow:'#f2c85b'}
+ assert.deepEqual(BOOKMARK_COLORS,colors)
  const binder=newBinder();assert.deepEqual(binder.bookmarks,[])
- binder.bookmarks=[{page:2,label:'반짝이는 카드'},{page:5,label:'5쪽'}]
+ binder.bookmarks=Object.keys(colors).map((color,index)=>({page:index+1,label:color,color}))
  const value=collection(binder),raw=JSON.stringify(value)
  globalThis.localStorage={getItem:()=>raw}
  assert.deepEqual(readCollection().binders[0].bookmarks,binder.bookmarks)
  assert.deepEqual(parseCollectionBackup(raw).binders[0].bookmarks,binder.bookmarks)
+ value.binders[0].bookmarks=[{page:2,label:'예전 북마크'}]
+ assert.deepEqual(parseCollectionBackup(JSON.stringify(value)).binders[0].bookmarks,[{page:2,label:'예전 북마크',color:'rose'}])
  delete value.binders[0].bookmarks
  assert.deepEqual(parseCollectionBackup(JSON.stringify(value)).binders[0].bookmarks,[])
 })
 
 test('invalid duplicate or out of range bookmark data is rejected without overwriting the original',()=>{
- const invalid=[null,{},[{page:0,label:'bad'}],[{page:7,label:'bad'}],[{page:1.5,label:'bad'}],[{page:1,label:''}],[{page:1,label:'x'.repeat(33)}],[{page:1,label:'bad\nlabel'}],[{page:1,label:'a'},{page:1,label:'b'}],[{page:1,label:'a',extra:true}]]
+ const invalid=[null,{},[{page:0,label:'bad'}],[{page:7,label:'bad'}],[{page:1.5,label:'bad'}],[{page:1,label:''}],[{page:1,label:'x'.repeat(33)}],[{page:1,label:'bad\nlabel'}],[{page:1,label:'a'},{page:1,label:'b'}],[{page:1,label:'a',color:'orange'}],[{page:1,label:'a',color:'rose',extra:true}]]
  for(const bookmarks of invalid){
   const binder=newBinder();binder.bookmarks=bookmarks;const raw=JSON.stringify(collection(binder));let writes=0
   globalThis.localStorage={getItem:()=>raw,setItem:()=>writes++}
@@ -43,17 +47,19 @@ test('invalid duplicate or out of range bookmark data is rejected without overwr
  }
 })
 
-test('saving and renaming a bookmark affects only its physical page and binder',()=>{
+test('saving and renaming a colored bookmark affects only its physical page and binder',()=>{
  const {ctx,next,saved}=fixture();ctx.bookPosition=1
  ctx.openBookmark(4);assert.equal(ctx.bookmarkForm.page,4)
- ctx.bookmarkForm.label='  좋아하는 카드  ';assert.equal(ctx.saveBookmark(),true)
- assert.deepEqual(ctx.activeBinder.bookmarks,[{page:4,label:'좋아하는 카드'}]);assert.deepEqual(next.bookmarks,[])
+ assert.equal(ctx.bookmarkForm.color,'rose')
+ ctx.bookmarkForm.label='  좋아하는 카드  ';ctx.bookmarkForm.color='sky';assert.equal(ctx.saveBookmark(),true)
+ assert.deepEqual(ctx.activeBinder.bookmarks,[{page:4,label:'좋아하는 카드',color:'sky'}]);assert.deepEqual(next.bookmarks,[])
  assert.equal(JSON.parse(saved()).binders[0].bookmarks[0].page,4)
- ctx.openBookmark(4);ctx.bookmarkForm.label='';ctx.saveBookmark()
- assert.deepEqual(ctx.activeBinder.bookmarks,[{page:4,label:'4쪽'}])
+ ctx.openBookmark(4);assert.equal(ctx.bookmarkForm.color,'sky');ctx.bookmarkForm.label='';ctx.saveBookmark()
+ assert.deepEqual(ctx.activeBinder.bookmarks,[{page:4,label:'4쪽',color:'sky'}])
  ctx.openBookmark(2);ctx.bookmarkForm.label='앞쪽';ctx.saveBookmark()
  assert.deepEqual(ctx.activeBinder.bookmarks.map(mark=>mark.page),[2,4])
- ctx.removeBookmark(4);assert.deepEqual(ctx.activeBinder.bookmarks,[{page:2,label:'앞쪽'}])
+ assert.equal(ctx.activeBinder.bookmarks[0].color,'rose')
+ ctx.removeBookmark(4);assert.deepEqual(ctx.activeBinder.bookmarks,[{page:2,label:'앞쪽',color:'rose'}])
 })
 
 test('bookmark jump opens the exact page spread from covers and cancels a previous turn',()=>{

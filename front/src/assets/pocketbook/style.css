@@ -58,32 +58,15 @@ button:disabled {
 }
 
 header {
-    min-height: 68px;
-    padding: 8px max(var(--page-gutter), calc((100% - var(--page-max))/2 + var(--page-gutter)));
+    min-height: 82px;
+    padding: 4px max(var(--page-gutter), calc((100% - var(--page-max))/2 + var(--page-gutter)));
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: minmax(180px, 1fr) minmax(360px, 720px) minmax(270px, 1fr);
+    gap: 12px;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--line);
     background: var(--paper);
-}
-
-.header-intro {
-    min-width: 0;
-    text-align: center;
-}
-
-.header-intro h1 {
-    margin: 0 0 3px;
-    font-size: 18px;
-    letter-spacing: -0.7px;
-}
-
-.header-intro p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 11px;
 }
 
 .header-actions {
@@ -97,9 +80,10 @@ header {
 }
 
 .header-actions button {
-    min-height: 40px;
-    padding: 8px 12px;
+    min-height: 36px;
+    padding: 6px 10px;
     border-radius: 8px;
+    font-size: 11px;
 }
 
 #addBinder {
@@ -138,7 +122,7 @@ main {
     width: 100%;
     max-width: var(--page-max, 1920px);
     margin: auto;
-    padding: 12px var(--page-gutter, 16px) 32px;
+    padding: 6px var(--page-gutter, 16px) 8px;
 }
 
 .heading {
@@ -627,7 +611,8 @@ label input {
     .workspace > .collection,
     .workspace > .binderarea,
     .workspace > .detail {
-        height: clamp(720px, calc(100dvh - 150px), 1020px);
+        height: max(520px, calc(100dvh - 162px));
+        max-height: 1020px;
         min-height: 0;
         align-self: stretch;
     }
@@ -653,7 +638,7 @@ label input {
         display: flex;
         align-items: center;
         justify-content: center;
-        max-width: 1240px;
+        max-width: none;
         container-type: size;
     }
     .workspace > .binderarea .book {
@@ -664,6 +649,9 @@ label input {
     .workspace > .detail {
         overflow-y: auto;
         scrollbar-gutter: stable;
+    }
+    footer {
+        display: none;
     }
 }
 
@@ -687,9 +675,9 @@ label input {
 }
 
 @media (max-width: 1024px) {
-    header { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; }
-    .header-intro, .header-actions { grid-column: 1; grid-row: auto; }
-    .header-actions { justify-self: center; justify-content: center; }
+    header { grid-template-columns: minmax(0, 1fr) auto; justify-items: stretch; gap: 8px 12px; padding-block:8px; }
+    header .binder-shelf { grid-column:1/-1;grid-row:2;justify-self:center; }
+    .header-actions { grid-column:2;grid-row:1;justify-self:end;justify-content:flex-end; }
 }
 
 @media (max-width: 700px) {
@@ -701,7 +689,7 @@ label input {
         padding-top: 12px;
         padding-bottom: 12px;
     }
-    .header-intro {
+    header .binder-shelf {
         grid-column: 1;
         grid-row: 2;
     }
