@@ -39,15 +39,23 @@ test('the app uses one neutral background and quiet one-pixel boundaries',()=>{
     assert.match(viewCss,/\.page-bookmark-add\s*\{[^}]*border-color:\s*var\(--line\)/)
 })
 
-test('the compact binder header keeps normal saves from moving the workspace',()=>{
-    assert.match(accountNav,/id="collectionStatusSlot"/)
-    assert.match(accountNav,/min-height:\s*32px/)
-    assert.match(workspaceView,/<teleport to="#collectionStatusSlot">/)
-    assert.match(workspaceView,/class="collection-status-badge"/)
-    assert.match(viewSource,/class="collection-overview"[\s\S]*class="binder-shelf"/)
-    assert.doesNotMatch(viewSource,/백업 파일 저장|백업 파일 복원/)
-    assert.match(workspaceView,/v-if="status==='error' \|\| status==='conflict'" class="collection-status-actions"/)
-    assert.match(layoutCss,/header\s*\{[^}]*min-height:\s*68px[^}]*background:\s*var\(--paper\)/)
+test('binder shelf offers both compact views and keeps account navigation accessible',()=>{
+    assert.match(accountNav,/id="accountBinderSlot"/)
+    assert.match(viewSource,/shelfVersion === 'spines'/)
+    assert.match(viewSource,/shelfVersion === 'covers'/)
+    assert.match(viewSource,/book-side-prev/)
+    assert.match(viewSource,/book-side-next/)
+})
+
+test('desktop page fits its three clear workspace columns into one viewport',()=>{
+    assert.match(viewCss,/\.pocketbook\s*\{[^}]*min-height:\s*calc\(100dvh - 33px\)/)
+    assert.match(layoutCss,/main\s*\{[^}]*padding:\s*6px var\(--page-gutter,\s*16px\) 8px/)
+    assert.match(layoutCss,/@media \(min-width:\s*1180px\)[^]*?height:\s*max\(520px,\s*calc\(100dvh - 162px\)\)/)
+    assert.match(layoutCss,/@media \(min-width:\s*1180px\)[^]*?footer\s*\{[^}]*display:\s*none/)
+    assert.match(binderCss,/\.collection\s*\{[^}]*border:\s*1px solid var\(--panel-line\)/)
+    assert.match(layoutCss,/\.binderarea\s*\{[^}]*border:\s*1px solid var\(--panel-line\)/)
+    assert.match(layoutCss,/\.detail\s*\{[^}]*border:\s*1px solid var\(--panel-line\)/)
+    assert.match(layoutCss,/\.workspace > \.binderarea \.book-stage\s*\{[^}]*max-width:\s*none/)
 })
 
 test('desktop workspace prioritizes the enlarged binder while keeping side panels aligned',()=>{
