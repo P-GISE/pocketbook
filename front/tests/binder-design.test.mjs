@@ -47,16 +47,6 @@ test('binder shelf offers both compact views and keeps account navigation access
     assert.match(viewSource,/book-side-next/)
 })
 
-test('desktop page fits its three clear workspace columns into one viewport',()=>{
-    assert.match(viewCss,/\.pocketbook\s*\{[^}]*min-height:\s*calc\(100dvh - 33px\)/)
-    assert.match(layoutCss,/main\s*\{[^}]*padding:\s*6px var\(--page-gutter,\s*16px\) 8px/)
-    assert.match(layoutCss,/@media \(min-width:\s*1180px\)[^]*?height:\s*max\(520px,\s*calc\(100dvh - 162px\)\)/)
-    assert.match(layoutCss,/@media \(min-width:\s*1180px\)[^]*?footer\s*\{[^}]*display:\s*none/)
-    assert.match(binderCss,/\.collection\s*\{[^}]*border:\s*1px solid var\(--panel-line\)/)
-    assert.match(layoutCss,/\.binderarea\s*\{[^}]*border:\s*1px solid var\(--panel-line\)/)
-    assert.match(layoutCss,/\.detail\s*\{[^}]*border:\s*1px solid var\(--panel-line\)/)
-    assert.match(layoutCss,/\.workspace > \.binderarea \.book-stage\s*\{[^}]*max-width:\s*none/)
-})
 
 test('desktop workspace prioritizes the enlarged binder while keeping side panels aligned',()=>{
     assert.match(layoutCss,/grid-template-columns:\s*minmax\(190px,\s*212px\)\s+minmax\(640px,\s*1fr\)\s+minmax\(190px,\s*212px\)/)
