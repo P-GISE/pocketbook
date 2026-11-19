@@ -1,8 +1,6 @@
 <template>
   <div>
-    <teleport to="#collectionStatusSlot">
-      <span class="collection-status-badge" :data-status="status" role="status" aria-live="polite" :title="message">{{ message }}</span>
-    </teleport>
+
     <div v-if="status==='error' || status==='conflict'" class="collection-status-actions" role="status" aria-live="polite">
       <span v-if="status==='error' || status==='conflict'">{{ message }}</span>
       <button v-if="status==='error'" @click="retry">다시 저장</button>
