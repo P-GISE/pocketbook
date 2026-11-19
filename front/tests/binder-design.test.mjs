@@ -39,11 +39,11 @@ test('the app uses one neutral background and quiet one-pixel boundaries',()=>{
     assert.match(viewCss,/\.page-bookmark-add\s*\{[^}]*border-color:\s*var\(--line\)/)
 })
 
-test('binder shelf offers both compact views and keeps account navigation accessible',()=>{
+test('binder shelf uses the bookshelf view without view switches',()=>{
     assert.match(accountNav,/height:48px/)
     assert.doesNotMatch(viewSource,/<Teleport to="#accountBinderSlot">/)
-    assert.match(viewSource,/shelfVersion === 'spines'/)
-    assert.match(viewSource,/shelfVersion === 'covers'/)
+    assert.match(viewSource,/class="binder-shelf shelf-spines"/)
+    assert.doesNotMatch(viewSource,/aria-label="바인더 표시 방식"/)
     assert.match(viewSource,/book-side-prev/)
     assert.match(viewSource,/book-side-next/)
 })
