@@ -6,7 +6,6 @@
                 <span>COLLECT LITTLE JOYS</span>
             </router-link>
         </div>
-        <div id="accountBinderSlot" class="account-binder-slot"></div>
         <div class="account-nav-links">
             <span v-if="!state.ready" role="status">계정 확인 중…</span>
             <template v-else-if="state.user">
@@ -65,4 +64,10 @@ export default {
     .account-nav-name { line-height:28px; }
     .account-binder-slot { grid-row:1; }
 }
+.account-nav { box-sizing:border-box; height:48px; min-height:48px; max-height:48px; display:flex; flex-wrap:nowrap; align-items:center; padding-top:0; padding-bottom:0; }
+.account-nav .account-nav-context,.account-nav .account-nav-links { align-self:center; margin-top:0; padding:0; width:auto; }
+.account-nav .account-nav-links { margin-left:auto; }
+.account-nav .account-brand { gap:0; }
+.account-brand strong { font-size:18px; line-height:22px; }
+.account-brand > span { font-size:6px; line-height:10px; }
 </style>
