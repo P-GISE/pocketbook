@@ -181,7 +181,7 @@ async function compareCompactIndex(buffer, { signal, databasePath = process.env.
     }
 }
 
-async function comparePhotographedPrinting(buffer,{signal}){
+async function comparePhotographedPrinting(buffer,{signal,onFamilyCandidates}){
     const {pixels,createCorrelation}=require('./printing-comparison')
     const correlation=createCorrelation((await loadCv()).cv)
     const [color,photo,edges]=await Promise.all([fingerprint(buffer),pixels(buffer),edgeDescriptor(buffer)])
@@ -194,6 +194,7 @@ async function comparePhotographedPrinting(buffer,{signal}){
         }
     }
     const compare=compareEdges(edges.bits),scores=[],dbs=new Map()
+    let familyReferencesComplete=true
     try{
         for(const hit of candidates.sort((a,b)=>b.visualScore-a.visualScore).slice(0,24)){
             checkAbort(signal)
@@ -204,7 +205,7 @@ async function comparePhotographedPrinting(buffer,{signal}){
             const id=[card.provider,card.language,card.external_id].join(':'),edgeScore=compare(card.edge_bits)
             if(edgeScore<.49||!validKey.test(id))continue
             const image=getCompactImage(id,hit.path)
-            if(!image)continue
+            if(!image){familyReferencesComplete=false;continue}
             const ref=await pixels(image.bytes)
             const title=correlation(photo,ref,[40,16,155,29],15,12,2)
             if(title<.47)continue
@@ -213,11 +214,23 @@ async function comparePhotographedPrinting(buffer,{signal}){
             const art=correlation(photo,ref,[62,105,220,150],22,18,3)
             if(footer<.43&&(title<.65||art<.45))continue
             if(art>=.18){
-                scores.push({card,id,edgeScore,footer,ref,visualScore:hit.visualScore,matchScore:.3*title+.3*footer+.2*art+.1*edgeScore+.1*hit.visualScore})
+                scores.push({card,id,edgeScore,footer,ref,sourceHash:image.sourceHash,thumbnailHash:image.hash,
+                    visualScore:hit.visualScore,matchScore:.3*title+.3*footer+.2*art+.1*edgeScore+.1*hit.visualScore})
             }
         }
     }finally{for(const db of dbs.values())db.close()}
     let [best,other]=scores.sort((a,b)=>b.matchScore-a.matchScore)
+    const reportFamilyCandidates=()=>{
+        if(typeof onFamilyCandidates!=='function'||!familyReferencesComplete||scores.length<2||scores.length>8||
+            new Set(scores.map(row=>row.id)).size!==scores.length||new Set(scores.map(row=>row.sourceHash)).size!==scores.length||
+            scores.some(row=>row.card.language!==best.card.language||row.card.name!==best.card.name||
+                typeof row.sourceHash!=='string'||typeof row.thumbnailHash!=='string'||
+                !/^[a-f0-9]{64}$/.test(row.sourceHash)||!/^[a-f0-9]{64}$/.test(row.thumbnailHash))||
+            !scores.every((row,i)=>scores.slice(i+1).every(other=>correlation(row.ref,other.ref,[62,105,220,150],4,4,3)>=.6)))return
+        // This is request-bound evidence for a separate family verifier, never a recognized printing.
+        onFamilyCandidates({photoHash:createHash('sha256').update(buffer).digest('hex'),
+            candidates:scores.map(({id,sourceHash,thumbnailHash})=>({id,sourceHash,thumbnailHash}))})
+    }
     // shortcut: this regional verification is calibrated on re-framed upright photos; uncertain finishes fall through to OCR.
     if(!best)return null
     const sameNumber=other&&best.card.language==='ko'&&other.card.language==='ko'&&
@@ -226,10 +239,10 @@ async function comparePhotographedPrinting(buffer,{signal}){
     if(other&&best.matchScore-other.matchScore<.07&&!strongerFinish){
         // shortcut: these early sets place their symbol to the right of the artwork caption.
         if(!scores.every(({card})=>card.language==='en'&&card.name===best.card.name&&
-            ['base1','base4','lc'].includes(card.set_code)))return null
+            ['base1','base4','lc'].includes(card.set_code))){reportFamilyCandidates();return null}
         const choices=scores.map(candidate=>({candidate,mark:correlation(photo,candidate.ref,[326,272,22,23],8,8)}))
             .sort((a,b)=>b.mark-a.mark)
-        if(choices[0].mark<.45||choices[0].mark-choices[1].mark<.09)return null
+        if(choices[0].mark<.45||choices[0].mark-choices[1].mark<.09){reportFamilyCandidates();return null}
         best=choices[0].candidate
     }
     const {card,id,visualScore,edgeScore,matchScore}=best
@@ -246,14 +259,14 @@ function getCompactImage(key, databasePath = process.env.POCKETBOOK_COMPACT_INDE
     for (const path of files) {
         const db = new DatabaseSync(path, { readOnly: true })
         try {
-            const row = db.prepare(`SELECT thumbnail,thumbnail_sha256 FROM verified_photo
+            const row = db.prepare(`SELECT thumbnail,thumbnail_sha256,image_url,source_sha256 FROM verified_photo
                 WHERE provider=? AND language=? AND external_id=?`).get(...key.split(':'))
             if (!row) continue
             const bytes = Buffer.from(row.thumbnail)
             if (createHash('sha256').update(bytes).digest('hex') !== row.thumbnail_sha256) return null
             if(imagePaths.size>=128&&!imagePaths.has(key))imagePaths.delete(imagePaths.keys().next().value)
             imagePaths.set(key,path)
-            return { bytes, mime: 'image/webp', hash: row.thumbnail_sha256 }
+            return { bytes, mime: 'image/webp', hash: row.thumbnail_sha256, sourceUrl: row.image_url, sourceHash: row.source_sha256 }
         } finally {
             db.close()
         }

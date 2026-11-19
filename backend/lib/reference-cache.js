@@ -45,9 +45,12 @@ async function resolveCachedKey(id,{signal}={}) {
 }
 
 async function downloadReference(card,{signal}={}) {
-    const {provider,language} = parseKey(card.id)
+    const reviewedKorean=card.metadataFallback&&/^[a-f0-9]{64}$/.test(card.verifiedImageSha256||'')&&
+        /^official-printing:ko:[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/.test(card.id)
+    const {provider,language} = reviewedKorean?{provider:'pokemon-korea',language:'ko'}:parseKey(card.id)
     if (!card.sourceImageUrl) throw failure(404,'이 카드에는 원본 이미지가 없습니다.')
     const imageProvider=provider==='tcgdex' && language==='en' && card.imageProvider==='limitless-mep' ? 'limitless-mep'
+        : provider==='tcgdex' && language==='ja' && card.imageProvider==='pokemon-japan' && card.metadataFallback ? 'pokemon-japan'
         : provider==='tcgdex' && language==='ko' && card.imageProvider==='pokemon-korea' ? 'pokemon-korea' : provider
     const url = validateImageUrl(card.sourceImageUrl,imageProvider)
     let result,metadata

@@ -157,7 +157,68 @@ function readPromoTitle(buffer,{signal,cropped=false,reframed=false}={}){
     queue=job.catch(()=>{})
     return abortable(job,signal)
 }
+function readPrintingFractionRegion(buffer,{signal}={}){
+    const job=queue.then(async()=>{
+        checkAbort(signal)
+        const normalized=await sharp(buffer,{limitInputPixels:20000000}).rotate().flatten({background:'#fff'}).resize(720,1008,{fit:'fill'}).png().toBuffer()
+        const english=await promoWorker()
+        checkAbort(signal)
+        try{
+            await english.setParameters({tessedit_pageseg_mode:PSM.SINGLE_LINE,user_defined_dpi:'300'})
+            const sides=[],reads=[[],[]],crops=[[0,118,944,110,50],[0,118,950,110,44],[1,600,954,120,40],[1,600,958,120,36],
+                [0,90,930,150,60],[0,90,944,150,50],[0,90,950,150,44],[0,110,948,130,30],[0,110,950,130,28],
+                [1,540,930,180,60],[1,540,944,180,50],[1,620,958,100,36],[1,620,960,100,34]]
+            // Independent overlapping bands cover higher footer layouts after the usual bottom crops fail.
+            for(let top=806;top<=926;top+=30)for(const [side,left,width] of [[0,90,150],[1,540,180]])for(const delta of [0,6])crops.push([side,left,top+delta,width,60-delta])
+            let observed
+            for(const [index,[side,left,top,width,height]] of crops.entries()){
+                if(index>=4&&sides.length)break
+                if(index===1&&!reads[0].length)continue
+                checkAbort(signal)
+                const crop=await sharp(normalized).extract({left,top,width,height}).resize(width*5,height*5).grayscale().normalize().sharpen().png().toBuffer()
+                const {data}=await english.recognize(crop,{}, {text:true,blocks:true})
+                checkAbort(signal)
+                const fractions=[]
+                for(const block of data.blocks||[])for(const paragraph of block.paragraphs||[])for(const line of paragraph.lines||[])for(const [wordIndex,word] of (line.words||[]).entries()){
+                    const symbols=word.symbols||[],text=symbols.map(symbol=>symbol.text).join('')
+                    for(const match of text.matchAll(/(?<![A-Za-z\d])(\d{1,3})\/(\d{1,3})(?!\d)/g)){
+                        if(Number(match[2])===0)continue
+                        const adjacent=index=>(line.words[index]?.symbols||[]).map(symbol=>symbol.text).join('').trim()
+                        if((match.index===0&&/^\d+$/.test(adjacent(wordIndex-1)))||
+                            (match.index+match[0].length===text.length&&/^\d+$/.test(adjacent(wordIndex+1))))continue
+                        let offset=0
+                        const selected=symbols.filter(symbol=>{
+                            const start=offset;offset+=symbol.text.length
+                            return start<match.index+match[0].length&&offset>match.index
+                        })
+                        if(!selected.length||selected.some(symbol=>!Number.isFinite(symbol.confidence)||symbol.confidence<90||
+                            !symbol.bbox||!['x0','y0','x1','y1'].every(key=>Number.isFinite(symbol.bbox[key]))||
+                            symbol.bbox.x0<=0||symbol.bbox.y0<=0||symbol.bbox.x1>=width*5||symbol.bbox.y1>=height*5||
+                            symbol.bbox.x1-symbol.bbox.x0<2||symbol.bbox.y1<=symbol.bbox.y0))continue
+                        const x0=Math.max(1,Math.floor((left+Math.min(...selected.map(symbol=>symbol.bbox.x0))/5)/2)-2)
+                        const y0=Math.max(1,Math.floor((top+Math.min(...selected.map(symbol=>symbol.bbox.y0))/5)/2)-2)
+                        const x1=Math.min(359,Math.ceil((left+Math.max(...selected.map(symbol=>symbol.bbox.x1))/5)/2)+2)
+                        const y1=Math.min(503,Math.ceil((top+Math.max(...selected.map(symbol=>symbol.bbox.y1))/5)/2)+2)
+                        fractions.push({number:String(Number(match[1])),total:String(Number(match[2])),region:[x0,y0,x1-x0,y1-y0]})
+                    }
+                }
+                if(fractions.length>1)return null
+                const current=fractions[0]
+                if(!current)continue
+                if(observed&&(current.number!==observed.number||current.total!==observed.total))return null
+                observed=current
+                const edges=region=>[region[0],region[1],region[0]+region[2],region[1]+region[3]]
+                const previous=reads[side].find(read=>edges(read.region).every((value,index)=>Math.abs(value-edges(current.region)[index])<=2))
+                if(previous)sides.push(previous)
+                reads[side].push(current)
+            }
+            return sides[0]||null
+        }finally{await english.setParameters({user_defined_dpi:'0'})}
+    })
+    queue=job.catch(()=>{})
+    return abortable(job,signal)
+}
 function readCardText(buffer,options){return readRegions(buffer,options)}
 function readCardDetails(buffer,{signal}={}){return readRegions(buffer,{signal},true)}
 async function closeOcr(){await queue;if(workerPromise){const w=await workerPromise;await w.terminate();workerPromise=null}if(promoWorkerPromise){const w=await promoWorkerPromise;await w.terminate();promoWorkerPromise=null}}
-module.exports={readCardText,readPromoTitle,readCardDetails,closeOcr,eraseBoundaryBlack,prepareOcr:()=>Promise.all([worker(),promoWorker()])}
+module.exports={readCardText,readPromoTitle,readPrintingFractionRegion,readCardDetails,closeOcr,eraseBoundaryBlack,prepareOcr:()=>Promise.all([worker(),promoWorker()])}

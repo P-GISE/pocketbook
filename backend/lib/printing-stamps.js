@@ -19,13 +19,27 @@ async function printingMarks(buffer){
             try{
                 const area=Math.abs(cv.contourArea(contour)),box=cv.boundingRect(contour),ratio=box.width/box.height
                 if(area<40||area>info.width*info.height*.7||box.width<8||box.height<8||ratio<.4||ratio>2)continue
+                if(box.width>info.width*.85&&box.height>info.height*.85)continue
                 boxes.push(box)
             }finally{contour.delete()}
         }
         return {mask:Uint8Array.from(mask.data),boxes,width:info.width,height:info.height}
     }finally{mask.delete();kernel.delete();contours.delete();hierarchy.delete()}
 }
-async function hasUnexplainedPrintingMark(photo,reference){
+async function photographedCard({buffer,width,height,matrix}){
+    if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width*height>20000000||
+        !Array.isArray(matrix)||matrix.length!==9||!matrix.every(Number.isFinite))throw Error('Invalid printing pose')
+    const {cv}=await loadCv()
+    const data=await sharp(buffer,{limitInputPixels:20000000}).rotate().resize(width,height,{fit:'fill'})
+        .toColourspace('srgb').removeAlpha().raw().toBuffer()
+    const source=cv.matFromArray(height,width,cv.CV_8UC3,data),transform=cv.matFromArray(3,3,cv.CV_64F,matrix),aligned=new cv.Mat()
+    try{
+        cv.warpPerspective(source,aligned,transform,new cv.Size(360,504))
+        return await sharp(Buffer.from(aligned.data),{raw:{width:360,height:504,channels:3}}).png().toBuffer()
+    }finally{source.delete();transform.delete();aligned.delete()}
+}
+async function hasUnexplainedPrintingMark(photo,reference,{pose}={}){
+    if(pose)photo=await photographedCard(pose)
     let source=await cropUprightCard(photo,{yellow:true})
     if(!source){
         const padded=await sharp(photo).extend({top:12,bottom:12,left:12,right:12,background:'#fff'}).png().toBuffer()

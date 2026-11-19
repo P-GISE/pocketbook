@@ -2,7 +2,7 @@ const {readCardText,readPromoTitle,prepareOcr}=require('./card-ocr')
 const {createRecognizer,ocrHints,textEvidence}=require('./recognition')
 const {getPool,dialect}=require('./db')
 const {searchCards,isTcgSetQuery,present}=require('./live-catalog')
-const {searchPromos,preloadPromos,rememberPreview}=require('./english-promos')
+const {searchPromos,getFreshCachedPromos,preloadPromos,rememberPreview}=require('./english-promos')
 const {ensureReference,downloadReference,getCachedImage}=require('./reference-cache')
 const {checkAbort,query:dbQuery}=require('./request-abort')
 const {eastAsian,logoOnly,hasKoreanFooter,usableTitleHint}=require('./ocr-evidence')
@@ -128,6 +128,12 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
     }
     const started=Date.now(),oriented=await stage('orientation',()=>orientFromCachedReferences(buffer,{signal,language}))
     buffer=oriented.buffer
+    const keypointState={}
+    const denseKeypointState={}
+    let keypointBoundary
+    const readKeypointBoundary=()=>keypointBoundary??=cropUprightCard(buffer,{nested:true,edges:true})
+    let promoController
+    try{
     let transform=oriented.transform,evidenceLimited=Boolean(oriented.orientationLimited)
     let ocr={title:'',footer:'',confidence:0},ocrError=null
     let colorPromise,edgePromise
@@ -148,45 +154,151 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
     }
     let promoTitle,reframePromise
     const readReframe=()=>reframePromise??=stage('photo-boundary',()=>cropUprightCard(buffer,{nested:true}))
-    if(referenceCardId===undefined&&process.env.POCKETBOOK_COMPACT_INDEX&&dialect==='postgres'&&(!language||language==='en')){
-        try{
-            const {promo,input}=await stage('promo-title',async()=>{
+    const promoEligible=referenceCardId===undefined&&process.env.POCKETBOOK_COMPACT_INDEX&&dialect==='postgres'&&(!language||language==='en')
+    let promoHintPromise,promoHintReady=false,promoHintResult
+    const readPromoHint=()=>{
+        if(!promoHintPromise){
+            checkAbort(signal)
+            promoController=new AbortController()
+            const hintSignal=AbortSignal.any([signal,promoController.signal])
+            const refresh=preloadPromos().catch(()=>{})
+            const hint=stage('promo-title',async()=>{
+                checkAbort(hintSignal)
                 const exactCrop=await cropUprightCard(buffer)
-                const cropped=exactCrop||await readReframe()
-                const input=cropped||buffer
-                return {promo:await readPromoTitle(input,{signal,cropped:Boolean(cropped),reframed:!exactCrop&&Boolean(cropped)}),input}
+                checkAbort(hintSignal)
+                const cropped=exactCrop||await readReframe(),input=cropped||buffer
+                checkAbort(hintSignal)
+                return {promo:await readPromoTitle(input,{signal:hintSignal,cropped:Boolean(cropped),reframed:!exactCrop&&Boolean(cropped)}),input}
+            }).catch(()=>null)
+            promoHintPromise=Promise.all([hint,refresh]).then(([value])=>{promoHintReady=true;promoHintResult=value;return value})
+        }
+        return promoHintPromise
+    }
+    const waitPromoHint=timeout=>{
+        checkAbort(signal)
+        const pending=readPromoHint()
+        if(promoHintReady)return Promise.resolve(promoHintResult)
+        return new Promise((resolve,reject)=>{
+            let timer,settled=false
+            const finish=(value,rejected=false)=>{
+                if(settled)return
+                settled=true;clearTimeout(timer);signal.removeEventListener('abort',abort)
+                if(rejected)reject(value);else resolve(value)
+            }
+            const abort=()=>finish(signal.reason,true)
+            if(signal.aborted){abort();return}
+            signal.addEventListener('abort',abort,{once:true})
+            if(timeout!==undefined)timer=setTimeout(()=>finish(null),timeout)
+            pending.then(value=>finish(value),error=>finish(error,true))
+        })
+    }
+    const verifyPromo=async({promo,input},rows,promoSignal)=>{
+        checkAbort(promoSignal)
+        if(!rows.length)return null
+        const {pixels,createCorrelation}=require('./printing-comparison')
+        const correlation=createCorrelation((await loadCv()).cv)
+        const [photo,[color,edges]]=await Promise.all([pixels(input),input===buffer?readFeatures():Promise.all([fingerprint(input),edgeDescriptor(input)])])
+        checkAbort(promoSignal)
+        const scores=await Promise.allSettled(rows.map(async row=>{
+            const card=present('tcgdex','en',row,'limitless-mep')
+            const reference=await downloadReference(card,{signal:promoSignal})
+            const [visual,grey,shape]=await Promise.all([fingerprint(reference.bytes),pixels(reference.bytes),edgeDescriptor(reference.bytes)])
+            checkAbort(promoSignal)
+            const title=input!==buffer?correlation(photo,grey,[78,20,108,43],15,14,2):0
+            const footer=input!==buffer?correlation(photo,grey,[22,468,90,20],15,15,2):0
+            return {card,reference,visualScore:similarity(color,visual),edgeScore:edgeSimilarity(edges.bits,shape.bits),
+                art:correlation(photo,grey,[75,105,200,150],22,18,3),title,footer}
+        }))
+        checkAbort(promoSignal)
+        if(scores.some(result=>result.status!=='fulfilled'))return null
+        const [best,next]=scores.map(result=>result.value).sort((a,b)=>b.art-a.art)
+        // shortcut: this threshold covers skewed promo photos with an exact English title; widen with labeled fixtures.
+        const verifiedCrop=best.visualScore>=.68&&best.title>=.60&&best.footer>=.5&&
+            (best.art>=.42||(best.edgeScore>=.65&&best.title>=.74&&best.footer>=.74))
+        if((best.visualScore<.78&&!verifiedCrop)||best.edgeScore<.5||best.art<.30||(next&&best.art-next.art<.08))return null
+        const {card,visualScore,edgeScore}=best
+        rememberPreview(card.id,best.reference)
+        return {indexCards:[{...card,visualScore,edgeScore,ocrScore:textEvidence(promo,card).score,needsReview:true}],
+            candidates:[],ocr:promo,method:'ocr+edges',transform,detectedLanguage:'en',evidenceLimited:true,warnings:[]}
+    }
+    let cachedPromoAttempted=false
+    const tryCachedPromo=async hint=>{
+        checkAbort(signal)
+        if(!hint?.promo||cachedPromoAttempted)return null
+        cachedPromoAttempted=true
+        promoTitle=hint.promo.title
+        const rows=getFreshCachedPromos(promoTitle)
+        if(!rows.length)return null
+        const promoSignal=AbortSignal.any([signal,AbortSignal.timeout(5500)])
+        return stage('english-promo-cached',()=>verifyPromo(hint,rows,promoSignal))
+    }
+    if(referenceCardId===undefined&&process.env.POCKETBOOK_COMPACT_INDEX){
+        let initialPrinting=true
+        try{
+            const upright=await stage('upright-printing',async()=>{
+                const {autoOrient}=await require('sharp')(buffer,{limitInputPixels:20000000}).metadata()
+                const ratio=autoOrient.width/autoOrient.height
+                if(Number.isFinite(ratio))initialPrinting=ratio>=.70&&ratio<=.735
+                if(ratio<.70||ratio>.735)return null
+                let regionalFamily
+                const candidate=await comparePhotographedPrinting(buffer,{signal,onFamilyCandidates:evidence=>{regionalFamily=evidence}})
+                if(!candidate){
+                    if(!regionalFamily)return null
+                    return await require('./card-keypoints').verifyIndexedPrinting(buffer,regionalFamily.candidates[0].id,{signal,measure,regionalFamily})||null
+                }
+                const verified=await require('./card-keypoints').verifyIndexedPrinting(buffer,candidate.indexCards[0].id,{signal,measure})
+                return verified===undefined?candidate:verified
             })
-            if(promo){
+            if(upright)return {...upright,transform,detectedLanguage:upright.indexCards[0].language,warnings:[]}
+        }catch{checkAbort(signal)}
+        if(promoEligible)readPromoHint()
+        if(initialPrinting)try{
+            const local=await stage('initial-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,initial:true,state:keypointState}))
+            if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
+        }catch{checkAbort(signal)}
+        if(promoEligible&&initialPrinting){
+            try{
+                const result=await tryCachedPromo(await waitPromoHint(750))
+                if(result)return result
+            }catch{checkAbort(signal)}
+        }
+        try{
+            const local=await stage('ordinary-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,deferWeak:true,state:keypointState,readBoundary:readKeypointBoundary}))
+            if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
+        }catch{checkAbort(signal)}
+        if(promoEligible&&!cachedPromoAttempted&&(!initialPrinting||promoHintReady))try{
+            const result=await tryCachedPromo(initialPrinting?promoHintResult:await waitPromoHint(750))
+            if(result)return result
+        }catch{checkAbort(signal)}
+        if(!initialPrinting)try{
+            if(await readKeypointBoundary()){
+                const local=await stage('boundary-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,dense:true,boundaryOnly:true,readBoundary:readKeypointBoundary}))
+                if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
+            }
+        }catch{checkAbort(signal)}
+        try{
+            const local=await stage('dense-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,dense:true,state:denseKeypointState,readBoundary:readKeypointBoundary}))
+            if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
+        }catch{checkAbort(signal)}
+        try{
+            const local=await stage('local-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,state:keypointState,readBoundary:readKeypointBoundary}))
+            if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
+        }catch{checkAbort(signal)}
+    }
+    if(promoEligible){
+        try{
+            const hint=await waitPromoHint()
+            checkAbort(signal)
+            if(hint?.promo){
+                const {promo}=hint
                 promoTitle=promo.title
                 const promoSignal=AbortSignal.any([signal,AbortSignal.timeout(5500)])
-                const card=await stage('english-promo',async()=>{
+                const result=await stage('english-promo',async()=>{
+                    checkAbort(promoSignal)
                     const rows=await searchPromos(promo.title,null,promoSignal)
-                    if(!rows.length)return null
-                    const {pixels,createCorrelation}=require('./printing-comparison')
-                    const correlation=createCorrelation((await loadCv()).cv)
-                    const [photo,[color,edges]]=await Promise.all([pixels(input),input===buffer?readFeatures():Promise.all([fingerprint(input),edgeDescriptor(input)])])
-                    const scores=await Promise.allSettled(rows.map(async row=>{
-                        const card=present('tcgdex','en',row,'limitless-mep')
-                        const reference=await downloadReference(card,{signal:promoSignal})
-                        const [visual,grey,shape]=await Promise.all([fingerprint(reference.bytes),pixels(reference.bytes),edgeDescriptor(reference.bytes)])
-                        checkAbort(promoSignal)
-                        const title=input!==buffer?correlation(photo,grey,[78,20,108,43],15,14,2):0
-                        const footer=input!==buffer?correlation(photo,grey,[22,468,90,20],15,15,2):0
-                        return {card,reference,visualScore:similarity(color,visual),edgeScore:edgeSimilarity(edges.bits,shape.bits),
-                            art:correlation(photo,grey,[75,105,200,150],22,18,3),title,footer}
-                    }))
-                    if(scores.some(result=>result.status!=='fulfilled'))return null
-                    const [best,next]=scores.map(result=>result.value).sort((a,b)=>b.art-a.art)
-                    // shortcut: this threshold covers skewed promo photos with an exact English title; widen with labeled fixtures.
-                    const verifiedCrop=best.visualScore>=.68&&best.title>=.60&&best.footer>=.5&&
-                        (best.art>=.42||(best.edgeScore>=.65&&best.title>=.74&&best.footer>=.74))
-                    if((best.visualScore<.78&&!verifiedCrop)||best.edgeScore<.5||best.art<.30||(next&&best.art-next.art<.08))return null
-                    const {card,visualScore,edgeScore}=best
-                    rememberPreview(card.id,best.reference)
-                    return {...card,visualScore,edgeScore,ocrScore:textEvidence(promo,card).score}
+                    return verifyPromo(hint,rows,promoSignal)
                 })
-                if(card)return {indexCards:[{...card,needsReview:true}],candidates:[],ocr:promo,method:'ocr+edges',
-                    transform,detectedLanguage:'en',evidenceLimited:true,warnings:[]}
+                if(result)return result
             }
         }catch{checkAbort(signal)}
     }
@@ -200,10 +312,6 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
         }catch{checkAbort(signal)}
     }
     if(referenceCardId===undefined&&process.env.POCKETBOOK_COMPACT_INDEX){
-        try{
-            const local=await stage('quick-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,quick:true}))
-            if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
-        }catch{checkAbort(signal)}
         try{
             const border=await stage('yellow-boundary',()=>cropUprightCard(buffer,{yellow:true}))
             if(border){
@@ -243,10 +351,6 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
                 if(printing)return {...printing,transform,detectedLanguage:'ko',warnings:[]}
             }catch{checkAbort(signal)}
         }
-        try{
-            const local=await stage('local-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure}))
-            if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
-        }catch{checkAbort(signal)}
         try{
             const quick=await stage('quick-ocr',()=>readCardText(buffer,{signal,quick:true,printingQuick:true}))
             const direct=await matchVerifiedPrinting(quick,extractCardEvidence(quick),language||titleLanguage(quick))
@@ -395,6 +499,7 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
         }else evidenceLimited=true
     }
     return {...result,transform,evidenceLimited,detectedLanguage:expectedLanguage,ocrError:ocrError||result.ocrError,warnings:[...new Set(warnings)]}
+    }finally{promoController?.abort();keypointState.dispose?.();denseKeypointState.dispose?.()}
 }
 async function matchRemotePhoto(buffer,options={}){
  const deadline=AbortSignal.timeout(60000),signal=options.signal?AbortSignal.any([options.signal,deadline]):deadline

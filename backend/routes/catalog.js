@@ -1,6 +1,6 @@
 const express=require('express'),crypto=require('node:crypto')
 const {getPool}=require('../lib/db'),{fingerprint}=require('../lib/image-features')
-const {searchCards,getRemoteCard,getSetCards}=require('../lib/live-catalog')
+const {searchCards,getRemoteCard,getSetCards,parseKey}=require('../lib/live-catalog')
 const {ensureReference,resolveCachedKey,downloadReference,getCachedImage}=require('../lib/reference-cache')
 const {matchRemotePhoto}=require('../lib/photo-catalog')
 const {getPreview}=require('../lib/english-promos')
@@ -28,6 +28,10 @@ const handle=fn=>async(req,res,next)=>{try{await fn(req,res)}catch(error){if(res
 function sendImage(req,res,bytes,mime,hash){hash=hash||crypto.createHash('sha256').update(bytes).digest('hex');res.set({'Content-Type':mime,'X-Content-Type-Options':'nosniff','Cache-Control':'private, max-age=3600','ETag':`"${hash}"`});if(req.headers['if-none-match']===`"${hash}"`)return res.status(304).end();res.send(bytes)}
 async function keyForId(id,signal){return legacyKeys[id]||await resolveCachedKey(id,{signal})}
 async function priceResponse(key,signal,refresh=false){
+ if(parseKey(key).provider==='pokemon-korea'&&require('../lib/compact-photo-index').getCompactImage(key))return {
+  prices:[],checkedAt:null,lastSuccessAt:null,cached:false,stale:false,preferredVariant:'unspecified',
+  status:'unsupported_source',source:'https://pokemoncard.co.kr/cards'
+ }
  const {value:card,cached,checkedAt}=await getRemoteCard(key,{signal,refresh,withCacheInfo:true}),prices=card.prices||[]
  return {prices,checkedAt,lastSuccessAt:prices.length?checkedAt:null,cached,stale:false,preferredVariant:'unspecified',status:key.startsWith('pokemon-korea:')?'unsupported_source':prices.length?'live':'no_data',source:card.source}
 }
@@ -71,12 +75,30 @@ router.post('/match',handle(async(req,res)=>forResponse(res,async signal=>{
  if(!indexResult&&req.body.referenceId!==undefined){if(typeof req.body.referenceId!=='string'||req.body.referenceId.length>160)return res.status(400).json({error:'카드 식별자가 올바르지 않습니다.'});selectedReference=await ensureReference(req.body.referenceId,{signal})}
  const result=indexResult||await matchRemotePhoto(image,{signal,language:typeof req.body.referenceId==='string'?req.body.referenceId.split(':')[1]:undefined,referenceCardId:selectedReference?.id}),cards=[...(result.indexCards||[])],expectedLanguage=typeof req.body.referenceId==='string'?req.body.referenceId.split(':')[1]:result.detectedLanguage
  for(const candidate of result.candidates){if(selectedReference&&candidate.id!==selectedReference.id)continue;const key=await resolveCachedKey(candidate.id,{signal});if(!key||(expectedLanguage&&key.split(':')[1]!==expectedLanguage))continue;const reference=await ensureReference(key,{signal});const {id,...scores}=candidate;cards.push({...reference.card,...scores})}
+ if(cards[0]){
+  let uncertain=false
+  if(!result.printingFamilyVerified){
+   let verified=null
+   try{verified=await require('../lib/card-keypoints').verifyIndexedPrinting(image,cards[0].id,{signal})}catch{checkAbort(signal)}
+   checkAbort(signal)
+   if(verified===null)uncertain=true
+   else if(verified){
+    cards.splice(0,cards.length,...verified.indexCards)
+    for(const key of ['indexCards','method','evidenceLimited','printingPose','printingFamilyVerified'])result[key]=verified[key]
+   }
+  }
+  if(req.body.referenceId!==undefined&&cards[0]?.id!==req.body.referenceId)uncertain=true
+  if(uncertain){
+   checkAbort(signal);cards.length=0;result.method='unverified-printing';result.evidenceLimited=true
+   result.warnings=[...(result.warnings||[]),'같은 그림의 다른 판본을 구분해 확인하지 못했습니다. 카드 번호·세트·인쇄 표식을 확인하거나 수동 입력해주세요.']
+  }
+ }
  if(process.env.POCKETBOOK_COMPACT_INDEX&&cards[0]?.language==='en'){
   let uncertain=false
   try{
   const reference=require('../lib/compact-photo-index').getCompactImage(cards[0].id)
   if(reference){
-   if(await require('../lib/printing-stamps').hasUnexplainedPrintingMark(image,reference.bytes)){
+   if(await require('../lib/printing-stamps').hasUnexplainedPrintingMark(image,reference.bytes,{pose:result.printingPose})){
     uncertain=true
    }
   }

@@ -6,7 +6,7 @@ const promoImage=number=>cdn+'/tpci/MEP/MEP_'+number+'_R_EN_SM.png'
 const normalize=text=>text.toLowerCase().replace(/[^a-z0-9]/g,'')
 const promo=(number,name)=>({id:'mep-'+number,name,localId:number,set:{id:'mep',name:'Mega Promos (MEP)'},image:promoImage(number)})
 const previews=new Map()
-let promoList
+let promoList,promoListRefresh
 function rememberPreview(key,image){
     if(image.bytes.length>512*1024)return
     previews.delete(key)
@@ -30,6 +30,11 @@ async function readPromo(number,signal){
     if(!title||title[2]!==number||!html.includes('content="'+promoImage(number)+'"'))return null
     return promo(number,title[1])
 }
+function getFreshCachedPromos(name){
+    if(typeof name!=='string'||!/^[A-Za-z][A-Za-z .'-]{3,39}$/.test(name))return []
+    const rows=promoList?.expires>Date.now()?promoList.rows.filter(row=>normalize(row.name)===normalize(name)):[]
+    return rows.length<=4?rows:[]
+}
 async function searchPromos(name,number,signal){
     if(!/^[A-Za-z][A-Za-z .'-]{3,39}$/.test(name))return []
     if(number){
@@ -50,7 +55,11 @@ function parseList(html){
     return [...rows.values()]
 }
 async function preloadPromos(){
-    const rows=parseList(await page('/cards/MEP?display=list'))
-    if(rows.length)promoList={rows,expires:Date.now()+600000}
+    if(promoList?.expires>Date.now())return
+    if(!promoListRefresh)promoListRefresh=(async()=>{
+        const rows=parseList(await page('/cards/MEP?display=list'))
+        if(rows.length)promoList={rows,expires:Date.now()+600000}
+    })().finally(()=>{promoListRefresh=undefined})
+    return promoListRefresh
 }
-module.exports={readPromo,searchPromos,preloadPromos,rememberPreview,getPreview}
+module.exports={readPromo,searchPromos,getFreshCachedPromos,preloadPromos,rememberPreview,getPreview}

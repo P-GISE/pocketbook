@@ -2,7 +2,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const {photoQueries,correctedJapaneseName}=require('../lib/photo-catalog')
 const analysisMocks={
  './db':{dialect:'mysql'},
- './english-promos':{searchPromos:async()=>[],preloadPromos:async()=>{},rememberPreview:()=>{}},
+ './english-promos':{searchPromos:async()=>[],getFreshCachedPromos:()=>[],preloadPromos:async()=>{},rememberPreview:()=>{}},
  './compact-photo-index':{compareCompactIndex:async()=>null,compareKoreanPrintings:async()=>null,comparePhotographedPrinting:async()=>null},
  './catalog-photo-index':{catalogIndexPath:()=>null},
  './image-features':{fingerprint:async()=>null},
@@ -96,10 +96,165 @@ function discovery({ocr,search,prepare=async()=>{},recognize=async()=>({candidat
  const module={exports:{}},deps={
   './card-ocr':{readCardText:async()=>ocr},'./recognition':{createRecognizer:()=>recognize},
   './live-catalog':{isTcgSetQuery:require('../lib/live-catalog').isTcgSetQuery,searchCards:search},'./reference-cache':{ensureReference:prepare},'./request-abort':{checkAbort:signal=>signal?.throwIfAborted()}}
- vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>['./ocr-evidence','./card-text-evidence'].includes(name)?require('../lib/'+name.slice(2)):extraDeps[name]||deps[name]||analysisMocks[name],module,exports:module.exports,process:{env},Set,Error,AbortSignal})
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../lib/photo-catalog.js'),'utf8'),{require:name=>['./ocr-evidence','./card-text-evidence'].includes(name)?require('../lib/'+name.slice(2)):extraDeps[name]||deps[name]||analysisMocks[name],module,exports:module.exports,process:{env},Set,Error,AbortSignal,AbortController,setTimeout,clearTimeout})
  return module.exports.matchRemotePhoto
 }
-test('verified compact and unindexed promo results avoid the expensive spatial fallback',async()=>{
+
+test('request keypoint preparations are released when a legacy printing wins',async()=>{
+ let disposed=0
+ const expected={indexCards:[{id:'verified-printing',language:'ko'}],candidates:[],ocr:{}}
+ const match=discovery({ocr:{},search:async()=>{throw Error('Unexpected external search')},env:{POCKETBOOK_COMPACT_INDEX:'/qa/index'},extraDeps:{
+  './db':{dialect:'postgres'},
+  './card-ocr':{prepareOcr:async()=>{},readCardText:async()=>{throw Error('Unexpected OCR')}},
+  './card-edges':{loadCv:async()=>({}),cropUprightCard:async()=>null},
+  './card-keypoints':{preloadKeypoints:()=>{},compareKeypoints:async(_,options)=>{options.state.dispose=()=>disposed++;return null}},
+  './compact-photo-index':{compareCompactIndex:async()=>null,comparePhotographedPrinting:async()=>null,compareKoreanPrintings:async()=>expected}
+ }})
+ assert.equal((await match(Buffer.alloc(0),{language:'ko'})).indexCards[0].id,'verified-printing')
+ assert.equal(disposed,2)
+})
+
+test('out-of-aspect photos defer the initial printing probe without losing ordinary recognition',async()=>{
+ for(const [width,height,initial] of [[360,504,true],[900,1200,false],[900,1054,false]]){
+  const calls=[],match=discovery({env:{POCKETBOOK_COMPACT_INDEX:'/qa/index'},extraDeps:{
+   sharp:()=>({metadata:async()=>({autoOrient:{width,height}})}),
+   './card-ocr':{prepareOcr:async()=>{},readPromoTitle:async()=>assert.fail('Unexpected OCR')},
+   './card-edges':{loadCv:async()=>({}),cropUprightCard:async()=>null},
+   './card-keypoints':{preloadKeypoints:()=>{},compareKeypoints:async(_,options)=>{calls.push(options);return {indexCards:[{id:'verified-image',language:'ko'}],candidates:[],ocr:{}}}}
+  }})
+  assert.equal((await match(Buffer.alloc(0))).indexCards[0].id,'verified-image')
+  assert.equal(calls.length,1);assert.equal(Boolean(calls[0].initial),initial)
+  if(!initial)assert.equal(calls[0].deferWeak,true)
+ }
+})
+
+test('ordinary and dense comparisons share one lazy boundary extraction',async()=>{
+ const input=Buffer.from('same photo'),calls=[];let crops=0
+ const match=discovery({env:{POCKETBOOK_COMPACT_INDEX:'/qa/index'},extraDeps:{
+  './card-ocr':{prepareOcr:async()=>{},readPromoTitle:async()=>assert.fail('Unexpected OCR')},
+  './card-edges':{loadCv:async()=>({}),cropUprightCard:async(photo,options)=>{assert.equal(photo,input);assert.equal(options.nested,true);assert.equal(options.edges,true);crops++;return null}},
+  './card-keypoints':{preloadKeypoints:()=>{},compareKeypoints:async(_,options)=>{
+   calls.push(options)
+   if(!options.initial&&options.readBoundary)await options.readBoundary()
+   return options.dense?{indexCards:[{id:'verified-dense',language:'ko'}],candidates:[],ocr:{}}:null
+  }}
+ }})
+ assert.equal((await match(input)).indexCards[0].id,'verified-dense')
+ assert.equal(crops,1);assert.equal(typeof calls[1].readBoundary,'function')
+ assert.equal(calls[1].readBoundary,calls[2].readBoundary);assert.notEqual(calls[1].state,calls[2].state)
+})
+
+test('off-aspect boundary probes preserve complete dense and ordinary fallback on a miss',async()=>{
+ for(const boundary of [null,Buffer.from('verified crop')])for(const probeWins of [false,true]){
+  const calls=[],match=discovery({env:{POCKETBOOK_COMPACT_INDEX:'/qa/index'},extraDeps:{
+   sharp:()=>({metadata:async()=>({autoOrient:{width:900,height:1054}})}),
+   './card-ocr':{prepareOcr:async()=>{},readPromoTitle:async()=>null},
+   './card-edges':{loadCv:async()=>({}),cropUprightCard:async()=>boundary},
+   './card-keypoints':{preloadKeypoints:()=>{},compareKeypoints:async(_,options)=>{
+    calls.push(options)
+    if((options.boundaryOnly&&probeWins)||(!options.dense&&!options.deferWeak))return {indexCards:[{id:'verified-image',language:'ko'}],candidates:[],ocr:{}}
+    return null
+   }}
+  }})
+  assert.equal((await match(Buffer.alloc(0))).indexCards[0].id,'verified-image')
+  const phases=calls.map(options=>options.boundaryOnly?'boundary':options.dense?'dense':options.deferWeak?'probe':'full')
+  assert.deepEqual(phases,boundary?(probeWins?['probe','boundary']:['probe','boundary','dense','full']):['probe','dense','full'])
+  if(boundary)assert.equal(calls[1].state,undefined)
+  if(!boundary||!probeWins){assert.equal(calls[0].state,calls.at(-1).state);assert.notEqual(calls.at(-2).state,calls[0].state)}
+ }
+})
+
+test('an image winner does not start OCR after its unfinished hint crop is cancelled',async()=>{
+ let ocrCalls=0
+ const match=discovery({ocr:{},search:async()=>{throw Error('Unexpected external search')},env:{POCKETBOOK_COMPACT_INDEX:'/qa/index'},extraDeps:{
+  './db':{dialect:'postgres'},
+  './card-ocr':{prepareOcr:async()=>{},readPromoTitle:async()=>{ocrCalls++;return null}},
+  './card-edges':{loadCv:async()=>({}),cropUprightCard:async()=>null},
+  './card-keypoints':{preloadKeypoints:()=>{},compareKeypoints:async()=>({indexCards:[{id:'verified-image',language:'ko'}],candidates:[],ocr:{}})}
+ }})
+ assert.equal((await match(Buffer.alloc(0))).indexCards[0].id,'verified-image')
+ assert.equal(ocrCalls,0)
+})
+
+test('upright image candidates require independent printing verification before skipping OCR',async()=>{
+ for(const verified of [undefined,null,{indexCards:[{id:'correct-reprint',language:'ja'}],candidates:[],ocr:{}}]){
+  const events=[],candidate={indexCards:[{id:'same-art',language:'ja'}],candidates:[],ocr:{}}
+  const match=discovery({env:{POCKETBOOK_COMPACT_INDEX:'/qa/index'},extraDeps:{
+   sharp:()=>({metadata:async()=>({autoOrient:{width:360,height:504}})}),
+   './card-ocr':{prepareOcr:async()=>{},readCardText:async()=>assert.fail('Unexpected OCR')},
+   './card-edges':{loadCv:async()=>({}),cropUprightCard:async()=>null},
+   './compact-photo-index':{compareCompactIndex:async()=>null,comparePhotographedPrinting:async()=>candidate},
+   './card-keypoints':{preloadKeypoints:()=>{},verifyIndexedPrinting:async(_,id)=>{assert.equal(id,'same-art');events.push('printing');return verified},
+    compareKeypoints:async()=>{events.push('fallback');return {...candidate,indexCards:[{id:'fallback',language:'ja'}]}}}
+  }})
+  assert.equal((await match(Buffer.alloc(0))).indexCards[0].id,verified===undefined?'same-art':verified===null?'fallback':'correct-reprint')
+  assert.deepEqual(events,verified===null?['printing','fallback']:['printing'])
+ }
+})
+
+test('regional ties never become candidates without a verified printing family',async()=>{
+ for(const verified of [undefined,null,{indexCards:[{id:'correct-family',language:'ja'}],candidates:[],ocr:{}}]){
+  const evidence={candidates:[{id:'unresolved-one'},{id:'unresolved-two'}]},events=[]
+  const match=discovery({env:{POCKETBOOK_COMPACT_INDEX:'/qa/index'},extraDeps:{
+   sharp:()=>({metadata:async()=>({autoOrient:{width:360,height:504}})}),
+   './card-ocr':{prepareOcr:async()=>{},readCardText:async()=>assert.fail('Unexpected OCR')},
+   './card-edges':{loadCv:async()=>({}),cropUprightCard:async()=>null},
+   './compact-photo-index':{compareCompactIndex:async()=>null,comparePhotographedPrinting:async(_,options)=>{options.onFamilyCandidates(evidence);return null}},
+   './card-keypoints':{preloadKeypoints:()=>{},verifyIndexedPrinting:async(_,id,options)=>{
+    assert.equal(id,'unresolved-one');assert.equal(options.regionalFamily,evidence);events.push('verify');return verified
+   },compareKeypoints:async()=>{events.push('fallback');return {indexCards:[{id:'fallback',language:'ja'}],candidates:[],ocr:{}}}}
+  }})
+  assert.equal((await match(Buffer.alloc(0))).indexCards[0].id,verified?'correct-family':'fallback')
+  assert.deepEqual(events,verified?['verify']:['verify','fallback'])
+ }
+})
+
+test('dense image comparison follows a missed ordinary comparison before request OCR',async()=>{
+ const events=[],states=[],match=discovery({env:{POCKETBOOK_COMPACT_INDEX:'/qa/index'},extraDeps:{
+  './card-ocr':{prepareOcr:async()=>{},readPromoTitle:async()=>assert.fail('Unexpected OCR')},
+  './card-edges':{loadCv:async()=>({}),cropUprightCard:async()=>null},
+  './card-keypoints':{preloadKeypoints:()=>{},compareKeypoints:async(_,options)=>{
+   states.push(options.state);events.push(options.dense?'dense':'ordinary')
+   options.state.dispose=()=>events.push(options.dense?'release-dense':'release-ordinary')
+   return options.dense?{indexCards:[{id:'foil',language:'ko'}],candidates:[],ocr:{}}:null
+  }}
+ }})
+ assert.equal((await match(Buffer.alloc(0))).indexCards[0].id,'foil')
+ assert.equal(states[0],states[1]);assert.notEqual(states[0],states[2])
+ assert.deepEqual(events,['ordinary','ordinary','dense','release-ordinary','release-dense'])
+})
+
+test('strong ordinary geometry can resolve its printing before dense matching',async()=>{
+ const calls=[],match=discovery({env:{POCKETBOOK_COMPACT_INDEX:'/qa/index'},extraDeps:{
+  './card-ocr':{prepareOcr:async()=>{},readPromoTitle:async()=>assert.fail('Unexpected OCR')},
+  './card-edges':{loadCv:async()=>({}),cropUprightCard:async()=>null},
+  './card-keypoints':{preloadKeypoints:()=>{},compareKeypoints:async(_,options)=>{
+   calls.push(options)
+   return calls.length===2?{indexCards:[{id:'late-ordinary',language:'ja'}],candidates:[],ocr:{}}:null
+  }}
+ }})
+ assert.equal((await match(Buffer.alloc(0))).indexCards[0].id,'late-ordinary')
+ assert.equal(calls[0].initial,true);assert.equal(calls[1].deferWeak,true);assert.equal(calls[1].dense,undefined);assert.equal(calls[1].initial,undefined)
+ assert.equal(calls[0].state,calls[1].state)
+})
+
+test('a missed dense search resumes deferred ordinary evidence before OCR',async()=>{
+ const calls=[],match=discovery({env:{POCKETBOOK_COMPACT_INDEX:'/qa/index'},extraDeps:{
+  './card-ocr':{prepareOcr:async()=>{},readPromoTitle:async()=>assert.fail('Unexpected OCR')},
+  './card-edges':{loadCv:async()=>({}),cropUprightCard:async()=>null},
+  './card-keypoints':{preloadKeypoints:()=>{},compareKeypoints:async(_,options)=>{
+   calls.push(options)
+   return calls.length===4?{indexCards:[{id:'deferred-ordinary',language:'ja'}],candidates:[],ocr:{}}:null
+  }}
+ }})
+ const result=await match(Buffer.alloc(0))
+ assert.deepEqual(calls.map(options=>options.initial?'initial':options.dense?'dense':options.deferWeak?'probe':'full'),['initial','probe','dense','full'])
+ assert.equal(result.indexCards?.[0]?.id,'deferred-ordinary')
+ assert.equal(calls[0].state,calls[1].state);assert.equal(calls[0].state,calls[3].state)
+ assert.notEqual(calls[0].state,calls[2].state)
+})
+
+test('compact and spatial matches avoid promo source discovery',async()=>{
  for(const mode of ['compact','promo','spatial']){
   const events=[],card={id:'tcgdex:en:mep-116',name:'Seel',language:'en',image:'/reference'},bytes=Buffer.alloc(1)
   const indexed=()=>({indexCards:[card],candidates:[],ocr:{},method:'printing+edges'})
@@ -117,7 +272,8 @@ test('verified compact and unindexed promo results avoid the expensive spatial f
    './recognition':{textEvidence:()=>({score:1})}
   }})
   assert.equal((await match(bytes)).indexCards[0].id,card.id)
-  assert.deepEqual(events,mode==='compact'?[]:mode==='promo'?['title','promo']:['title','spatial'])
+  assert.deepEqual(events.filter(event=>event!=='title'),mode==='compact'?[]:['spatial'])
+  assert.ok(events.filter(event=>event==='title').length<=(mode==='compact'?0:1))
  }
 })
 const advertised=id=>({id,image:'/reference/'+id})

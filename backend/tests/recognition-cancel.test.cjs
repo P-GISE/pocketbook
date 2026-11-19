@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 const descriptorCache=require('../lib/recognition-cache')
 const {query}=require('../lib/request-abort')
 const {readCardText,closeOcr}=require('../lib/card-ocr')
-const sharp=require('sharp')
+const fs=require('node:fs/promises'),path=require('node:path')
 
 test('cancelling an in-flight SQL query destroys its connection',async()=>{
     let started,destroyed=0,released=0
@@ -36,7 +36,7 @@ test('one cancelled cache reader does not cancel another, but the last one stops
 })
 
 test('cancelled queued and active OCR jobs release the worker for the next request',async()=>{
-    const image=await sharp(Buffer.from('<svg width="900" height="1260"><rect width="900" height="1260" fill="white"/><text x="60" y="100" font-size="55">Charizard 120 HP</text><text x="700" y="1200" font-size="35">4/102</text></svg>')).png().toBuffer()
+    const image=await fs.readFile(path.join(__dirname,'fixtures/ocr-cancellation.png'))
     try{
         const first=readCardText(image),queuedController=new AbortController()
         const queued=readCardText(image,{signal:queuedController.signal})

@@ -46,9 +46,11 @@ function validateImageUrl(input, provider) {
     const korean = provider === 'pokemon-korea' && url.origin === 'https://pokemoncard.co.kr' &&
         /^\/public-assets\/home\/data\/cards\.image_www\/data\/wmimages\/[\w./+-]+\.(png|jpg|jpeg|webp)$/i.test(url.pathname) &&
         (!url.search || /^\?w=\d{1,4}$/.test(url.search))
+    const japanese = provider === 'pokemon-japan' && url.origin === 'https://www.pokemon-card.com' &&
+        /^\/assets\/images\/card_images\/large\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.jpg$/.test(url.pathname) && !url.search && !/%/.test(input)
     const promo = provider === 'limitless-mep' && url.origin === 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com' &&
         /^\/tpci\/MEP\/MEP_\d{3}_R_EN_SM\.png$/.test(url.pathname) && !url.search
-    if ((!tcg && !korean && !promo) || url.username || url.password || url.hash || /%(?:2e|2f|5c|25)/i.test(url.pathname))
+    if ((!tcg && !korean && !japanese && !promo) || url.username || url.password || url.hash || /%(?:2e|2f|5c|25)/i.test(url.pathname))
         throw fail(502, '허용되지 않은 원본 이미지 주소입니다.')
     return url.href
 }

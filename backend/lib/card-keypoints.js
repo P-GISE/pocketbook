@@ -1,9 +1,10 @@
 const fs=require('node:fs')
 const path=require('node:path')
+const {createHash}=require('node:crypto')
 const sharp=require('sharp')
 const {loadCv,cropUprightCard}=require('./card-edges')
 const {getCompactImage}=require('./compact-photo-index')
-const {pixels,artHash,correlation,createCorrelation}=require('./printing-comparison')
+const {pixels,artHash,correlation,createCorrelation,comparePrintingFamily}=require('./printing-comparison')
 const {checkAbort}=require('./request-abort')
 
 const indexPath=path.join(__dirname,'card-keypoints-index')
@@ -40,13 +41,18 @@ function readIndex(){
         if(offsets.length!==(1<<bits)+1||entries.length!==owners.length||offsets[offsets.length-1]!==entries.length)throw Error('Invalid keypoint buckets')
         return {offsets,entries}
     })
-    const ranges=new Map()
+    const ranges=new Map(),names=new Map()
+    for(let i=0;i<cards.length;i++){
+        const key=cards[i].language+':'+cards[i].name
+        if(!names.has(key))names.set(key,[])
+        names.get(key).push(i)
+    }
     for(let i=0;i<owners.length;i++){
         const range=ranges.get(owners[i])
         if(range){if(range.end!==i)throw Error('Noncontiguous keypoint descriptors');range.end=i+1}
         else ranges.set(owners[i],{start:i,end:i+1})
     }
-    return index={cards,buckets,descriptors:new Uint32Array(descriptors.buffer,descriptors.byteOffset,descriptors.byteLength/4),owners,ranges,coordinates}
+    return index={cards,buckets,descriptors:new Uint32Array(descriptors.buffer,descriptors.byteOffset,descriptors.byteLength/4),owners,ranges,coordinates,names}
 }
 async function describe(buffer,cv,orb,reference=false,width=360){
     const image=sharp(buffer,{limitInputPixels:20000000}).rotate()
@@ -54,7 +60,7 @@ async function describe(buffer,cv,orb,reference=false,width=360){
     const {data,info}=await resized.removeAlpha().greyscale().raw().toBuffer({resolveWithObject:true})
     const matrix=cv.matFromArray(info.height,info.width,cv.CV_8UC1,data)
     const keypoints=new cv.KeyPointVector(),descriptors=new cv.Mat(),mask=new cv.Mat()
-    try{orb.detectAndCompute(matrix,mask,keypoints,descriptors);return {image:matrix,keypoints,descriptors}}
+    try{orb.detectAndCompute(matrix,mask,keypoints,descriptors);return {image:matrix,keypoints,descriptors,buffer}}
     catch(error){matrix.delete();keypoints.delete();descriptors.delete();throw error}
     finally{mask.delete()}
 }
@@ -86,38 +92,141 @@ function shortlist(descriptors,lookup){
     return Array.from(votes,(score,i)=>({score,i})).filter(x=>x.score>=minimum)
         .sort((a,b)=>b.score-a.score).slice(0,64).map(({i})=>({...lookup.cards[i],index:i}))
 }
-async function compareKeypoints(buffer,{signal,measure,quick=false}={}){
+function printingReferenceReader(){
+    const references=new Map()
+    return async card=>{
+        if(references.has(card.id))return references.get(card.id)
+        const shard=process.env.POCKETBOOK_COMPACT_INDEX?.split(path.delimiter).find(file=>path.basename(file)===card.shard)
+        const image=getCompactImage(card.id,shard)
+        let reference=null
+        if(image&&image.hash===card.thumbnailHash){
+            const data=await pixels(image.bytes),hash=card.artHashVersion===1?card.artHash:await artHash(data)
+            reference={image,pixels:data,hash}
+        }
+        references.set(card.id,reference)
+        return reference
+    }
+}
+async function printingSiblings(first,lookup,readReference,compare){
+    const members=[]
+    for(const i of lookup.names.get(first.card.language+':'+first.card.name)||[]){
+        const card={...lookup.cards[i],index:i}
+        if(card.artHashVersion===1&&first.card.artHashVersion===1&&first.card.artHash.reduce((n,bit,j)=>n+(bit!==card.artHash[j]),0)>24)continue
+        const reference=await readReference(card)
+        if(!reference)return null
+        if(compare(first.pixels,reference.pixels,[62,105,220,150],4,4,3)>=.6)members.push({card,...reference})
+        // shortcut: larger shared-art families stay uncertain until their number-template search is measured.
+        if(members.length>8)return null
+    }
+    return members.length<2||members.every(({card})=>card.number!=null&&card.setTotal!=null&&
+        card.setCode===members[0].card.setCode&&card.number===members[0].card.number&&card.setTotal===members[0].card.setTotal)?undefined:members
+}
+async function uprightPrintingPhotos(buffers){
+    const photos=[]
+    for(const raw of new Set(buffers.filter(Boolean))){
+        const {autoOrient}=await sharp(raw,{limitInputPixels:20000000}).metadata(),ratio=autoOrient.width/autoOrient.height
+        if(ratio<.70||ratio>.735)continue
+        const image=await sharp(raw,{limitInputPixels:20000000}).rotate().png().toBuffer()
+        photos.push({pixels:await pixels(image),pose:{buffer:image,width:360,height:504,matrix:[1,0,0,0,1,0,0,0,1]}})
+    }
+    return photos
+}
+async function verifyIndexedPrinting(buffer,key,{signal,measure,regionalFamily}={}){
+    const lookup=readIndex(),i=lookup?.cards.findIndex(card=>card.id===key)
+    if(i===undefined||i<0)return undefined
+    const card={...lookup.cards[i],index:i},readReference=printingReferenceReader(),reference=await readReference(card)
+    if(!reference)return null
+    const compare=createCorrelation((await loadCv()).cv),members=await printingSiblings({card,...reference},lookup,readReference,compare)
+    if(!members)return regionalFamily?null:members
+    const supported=photo=>members.some(member=>printingScore(photo.pixels,member.pixels,compare)!==null)
+    const upright=await uprightPrintingPhotos([buffer])
+    let photos=upright.filter(supported)
+    if(regionalFamily){
+        const candidates=regionalFamily.candidates
+        if(regionalFamily.photoHash!==createHash('sha256').update(buffer).digest('hex')||
+            !Array.isArray(candidates)||candidates.length<2||candidates.length>8||
+            new Set(candidates.map(candidate=>candidate?.id)).size!==candidates.length||
+            !candidates.some(candidate=>candidate?.id===key)||!candidates.every(candidate=>{
+                const member=members.find(member=>member.card.id===candidate?.id)
+                return member&&typeof candidate.sourceHash==='string'&&typeof candidate.thumbnailHash==='string'&&
+                    /^[a-f0-9]{64}$/.test(candidate.sourceHash)&&/^[a-f0-9]{64}$/.test(candidate.thumbnailHash)&&
+                    member.image.sourceHash===candidate.sourceHash&&member.image.hash===candidate.thumbnailHash
+            }))return null
+        photos=upright
+    }else if(!photos.length&&upright.length){
+        const regional=await require('./compact-photo-index').comparePhotographedPrinting(buffer,{signal})
+        if(members.some(member=>member.card.id===regional?.indexCards[0]?.id))photos=upright
+    }
+    if(!photos.length){
+        const crops=await Promise.all([cropUprightCard(buffer,{nested:true}),cropUprightCard(buffer,{nested:true,edges:true})])
+        photos=(await uprightPrintingPhotos(crops)).filter(supported)
+    }
+    if(!photos.length)return null
+    const selected=await comparePrintingFamily(photos,members,{signal,correlation:compare,measure})
+    return selected?recognitionFor([{card:selected.candidate.card,photo:selected.photo.pixels,reference:selected.candidate.pixels,
+        pose:selected.photo.pose,score:selected.score}]):null
+}
+async function compareKeypoints(buffer,{signal,measure,quick=false,dense=false,initial=false,deferWeak=false,boundaryOnly=false,state,readBoundary}={}){
+    if(initial&&(quick||dense))throw Error('Initial keypoint comparison requires standard full mode')
+    if(deferWeak&&(initial||quick||dense||!state))throw Error('Deferred comparison requires resumable standard mode')
+    if(boundaryOnly&&(!dense||quick||initial||state))throw Error('Boundary comparison requires independent dense mode')
     let phase=performance.now()
     const report=name=>{const now=performance.now();measure?.('keypoints-'+name,now-phase);phase=now}
     const lookup=readIndex()
     report('load')
     if(!lookup)return null
-    const {cv}=await loadCv(),orb=new cv.ORB(900),matcher=new cv.BFMatcher(cv.NORM_HAMMING,false)
+    const prepared=state?.prepared
+    if(prepared&&prepared.buffer!==buffer)throw Error('Keypoint preparation belongs to another photo')
+    if(prepared&&prepared.dense!==dense)throw Error('Keypoint preparation belongs to another feature density')
+    const familyReferences=state?(state.familyReferences??=new Map()):new Map()
+    const {cv}=await loadCv(),orb=new cv.ORB(dense?1800:900),matcher=new cv.BFMatcher(cv.NORM_HAMMING,false)
     const correlation=createCorrelation(cv)
-    const queries=[]
-    let quickQuery,boundaryQuery
-    const results=[]
+    const queries=prepared?.queries||[]
+    let quickQuery=prepared?.quickQuery,boundaryQuery=prepared?.boundaryQuery,cards=prepared?.cards
+    let results=[]
     try{
-        const boundary=await cropUprightCard(buffer,{nested:true,edges:true})
-        for(const [image,width] of [[buffer,360],[buffer,600],...(boundary?[[boundary,600]]:[])]){
+      if(!prepared||(!initial&&!prepared.complete)){
+        const boundary=initial?null:await (readBoundary?readBoundary():cropUprightCard(buffer,{nested:true,edges:true}))
+        const addedQueries=[]
+        const frames=boundaryOnly?(boundary?[[boundary,600]]:[]):[...(!prepared?[[buffer,360]]:[]),...(!initial?[[buffer,600],...(boundary?[[boundary,600]]:[])]:[])]
+        for(const [image,width] of frames){
             const query=await describe(image,cv,orb,false,width)
             if(image===buffer&&queries.some(other=>other.image.cols===query.image.cols&&other.image.rows===query.image.rows)){
                 query.image.delete();query.keypoints.delete();query.descriptors.delete()
             }else{
                 queries.push(query)
+                addedQueries.push(query)
                 if(image===buffer)quickQuery=query
                 else boundaryQuery=query
             }
         }
         report('describe-query')
-        const cards=new Map()
-        for(const query of queries)for(const card of shortlist(query.descriptors,lookup)){
+        cards??=new Map()
+        for(const query of addedQueries)for(const card of shortlist(query.descriptors,lookup)){
             if(!cards.has(card.id))cards.set(card.id,{card,queries:[]})
             cards.get(card.id).queries.push(query)
         }
         report('lookup')
-        const ranked=[]
-        for(const {card,queries:matchingQueries} of cards.values()){
+        if(state){
+            const preparation=prepared||{buffer,dense,queries,cards}
+            Object.assign(preparation,{quickQuery,boundaryQuery,complete:!initial})
+            state.prepared=preparation
+            state.dispose=()=>{
+                for(const query of queries){query.image.delete();query.keypoints.delete();query.descriptors.delete()}
+                queries.length=0;cards.clear()
+                preparation.ranked?.splice(0);preparation.results?.splice(0);preparation.triedParents?.clear()
+                preparation.strongGeometry=false
+                preparation.buffer=preparation.quickQuery=preparation.boundaryQuery=null
+                state.familyReferences?.clear()
+                state.prepared=state.dispose=null
+            }
+        }
+      }else{report('describe-query');report('lookup')}
+        const search=quick||initial?undefined:state?.prepared
+        let strongGeometry=search?.strongGeometry||false
+        if(search)results=search.results??=[]
+        const ranked=initial?[...cards.values()].filter(entry=>entry.queries.includes(queries[0])).slice(0,2).map(({card})=>({card})):search?.ranked||[]
+        if(!initial&&!search?.ranked)for(const {card,queries:matchingQueries} of cards.values()){
             checkAbort(signal)
             const {start,end}=lookup.ranges.get(card.index)
             const bytes=new Uint8Array(lookup.descriptors.buffer,lookup.descriptors.byteOffset+start*32,(end-start)*32)
@@ -148,6 +257,11 @@ async function compareKeypoints(buffer,{signal,measure,quick=false}={}){
                             inliers++
                             if(to[i*2+1]>card.height*.2&&to[i*2+1]<card.height*.6)art++
                         }
+                        if(!dense&&!quick&&!strongGeometry&&inliers>=20&&inliers/distinct.size>=.55&&art>=4){
+                            const support=[]
+                            for(let i=0;i<mask.data.length;i++)if(mask.data[i])support.push(to[i*2],to[i*2+1])
+                            strongGeometry=supportedProjection(cv,transform,support,card.width,card.height,query.image.cols,query.image.rows)
+                        }
                         if(inliers>=4&&art>=1){
                             const support=inliers*inliers+art
                             if(support>count){count=support;bestQuery=query}
@@ -157,30 +271,38 @@ async function compareKeypoints(buffer,{signal,measure,quick=false}={}){
             }}finally{reference.delete()}
             if(count>=4)ranked.push({card,count,bestQuery})
         }
+        if(!initial)ranked.sort((a,b)=>b.count-a.count)
+        if(search){search.ranked=ranked;search.strongGeometry=strongGeometry}
+        const triedParents=search?(search.triedParents??=new Set()):new Set()
         report('rank')
-        const references=new Map()
-        const referenceFor=async card=>{
-            if(references.has(card.id))return references.get(card.id)
-            const shard=process.env.POCKETBOOK_COMPACT_INDEX?.split(path.delimiter).find(file=>path.basename(file)===card.shard)
-            const image=getCompactImage(card.id,shard)
-            let reference=null
-            if(image&&image.hash===card.thumbnailHash){
-                const data=await pixels(image.bytes)
-                // The old RGB-channel hash also had 64 bits, so its shape cannot establish compatibility.
-                const hash=card.artHashVersion===1?card.artHash:await artHash(data)
-                reference={image,pixels:data,hash}
-            }
-            references.set(card.id,reference)
-            return reference
+        // Defer the whole printing search; weaker same-art parents can still resolve a strong family's edition.
+        if(deferWeak&&!strongGeometry){checkAbort(signal);return null}
+        const referenceFor=printingReferenceReader()
+        let directPhotos
+        const activeQueries=initial?queries.slice(0,1):queries
+        const readDirectPhotos=()=>directPhotos??=uprightPrintingPhotos(activeQueries.map(query=>query.buffer))
+        const resolveReprints=async posed=>{
+            const ordered=[...posed].sort((a,b)=>b.score-a.score),first=ordered[0]
+            if(!first||ordered.some(other=>first.score-other.score<.07&&
+                (other.card.name!==first.card.name||other.card.language!==first.card.language)))return undefined
+            const members=await printingSiblings({card:first.card,pixels:first.reference},lookup,referenceFor,correlation)
+            if(!members)return members
+            const direct=(await readDirectPhotos()).filter(photo=>printingScore(photo.pixels,first.reference,correlation)!==null)
+            const selected=await comparePrintingFamily(direct.length?direct:[{pixels:first.photo,pose:first.pose}],members,
+                {signal,correlation,cache:familyReferences,measure})
+            if(!selected)return null
+            const existing=posed.find(result=>result.card.id===selected.candidate.card.id)||first
+            return recognitionFor([{...existing,card:selected.candidate.card,photo:selected.photo.pixels,reference:selected.candidate.pixels,pose:selected.photo.pose}])
         }
-        for(const {card,bestQuery} of ranked.sort((a,b)=>b.count-a.count).slice(0,quick?2:16)){
+        for(const {card,bestQuery} of ranked.slice(0,quick||initial?2:16)){
             checkAbort(signal)
+            if(triedParents.has(card.id))continue
             const parent=await referenceFor(card)
-            if(!parent)continue
+            if(!parent){triedParents.add(card.id);continue}
             const {image}=parent
             const ref=await describe(image.bytes,cv,orb,true)
             try{
-              for(const query of quick?[bestQuery]:queries){
+              for(const query of quick?[bestQuery]:activeQueries){
                 const matches=new cv.DMatchVectorVector()
                 try{
                 matcher.knnMatch(query.descriptors,ref.descriptors,matches,2)
@@ -223,20 +345,35 @@ async function compareKeypoints(buffer,{signal,measure,quick=false}={}){
                     }finally{inputMask.delete();coverage.delete()}
                     cv.warpPerspective(query.image,aligned,transform,new cv.Size(360,504))
                     const photo=Buffer.from(aligned.data)
-                    if(correlation(photo,parent.pixels,[62,105,220,150],4,4,6)<.25)continue
-                    if(quick&&printingScore(photo,parent.pixels,correlation)===null)continue
+                    const pose={buffer:query.buffer,width:query.image.cols,height:query.image.rows,matrix:Array.from(transform.data64F)}
+                    const photographs=[{pixels:photo,pose},...await readDirectPhotos()]
+                    if(!photographs.some(frame=>correlation(frame.pixels,parent.pixels,[62,105,220,150],4,4,6)>=.25))continue
+                    if(quick&&!photographs.some(frame=>printingScore(frame.pixels,parent.pixels,correlation)!==null))continue
                     const posed=[]
-                    for(const {card:printingCard} of cards.values()){
+                    const family=new Map([...cards.values()].map(({card})=>[card.id,card]))
+                    for(const printingCard of family.values()){
                         checkAbort(signal)
                         if(printingCard.name!==card.name&&printingCard.artHashVersion===1&&parent.hash.reduce((n,bit,i)=>n+(bit!==printingCard.artHash[i]),0)>24)continue
                         const candidate=await referenceFor(printingCard)
                         if(!candidate)continue
                         if(printingCard.name!==card.name&&parent.hash.reduce((n,bit,i)=>n+(bit!==candidate.hash[i]),0)>24)continue
                         const reference=candidate.pixels
-                        if(correlation(photo,reference,[62,105,220,150],4,4,6)<.2)continue
-                        const score=printingScore(photo,reference,correlation)
-                        if(score!==null)posed.push({card:printingCard,count,photo,reference,score})
+                        let matched=false
+                        for(const frame of photographs){
+                            if(correlation(frame.pixels,reference,[62,105,220,150],4,4,6)<.2)continue
+                            const score=printingScore(frame.pixels,reference,correlation)
+                            if(score!==null){posed.push({card:printingCard,count,photo:frame.pixels,reference,score,pose:frame.pose});matched=true}
+                        }
+                        if(matched){
+                            for(const i of lookup.names.get(printingCard.language+':'+printingCard.name)||[]){
+                                const other=lookup.cards[i]
+                                if(!family.has(other.id)&&(other.artHashVersion!==1||parent.hash.reduce((n,bit,j)=>n+(bit!==other.artHash[j]),0)<=24))
+                                    family.set(other.id,{...other,index:i})
+                            }
+                        }
                     }
+                    const reprint=await resolveReprints(posed)
+                    if(reprint!==undefined){if(reprint)return reprint;continue}
                     results.push(...posed)
                     const selected=recognitionFor(posed)
                     if(selected)return selected
@@ -244,14 +381,15 @@ async function compareKeypoints(buffer,{signal,measure,quick=false}={}){
                 }finally{matches.delete()}
               }
             }finally{ref.image.delete();ref.keypoints.delete();ref.descriptors.delete()}
+            triedParents.add(card.id)
         }
     }finally{
         report('printing')
         orb.delete();matcher.delete()
-        for(const query of queries){query.image.delete();query.keypoints.delete();query.descriptors.delete()}
+        if(state?.prepared?.queries!==queries)for(const query of queries){query.image.delete();query.keypoints.delete();query.descriptors.delete()}
     }
     checkAbort(signal)
-    return recognitionFor(results)
+    return initial||boundaryOnly?null:recognitionFor(results)
 }
 function printingScore(photo,reference,correlation){
     const art=correlation(photo,reference,[62,105,220,150],4,4,3)
@@ -304,7 +442,7 @@ function recognitionFor(results){
     const {thumbnailHash,index:cardIndex,width,height,shard,artHash,artHashVersion,...card}=best.card
     return {indexCards:[{...card,image:'/api/cards/catalog/compact-image/'+encodeURIComponent(card.id),
         prices:[],person:'Pokémon',needsReview:true,matchScore:best.score}],candidates:[],ocr:{},
-        method:'printing+edges',evidenceLimited:true}
+        method:'printing+edges',evidenceLimited:true,printingPose:card.language==='en'?best.pose:undefined,printingFamilyVerified:true}
 }
 function preloadKeypoints(){try{return readIndex()}catch{index=null;return null}}
-module.exports={compareKeypoints,descriptorKey,preloadKeypoints}
+module.exports={compareKeypoints,verifyIndexedPrinting,descriptorKey,preloadKeypoints}

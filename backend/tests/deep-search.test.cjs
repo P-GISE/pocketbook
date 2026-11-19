@@ -5,6 +5,13 @@ test('official legacy plus folders have one safe canonical path without admittin
  assert.equal(validateImageUrl(base+'SM4%2B/SM4plus_025.png','pokemon-korea'),base+'SM4+/SM4plus_025.png')
  for(const path of ['SM4%2Fprivate/SM4plus_025.png','%252e%252e/SM4plus_025.png','SM4%20/SM4plus_025.png'])assert.throws(()=>validateImageUrl(base+path,'pokemon-korea'))
 })
+
+test('Japanese publisher images have one narrow source path without widening TCGdex URLs',()=>{
+ const {validateImageUrl}=require('../lib/live-catalog'),url='https://www.pokemon-card.com/assets/images/card_images/large/S8b/040262_P_DOTAKUN.jpg'
+ assert.equal(validateImageUrl(url,'pokemon-japan'),url)
+ assert.throws(()=>validateImageUrl(url,'tcgdex'))
+ for(const invalid of [url+'?w=512',url+'#fragment',url.replace('www.pokemon-card.com','www.pokemon-card.com.example.com'),url.replace('https://','https://user:pass@'),url.replace('/large/S8b/','/large/S8b%2Fprivate/'),url.replace('/large/S8b/','/large/%2e/S8b/'),url.replace('.jpg','.html')])assert.throws(()=>validateImageUrl(invalid,'pokemon-japan'))
+})
 test('unfinished discovery preserves the requested offset and is never a complete empty result',async t=>{
  const korean=require('../lib/korean-live-provider'),rows=[];rows.pending=true;rows.scanned=60
  t.mock.method(korean,'searchKorean',async()=>rows)

@@ -3,6 +3,23 @@ const assert=require('node:assert/strict')
 const http=require('node:http')
 const express=require('express')
 
+test('verified indexed Korean cards report unsupported prices without an upstream request',async t=>{
+    const key='pokemon-korea:ko:BS2023002004'
+    t.mock.method(require('../lib/compact-photo-index'),'getCompactImage',id=>id===key?{hash:'a'.repeat(64)}:null)
+    const remote=t.mock.method(require('../lib/live-catalog'),'getRemoteCard',async()=>{throw Object.assign(Error('Unknown card'),{status:404})})
+    delete require.cache[require.resolve('../routes/catalog')]
+    const app=express();app.use('/catalog',require('../routes/catalog'))
+    const server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve))
+    t.after(()=>new Promise(resolve=>server.close(resolve)))
+    const get=async id=>{const response=await fetch(`http://127.0.0.1:${server.address().port}/catalog/remote/${encodeURIComponent(id)}/prices`);return {status:response.status,body:await response.json()}}
+    const found=await get(key)
+    assert.equal(found.status,200);assert.equal(found.body.status,'unsupported_source')
+    assert.deepEqual(found.body.prices,[]);assert.equal(found.body.checkedAt,null);assert.equal(remote.mock.callCount(),0)
+    assert.equal((await get('pokemon-korea:ko:BS9999999999')).status,404)
+    assert.equal((await get('pokemon-korea:ko:not-a-valid-id')).status,400)
+    assert.equal(remote.mock.callCount(),1)
+})
+
 test('live price routes preserve quote provenance, report cache truthfully, refresh and distinguish absent/unsupported prices without DB writes',async t=>{
     t.mock.method(require('../lib/db'),'getPool',()=>{throw Error('Price route must not access DB')})
     let requests=0,amount=12.5,offline=false,now=Date.now()

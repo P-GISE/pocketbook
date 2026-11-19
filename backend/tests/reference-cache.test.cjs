@@ -14,6 +14,17 @@ test('a reviewed fallback image must match its independent official source diges
  card.verifiedImageSha256=crypto.createHash('sha256').update(bytes).digest('hex');assert.equal((await downloadReference(card)).bytes.length,bytes.length)
 })
 
+test('a Japanese publisher reference requires its reviewed namespace and exact source hash',async t=>{
+ const crypto=require('node:crypto'),{downloadReference}=require('../lib/reference-cache')
+ const bytes=await sharp({create:{width:16,height:24,channels:3,background:'green'}}).jpeg().toBuffer()
+ t.mock.method(global,'fetch',async()=>new Response(bytes,{headers:{'content-type':'image/jpeg'}}))
+ const card={id:'tcgdex:ja:S8b-113',imageProvider:'pokemon-japan',sourceImageUrl:'https://www.pokemon-card.com/assets/images/card_images/large/S8b/040262_P_DOTAKUN.jpg',metadataFallback:true,verifiedImageSha256:crypto.createHash('sha256').update(bytes).digest('hex')}
+ assert.equal((await downloadReference(card)).bytes.length,bytes.length)
+ await assert.rejects(downloadReference({...card,verifiedImageSha256:'0'.repeat(64)}),/검증/)
+ await assert.rejects(downloadReference({...card,metadataFallback:false}),/허용/)
+ await assert.rejects(downloadReference({...card,id:'tcgdex:en:swsh6-57'}),/허용/)
+})
+
 for(const [failIndex,full] of [[true,false],[false,false],[true,true],[false,true]]){
     test((failIndex?'index failure rolls back the image and identity together':'cache commits only identity, image and recognition rows')+(full?' at capacity':''),async t=>{
         const id='tcgdex:en:xy1-20'
@@ -89,4 +100,16 @@ test('a cached reference with a different OCR digest cannot take the verified fa
  delete require.cache[require.resolve('../lib/reference-cache')]
  const {ensureReference}=require('../lib/reference-cache')
  await assert.rejects(ensureReference('tcgdex:en:sv05-002',{expectedImageHash:'b'.repeat(64)}),{status:409})
+})
+
+test('reviewed Korean printing aliases permit only hash-bound official image downloads',async t=>{
+ const bytes=await sharp({create:{width:50,height:70,channels:3,background:'white'}}).webp().toBuffer()
+ const card={id:'official-printing:ko:SET-001',metadataFallback:true,verifiedImageSha256:require('node:crypto').createHash('sha256').update(bytes).digest('hex'),
+  sourceImageUrl:'https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SET/SET_001.webp'}
+ t.mock.method(global,'fetch',async()=>new Response(bytes,{headers:{'content-type':'image/webp'}}))
+ delete require.cache[require.resolve('../lib/reference-cache')]
+ const {downloadReference}=require('../lib/reference-cache')
+ assert.deepEqual((await downloadReference(card)).bytes,bytes)
+ for(const change of [{metadataFallback:false},{verifiedImageSha256:undefined},{id:'official-printing:ja:SET-001'},
+  {sourceImageUrl:'https://evil.example/image.webp'},{verifiedImageSha256:'0'.repeat(64)}])await assert.rejects(downloadReference({...card,...change}))
 })

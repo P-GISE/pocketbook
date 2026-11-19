@@ -27,3 +27,23 @@ test('artwork hash compares neighboring grayscale pixels, not repeated RGB chann
     assert.deepEqual(await artHash(gradient),Array(64).fill(1))
     assert.deepEqual(await artHash(gradient.map(v=>255-v)),Array(64).fill(0))
 })
+
+test('footer matching keeps valid asymmetric offsets beside the image edge',async()=>{
+    const {cv}=await loadCv(),reference=Buffer.alloc(360*544),photo=Buffer.alloc(reference.length)
+    let seed=919
+    for(let i=0;i<reference.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;reference[i]=seed>>>24}
+    for(let y=0;y<535;y++)for(let x=0;x<349;x++)photo[y*360+x]=reference[(y+9)*360+x+11]
+    const region=[325,500,28,15]
+    assert(Math.abs(correlation(reference,photo,region,20,20)-1)<.00002)
+    assert(Math.abs(createCorrelation(cv)(reference,photo,region,20,20)-1)<.00002)
+})
+
+test('footer matching cannot borrow pixels across the right edge into the next row',async()=>{
+    const {cv}=await loadCv(),reference=Buffer.alloc(360*544),photo=Buffer.alloc(reference.length)
+    let seed=919
+    for(let i=0;i<reference.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;reference[i]=seed>>>24}
+    reference.copy(photo,12,0,reference.length-12)
+    const region=[325,500,28,15]
+    assert(correlation(reference,photo,region,20,20)<.35)
+    assert(createCorrelation(cv)(reference,photo,region,20,20)<.35)
+})
