@@ -1,5 +1,13 @@
 export const STORAGE_KEY = 'pocketbook-v1'
 export const STICKERS = ['⭐', '💗', '🌸', '🎀', '🦋', '🍀', '✨', '🌙']
+export const BOOKMARK_COLORS = Object.freeze({
+    rose: '#e7a0a0',
+    sage: '#a9c68f',
+    sky: '#8fc8e8',
+    lavender: '#b9a4df',
+    yellow: '#f2c85b'
+})
+const BOOKMARK_COLOR_KEYS = new Set(Object.keys(BOOKMARK_COLORS))
 
 export function normalizeTheme(value = {}) {
     return {
@@ -85,11 +93,14 @@ export function validCopyGroupId(value) {
 function readBookmarks(value, pageCount) {
     if (value === undefined) return []
     if (!Array.isArray(value) || value.length > 60 || value.some(mark =>
-        !mark || typeof mark !== 'object' || Array.isArray(mark) || Object.keys(mark).length !== 2 ||
+        !mark || typeof mark !== 'object' || Array.isArray(mark) ||
+        ![2,3].includes(Object.keys(mark).length) ||
+        !Object.keys(mark).every(key => ['page','label','color'].includes(key)) ||
         !Number.isInteger(mark.page) || mark.page < 1 || mark.page > pageCount ||
-        typeof mark.label !== 'string' || !mark.label.trim() || mark.label.length > 32 || /[\u0000-\u001f\u007f-\u009f]/.test(mark.label)
+        typeof mark.label !== 'string' || !mark.label.trim() || mark.label.length > 32 || /[\u0000-\u001f\u007f-\u009f]/.test(mark.label) ||
+        (mark.color !== undefined && !BOOKMARK_COLOR_KEYS.has(mark.color))
     ) || new Set(value.map(mark => mark.page)).size !== value.length) throw Error('Invalid bookmarks')
-    return value.map(mark => ({page:mark.page,label:mark.label})).sort((a,b) => a.page-b.page)
+    return value.map(mark => ({page:mark.page,label:mark.label,color:mark.color || 'rose'})).sort((a,b) => a.page-b.page)
 }
 
 function parseCollection(raw) {

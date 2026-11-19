@@ -316,7 +316,7 @@
                                 </div>
                             </div>
                             <nav v-if="activeBinder.bookmarks.length" class="bookmark-tabs" aria-label="바인더 페이지 북마크">
-                                <button v-for="mark in activeBinder.bookmarks" :key="mark.page" type="button" class="bookmark-tab" :aria-label="mark.page+'쪽 북마크 '+mark.label+'로 이동'" :aria-current="bookmarkTargetPage===mark.page && bookPosition===Math.floor((mark.page-1)/2) ? 'page' : null" :title="mark.page+'쪽 · '+mark.label" :disabled="Boolean(storageError)" @click="goToBookmark(mark.page)"><b>{{ mark.page }}쪽</b><span>{{ mark.label }}</span></button>
+                                <button v-for="mark in activeBinder.bookmarks" :key="mark.page" type="button" class="bookmark-tab" :style="bookmarkStyle(mark.color)" :aria-label="mark.page+'쪽 북마크 '+mark.label+'로 이동'" :aria-current="bookmarkTargetPage===mark.page && bookPosition===Math.floor((mark.page-1)/2) ? 'page' : null" :title="mark.page+'쪽 · '+mark.label" :disabled="Boolean(storageError)" @click="goToBookmark(mark.page)"><b>{{ mark.page }}쪽</b><span>{{ mark.label }}</span></button>
                             </nav>
                         </div>
                         </div>
@@ -481,6 +481,14 @@
                         <label><span>페이지</span><select :value="bookmarkForm.page" @change="openBookmark(Number($event.target.value))"><option v-for="page in activeBinder?.pages.length || 0" :key="page" :value="page">{{ page }}쪽</option></select></label>
                         <label><span>북마크 이름</span><input ref="bookmarkLabel" v-model="bookmarkForm.label" maxlength="32" :placeholder="bookmarkForm.page+'쪽 컬렉션'" /></label>
                     </div>
+                    <fieldset class="bookmark-color-fieldset">
+                        <legend>북마크 색상</legend>
+                        <label v-for="color in bookmarkColors" :key="color.key" :title="color.label">
+                            <input v-model="bookmarkForm.color" type="radio" name="bookmark-color" :value="color.key" />
+                            <span class="bookmark-color-swatch" :style="bookmarkStyle(color.key)" aria-hidden="true"></span>
+                            <span>{{ color.label }}</span>
+                        </label>
+                    </fieldset>
                     <p class="bookmark-page-context">현재 선택: <strong>{{ bookmarkForm.page }}쪽</strong><span v-if="editingBookmark"> · 저장된 북마크를 수정 중입니다.</span></p>
                 </div>
                 <div class="bookmark-actions">
@@ -511,6 +519,7 @@ import {catalogKey,copiesFor,locationsByCard} from '@/lib/collectionTools'
 import { catalogIdFor, priceKey, preferredPrice } from '@/lib/cardDetail'
 import {
     STORAGE_KEY,
+    BOOKMARK_COLORS,
     newBinder,
     readCollection,
     validateTrackerFields,
@@ -523,6 +532,7 @@ import {
     patternBackground
     ,imageLayerStyle,binderStacks
 } from '@/lib/pocketbook'
+const BOOKMARK_COLOR_LABELS={rose:'로즈',sage:'세이지',sky:'스카이',lavender:'라벤더',yellow:'옐로'}
 export default {
     name: 'PocketbookView',
     props: { collectionAdapter: { type: Object, default: null } },
@@ -532,7 +542,9 @@ export default {
             cards: [],
             wishlist: [], trackedSets: [],
             pageTurn:null, pageTurnTimer:null, pageTurnFrame:null, bookPosition:-1,
-            bookmarkForm:{binderId:null,page:1,label:''}, bookmarkTargetPage:null,
+            bookmarkForm:{binderId:null,page:1,label:'',color:'rose'},
+            bookmarkColors:Object.entries(BOOKMARK_COLORS).map(([key,value])=>({key,value,label:BOOKMARK_COLOR_LABELS[key]})),
+            bookmarkTargetPage:null,
             binders: [],
             activeBinderId: null,
             selectedId: null,
@@ -708,6 +720,7 @@ export default {
         openImageZoom() { this.zoomOpen=true;this.$refs.imageZoom.showModal() },
         onZoomBackdrop(event) { if(event.target===this.$refs.imageZoom){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close()} },
         coverStyle,
+        bookmarkStyle(color){return {'--bookmark-color':BOOKMARK_COLORS[color] || BOOKMARK_COLORS.rose}},
         currency(n) {
             return '₩' + Number(n || 0).toLocaleString('ko-KR')
         },
@@ -823,14 +836,15 @@ export default {
             if(!b || this.storageError)return
             page=page ?? this.bookmarkTargetPage ?? (this.bookPosition>=0 && this.bookPosition<this.spreadCount ? this.bookPosition*2+1 : 1)
             if(!Number.isInteger(page) || page<1 || page>b.pages.length)return
-            this.bookmarkForm={binderId:b.id,page,label:b.bookmarks.find(mark=>mark.page===page)?.label || ''}
+            const mark=b.bookmarks.find(mark=>mark.page===page)
+            this.bookmarkForm={binderId:b.id,page,label:mark?.label || '',color:mark?.color || 'rose'}
             if(!this.$refs.bookmarkDialog.open)this.$refs.bookmarkDialog.showModal()
             this.$nextTick(()=>{if(this.activeBinderId===b.id && this.$refs.bookmarkDialog?.open)this.$refs.bookmarkLabel?.focus()})
         },
         saveBookmark() {
-            const b=this.activeBinder,{binderId,page}=this.bookmarkForm,label=this.bookmarkForm.label.trim() || page+'쪽'
-            if(!b || binderId!==b.id || !Number.isInteger(page) || page<1 || page>b.pages.length || label.length>32 || /[\u0000-\u001f\u007f-\u009f]/.test(label)){this.notify('현재 바인더의 페이지와32자 이하 이름을 확인해주세요.');return false}
-            if(!this.transaction(()=>{b.bookmarks=[...b.bookmarks.filter(mark=>mark.page!==page),{page,label}].sort((a,b)=>a.page-b.page)}))return false
+            const b=this.activeBinder,{binderId,page,color}=this.bookmarkForm,label=this.bookmarkForm.label.trim() || page+'쪽'
+            if(!b || binderId!==b.id || !Number.isInteger(page) || page<1 || page>b.pages.length || label.length>32 || /[\u0000-\u001f\u007f-\u009f]/.test(label) || !Object.hasOwn(BOOKMARK_COLORS,color)){this.notify('현재 바인더의 페이지, 이름과 북마크 색상을 확인해주세요.');return false}
+            if(!this.transaction(()=>{b.bookmarks=[...b.bookmarks.filter(mark=>mark.page!==page),{page,label,color}].sort((a,b)=>a.page-b.page)}))return false
             this.$refs.bookmarkDialog.close();this.notify(page+'쪽 북마크를 저장했어요.');return true
         },
         removeBookmark(page) {
@@ -1176,9 +1190,9 @@ header a.logo {
 .book-stage { width:100%;max-width:1240px;margin:0 auto; }
 .bookmark-tabs { position:absolute;left:calc(100% - 6px);top:6px;width:60px;max-height:calc(100% - 12px);padding:3px;display:flex;flex-direction:column;gap:5px;overflow-y:auto;scrollbar-width:thin;z-index:12;box-sizing:border-box; }
 .book.closed-back .bookmark-tabs { left:calc(50% - 8px); }
-.bookmark-tab { flex-shrink:0;min-height:36px;min-width:36px;padding:6px 5px 6px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--bookmark-edge);border-radius:2px 6px 6px 2px;color:var(--ink);background:linear-gradient(90deg,var(--bookmark-adhesive) 0 7px,transparent 7px),var(--bookmark-paper);box-shadow:1px 2px 4px #303a3617;text-align:left;transition:transform 120ms ease,background-color 120ms ease; }
+.bookmark-tab { flex-shrink:0;min-height:36px;min-width:36px;padding:6px 5px 6px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid color-mix(in srgb,var(--bookmark-color,#e7a0a0),#171a18 20%);border-radius:2px 6px 6px 2px;color:var(--ink);background:linear-gradient(90deg,color-mix(in srgb,var(--bookmark-color,#e7a0a0),#171a18 12%) 0 7px,var(--bookmark-color,#e7a0a0) 7px);box-shadow:1px 2px 4px #303a3617;text-align:left;transition:transform 120ms ease,filter 120ms ease; }
 .bookmark-tab b,.bookmark-tab span { max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:inherit;padding:0; }
-.bookmark-tab:hover,.bookmark-tab[aria-current='page'] { background-color:var(--bookmark-paper);transform:translateX(3px);border-color:var(--green); }
+.bookmark-tab:hover,.bookmark-tab[aria-current='page'] { filter:saturate(1.08);transform:translateX(3px);border-color:var(--green); }
 .bookmark-tab:focus-visible,.page-bookmark-add:focus-visible { outline:2px solid var(--green);outline-offset:2px; }
 .page.bookmark-target { outline:2px solid var(--green);outline-offset:-3px; }
 .custom-book .pagetop { flex-wrap:wrap;align-items:center; }
@@ -1197,6 +1211,13 @@ header a.logo {
 .bookmark-dialog label { display:block;margin:0;color:#5f6964;font-size:12px;font-weight:600; }
 .bookmark-dialog label > span { display:block;margin-bottom:7px; }
 .bookmark-dialog input,.bookmark-dialog select { width:100%;box-sizing:border-box;margin:0;min-height:46px;background:white; }
+.bookmark-color-fieldset { display:flex;align-items:center;gap:8px;margin:16px 0 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff; }
+.bookmark-color-fieldset legend { padding:0 5px;color:#5f6964;font-size:12px;font-weight:600; }
+.bookmark-color-fieldset label { display:flex;flex-direction:column;align-items:center;gap:5px;min-width:44px;color:var(--muted);font-size:9px;cursor:pointer; }
+.bookmark-color-fieldset input { position:absolute;width:1px;height:1px;min-height:0;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0; }
+.bookmark-color-swatch { display:block;width:26px;height:26px;border:1px solid color-mix(in srgb,var(--bookmark-color),#171a18 18%);border-radius:50%;background:var(--bookmark-color);box-shadow:0 0 0 2px #fff; }
+.bookmark-color-fieldset input:checked + .bookmark-color-swatch { outline:2px solid var(--ink);outline-offset:2px; }
+.bookmark-color-fieldset input:focus-visible + .bookmark-color-swatch { outline:3px solid var(--focus);outline-offset:2px; }
 .bookmark-page-context { margin:14px 0 0;padding:10px 12px;border-radius:8px;background:var(--surface-muted);color:#66716c;font-size:12px; }
 .bookmark-page-context strong { color:var(--ink); }
 .bookmark-actions { display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding:16px 24px 22px;border-top:1px solid var(--line); }
@@ -1222,6 +1243,7 @@ header a.logo {
     .bookmark-dialog-heading { padding:20px 18px 16px; }
     .bookmark-dialog-body { padding:18px 18px 8px; }
     .bookmark-fields { grid-template-columns:1fr; }
+    .bookmark-color-fieldset { flex-wrap:wrap;justify-content:center; }
     .bookmark-actions { flex-direction:column;align-items:stretch;padding:14px 18px 18px; }
     .bookmark-action-spacer { display:none; }
     .bookmark-actions button { width:100%;flex:none; }
