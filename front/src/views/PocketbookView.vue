@@ -1,7 +1,7 @@
 <template>
     <div class="pocketbook">
         <header>
-            <Teleport to="#accountBinderSlot">
+            <div class="binder-toolbar-group">
             <div class="binder-view-controls">
                     <div class="shelf-heading">
                         <div>
@@ -13,7 +13,6 @@
                         </div>
                     </div>
             </div>
-            </Teleport>
             <div v-if="activeBinder" class="header-binders">
                 <div class="collection-overview">
                 <section class="binder-shelf" :class="'shelf-' + shelfVersion">
@@ -57,11 +56,13 @@
                     </div>
                 </section>
                 </div>
-                    <div class="shelf-view-switch" role="group" aria-label="바인더 표시 방식">
-                        <button type="button" :aria-pressed="shelfVersion === 'spines'" @click="shelfVersion = 'spines'">책장형</button>
-                        <button type="button" :aria-pressed="shelfVersion === 'covers'" @click="shelfVersion = 'covers'">표지형</button>
-                    </div>
 
+
+                <div class="shelf-view-switch" role="group" aria-label="바인더 표시 방식">
+                    <button type="button" :aria-pressed="shelfVersion === 'spines'" @click="shelfVersion = 'spines'" aria-label="책장형 보기" title="책장형 보기">▥</button>
+                    <button type="button" :aria-pressed="shelfVersion === 'covers'" @click="shelfVersion = 'covers'" aria-label="표지형 보기" title="표지형 보기">▣</button>
+                </div>
+            </div>
             </div>
             <div class="header-actions">
             <button
@@ -762,7 +763,7 @@ export default {
         binderSpineHeight(binder) {
             const shapeScale = binder.theme.shape === 'slim' ? .82 : 1
             const coverRatio = binder.cols / (binder.rows / .715 + .55) * shapeScale
-            return Math.round(66 / coverRatio)
+            return Math.round(32 / coverRatio)
         },
         openBinderReader(id) {
             this.switchBinder(id)
@@ -1375,3 +1376,5 @@ header a.logo {
 .header-binders > .shelf-view-switch { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:6px; white-space:nowrap; }
 .pocketbook > header { padding-bottom:42px; }
 </style>
+
+<style scoped src="@/assets/pocketbook/workspace-layout.css"></style>

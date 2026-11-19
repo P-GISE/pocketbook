@@ -40,7 +40,8 @@ test('the app uses one neutral background and quiet one-pixel boundaries',()=>{
 })
 
 test('binder shelf offers both compact views and keeps account navigation accessible',()=>{
-    assert.match(accountNav,/id="accountBinderSlot"/)
+    assert.match(accountNav,/height:48px/)
+    assert.doesNotMatch(viewSource,/<Teleport to="#accountBinderSlot">/)
     assert.match(viewSource,/shelfVersion === 'spines'/)
     assert.match(viewSource,/shelfVersion === 'covers'/)
     assert.match(viewSource,/book-side-prev/)
