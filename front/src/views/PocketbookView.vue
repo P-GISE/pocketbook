@@ -8,9 +8,36 @@
                 ▦ pocketbook
                 <span>COLLECT LITTLE JOYS</span>
             </router-link>
-            <section class="header-intro">
-                <h1>좋아하는 카드를 한 장씩.</h1>
-                <p>모으고, 배치하고, 오래 들여다보는 나만의 카드북.</p>
+            <section v-if="activeBinder" class="binder-shelf" aria-labelledby="binder-shelf-title">
+                <div class="shelf-heading">
+                    <h2 id="binder-shelf-title">
+                        나의 바인더
+                        <small>{{ binders.length }}개</small>
+                    </h2>
+                </div>
+                <div id="binderTabs" role="group" aria-label="바인더 선택">
+                    <button
+                        v-for="b in binders"
+                        :key="b.id"
+                        class="binder-tab custom-cover"
+                        :class="{ active: b.id === activeBinderId }"
+                        :style="coverStyle(b.theme)"
+                        :aria-label="b.name+' · '+b.cols+' × '+b.rows+' · '+b.pages.flat().filter(Boolean).length+'장'"
+                        :aria-pressed="b.id === activeBinderId"
+                        :title="b.name"
+                        @click="switchBinder(b.id)"
+                    >
+                        <strong>{{ b.name }}</strong>
+                        <small aria-hidden="true">{{ b.pages.flat().filter(Boolean).length }}장</small>
+                        <span
+                            v-for="(s, i) in b.theme.stickers"
+                            :key="i"
+                            class="cover-sticker"
+                            :style="{ left: s.x + '%', top: s.y + '%' }"
+                            aria-hidden="true"
+                        >{{ s.symbol }}</span>
+                    </button>
+                </div>
             </section>
             <div class="header-actions">
             <button
@@ -52,53 +79,6 @@
                         </button>
                         <input ref="backupFile" type="file" accept="application/json,.json" hidden @change="restoreCollection" />
                     </div>
-                <section class="binder-shelf">
-                    <div class="shelf-heading">
-                        <div>
-                            <span class="eyebrow">MY BINDERS</span>
-                            <h2>
-                                나의 바인더
-                                <small>{{ binders.length }}개</small>
-                            </h2>
-                        </div>
-                    </div>
-                    <div
-                        id="binderTabs"
-                        role="group"
-                        aria-label="바인더 선택"
-                    >
-                        <button
-                            v-for="b in binders"
-                            :key="b.id"
-                            class="binder-tab"
-                            :class="{ active: b.id === activeBinderId }"
-                            :aria-pressed="b.id === activeBinderId"
-                            @click="switchBinder(b.id)"
-                        >
-                            <span
-                                class="binder-icon custom-cover"
-                                :style="coverStyle(b.theme)"
-                            >
-                                <span v-if="!b.theme.image">✧</span>
-                                <span
-                                    v-for="(s, i) in b.theme.stickers"
-                                    :key="i"
-                                    class="cover-sticker"
-                                    :style="{ left: s.x + '%', top: s.y + '%' }"
-                                >
-                                    {{ s.symbol }}
-                                </span>
-                            </span>
-                            <span>
-                                <strong>{{ b.name }}</strong>
-                                <small>
-                                    {{ b.cols }} × {{ b.rows }} ·
-                                    {{ b.pages.flat().filter(Boolean).length }}장
-                                </small>
-                            </span>
-                        </button>
-                    </div>
-                </section>
                 </div>
                 <div class="workspace">
                     <aside
@@ -1106,13 +1086,12 @@ export default {
 <style scoped src="@/assets/pocketbook/binder-customize.css"></style>
 <style scoped src="@/assets/pocketbook/book-motion.css"></style>
 <style scoped>
-.collection-overview { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:12px; margin-bottom:10px; min-height:48px; }
+.collection-overview { display:flex; align-items:center; min-height:24px; margin-bottom:6px; }
 .collection-backup { display:flex; align-items:center; gap:5px; min-width:0; }
 .collection-backup button { display:inline-flex; align-items:center; gap:4px; min-height:24px; padding:3px 8px; border:1px solid #e8e8e8; border-radius:6px; background:#fff; color:#171a18; font-size:11px; line-height:1; box-shadow:none; white-space:nowrap; }
 .collection-backup button:hover { background:#f7f8f7; }
 .collection-backup button:focus-visible { outline:2px solid #555b57; outline-offset:2px; }
 .collection-backup svg { width:12px; height:12px; flex:0 0 12px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-.collection-overview .binder-shelf { grid-column:2; }
 .edition-copies { display:grid; gap:8px; margin:14px 0; }
 .edition-copies ul { display:grid; gap:4px; max-height:12rem; overflow:auto; padding:0; margin:0; list-style:none; }
 .edition-copies li button { width:100%; text-align:left; overflow-wrap:anywhere; }
@@ -1159,7 +1138,7 @@ dialog.image-zoom[open] { display:flex; flex-direction:column; gap:12px; }
     --line: #e8e8e8;
     --panel-line: #d8d8d8;
     --focus: #555b57;
-    min-height: 100dvh;
+    min-height: calc(100dvh - 33px);
     background: var(--paper);
     color: var(--ink);
     font: 14px 'DM Sans', 'Noto Sans KR', sans-serif;
@@ -1225,8 +1204,7 @@ header a.logo {
 .bookmark-delete { color:#934f4b;background:#fff8f6;border-color:#ead9d4; }
 @media(max-width:700px) {
     .collection-overview { display:flex; flex-direction:column; align-items:stretch; min-height:0; margin-bottom:8px; }
-    .collection-overview .binder-shelf { order:1; }
-    .collection-backup { order:2; }
+    .collection-backup { order:1; }
     .collection-backup button { min-height:30px; }
     .pocket { touch-action:auto; }
     .toolbar { flex-wrap:wrap;gap:6px; }
