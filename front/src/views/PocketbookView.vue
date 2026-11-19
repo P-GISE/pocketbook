@@ -1,17 +1,68 @@
 <template>
     <div class="pocketbook">
         <header>
-            <router-link
-                class="logo"
-                to="/"
-            >
-                ▦ pocketbook
-                <span>COLLECT LITTLE JOYS</span>
-            </router-link>
-            <section class="header-intro">
-                <h1>좋아하는 카드를 한 장씩.</h1>
-                <p>모으고, 배치하고, 오래 들여다보는 나만의 카드북.</p>
-            </section>
+            <Teleport to="#accountBinderSlot">
+            <div class="binder-view-controls">
+                    <div class="shelf-heading">
+                        <div>
+                            <span class="eyebrow">MY BINDERS</span>
+                            <h2>
+                                나의 바인더
+                                <small>{{ binders.length }}개</small>
+                            </h2>
+                        </div>
+                    </div>
+            </div>
+            </Teleport>
+            <div v-if="activeBinder" class="header-binders">
+                <div class="collection-overview">
+                <section class="binder-shelf" :class="'shelf-' + shelfVersion">
+                    <div
+                        id="binderTabs"
+                        role="group"
+                        aria-label="바인더 선택"
+                    >
+                        <button
+                            v-for="b in binders"
+                            :key="b.id"
+                            class="binder-tab"
+                            :data-binder-id="b.id"
+                            :class="{ active: b.id === activeBinderId }"
+                            :style="shelfVersion === 'spines' ? { backgroundColor: b.theme.cover, color: contrastColor(b.theme.cover), height: binderSpineHeight(b) + 'px' } : {}"
+                            :aria-pressed="b.id === activeBinderId"
+                            @click="openBinderReader(b.id)"
+                        >
+                            <span
+                                class="binder-icon custom-cover"
+                                :style="coverStyle(b.theme)"
+                            >
+                                <span v-if="!b.theme.image">✧</span>
+                                <span
+                                    v-for="(s, i) in b.theme.stickers"
+                                    :key="i"
+                                    class="cover-sticker"
+                                    :style="{ left: s.x + '%', top: s.y + '%' }"
+                                >
+                                    {{ s.symbol }}
+                                </span>
+                            </span>
+                            <span>
+                                <strong>{{ b.name }}</strong>
+                                <small>
+                                    {{ b.cols }} × {{ b.rows }} ·
+                                    {{ b.pages.flat().filter(Boolean).length }}장
+                                </small>
+                            </span>
+                        </button>
+                    </div>
+                </section>
+                </div>
+                    <div class="shelf-view-switch" role="group" aria-label="바인더 표시 방식">
+                        <button type="button" :aria-pressed="shelfVersion === 'spines'" @click="shelfVersion = 'spines'">책장형</button>
+                        <button type="button" :aria-pressed="shelfVersion === 'covers'" @click="shelfVersion = 'covers'">표지형</button>
+                    </div>
+
+            </div>
             <div class="header-actions">
             <button
                 id="addBinder"
@@ -40,55 +91,6 @@
                 카드 서랍을 준비하는 중…
             </p>
             <template v-if="activeBinder">
-                <div class="collection-overview">
-                <section class="binder-shelf">
-                    <div class="shelf-heading">
-                        <div>
-                            <span class="eyebrow">MY BINDERS</span>
-                            <h2>
-                                나의 바인더
-                                <small>{{ binders.length }}개</small>
-                            </h2>
-                        </div>
-                    </div>
-                    <div
-                        id="binderTabs"
-                        role="group"
-                        aria-label="바인더 선택"
-                    >
-                        <button
-                            v-for="b in binders"
-                            :key="b.id"
-                            class="binder-tab"
-                            :class="{ active: b.id === activeBinderId }"
-                            :aria-pressed="b.id === activeBinderId"
-                            @click="switchBinder(b.id)"
-                        >
-                            <span
-                                class="binder-icon custom-cover"
-                                :style="coverStyle(b.theme)"
-                            >
-                                <span v-if="!b.theme.image">✧</span>
-                                <span
-                                    v-for="(s, i) in b.theme.stickers"
-                                    :key="i"
-                                    class="cover-sticker"
-                                    :style="{ left: s.x + '%', top: s.y + '%' }"
-                                >
-                                    {{ s.symbol }}
-                                </span>
-                            </span>
-                            <span>
-                                <strong>{{ b.name }}</strong>
-                                <small>
-                                    {{ b.cols }} × {{ b.rows }} ·
-                                    {{ b.pages.flat().filter(Boolean).length }}장
-                                </small>
-                            </span>
-                        </button>
-                    </div>
-                </section>
-                </div>
                 <div class="workspace">
                     <aside
                         class="collection"
@@ -116,13 +118,6 @@
                             placeholder="⌕  카드 이름 검색"
                             aria-label="카드 이름 검색"
                         />
-                        <p class="hint">
-                            카드를 북으로 끌어 넣어보세요.
-                            <br />
-                            북에서 이 서랍으로 끌어오면 꺼낼 수 있어요.
-                            <br />
-                            or 터치하고 카드 선택 → 빈 포켓 선택
-                        </p>
                         <div id="library">
                             <button
                                 v-for="c in filteredCards"
@@ -140,9 +135,7 @@
                                     draggable="false"
                                 />
                                 <strong>{{ c.name }}</strong>
-                                <small>
-                                    나의 등록 카드
-                                </small>
+                                <small v-if="c.person">{{ c.person }}</small>
                             </button>
                         </div>
                         <p
@@ -160,7 +153,7 @@
                         <div class="toolbar">
                             <div class="toolbar-title">
                                 <b>{{ activeBinder.name }}</b>
-                                <span>나만의 아카이브 · 바인더별 자동 저장</span>
+
                             </div>
                             <div class="toolbar-actions" role="group" aria-label="바인더 도구">
                                 <label class="layout-control" for="layout">
@@ -191,6 +184,8 @@
                             </div>
                         </div>
                         <div class="book-stage" role="region" aria-label="바인더 페이지 · 좁은 화면에서는 좌우로 이동할 수 있습니다" tabindex="0" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
+                        <button type="button" class="book-side-arrow book-side-prev" :disabled="bookPosition === -1 || !!pageTurn" aria-label="이전 페이지" @click="turnPage(-1)">‹</button>
+                        <button type="button" class="book-side-arrow book-side-next" :disabled="bookPosition === spreadCount || !!pageTurn" aria-label="다음 페이지" @click="turnPage(1)">›</button>
                         <div
                             class="book custom-book"
                             :class="{ 'is-turning': !!pageTurn, 'closed-front': bookPosition === -1 && !pageTurn, 'closed-back': bookPosition === spreadCount && !pageTurn }"
@@ -310,39 +305,13 @@
                         </div>
                         </div>
                         <p class="book-scroll-hint">바인더를 좌우로 움직이면 양쪽 페이지를 볼 수 있어요.</p>
-                        <div class="bookfooter">
-                            <button
-                                id="prev"
-                                :disabled="bookPosition === -1 || !!pageTurn"
-                                aria-label="이전 페이지"
-                                @click="turnPage(-1)"
-                            >
-                                ←
-                            </button>
-                            <span>{{ bookPosition === -1 ? '앞표지' : bookPosition === spreadCount ? '뒤표지' : (bookPosition+1)+' / '+spreadCount+' 펼침' }} · 속지 {{activeBinder.pages.length}}쪽</span>
-                            <button
-                                id="next"
-                                :disabled="bookPosition === spreadCount || !!pageTurn"
-                                aria-label="다음 페이지"
-                                @click="turnPage(1)"
-                            >
-                                →
-                            </button>
-                        </div>
-                        <p class="hint center">
-                            포켓의 카드를 누르면 상세 정보를 볼 수 있어요. · 드래그로 위치를 바꿀 수
-                            있어요.
-                        </p>
                     </section>
                     <aside
                         id="detail"
                         class="detail"
                     >
                         <template v-if="selectedCard">
-                            <div class="sectiontitle">
-                                <h2>카드 들여다보기</h2>
-                                <span>↗</span>
-                            </div>
+                            <div class="card-preview-heading"><h2>{{ selectedCard.name }}</h2></div>
                             <button type="button" class="preview-button" :aria-label="selectedCard.name + ' 상세 보기'" @click="openImageZoom">
                                 <img class="preview" :src="selectedCard.image" :alt="selectedCard.name" />
                                 <span>카드 상세보기 ↗</span>
@@ -493,6 +462,7 @@ export default {
         return {
             cards: [],
             wishlist: [], trackedSets: [],
+            shelfVersion: 'spines',
             pageTurn:null, pageTurnTimer:null, pageTurnFrame:null, bookPosition:-1,
             bookmarkForm:{binderId:null,page:1,label:''}, bookmarkTargetPage:null,
             binders: [],
@@ -590,6 +560,12 @@ export default {
         }
     },
     async mounted() {
+        if (typeof ResizeObserver !== 'undefined') this.accountNavObserver = new ResizeObserver(entries => {
+            document.documentElement.style.setProperty('--account-nav-height', entries[0].target.getBoundingClientRect().height + 'px')
+        })
+        const accountNav = typeof document !== 'undefined' ? document.querySelector?.('.account-nav') : null
+        if (accountNav) this.accountNavObserver?.observe(accountNav)
+
         document.title = 'Pocketbook · 나의 카드 바인더'
         let saved
         try { saved = this.collectionAdapter ? readCollection(this.collectionAdapter) : readCollection() } catch (error) { this.storageError = error.message }
@@ -606,6 +582,7 @@ export default {
         this.priceTimer=setInterval(()=>{if(this.zoomOpen && !document.hidden)this.loadSelectedPrices()},60000)
     },
     beforeUnmount() {
+        this.accountNavObserver?.disconnect()
         this.cancelPageTurn()
         clearTimeout(this.toastTimer)
         clearInterval(this.priceTimer)
@@ -675,6 +652,7 @@ export default {
         openImageZoom() { this.$refs.imageZoom.showModal();this.zoomOpen=true;this.loadSelectedPrices() },
         onZoomBackdrop(event) { if(event.target===this.$refs.imageZoom){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close()} },
         coverStyle,
+        contrastColor(hex) { return contrastColor(hex) },
         currency(n) {
             return '₩' + Number(n || 0).toLocaleString('ko-KR')
         },
@@ -781,6 +759,19 @@ export default {
             Object.assign(this, JSON.parse(snapshot))
             return false
         },
+        binderSpineHeight(binder) {
+            const shapeScale = binder.theme.shape === 'slim' ? .82 : 1
+            const coverRatio = binder.cols / (binder.rows / .715 + .55) * shapeScale
+            return Math.round(66 / coverRatio)
+        },
+        openBinderReader(id) {
+            this.switchBinder(id)
+            this.$nextTick(() => {
+                requestAnimationFrame(() => {
+                    if (this.bookPosition === -1) this.turnPage(1)
+                })
+            })
+        },
         switchBinder(id) {
             this.endDrag()
             this.transaction(() => (this.activeBinderId = id))
@@ -855,6 +846,11 @@ export default {
             if (success) {
                 this.bookmarkTargetPage = null
                 this.$refs.editor.close()
+                this.$nextTick(() => {
+                    const tabs = this.$el?.querySelector('#binderTabs')
+                    const item = Array.from(tabs?.children || []).find(node => node.dataset.binderId === this.activeBinderId)
+                    if (item) tabs.scrollLeft = Math.max(0, item.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - item.offsetWidth) / 2)
+                })
                 this.notify('바인더를 저장했어요.')
             }
         },
@@ -1204,4 +1200,178 @@ header a.logo {
     .bookmark-delete { flex-basis:auto !important; }
 }
 @media(prefers-reduced-motion:reduce) { .bookmark-tab { transition:none; } }
+.card-preview-heading { display:flex; justify-content:center; padding:4px 0 18px; margin:0 0 20px; border-bottom:1px solid #e5e9e1; }
+.card-preview-heading h2 { margin:0; max-width:100%; color:#293d36; font-size:clamp(16px,1.2vw,20px); font-weight:700; line-height:1.4; letter-spacing:-.035em; text-align:center; overflow-wrap:anywhere; }
+.binderarea .toolbar-actions { display:flex; align-items:center; gap:8px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.binderarea .layout-control { display:flex; align-items:center; gap:8px; margin:0 4px 0 0; padding:0; border:0; }
+.binderarea .layout-control > span { color:#858a85; font-size:11px; font-weight:400; }
+.binderarea .layout-control select { appearance:none; box-sizing:border-box; min-height:34px; height:34px; width:78px; margin:0; padding:0 23px 0 10px; border:1px solid #e5e5e5; border-radius:7px; background-color:#fff; color:#303530; font-size:12px; font-weight:400; cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23858a85' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 8px center; }
+.binderarea .toolbar-button { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:34px; margin:0; padding:7px 10px; border:1px solid #e5e5e5; border-radius:7px; background:#fff; color:#454a45; font-size:11px; font-weight:400; line-height:1.3; box-shadow:none; transition:background .15s,border-color .15s; }
+.binderarea .toolbar-button svg { width:14px; height:14px; stroke:currentColor; }
+.binderarea .toolbar-button:hover { background:#f7f8f6; border-color:#bdc4ba; }
+.binderarea .toolbar-button:focus-visible,.binderarea .layout-control select:focus-visible { outline:2px solid #82977b; outline-offset:2px; }
+.binderarea .toolbar-button:disabled { opacity:.45; }
+@media(max-width:680px) {
+    .binderarea .toolbar-actions { flex-wrap:wrap; gap:6px; }
+    .binderarea .toolbar-button { padding:7px 8px; }
+}
+
+.collection-overview:has(.binder-shelf) { display:flex; justify-content:center; }
+.binder-shelf.shelf-spines,.binder-shelf.shelf-covers { display:flex; align-items:center; gap:16px; padding:0; margin-inline:auto; justify-content:center; }
+.shelf-view-switch { display:flex; gap:2px; flex-shrink:0; }
+.shelf-view-switch button { padding:4px 6px; min-height:26px; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; font-size:10px; color:#868b83; }
+.shelf-view-switch button[aria-pressed="true"] { color:#293d36; border-bottom-color:#536951; }
+.shelf-spines #binderTabs { display:flex; align-items:flex-end; justify-content:center; gap:3px; min-height:0; padding:7px 12px 0; border-bottom:5px solid #bca481; background:linear-gradient(180deg,#f5f1e8,#e9e1cf); box-shadow:0 4px 6px #59462714; overflow-x:auto; }
+.shelf-spines .binder-tab { position:relative; display:block; flex:0 0 34px; width:34px; min-width:34px; height:72px; margin:0; padding:4px 3px; border:1px solid #0002; border-radius:2px 3px 1px 1px; background:var(--spine-color); color:var(--spine-ink); box-shadow:inset 2px 0 3px #fff4,inset -2px 0 3px #0002,2px 0 2px #0002; transition:transform .25s; }
+
+
+.shelf-spines .binder-tab:hover { transform:translateY(-4px); }
+.shelf-spines .binder-icon { display:none; }
+.shelf-spines .binder-tab > span:last-child { display:flex; flex-direction:column; align-items:center; height:100%; width:100%; }
+.shelf-spines .binder-tab strong { writing-mode:vertical-rl; flex:1; min-height:0; overflow:hidden; letter-spacing:.08em; font-size:10px; padding:2px 0; color:inherit; }
+.shelf-spines .binder-tab small { display:block; font-size:6px; line-height:1.3; white-space:normal; background:#fff9; color:#4b493e; padding:2px 1px; border-radius:2px; }
+.shelf-covers #binderTabs { display:flex; justify-content:center; gap:18px; padding:4px 8px; overflow-x:auto; align-items:flex-start; background:transparent; border:0; }
+.shelf-covers .binder-tab { display:flex; flex-direction:column; align-items:center; flex:0 0 58px; width:58px; min-width:58px; height:auto; padding:0; background:transparent; border:0; box-shadow:none; text-align:center; gap:5px; }
+.shelf-covers .binder-icon { display:block; width:48px; min-width:48px; height:66px; border-radius:1px 3px 3px 1px; box-shadow:inset 3px 0 4px #0002,2px 3px 5px #0002; transition:transform .25s; }
+.shelf-covers .binder-tab:hover .binder-icon { transform:translateY(-3px) rotate(-2deg); }
+.shelf-covers .binder-tab strong { display:block; font-size:10px; line-height:1.3; margin-bottom:2px; }
+.shelf-covers .binder-tab small { display:block; color:#858d82; font-size:7px; line-height:1.3; }
+@media(max-width:680px) { .binder-shelf.shelf-spines,.binder-shelf.shelf-covers { flex-wrap:wrap; gap:8px; } }
+/* Keep the binder collection centered independently of its heading. */
+.collection-overview:has(.binder-shelf) { display:block; }
+.binder-shelf.shelf-spines,.binder-shelf.shelf-covers { display:grid; grid-template-columns:1fr; justify-items:center; gap:10px; width:100%; min-width:0; margin:0; }
+.binder-shelf .shelf-view-switch { grid-row:1; margin:0; }
+.binder-shelf .shelf-heading { grid-row:2; margin:0; }
+.binder-shelf.shelf-spines #binderTabs,.binder-shelf.shelf-covers #binderTabs { grid-row:3; box-sizing:border-box; width:max-content; max-width:100%; min-width:0; justify-content:flex-start; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#b4bba9 transparent; }
+.binder-shelf.shelf-spines #binderTabs { max-width:min(100%,391px); }
+.binder-shelf.shelf-covers #binderTabs { max-width:min(100%,758px); }
+.binder-shelf #binderTabs .binder-tab { flex-shrink:0; }
+.binder-shelf #binderTabs::-webkit-scrollbar { height:5px; }
+.binder-shelf #binderTabs::-webkit-scrollbar-thumb { border-radius:5px; background:#b4bba9; }
+.header-binders { min-width:0; width:100%; }
+.header-binders .collection-overview { padding:0; margin:0; border:0; }
+.header-binders .binder-shelf { gap:6px; }
+.pocketbook > header { align-items:center; }
+@media(min-width:1100px) { .pocketbook > header { grid-template-columns:minmax(180px,1fr) minmax(0,758px) minmax(260px,1fr); } }
+@media(max-width:1099px) { .header-binders { grid-column:1/-1; order:3; margin-top:14px; } }
+.pocketbook > header .header-binders { grid-column:2; }
+
+@media (min-width:1180px) {
+    .pocketbook { height:calc(100dvh - var(--account-nav-height, 150px)); min-height:0; display:flex; flex-direction:column; overflow:hidden; }
+    .pocketbook > header { flex:0 0 auto; min-height:0; padding-top:8px; padding-bottom:8px; gap:12px; }
+    .pocketbook > main { flex:1; min-height:0; display:flex; flex-direction:column; padding-top:10px; padding-bottom:12px; }
+    .pocketbook > main > .workspace { flex:1; min-height:0; height:auto; margin:0; }
+    .workspace > .collection,.workspace > .binderarea,.workspace > .detail { height:100%; min-height:0; padding:14px; }
+    .workspace > .binderarea .book-stage { box-sizing:border-box; padding-top:18px; padding-bottom:26px; }
+    .workspace > .binderarea .book { width:min(100%,calc((100cqh - 44px) * var(--book-ratio))); }
+    .workspace > .binderarea .toolbar { margin-bottom:6px; padding-bottom:8px; }
+    .workspace > .binderarea > .hint { margin:6px 0 0; font-size:10px; }
+    .pocketbook > main > footer { display:none; }
+    .header-binders .binder-shelf { grid-template-columns:auto minmax(0,max-content); gap:4px 12px; justify-content:center; }
+    .header-binders .shelf-view-switch { grid-row:1; grid-column:1; align-self:end; }
+    .header-binders .shelf-heading { grid-row:2; grid-column:1; align-self:start; }
+    .header-binders #binderTabs { grid-column:2; grid-row:1 / 3; }
+    .header-binders .shelf-heading h2 { font-size:13px; }
+    .header-actions { flex-wrap:nowrap; gap:6px; }
+    .header-actions button { padding:8px 10px; min-height:36px; font-size:12px; white-space:nowrap; }
+    .header-binders .shelf-spines #binderTabs { zoom:.8; }
+    .header-binders .shelf-covers #binderTabs { zoom:.8; }
+    .card-preview-heading { margin-bottom:10px; padding-bottom:10px; }
+}
+.header-binders .binder-shelf { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:12px; }
+.header-binders .shelf-heading { margin:0; }
+.header-binders .shelf-view-switch { flex-direction:column; }
+@media(min-width:1180px) { .pocketbook > header { display:flex; justify-content:flex-end; padding-top:6px; padding-bottom:6px; } }
+.binder-view-controls { display:flex; align-items:center; gap:20px; margin-right:auto; }
+.binder-view-controls .shelf-heading { order:-1; }
+.binder-view-controls .shelf-heading h2 { margin:0; font-size:15px; }
+.binder-view-controls .shelf-view-switch { display:flex; flex-direction:row; gap:6px; }
+@media(min-width:1180px) { .pocketbook > header { justify-content:space-between; } }
+@media(min-width:1180px) {
+    .pocketbook > header { position:relative; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
+    .pocketbook > header .binder-view-controls { grid-column:2; grid-row:1; margin:0; justify-content:center; }
+    .pocketbook > header .header-actions { grid-column:3; grid-row:1; justify-self:end; }
+}
+@media(max-width:1179px) {
+    .binder-view-controls { margin-inline:auto; justify-content:center; }
+}
+.pocketbook > header { border-top:0; border-bottom:0; box-shadow:none; }
+.header-binders .collection-overview { border:0; }
+@media(min-width:1180px) {
+    .pocketbook > main { padding-top:12px; padding-bottom:12px; }
+}
+@media(min-width:1180px) {
+    .pocketbook > header { padding-top:8px; padding-bottom:8px; min-height:0; }
+    .pocketbook > main { padding-top:0; margin-top:0; }
+}
+
+@media(min-width:1180px) {
+    .header-binders .shelf-spines #binderTabs,.header-binders .shelf-covers #binderTabs { zoom:.6; }
+    .pocketbook > header { padding-top:4px; padding-bottom:4px; }
+    .header-actions button { min-height:30px; padding:6px 10px; }
+    .workspace > .binderarea { padding:10px; }
+    .workspace > .binderarea .toolbar { min-height:0; padding:0 0 6px; margin-bottom:0; }
+    .workspace > .binderarea .book-stage { padding:8px 0 14px; max-width:none; }
+    .workspace > .binderarea .book { width:min(100%,calc((100cqh - 18px) * var(--book-ratio))); }
+    .workspace > .binderarea .pager { margin:4px 0 0; padding:0; }
+}
+.workspace > .binderarea { border:0; border-radius:0; background:transparent; box-shadow:none; }
+.binderarea .toolbar { border-bottom:0; }
+.binderarea .book-stage { position:relative; }
+.book-side-arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:25; display:grid; place-items:center; width:36px; height:54px; padding:0; border:0; border-radius:8px; background:#fcfdfbcc; color:#34473c; font-size:36px; line-height:1; box-shadow:none; }
+.book-side-prev { left:0; }
+.book-side-next { right:0; }
+.book-side-arrow:hover { background:#e9ede5; }
+.book-side-arrow:disabled { opacity:.2; cursor:default; }
+@media(min-width:1180px) { .workspace > .binderarea .book-stage { padding-left:44px; padding-right:44px; } }
+.pocketbook > header { border-bottom:1px solid #e3e5e1; }
+.pocketbook > header { padding-top:10px; padding-bottom:10px; }
+.pocketbook > main { padding-top:14px; }
+
+
+.header-binders { box-sizing:border-box; display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:8px 12px; border:1px solid #dfe3dc; border-radius:10px; background:#fff; }
+.header-binders .binder-view-controls { display:flex; flex-direction:row; align-items:center; justify-content:space-between; width:100%; margin:0; gap:12px; }
+.header-binders .shelf-view-switch { flex-direction:row; }
+.header-binders .shelf-heading { order:-1; }
+.header-binders .shelf-heading h2 { font-size:12px; margin:0; }
+.header-binders .collection-overview { border:0; padding:0; margin:0; }
+.header-binders .binder-shelf { width:100%; justify-content:center; }
+@media(min-width:1180px) {
+    .pocketbook > header { display:flex; justify-content:flex-end; }
+    .workspace { grid-template-columns:minmax(170px,190px) minmax(0,1fr) minmax(170px,190px); gap:16px; }
+    .workspace > .binderarea { padding:0; min-width:0; }
+    .workspace > .binderarea .book-stage { padding:8px 38px 14px; width:100%; max-width:none; }
+    .workspace > .binderarea .book { width:min(100%,calc((100cqh - 12px) * var(--book-ratio))); max-width:100%; }
+    .workspace > .binderarea .toolbar { padding:0 8px 6px; }
+}
+
+@media(min-width:1180px) {
+    .pocketbook > header { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:center; }
+    .pocketbook > header .header-binders { grid-column:1; grid-row:1; width:100%; max-width:none; display:flex; flex-direction:row; align-items:center; gap:16px; padding:6px 10px; }
+    .header-binders .binder-view-controls { width:auto; flex:0 0 auto; flex-direction:column; align-items:flex-start; gap:4px; }
+    .header-binders .collection-overview { flex:1; min-width:0; }
+    .header-binders .binder-shelf { justify-content:flex-start; }
+    .header-binders .shelf-spines #binderTabs,.header-binders .shelf-covers #binderTabs { margin:0; max-width:100%; }
+    .pocketbook > header .header-actions { grid-column:2; grid-row:1; }
+    .workspace > .binderarea .book-stage { padding:10px 40px 18px; }
+    .workspace > .binderarea .book.custom-book { width:min(100%,calc((100cqh - 24px) * var(--book-ratio))); height:auto; max-width:none; aspect-ratio:var(--book-ratio); box-sizing:border-box; }
+    .workspace > .binderarea .book .page { min-height:0; }
+    .workspace > .binderarea .book .pockets { min-height:0; }
+}
+.account-binder-slot .binder-view-controls { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; margin:0; }
+.account-binder-slot .binder-view-controls .shelf-heading { order:-1; }
+.account-binder-slot .shelf-view-switch { flex-direction:row; }
+@media(min-width:1180px) {
+    .pocketbook > header { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+    .pocketbook > header .header-binders { grid-column:2; width:auto; max-width:758px; margin:0; }
+    .pocketbook > header .header-actions { grid-column:3; justify-self:end; }
+    .header-binders .collection-overview { width:100%; }
+    .header-binders .binder-shelf { justify-content:center; }
+    .workspace > .binderarea .pocket img { object-fit:contain; }
+}
+.header-binders > .shelf-view-switch { display:flex; flex-direction:row; justify-content:center; align-self:center; gap:6px; margin:3px 0 0; }
+@media(min-width:1180px) { .pocketbook > header .header-binders { flex-direction:column; gap:4px; } }
+.pocketbook > header .header-binders { position:relative; overflow:visible; }
+.header-binders > .shelf-view-switch { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:6px; white-space:nowrap; }
+.pocketbook > header { padding-bottom:42px; }
 </style>

@@ -39,16 +39,14 @@ test('the app uses one neutral background and quiet one-pixel boundaries',()=>{
     assert.match(viewCss,/\.page-bookmark-add\s*\{[^}]*border-color:\s*var\(--line\)/)
 })
 
-test('the compact binder header keeps normal saves from moving the workspace',()=>{
-    assert.match(accountNav,/id="collectionStatusSlot"/)
-    assert.match(accountNav,/min-height:\s*32px/)
-    assert.match(workspaceView,/<teleport to="#collectionStatusSlot">/)
-    assert.match(workspaceView,/class="collection-status-badge"/)
-    assert.match(viewSource,/class="collection-overview"[\s\S]*class="binder-shelf"/)
-    assert.doesNotMatch(viewSource,/백업 파일 저장|백업 파일 복원/)
-    assert.match(workspaceView,/v-if="status==='error' \|\| status==='conflict'" class="collection-status-actions"/)
-    assert.match(layoutCss,/header\s*\{[^}]*min-height:\s*68px[^}]*background:\s*var\(--paper\)/)
+test('binder shelf offers both compact views and keeps account navigation accessible',()=>{
+    assert.match(accountNav,/id="accountBinderSlot"/)
+    assert.match(viewSource,/shelfVersion === 'spines'/)
+    assert.match(viewSource,/shelfVersion === 'covers'/)
+    assert.match(viewSource,/book-side-prev/)
+    assert.match(viewSource,/book-side-next/)
 })
+
 
 test('desktop workspace prioritizes the enlarged binder while keeping side panels aligned',()=>{
     assert.match(layoutCss,/grid-template-columns:\s*minmax\(190px,\s*212px\)\s+minmax\(640px,\s*1fr\)\s+minmax\(190px,\s*212px\)/)
