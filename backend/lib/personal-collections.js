@@ -1,5 +1,6 @@
 const {createHash}=require('node:crypto')
 const MAX_COLLECTION_BYTES=10*1024*1024
+const BOOKMARK_COLORS=new Set(['rose','sage','sky','lavender','yellow'])
 const fail=(status,message)=>Object.assign(Error(message),{status})
 const object=value=>value&&typeof value==='object'&&!Array.isArray(value)
 const validId=value=>typeof value==='string'&&value.length>0&&value.length<=200&&!/[\u0000-\u001f\u007f]/.test(value)||Number.isSafeInteger(value)&&value>0
@@ -44,7 +45,7 @@ function validateCollection(value){
         if(!Array.isArray(binder.pages)||binder.pages.length<2||binder.pages.length>60||binder.pages.length%2||!Number.isInteger(binder.spread)||binder.spread<0||binder.spread>=binder.pages.length/2)invalid()
         if(binder.bookmarks!==undefined){
             const marks=binder.bookmarks
-            if(!Array.isArray(marks)||marks.length>60||new Set(marks.map(mark=>mark?.page)).size!==marks.length||marks.some(mark=>!object(mark)||Object.keys(mark).length!==2||!Number.isInteger(mark.page)||mark.page<1||mark.page>binder.pages.length||!text(mark.label,32)||!mark.label.trim()||/[\u0000-\u001f\u007f-\u009f]/.test(mark.label)))invalid()
+            if(!Array.isArray(marks)||marks.length>60||new Set(marks.map(mark=>mark?.page)).size!==marks.length||marks.some(mark=>!object(mark)||Object.keys(mark).some(key=>key!=='page'&&key!=='label'&&key!=='color')||Object.hasOwn(mark,'color')&&!BOOKMARK_COLORS.has(mark.color)||!Number.isInteger(mark.page)||mark.page<1||mark.page>binder.pages.length||!text(mark.label,32)||!mark.label.trim()||/[\u0000-\u001f\u007f-\u009f]/.test(mark.label)))invalid()
         }
         for(const page of binder.pages)if(!Array.isArray(page)||page.length!==9||page.some(id=>id!==null&&(!validId(id)||!cardIds.has(id))))invalid()
         if(binder.theme.image!=null&&binder.theme.image!==''&&(typeof binder.theme.image!=='string'||binder.theme.image.length>=1500000||!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(binder.theme.image)))invalid()
