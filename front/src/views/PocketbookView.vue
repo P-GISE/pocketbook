@@ -572,11 +572,11 @@ export default {
         }
     },
     async mounted() {
-        this.accountNavObserver = new ResizeObserver(entries => {
+        if (typeof ResizeObserver !== 'undefined') this.accountNavObserver = new ResizeObserver(entries => {
             document.documentElement.style.setProperty('--account-nav-height', entries[0].target.getBoundingClientRect().height + 'px')
         })
-        const accountNav = document.querySelector('.account-nav')
-        if (accountNav) this.accountNavObserver.observe(accountNav)
+        const accountNav = typeof document !== 'undefined' ? document.querySelector?.('.account-nav') : null
+        if (accountNav) this.accountNavObserver?.observe(accountNav)
 
         document.title = 'Pocketbook · 나의 카드 바인더'
         let saved
@@ -665,7 +665,7 @@ export default {
         onZoomBackdrop(event) { if(event.target===this.$refs.imageZoom){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close()} },
         coverStyle,
         bookmarkStyle(color){return {'--bookmark-color':BOOKMARK_COLORS[color] || BOOKMARK_COLORS.rose}},
-        contrastColor,
+        contrastColor(hex) { return contrastColor(hex) },
         currency(n) {
             return '₩' + Number(n || 0).toLocaleString('ko-KR')
         },
@@ -861,7 +861,7 @@ export default {
                 this.bookmarkTargetPage = null
                 this.$refs.editor.close()
                 this.$nextTick(() => {
-                    const tabs = this.$el.querySelector('#binderTabs')
+                    const tabs = this.$el?.querySelector('#binderTabs')
                     const item = Array.from(tabs?.children || []).find(node => node.dataset.binderId === this.activeBinderId)
                     if (item) tabs.scrollLeft = Math.max(0, item.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - item.offsetWidth) / 2)
                 })

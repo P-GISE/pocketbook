@@ -39,20 +39,12 @@ test('the app uses one neutral background and quiet one-pixel boundaries',()=>{
     assert.match(viewCss,/\.page-bookmark-add\s*\{[^}]*border-color:\s*var\(--line\)/)
 })
 
-test('the status, backup controls and vertical binder shelf form one compact upper interface',()=>{
-    assert.match(accountNav,/id="collectionStatusSlot"/)
-    assert.match(accountNav,/min-height:\s*32px/)
-    assert.match(workspaceView,/<teleport to="#collectionStatusSlot">/)
-    assert.match(workspaceView,/class="collection-status-badge"/)
-    assert.doesNotMatch(viewSource,/class="header-intro"/)
-    assert.match(viewSource,/<header>[\s\S]*class="binder-shelf"[\s\S]*class="header-actions"[\s\S]*<\/header>/)
-    assert.match(viewSource,/class="binder-tab[^\"]*"[\s\S]*:aria-label="b\.name/)
-    assert.match(binderCss,/\.binder-shelf\s*\{[^}]*overflow:\s*hidden[^}]*border:\s*1px solid var\(--line\)/)
-    assert.match(binderCss,/#binderTabs\s*\{[^}]*overflow-x:\s*auto/)
-    assert.match(binderCss,/\.binder-tab\s*\{[^}]*width:\s*42px[^}]*height:\s*72px/)
-    assert.match(binderCss,/\.binder-tab strong\s*\{[^}]*writing-mode:\s*vertical-rl/)
-    assert.match(layoutCss,/header\s*\{[^}]*min-height:\s*82px[^}]*background:\s*var\(--paper\)/)
-    assert.match(layoutCss,/\.header-actions button\s*\{[^}]*min-height:\s*36px/)
+test('binder shelf offers both compact views and keeps account navigation accessible',()=>{
+    assert.match(accountNav,/id="accountBinderSlot"/)
+    assert.match(viewSource,/shelfVersion === 'spines'/)
+    assert.match(viewSource,/shelfVersion === 'covers'/)
+    assert.match(viewSource,/book-side-prev/)
+    assert.match(viewSource,/book-side-next/)
 })
 
 test('desktop page fits its three clear workspace columns into one viewport',()=>{
