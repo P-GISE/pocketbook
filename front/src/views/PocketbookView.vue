@@ -15,7 +15,7 @@
             </div>
             <div v-if="activeBinder" class="header-binders">
                 <div class="collection-overview">
-                <section class="binder-shelf" :class="'shelf-' + shelfVersion">
+                <section class="binder-shelf shelf-spines">
                     <div
                         id="binderTabs"
                         role="group"
@@ -27,7 +27,7 @@
                             class="binder-tab"
                             :data-binder-id="b.id"
                             :class="{ active: b.id === activeBinderId }"
-                            :style="shelfVersion === 'spines' ? { backgroundColor: b.theme.cover, color: contrastColor(b.theme.cover), height: binderSpineHeight(b) + 'px' } : {}"
+                            :style="{ backgroundColor: b.theme.cover, color: contrastColor(b.theme.cover), height: binderSpineHeight(b) + 'px' }"
                             :aria-pressed="b.id === activeBinderId"
                             @click="openBinderReader(b.id)"
                         >
@@ -55,12 +55,6 @@
                         </button>
                     </div>
                 </section>
-                </div>
-
-
-                <div class="shelf-view-switch" role="group" aria-label="바인더 표시 방식">
-                    <button type="button" :aria-pressed="shelfVersion === 'spines'" @click="shelfVersion = 'spines'" aria-label="책장형 보기" title="책장형 보기">▥</button>
-                    <button type="button" :aria-pressed="shelfVersion === 'covers'" @click="shelfVersion = 'covers'" aria-label="표지형 보기" title="표지형 보기">▣</button>
                 </div>
             </div>
             </div>
