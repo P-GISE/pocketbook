@@ -192,3 +192,43 @@ test('bookmark controls coexist with the complete binder template',()=>{
  assert.deepEqual(parsed.errors,[])
  assert.deepEqual(compileTemplate({source:parsed.descriptor.template.content,filename:'PocketbookView.vue',id:'bookmarks'}).errors,[])
 })
+
+test('drawer shows eight unplaced copies per page, preserves equal names, and resets on search',()=>{
+ const {component,ctx,binder,next}=fixture()
+ for(const name of ['drawerCards','filteredCards','drawerPageCount','drawerPageCards'])Object.defineProperty(ctx,name,{get:()=>component.computed[name].call(ctx)})
+ ctx.cards=Array.from({length:11},(_,i)=>({id:'copy-'+i,name:'같은 이름'}))
+ binder.pages[0][0]='copy-0'
+ next.pages[0][0]='copy-1'
+ assert.equal(ctx.drawerPageCount,2)
+ assert.equal(ctx.drawerPageCards.length,8)
+ ctx.drawerPage=2
+ assert.deepEqual(ctx.drawerPageCards.map(card=>card.id),['copy-10'])
+ ctx.search='없는 이름'
+ component.watch.search.call(ctx)
+ assert.equal(ctx.drawerPage,1)
+ assert.deepEqual(ctx.drawerPageCards,[])
+ ctx.drawerPage=2
+ component.watch.drawerPageCount.call(ctx,1)
+ assert.equal(ctx.drawerPage,1)
+})
+
+test('drawer shortcut uses the first visible empty pocket and returns only the selected copy',()=>{
+ const {component,ctx,binder}=fixture()
+ for(const name of ['drawerCards','cardById','pocketCount','spreadCount','selectedPocket'])Object.defineProperty(ctx,name,{get:()=>component.computed[name].call(ctx)})
+ ctx.cards=[{id:'first',name:'같은 이름'},{id:'second',name:'같은 이름'}]
+ binder.pages[0][0]='first'
+ ctx.selectedId='second'
+ ctx.moveSelectedCard()
+ assert.equal(binder.pages[0][1],null)
+ ctx.bookPosition=0
+ ctx.moveSelectedCard()
+ assert.deepEqual(binder.pages[0].slice(0,2),['first','second'])
+ assert.equal(ctx.drawerCards.length,0)
+ ctx.moveSelectedCard()
+ assert.deepEqual(binder.pages[0].slice(0,2),['first',null])
+ assert.deepEqual(ctx.drawerCards.map(card=>card.id),['second'])
+ for(const page of binder.pages.slice(0,2))page.fill('first')
+ ctx.placeFromDrawer('second')
+ assert.equal(ctx.notices.at(-1),'이 페이지에 빈 포켓이 없습니다.')
+ assert.deepEqual(ctx.drawerCards.map(card=>card.id),['second'])
+})

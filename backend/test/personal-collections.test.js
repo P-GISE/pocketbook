@@ -66,6 +66,19 @@ nodeTest('collection validation rejects broken references, dangerous images and 
     assert.throws(()=>validateCollection(duplicate),error=>error.status===400)
     const marked=collection();marked.binders[0].bookmarks=[{page:2,label:'좋아하는 카드'}]
     assert.doesNotThrow(()=>validateCollection(marked))
+    const bookmark=marked.binders[0].bookmarks[0]
+    for(const color of ['rose','sage','sky','lavender','yellow']){
+        bookmark.color=color
+        assert.deepEqual(JSON.parse(validateCollection(marked)).binders[0].bookmarks,[bookmark])
+    }
+    for(const color of [null,'orange','constructor',123]){
+        bookmark.color=color
+        assert.throws(()=>validateCollection(marked),{status:400})
+    }
+    bookmark.color='sky'
+    bookmark.extra=true
+    assert.throws(()=>validateCollection(marked),{status:400})
+    delete bookmark.extra
     marked.binders[0].bookmarks[0].page=3
     assert.throws(()=>validateCollection(marked),error=>error.status===400)
 })

@@ -411,6 +411,22 @@ test('registration search renders source metadata and cannot compare a metadata-
     const html=await renderToString(Vue.createSSRApp(component))
     assert.match(html,/로젤리아/);assert.match(html,/기준 이미지 없음 · 카드 정보만 제공/)
     assert.match(html,/<button type="button" disabled>이 카드와 사진 비교<\/button>/)
+    assert.match(html,/이 카드 정보 사용/)
     assert.match(html,/href="https:\/\/tcgdex.net"/)
     assert.equal((html.match(/<form\b/g)||[]).length,1,'API search must not nest another form in registration')
+})
+
+test('explicit API selection can use metadata without an image or a photo match',()=>{
+    const component=new Function(script)()
+    const card={id:'tcgdex:en:base1-63',name:'Squirtle',person:'',clue:'Base Set',memo:'',image:null}
+    const ctx={...component.data(),referenceCards:[card],selectedImage:'reference',manualInfo:true}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    ctx.useReferenceInfo({...card})
+    assert.equal(ctx.catalogMatch,null)
+    ctx.useReferenceInfo(card)
+    assert.equal(ctx.catalogMatch,card)
+    assert.equal(ctx.selectedImage,'scan')
+    assert.equal(ctx.manualInfo,false)
+    assert.deepEqual(ctx.catalogMatches,[])
+    assert.match(ctx.catalogStatus,/Squirtle/)
 })

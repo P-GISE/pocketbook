@@ -15,7 +15,7 @@
             </div>
             <div v-if="activeBinder" class="header-binders">
                 <div class="collection-overview">
-                <section class="binder-shelf" :class="'shelf-' + shelfVersion">
+                <section class="binder-shelf shelf-spines">
                     <div
                         id="binderTabs"
                         role="group"
@@ -27,8 +27,14 @@
                             class="binder-tab"
                             :data-binder-id="b.id"
                             :class="{ active: b.id === activeBinderId }"
-                            :style="shelfVersion === 'spines' ? { backgroundColor: b.theme.cover, color: contrastColor(b.theme.cover), height: binderSpineHeight(b) + 'px' } : {}"
+                            :style="{ backgroundColor: b.theme.cover, color: contrastColor(b.theme.cover), height: binderSpineHeight(b) + 'px' }"
                             :aria-pressed="b.id === activeBinderId"
+                            :aria-label="b.name"
+                            @mouseenter="hoveredBinder = b"
+                            @mouseleave="hoveredBinder = null"
+                            @focus="focusedBinder = b"
+                            @blur="focusedBinder = null"
+                            @keydown.esc="hoveredBinder = focusedBinder = null"
                             @click="openBinderReader(b.id)"
                         >
                             <span
@@ -56,12 +62,7 @@
                     </div>
                 </section>
                 </div>
-
-
-                <div class="shelf-view-switch" role="group" aria-label="바인더 표시 방식">
-                    <button type="button" :aria-pressed="shelfVersion === 'spines'" @click="shelfVersion = 'spines'" aria-label="책장형 보기" title="책장형 보기">▥</button>
-                    <button type="button" :aria-pressed="shelfVersion === 'covers'" @click="shelfVersion = 'covers'" aria-label="표지형 보기" title="표지형 보기">▣</button>
-                </div>
+                <span v-if="hoveredBinder || focusedBinder" class="binder-name-preview" aria-hidden="true">{{ (hoveredBinder || focusedBinder).name }}</span>
             </div>
             </div>
             <div class="header-actions">
@@ -111,7 +112,7 @@
                         </div>
                         <div class="sectiontitle">
                             <h2>내 카드 서랍</h2>
-                            <span id="count">{{ cards.length }}장</span>
+                            <span id="count">{{ drawerCards.length }}장</span>
                         </div>
                         <input
                             id="search"
@@ -121,12 +122,13 @@
                         />
                         <div id="library">
                             <button
-                                v-for="c in filteredCards"
+                                v-for="c in drawerPageCards"
                                 :key="c.id"
                                 class="librarycard"
                                 :class="{ active: selectedId === c.id }"
                                 draggable="true"
                                 @click="selectedId = c.id"
+                                @dblclick="placeFromDrawer(c.id)"
                                 @dragstart="startDrag($event, { id: c.id })"
                                 @dragend="endDrag"
                             >
@@ -139,13 +141,18 @@
                                 <small v-if="c.person">{{ c.person }}</small>
                             </button>
                         </div>
+                        <nav v-if="drawerPageCount > 1" class="drawer-pagination" aria-label="카드 서랍 페이지">
+                            <button type="button" :disabled="drawerPage === 1" @click="drawerPage--">이전</button>
+                            <span role="status">{{ drawerPage }} / {{ drawerPageCount }}</span>
+                            <button type="button" :disabled="drawerPage === drawerPageCount" @click="drawerPage++">다음</button>
+                        </nav>
                         <p
                             v-if="!filteredCards.length"
                             class="hint"
                         >
                             {{
                                 cards.length
-                                    ? '검색 결과가 없습니다.'
+                                    ? (search.trim() ? '검색 결과가 없습니다.' : '서랍에 카드가 없습니다.')
                                     : '사진을 등록해 컬렉션을 시작하세요.'
                             }}
                         </p>
@@ -157,6 +164,9 @@
 
                             </div>
                             <div class="toolbar-actions" role="group" aria-label="바인더 도구">
+                                <button v-if="selectedPocket || drawerCards.some(c => c.id === selectedId)" type="button" class="toolbar-button card-move" :disabled="Boolean(storageError)" @click="moveSelectedCard">
+                                    <span>{{ selectedPocket ? '서랍으로' : '포켓에 넣기' }}</span>
+                                </button>
                                 <label class="layout-control" for="layout">
                                     <span>포켓</span>
                                     <select
@@ -239,7 +249,7 @@
                                 >
                                     <button
                                         v-for="(id, i) in page.slice(0, pocketCount)"
-                                        :key="i"
+                                        :key="i + ':' + (id ?? 'empty')"
                                         class="pocket"
                                         :class="{
                                             empty: !cardById[id],
@@ -266,6 +276,7 @@
                                                     binderId: activeBinderId
                                                 })
                                         "
+                                        @dblclick="id && removeFromVisiblePocket(id, activeBinder.spread * 2 + j, i)"
                                         @dragend="endDrag"
                                         @dragover.prevent="hoverPocket = j + ',' + i"
                                         @dragleave="hoverPocket = null"
@@ -464,6 +475,7 @@ import {
     patternBackground
     ,imageLayerStyle,binderStacks
 } from '@/lib/pocketbook'
+const DRAWER_PAGE_SIZE=8
 const BOOKMARK_COLOR_LABELS={rose:'로즈',sage:'세이지',sky:'스카이',lavender:'라벤더',yellow:'옐로'}
 export default {
     name: 'PocketbookView',
@@ -473,7 +485,7 @@ export default {
         return {
             cards: [],
             wishlist: [], trackedSets: [],
-            shelfVersion: 'spines',
+            hoveredBinder: null, focusedBinder: null, drawerPage: 1,
             pageTurn:null, pageTurnTimer:null, pageTurnFrame:null, bookPosition:-1,
             bookmarkForm:{binderId:null,page:1,label:'',color:'rose'},
             bookmarkColors:Object.entries(BOOKMARK_COLORS).map(([key,value])=>({key,value,label:BOOKMARK_COLOR_LABELS[key]})),
@@ -517,8 +529,27 @@ export default {
         quoteProviders(){return [...new Set(this.livePrices.map(p=>p.provider))]},
         quoteVariants(){return [...new Set(this.livePrices.filter(p=>p.provider===this.currentQuote?.provider).map(p=>p.variant))]},
         quoteTypes(){return [...new Set(this.livePrices.filter(p=>p.provider===this.currentQuote?.provider&&p.variant===this.currentQuote?.variant).map(p=>p.type))]},
+        drawerCards() {
+            const placed = new Set(this.binders.flatMap(b => b.pages.flat()))
+            return this.cards.filter(c => !placed.has(c.id))
+        },
         filteredCards() {
-            return this.cards.filter(c => c.name.includes(this.search.trim()))
+            return this.drawerCards.filter(c => c.name.includes(this.search.trim()))
+        },
+        drawerPageCount() {
+            return Math.max(1, Math.ceil(this.filteredCards.length / DRAWER_PAGE_SIZE))
+        },
+        drawerPageCards() {
+            const start = (this.drawerPage - 1) * DRAWER_PAGE_SIZE
+            return this.filteredCards.slice(start, start + DRAWER_PAGE_SIZE)
+        },
+        selectedPocket() {
+            if (this.pageTurn || this.bookPosition < 0 || this.bookPosition >= this.spreadCount) return null
+            for (let p = this.bookPosition * 2; p < this.bookPosition * 2 + 2; p++) {
+                const i = this.activeBinder.pages[p].slice(0, this.pocketCount).indexOf(this.selectedId)
+                if (this.selectedId != null && i >= 0) return { p, i }
+            }
+            return null
         },
         cardById() {
             return Object.fromEntries(this.cards.map(c => [c.id, c]))
@@ -559,6 +590,8 @@ export default {
         },
     },
     watch: {
+        search() { this.drawerPage = 1 },
+        drawerPageCount(count) { this.drawerPage = Math.min(this.drawerPage, count) },
         activeBinderId(){this.cancelPageTurn();this.bookPosition=-1;this.bookmarkTargetPage=null;this.$refs?.bookmarkDialog?.close()},
         selectedId() {
             this.$refs.imageZoom?.close()
@@ -946,6 +979,31 @@ export default {
                 this.notify('카드를 삭제했어요.')
             }
         },
+        moveSelectedCard() {
+            if (this.selectedPocket) {
+                const { p, i } = this.selectedPocket
+                this.removeFromVisiblePocket(this.selectedId, p, i)
+            } else {
+                this.placeFromDrawer(this.selectedId)
+            }
+        },
+        placeFromDrawer(id) {
+            if (this.storageError || this.pageTurn || !this.drawerCards.some(card => card.id === id)) return
+            if (this.bookPosition < 0 || this.bookPosition >= this.spreadCount) {
+                this.notify('카드를 넣을 바인더 페이지를 먼저 펼쳐주세요.')
+                return
+            }
+            const { pages } = this.activeBinder
+            for (let p = this.bookPosition * 2; p < this.bookPosition * 2 + 2; p++) {
+                const i = pages[p].slice(0, this.pocketCount).indexOf(null)
+                if (i >= 0) return this.place({ id }, p, i)
+            }
+            this.notify('이 페이지에 빈 포켓이 없습니다.')
+        },
+        removeFromVisiblePocket(id, p, i) {
+            if (this.storageError || this.pageTurn || this.activeBinder?.pages[p]?.[i] !== id) return
+            this.removeFromBinder(id, this.activeBinderId, { p, i })
+        },
         place(data, p, i) {
             if (!data || !this.cardById[data.id]) {
                 this.notify('서랍에서 카드를 먼저 선택하세요.')
@@ -1060,6 +1118,12 @@ export default {
     }
 }
 </script>
+<style scoped>
+.binder-name-preview { position:absolute; top:100%; left:50%; transform:translateX(-50%); z-index:5; width:max-content; max-width:min(17rem, 80vw); padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; color:#303530; overflow-wrap:anywhere; pointer-events:none; }
+.toolbar-title b { min-width:0; overflow-wrap:anywhere; }
+.drawer-pagination { display:flex; justify-content:center; align-items:center; gap:8px; }
+.drawer-pagination button, .toolbar-actions .card-move { min-height:44px; }
+</style>
 <style scoped src="@/assets/pocketbook/style.css"></style>
 <style scoped src="@/assets/pocketbook/binders.css"></style>
 <style scoped src="@/assets/pocketbook/binder-customize.css"></style>
