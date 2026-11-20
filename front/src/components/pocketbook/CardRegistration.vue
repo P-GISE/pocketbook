@@ -140,8 +140,8 @@
                             <b>편집한 사진</b>
                             <span>{{ selectedImage === 'scan' ? '선택됨' : '이 이미지 사용' }}</span>
                         </button>
-                        <button type="button" class="image-option" :class="{ selected: selectedImage === 'reference', 'is-searching': catalogBusy && !catalogMatch }" :aria-pressed="selectedImage === 'reference'" :disabled="!catalogMatch" @click="selectedImage = 'reference'">
-                            <img v-if="catalogMatch" :src="catalogMatch.image" decoding="async" fetchpriority="high" :alt="catalogMatch.name + ' 찾은 이미지'" />
+                        <button type="button" class="image-option" :class="{ selected: selectedImage === 'reference', 'is-searching': catalogBusy && !catalogMatch }" :aria-pressed="selectedImage === 'reference'" :disabled="!catalogMatch?.image" @click="selectedImage = 'reference'">
+                            <img v-if="catalogMatch?.image" :src="catalogMatch.image" decoding="async" fetchpriority="high" :alt="catalogMatch.name + ' 찾은 이미지'" />
                             <span v-else-if="catalogBusy" class="reference-empty">
                                 <span class="catalog-search">
                                     <span class="catalog-search-caption">
@@ -151,7 +151,7 @@
                                     <span class="catalog-search-track" aria-hidden="true"></span>
                                 </span>
                             </span>
-                            <span v-else class="reference-empty">자동 비교 후보 없음</span>
+                            <span v-else class="reference-empty">{{ catalogMatch ? '기준 이미지 없음' : '자동 비교 후보 없음' }}</span>
                             <b>찾은 이미지</b>
                             <span>{{ selectedImage === 'reference' ? '선택됨' : '이 이미지 사용' }}</span>
                         </button>
@@ -169,7 +169,7 @@
                     </fieldset>
                     <details class="reference-search">
                         <summary>이름·번호·세트로 기준 이미지 찾기</summary>
-                        <p class="hint">자동 비교가 어렵다면 API에서 카드를 찾아 지금 사진과 다시 비교하세요.</p>
+                        <p class="hint">자동 비교가 어렵다면 API에서 판본을 골라 정보를 가져오거나 사진을 비교하세요.</p>
                         <div class="reference-search-controls">
                             <label>카드 검색어<input v-model="referenceQuery" maxlength="100" placeholder="카드 이름·번호·세트" @keydown.enter.prevent="searchReferences(true)" /></label>
                             <label>카드 언어<select v-model="referenceLanguage" @change="searchReferences(true)"><option value="all">전체 언어</option><option value="ko">한국어</option><option value="ja">일본어</option><option value="en">영어</option></select></label>
@@ -180,6 +180,7 @@
                             <li v-for="card in referenceCards" :key="card.id">
                                 <img v-if="card.image" :src="card.image" :alt="card.name + ' 검색 이미지'" loading="lazy" />
                                 <div><b>{{ card.name }}</b><span>{{ card.clue }}</span><a v-if="card.source" :href="card.source" target="_blank" rel="noopener noreferrer">자료 출처</a><span v-if="!card.image">기준 이미지 없음 · 카드 정보만 제공</span></div>
+                                <button type="button" :disabled="catalogBusy" @click="useReferenceInfo(card)">이 카드 정보 사용</button>
                                 <button type="button" :disabled="catalogBusy || !card.image" @click="findCatalogCard(card.id)">이 카드와 사진 비교</button>
                             </li>
                         </ul>
@@ -772,6 +773,14 @@ export default {
                 if(candidates[0]?.warnings?.length)this.catalogStatus+=' '+candidates[0].warnings.join(' ')
             } catch(error) {if(current()&&!controller.signal.aborted)this.catalogStatus=error.message}
             finally {if(current()){this.catalogBusy=false;this.catalogAbort=null}}
+        },
+        useReferenceInfo(card) {
+            if (this.catalogBusy || !this.referenceCards.includes(card)) return
+            this.catalogMatches = []
+            this.selectedImage = 'scan'
+            this.manualInfo = false
+            this.selectCatalogCard(card)
+            this.catalogStatus = `${card.name} 정보를 선택했습니다. 등록 전에 언어와 번호를 확인해주세요.`
         },
         selectCatalogCard(card) {
             this.catalogMatch=card
