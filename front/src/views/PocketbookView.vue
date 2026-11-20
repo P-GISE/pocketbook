@@ -30,9 +30,9 @@
                             :style="{ backgroundColor: b.theme.cover, color: contrastColor(b.theme.cover), height: binderSpineHeight(b) + 'px' }"
                             :aria-pressed="b.id === activeBinderId"
                             :aria-label="b.name"
-                            @mouseenter="showBinderLabel($event, b)"
+                            @mouseenter="hoveredBinder = binderLabel($event, b)"
                             @mouseleave="hoveredBinder = null"
-                            @focus="focusedBinder = b; showBinderLabel($event, b)"
+                            @focus="focusedBinder = binderLabel($event, b)"
                             @blur="focusedBinder = null"
                             @keydown.esc="hoveredBinder = focusedBinder = null"
                             @click="openBinderReader(b.id)"
@@ -85,7 +85,7 @@
             </div>
         </header>
         <Teleport to="body">
-                <span v-if="hoveredBinder || focusedBinder" class="binder-name-preview" :style="{ left: binderLabelPosition.left + 'px', top: binderLabelPosition.top + 'px' }" role="tooltip">{{ (hoveredBinder || focusedBinder).name }}</span>
+                <span v-if="activeBinderLabel" class="binder-name-preview" :style="{ left: activeBinderLabel.left + 'px', top: activeBinderLabel.top + 'px' }" aria-hidden="true">{{ activeBinderLabel.name }}</span>
         </Teleport>
         <main>
             <p v-if="storageError" role="alert">{{ storageError }}</p>
@@ -488,7 +488,7 @@ export default {
         return {
             cards: [],
             wishlist: [], trackedSets: [],
-            hoveredBinder: null, focusedBinder: null, binderLabelPosition: { left: 0, top: 0 }, drawerPage: 1,
+            hoveredBinder: null, focusedBinder: null, drawerPage: 1,
             pageTurn:null, pageTurnTimer:null, pageTurnFrame:null, bookPosition:-1,
             bookmarkForm:{binderId:null,page:1,label:'',color:'rose'},
             bookmarkColors:Object.entries(BOOKMARK_COLORS).map(([key,value])=>({key,value,label:BOOKMARK_COLOR_LABELS[key]})),
@@ -513,6 +513,7 @@ export default {
         }
     },
     computed: {
+        activeBinderLabel() { return this.hoveredBinder || this.focusedBinder },
         activeBinder() {
             return this.binders.find(b => b.id === this.activeBinderId)
         },
@@ -811,13 +812,14 @@ export default {
             Object.assign(this, JSON.parse(snapshot))
             return false
         },
-        showBinderLabel(event, binder) {
+        binderLabel(event, binder) {
             const rect = event.currentTarget.getBoundingClientRect()
-            this.binderLabelPosition = {
-                left: Math.max(145, Math.min(window.innerWidth - 145, rect.left + rect.width / 2)),
+            const inset = Math.min(145, window.innerWidth * .45)
+            return {
+                name: binder.name,
+                left: Math.max(inset, Math.min(window.innerWidth - inset, rect.left + rect.width / 2)),
                 top: rect.bottom + 8
             }
-            this.hoveredBinder = binder
         },
         binderSpineHeight(binder) {
             const shapeScale = binder.theme.shape === 'slim' ? .82 : 1
@@ -1482,7 +1484,7 @@ header a.logo {
 .header-binders .shelf-spines .binder-tab { transition:opacity .16s,box-shadow .16s; }
 .header-binders .shelf-spines .binder-tab:hover,.header-binders .shelf-spines .binder-tab:focus-visible { opacity:.65; box-shadow:0 2px 8px #27382930; }
 .header-binders .shelf-spines .binder-tab strong { visibility:hidden; }
-.binder-name-preview { position:fixed; z-index:2000; max-width:min(270px,90vw); white-space:normal; line-height:1.5; }
+.binder-name-preview { position:fixed; z-index:2000; box-sizing:border-box; max-width:min(270px,calc(100vw - 16px)); border-color:#e3e5e1; white-space:normal; line-height:1.5; }
 @media(min-width:1180px) {
     .workspace > .collection #library { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr)); grid-auto-rows:auto; gap:10px; overflow:hidden; }
     .workspace > .collection #library .librarycard { display:flex; min-height:0; height:100%; width:100%; min-width:0; }
@@ -1496,17 +1498,23 @@ header a.logo {
 .header-binders #binderTabs .binder-tab:focus-visible { transform:translateY(-6px); opacity:.72; box-shadow:0 6px 10px #22352930; }
 .header-binders #binderTabs .binder-tab:hover strong,
 .header-binders #binderTabs .binder-tab:focus-visible strong { transform:none; }
-@media(prefers-reduced-motion:reduce) { .header-binders #binderTabs .binder-tab { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab { transition:none; } }
 .header-binders .binder-shelf.shelf-spines { box-sizing:border-box; height:76px; min-height:76px; padding:0; overflow:visible; align-items:center; }
 .header-binders .binder-shelf.shelf-spines #binderTabs { box-sizing:border-box; height:76px; min-height:76px; padding:12px 6px 6px; align-items:flex-end; overflow-x:auto; overflow-y:hidden; }
-.header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab { box-sizing:border-box; min-height:0; max-height:52px; flex-shrink:0; transform:translateY(0); transition:transform .2s ease,opacity .2s ease,box-shadow .2s ease; }
+.header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab { box-sizing:border-box; min-height:0; max-height:52px; flex-shrink:0; transform:translateY(0); }
 .header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab:hover,
 .header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab:focus-visible { transform:translateY(-7px); opacity:.72; box-shadow:0 6px 10px #22352930; }
 .header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab strong { transform:none; }
 .workspace > .collection #library .librarycard.registered { opacity:.4; }
 .workspace > .collection #library .librarycard.registered img { opacity:1; }
 .workspace > .collection { overflow:hidden; }
-.workspace > .collection #library { overflow:hidden; }
+@media(max-width:1179px) {
+    .workspace > .collection #library { max-height:none; overflow:visible; }
+}
+@media(max-width:700px) {
+    .workspace > .collection #library { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+    .workspace > .collection #library .librarycard { width:100%; min-width:0; }
+}
 .drawer-pagination { flex-shrink:0; }
 @media(min-width:1180px) {
     .pocketbook > header .binder-toolbar-group .header-binders { height:64px; padding:0; align-self:center; }
@@ -1516,6 +1524,6 @@ header a.logo {
     .header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab { max-height:46px; min-height:0; }
 }
 .collection .drawer-pagination { display:flex; align-items:center; justify-content:center; gap:8px; padding-top:10px; min-height:40px; flex-shrink:0; }
-.collection .drawer-pagination button { flex:0 0 auto; min-width:42px; min-height:30px; width:auto; padding:5px 8px; font-size:11px; line-height:1.2; white-space:nowrap; margin:0; }
+.collection .drawer-pagination button { flex:0 0 auto; min-width:42px; min-height:44px; width:auto; padding:5px 8px; font-size:11px; line-height:1.2; white-space:nowrap; margin:0; }
 .collection .drawer-pagination > span { flex:0 0 auto; min-width:34px; font-size:11px; line-height:1.2; white-space:nowrap; text-align:center; }
 </style>
