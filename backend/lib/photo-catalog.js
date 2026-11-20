@@ -233,12 +233,15 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
         return stage('english-promo-cached',()=>verifyPromo(hint,rows,promoSignal))
     }
     if(referenceCardId===undefined&&process.env.POCKETBOOK_COMPACT_INDEX){
-        let initialPrinting=true
+        let initialPrinting=true,wideFrame=false
         try{
             const upright=await stage('upright-printing',async()=>{
                 const {autoOrient}=await require('sharp')(buffer,{limitInputPixels:20000000}).metadata()
                 const ratio=autoOrient.width/autoOrient.height
-                if(Number.isFinite(ratio))initialPrinting=ratio>=.70&&ratio<=.735
+                if(Number.isFinite(ratio)){
+                    initialPrinting=ratio>=.70&&ratio<=.735
+                    wideFrame=ratio>=.90
+                }
                 if(ratio<.70||ratio>.735)return null
                 let regionalFamily
                 const candidate=await comparePhotographedPrinting(buffer,{signal,onFamilyCandidates:evidence=>{regionalFamily=evidence}})
@@ -285,19 +288,25 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
                 if(result)return result
             }catch{checkAbort(signal)}
         }
-        let boundaryGeometry
-        if(!initialPrinting)try{
-            boundaryGeometry=await stage('boundary-geometry',()=>require('./card-keypoints').hasStrongBoundaryGeometry(buffer,{signal,measure,readBoundary:readKeypointBoundary}))
+        if(wideFrame)try{
+            const local=await stage('wide-dense-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,dense:true,state:denseKeypointState,readBoundary:readKeypointBoundary}))
+            if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
         }catch{checkAbort(signal)}
-        if(boundaryGeometry!==false)try{
-            const local=await stage('ordinary-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,deferWeak:boundaryGeometry!==true,state:keypointState,readBoundary:readKeypointBoundary}))
+        try{
+            const local=await stage('ordinary-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,deferWeak:true,state:keypointState,readBoundary:readKeypointBoundary}))
             if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
         }catch{checkAbort(signal)}
         if(promoEligible&&!cachedPromoAttempted&&(!initialPrinting||promoHintReady))try{
             const result=await tryCachedPromo(initialPrinting?promoHintResult:await waitPromoHint(750))
             if(result)return result
         }catch{checkAbort(signal)}
-        try{
+        if(!initialPrinting&&!wideFrame)try{
+            if(await readKeypointBoundary()){
+                const local=await stage('boundary-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,dense:true,boundaryOnly:true,readBoundary:readKeypointBoundary}))
+                if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
+            }
+        }catch{checkAbort(signal)}
+        if(!wideFrame)try{
             const local=await stage('dense-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,dense:true,state:denseKeypointState,readBoundary:readKeypointBoundary}))
             if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
         }catch{checkAbort(signal)}

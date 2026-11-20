@@ -95,30 +95,6 @@ test('a dense boundary probe verifies the captured foil using one query and rele
     assert.equal(subject.probeQueries.length,0)
 })
 
-test('boundary geometry does no printing work and preserves the complete search on both outcomes',async t=>{
-    if(!process.env.POCKETBOOK_QA_PAYLOADS||!process.env.POCKETBOOK_COMPACT_INDEX)return t.skip('Requires captured QA browser payloads and immutable index')
-    const fs=require('node:fs'),path=require('node:path'),{Module,createRequire}=require('node:module'),filename=require.resolve('../lib/card-keypoints')
-    const subject=new Module(filename,module);subject.filename=filename;subject.paths=module.paths;subject.require=createRequire(filename)
-    let source=fs.readFileSync(filename,'utf8')
-    for(const [before,after] of [
-        ['const queries=prepared?.queries||[]','const queries=prepared?.queries||[];module.probeQueries=queries'],
-        ['const referenceFor=printingReferenceReader()','if(module.geometryProbe)throw Error("Geometry probe entered printing");const referenceFor=printingReferenceReader()']
-    ]){assert.equal(source.split(before).length-1,1);source=source.replace(before,after)}
-    subject._compile(source,filename)
-    assert.equal(typeof subject.exports.hasStrongBoundaryGeometry,'function')
-    for(const [file,strong,id] of [['ko-machamp-background.jpg',true,'pokemon-korea:ko:BS2023014068'],['ko-volcarona-background.jpg',false,'pokemon-korea:ko:BS2021009069']]){
-        const photo=fs.readFileSync(path.join(process.env.POCKETBOOK_QA_PAYLOADS,file+'.png'))
-        const boundary=await cropUprightCard(photo,{nested:true,edges:true});assert(boundary)
-        subject.geometryProbe=true
-        assert.equal(await subject.exports.hasStrongBoundaryGeometry(photo,{readBoundary:async()=>boundary}),strong)
-        assert.equal(subject.probeQueries.length,1);assert.equal(subject.probeQueries[0].buffer,boundary)
-        for(const query of subject.probeQueries)for(const key of ['image','keypoints','descriptors'])assert(query[key].isDeleted())
-        subject.geometryProbe=false
-        assert.equal((await subject.exports.compareKeypoints(photo,{dense:!strong,readBoundary:async()=>boundary}))?.indexCards[0]?.id,id)
-    }
-    assert.equal(await subject.exports.hasStrongBoundaryGeometry(Buffer.alloc(0),{readBoundary:async()=>null}),undefined)
-})
-
 test('an initial single-query pass defers full preparation and resumes every ranked parent',async t=>{
     if(!process.env.POCKETBOOK_QA_FIXTURES||!process.env.POCKETBOOK_COMPACT_INDEX)return t.skip('Requires independently sourced QA photos and immutable index')
     const fs=require('node:fs'),path=require('node:path'),{Module,createRequire}=require('node:module')

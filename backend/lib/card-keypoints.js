@@ -65,19 +65,19 @@ async function describe(buffer,cv,orb,reference=false,width=360){
     finally{mask.delete()}
 }
 function shortlist(descriptors,lookup){
-    const votes=new Float64Array(lookup.cards.length)
-    const words=new Uint32Array(descriptors.data.buffer,descriptors.data.byteOffset,descriptors.data.byteLength/4)
+    const votes=new Float64Array(lookup.cards.length),seen=new Uint32Array(lookup.owners.length)
+    const bytes=descriptors.data,words=new Uint32Array(bytes.buffer,bytes.byteOffset,bytes.byteLength/4)
     for(let row=0;row<descriptors.rows;row++){
-      const matches=new Map(),seen=new Set(),offset=row*32
+      const matches=new Map(),stamp=row+1,offset=row*32
       for(let table=0;table<tables;table++){
-        const {offsets,entries}=lookup.buckets[table],key=descriptorKey(descriptors.data,offset,table)
+        const {offsets,entries}=lookup.buckets[table],key=descriptorKey(bytes,offset,table)
           for(const probe of [key,key^1,key^32,key^1024,key^32768]){
             const low=offsets[probe],end=offsets[probe+1]
             if(end-low>160)continue
             for(let i=low;i<end;i++){
                 const descriptor=entries[i]
-                if(seen.has(descriptor))continue
-                seen.add(descriptor)
+                if(seen[descriptor]===stamp)continue
+                seen[descriptor]=stamp
                 let distance=0
                 for(let b=0;b<8&&distance<=55;b++)distance+=bitCount(words[row*8+b]^lookup.descriptors[descriptor*8+b])
                 if(distance>55)continue
@@ -166,19 +166,10 @@ async function verifyIndexedPrinting(buffer,key,{signal,measure,regionalFamily}=
     return selected?recognitionFor([{card:selected.candidate.card,photo:selected.photo.pixels,reference:selected.candidate.pixels,
         pose:selected.photo.pose,score:selected.score}]):null
 }
-async function hasStrongBoundaryGeometry(buffer,{signal,measure,readBoundary}={}){
-    checkAbort(signal)
-    const boundary=await (readBoundary?readBoundary():cropUprightCard(buffer,{nested:true,edges:true}))
-    checkAbort(signal)
-    if(!boundary)return undefined
-    const result=await compareKeypoints(buffer,{signal,measure,boundaryOnly:true,geometryOnly:true,readBoundary:()=>boundary})
-    return typeof result==='boolean'?result:undefined
-}
-async function compareKeypoints(buffer,{signal,measure,quick=false,dense=false,initial=false,deferWeak=false,boundaryOnly=false,geometryOnly=false,state,readBoundary}={}){
+async function compareKeypoints(buffer,{signal,measure,quick=false,dense=false,initial=false,deferWeak=false,boundaryOnly=false,state,readBoundary}={}){
     if(initial&&(quick||dense))throw Error('Initial keypoint comparison requires standard full mode')
     if(deferWeak&&(initial||quick||dense||!state))throw Error('Deferred comparison requires resumable standard mode')
-    if(geometryOnly&&(!boundaryOnly||dense||deferWeak||state))throw Error('Geometry comparison requires independent standard boundary mode')
-    if(boundaryOnly&&((!dense&&!geometryOnly)||quick||initial||state))throw Error('Boundary comparison requires independent dense or geometry mode')
+    if(boundaryOnly&&(!dense||quick||initial||state))throw Error('Boundary comparison requires independent dense mode')
     let phase=performance.now()
     const report=name=>{const now=performance.now();measure?.('keypoints-'+name,now-phase);phase=now}
     const lookup=readIndex()
@@ -279,13 +270,11 @@ async function compareKeypoints(buffer,{signal,measure,quick=false,dense=false,i
                 }finally{matches.delete()}
             }}finally{reference.delete()}
             if(count>=4)ranked.push({card,count,bestQuery})
-            if(geometryOnly&&strongGeometry)break
         }
         if(!initial)ranked.sort((a,b)=>b.count-a.count)
         if(search){search.ranked=ranked;search.strongGeometry=strongGeometry}
         const triedParents=search?(search.triedParents??=new Set()):new Set()
         report('rank')
-        if(geometryOnly){checkAbort(signal);return strongGeometry}
         // Defer the whole printing search; weaker same-art parents can still resolve a strong family's edition.
         if(deferWeak&&!strongGeometry){checkAbort(signal);return null}
         const referenceFor=printingReferenceReader()
@@ -456,4 +445,4 @@ function recognitionFor(results){
         method:'printing+edges',evidenceLimited:true,printingPose:card.language==='en'?best.pose:undefined,printingFamilyVerified:true}
 }
 function preloadKeypoints(){try{return readIndex()}catch{index=null;return null}}
-module.exports={compareKeypoints,hasStrongBoundaryGeometry,verifyIndexedPrinting,descriptorKey,preloadKeypoints}
+module.exports={compareKeypoints,verifyIndexedPrinting,descriptorKey,preloadKeypoints}
