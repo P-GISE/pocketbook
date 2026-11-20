@@ -430,3 +430,31 @@ test('explicit API selection can use metadata without an image or a photo match'
     assert.deepEqual(ctx.catalogMatches,[])
     assert.match(ctx.catalogStatus,/Squirtle/)
 })
+
+test('photo registration goes straight to the edited preview and skips catalog search',()=>{
+    const {ctx}=registrationPrices()
+    ctx.registrationMode='photo'
+    ctx.photo={}
+    ctx.cropped=()=>({toDataURL:()=> 'data:image/jpeg;base64,edited'})
+    ctx.$nextTick=()=>{}
+    ctx.findCatalogCard=()=>assert.fail('Photo registration must not search the catalog')
+    ctx.goStep(2)
+    assert.equal(ctx.scanPreview,'data:image/jpeg;base64,edited')
+    assert.equal(ctx.selectedImage,'scan')
+})
+
+test('switching to photo registration cancels a search and retains the same photo and crop',()=>{
+    const {ctx}=registrationPrices()
+    const controller=new AbortController(),photo={},box={x:12,y:8,w:60,h:90}
+    Object.assign(ctx,{catalogAbort:controller,catalogMatch:priceCandidate('tcgdex:en:base1-58'),catalogBusy:true,photo,box})
+    ctx.cropped=()=>({toDataURL:()=> 'data:image/jpeg;base64,edited'})
+    ctx.$nextTick=()=>{}
+    ctx.usePhotoRegistration()
+    assert.equal(ctx.registrationMode,'photo')
+    assert.equal(ctx.catalogMatch,null)
+    assert.equal(ctx.catalogBusy,false)
+    assert.equal(controller.signal.aborted,true)
+    assert.equal(ctx.photo,photo)
+    assert.equal(ctx.box,box)
+    assert.equal(ctx.scanPreview,'data:image/jpeg;base64,edited')
+})

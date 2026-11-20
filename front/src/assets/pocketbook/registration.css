@@ -481,3 +481,12 @@ dialog#modal.info-dialog { width:min(1120px,calc(100vw - 32px)); }
     overflow: hidden;
     clip-path: inset(50%);
 }
+
+.registration-mode { display:flex; flex-wrap:wrap; gap:8px 16px; margin:0 0 12px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; }
+.registration-mode label { display:flex; align-items:center; gap:6px; min-height:44px; }
+.registration-mode input { width:auto; min-height:0; margin:0; }
+.photo-registration-preview { display:grid; place-items:center; margin:0; min-width:0; padding:12px; border:1px solid var(--line); border-radius:10px; }
+.photo-registration-preview img { display:block; max-width:100%; max-height:46dvh; width:auto; height:auto; }
+
+.cameraView.photo-camera { aspect-ratio:4 / 3; }
+.cameraView.photo-camera video { object-fit:contain; }
