@@ -166,10 +166,19 @@ async function verifyIndexedPrinting(buffer,key,{signal,measure,regionalFamily}=
     return selected?recognitionFor([{card:selected.candidate.card,photo:selected.photo.pixels,reference:selected.candidate.pixels,
         pose:selected.photo.pose,score:selected.score}]):null
 }
-async function compareKeypoints(buffer,{signal,measure,quick=false,dense=false,initial=false,deferWeak=false,boundaryOnly=false,state,readBoundary}={}){
+async function hasStrongBoundaryGeometry(buffer,{signal,measure,readBoundary}={}){
+    checkAbort(signal)
+    const boundary=await (readBoundary?readBoundary():cropUprightCard(buffer,{nested:true,edges:true}))
+    checkAbort(signal)
+    if(!boundary)return undefined
+    const result=await compareKeypoints(buffer,{signal,measure,boundaryOnly:true,geometryOnly:true,readBoundary:()=>boundary})
+    return typeof result==='boolean'?result:undefined
+}
+async function compareKeypoints(buffer,{signal,measure,quick=false,dense=false,initial=false,deferWeak=false,boundaryOnly=false,geometryOnly=false,state,readBoundary}={}){
     if(initial&&(quick||dense))throw Error('Initial keypoint comparison requires standard full mode')
     if(deferWeak&&(initial||quick||dense||!state))throw Error('Deferred comparison requires resumable standard mode')
-    if(boundaryOnly&&(!dense||quick||initial||state))throw Error('Boundary comparison requires independent dense mode')
+    if(geometryOnly&&(!boundaryOnly||dense||deferWeak||state))throw Error('Geometry comparison requires independent standard boundary mode')
+    if(boundaryOnly&&((!dense&&!geometryOnly)||quick||initial||state))throw Error('Boundary comparison requires independent dense or geometry mode')
     let phase=performance.now()
     const report=name=>{const now=performance.now();measure?.('keypoints-'+name,now-phase);phase=now}
     const lookup=readIndex()
@@ -270,11 +279,13 @@ async function compareKeypoints(buffer,{signal,measure,quick=false,dense=false,i
                 }finally{matches.delete()}
             }}finally{reference.delete()}
             if(count>=4)ranked.push({card,count,bestQuery})
+            if(geometryOnly&&strongGeometry)break
         }
         if(!initial)ranked.sort((a,b)=>b.count-a.count)
         if(search){search.ranked=ranked;search.strongGeometry=strongGeometry}
         const triedParents=search?(search.triedParents??=new Set()):new Set()
         report('rank')
+        if(geometryOnly){checkAbort(signal);return strongGeometry}
         // Defer the whole printing search; weaker same-art parents can still resolve a strong family's edition.
         if(deferWeak&&!strongGeometry){checkAbort(signal);return null}
         const referenceFor=printingReferenceReader()
@@ -445,4 +456,4 @@ function recognitionFor(results){
         method:'printing+edges',evidenceLimited:true,printingPose:card.language==='en'?best.pose:undefined,printingFamilyVerified:true}
 }
 function preloadKeypoints(){try{return readIndex()}catch{index=null;return null}}
-module.exports={compareKeypoints,verifyIndexedPrinting,descriptorKey,preloadKeypoints}
+module.exports={compareKeypoints,hasStrongBoundaryGeometry,verifyIndexedPrinting,descriptorKey,preloadKeypoints}

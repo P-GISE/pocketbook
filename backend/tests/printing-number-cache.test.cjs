@@ -74,3 +74,27 @@ test('an adjacent mark cannot overrule a conflicting clearly matched fraction',a
  assert.equal(await fixture.compare([{pixels:mixed}],[a.candidate,b.candidate],{correlation}),null)
  assert.equal((await fixture.compare([{pixels:a.pixels}],[a.candidate,b.candidate],{correlation}))?.candidate.card.id,a.entry.id)
 })
+
+test('right-hand Korean imprint needs independent number and badge evidence',async()=>{
+ const a=await reference('pokemon-korea:ko:sample-a','043/165'),b=await reference('pokemon-korea:ko:sample-b','001/190')
+ for(const sample of [a,b]){
+  const {entry,candidate}=sample
+  entry.region[0]+=210;entry.markRegion[0]+=210;entry.patch.left+=210
+  Object.assign(candidate.card,{language:'ko',number:entry.number,setTotal:entry.total})
+ }
+ const fixture=subject([a.entry,b.entry]),photo={pixels:Buffer.alloc(360*504,255)}
+ let badge=.65
+ const correlation=(image,ref,region)=>{
+  if(image!==photo.pixels)return 0
+  if(region[0]===273)return ref===a.pixels ? .59 : .42
+  if(region[0]===314)return ref===a.pixels ? badge : .20
+  return 0
+ }
+ assert.equal((await fixture.compare([photo],[a.candidate,b.candidate],{correlation}))?.candidate.card.id,a.entry.id)
+ badge=.40
+ assert.equal(await fixture.compare([photo],[a.candidate,b.candidate],{correlation}),null)
+ badge=.65
+ a.candidate.card.number='004'
+ assert.equal(await fixture.compare([photo],[a.candidate,b.candidate],{correlation}),null)
+ assert.equal(fixture.downloads(),0)
+})

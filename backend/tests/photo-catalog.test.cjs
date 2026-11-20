@@ -144,23 +144,24 @@ test('ordinary and dense comparisons share one lazy boundary extraction',async()
  assert.equal(calls[1].readBoundary,calls[2].readBoundary);assert.notEqual(calls[1].state,calls[2].state)
 })
 
-test('off-aspect boundary probes preserve complete dense and ordinary fallback on a miss',async()=>{
- for(const boundary of [null,Buffer.from('verified crop')])for(const probeWins of [false,true]){
+test('boundary geometry chooses only the order of complete ordinary and dense searches',async()=>{
+ for(const geometry of [true,false,undefined,'error']){
   const calls=[],match=discovery({env:{POCKETBOOK_COMPACT_INDEX:'/qa/index'},extraDeps:{
    sharp:()=>({metadata:async()=>({autoOrient:{width:900,height:1054}})}),
    './card-ocr':{prepareOcr:async()=>{},readPromoTitle:async()=>null},
-   './card-edges':{loadCv:async()=>({}),cropUprightCard:async()=>boundary},
-   './card-keypoints':{preloadKeypoints:()=>{},compareKeypoints:async(_,options)=>{
+   './card-edges':{loadCv:async()=>({}),cropUprightCard:async()=>null},
+   './card-keypoints':{preloadKeypoints:()=>{},hasStrongBoundaryGeometry:async()=>{if(geometry==='error')throw Error('Geometry unavailable');return geometry},compareKeypoints:async(_,options)=>{
     calls.push(options)
-    if((options.boundaryOnly&&probeWins)||(!options.dense&&!options.deferWeak))return {indexCards:[{id:'verified-image',language:'ko'}],candidates:[],ocr:{}}
+    if(!options.dense&&!options.deferWeak)return {indexCards:[{id:'verified-image',language:'ko'}],candidates:[],ocr:{}}
     return null
    }}
   }})
   assert.equal((await match(Buffer.alloc(0))).indexCards[0].id,'verified-image')
-  const phases=calls.map(options=>options.boundaryOnly?'boundary':options.dense?'dense':options.deferWeak?'probe':'full')
-  assert.deepEqual(phases,boundary?(probeWins?['probe','boundary']:['probe','boundary','dense','full']):['probe','dense','full'])
-  if(boundary)assert.equal(calls[1].state,undefined)
-  if(!boundary||!probeWins){assert.equal(calls[0].state,calls.at(-1).state);assert.notEqual(calls.at(-2).state,calls[0].state)}
+  const phases=calls.map(options=>options.dense?'dense':options.deferWeak?'probe':'full')
+  assert.deepEqual(phases,geometry===true?['full']:geometry===false?['dense','full']:['probe','dense','full'])
+  assert(calls.every(options=>!options.boundaryOnly&&!options.quick&&!options.initial))
+  if(geometry===false)assert.notEqual(calls[0].state,calls[1].state)
+  if(geometry===undefined||geometry==='error'){assert.equal(calls[0].state,calls[2].state);assert.notEqual(calls[1].state,calls[0].state)}
  }
 })
 
@@ -525,3 +526,26 @@ for(const evidence of [{nameScore:.9},{nameScore:.7,numberMatch:true},{nameScore
   assert(searched>0)
  })
 }
+
+test('verified reframed printing skips keypoints, while ambiguous reframed results fall through',async()=>{
+ for(const verified of [undefined,null]){
+  const photo=Buffer.from('photo'),crop=Buffer.from('crop'),events=[]
+  const candidate={indexCards:[{id:'reframed',language:'ko'}],candidates:[],ocr:{}}
+  const match=discovery({env:{POCKETBOOK_COMPACT_INDEX:'/qa/index'},extraDeps:{
+   './db':{dialect:'postgres'},
+   sharp:()=>({metadata:async()=>({autoOrient:{width:480,height:504}})}),
+   './card-ocr':{prepareOcr:async()=>{}},
+   './card-edges':{loadCv:async()=>({}),cropUprightCard:async()=>crop},
+   './compact-photo-index':{compareCompactIndex:async()=>null,comparePhotographedPrinting:async(frame)=>{
+    assert.equal(frame,crop);events.push('reframe');return candidate
+   }},
+   './card-keypoints':{preloadKeypoints:()=>{},hasStrongBoundaryGeometry:async()=>true,
+    verifyIndexedPrinting:async(frame,id)=>{assert.equal(frame,crop);assert.equal(id,'reframed');events.push('verify');return verified},
+    compareKeypoints:async()=>{events.push('keypoints');return {...candidate,indexCards:[{id:'fallback',language:'ko'}]}}}
+  }})
+  const result=await match(photo,{language:'ko'})
+  assert.equal(result.indexCards[0].id,verified===null?'fallback':'reframed')
+  assert.deepEqual(events,verified===null?['reframe','verify','keypoints']:['reframe','verify'])
+  if(verified===undefined)assert.equal(result.printingFamilyVerified,true)
+ }
+})

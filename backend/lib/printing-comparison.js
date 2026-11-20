@@ -172,6 +172,7 @@ async function comparePrintingFamily(photos,candidates,{signal,correlation:compa
     if(references.some(reference=>!reference)||new Set(references.map(r=>r.fraction.number+'/'+r.fraction.total)).size!==references.length)return null
     const started=performance.now()
     const choices=[]
+    let conflicting=false
     const regions=references.flatMap(reference=>[reference.fraction.region,...(reference.markRegion?[reference.markRegion]:[])])
     const minX=Math.max(-12,...regions.map(([left])=>1-left)),maxX=Math.min(12,...regions.map(([left,,w])=>width-1-left-w))
     const minY=Math.max(-8,...regions.map(([,top])=>1-top)),maxY=Math.min(8,...regions.map(([,top,,h])=>height-1-top-h))
@@ -197,9 +198,27 @@ async function comparePrintingFamily(photos,candidates,{signal,correlation:compa
             // Every rival uses the same footer alignment and blur level; a conflicting mark cannot overrule its number.
             const marks=references.map(reference=>reference.markRegion?correlation(reference.variants[level],aligned.source,reference.markRegion,0,0):0)
             const numbered=unique(aligned.scores,false),marked=unique(marks,true)
-            if(numbered!==null&&marked!==null&&numbered!==marked)continue
+            if(numbered!==null&&marked!==null&&numbered!==marked){conflicting=true;continue}
             const selected=numbered??marked
             if(selected!==null&&aligned.scores[selected]>=.65)choices.push({candidate:references[selected].candidate,photo,score:aligned.scores[selected]})
+        }
+    }
+    if(!choices.length&&!conflicting&&references.every(({candidate,fraction})=>candidate.card.language==='ko'&&
+        candidate.card.number!=null&&candidate.card.setTotal!=null&&fraction.region[0]>=260&&
+        Number(candidate.card.number)===Number(fraction.number)&&Number(candidate.card.setTotal)===Number(fraction.total))){
+        // Right-aligned Korean printings can have the same artwork but different number and set badge positions.
+        const numberRegion=[273,474,43,16],badgeRegion=[314,472,22,18]
+        for(const photo of photos){
+            checkAbort(signal)
+            const scores=references.map(({candidate})=>({
+                candidate,number:compare(photo.pixels,candidate.pixels,numberRegion,8,7),
+                badge:compare(photo.pixels,candidate.pixels,badgeRegion,8,7)
+            })).sort((a,b)=>b.number+b.badge-a.number-a.badge)
+            const [best,next]=scores
+            if(best.number>=.5&&best.badge>=.55&&best.number>next.number&&best.badge>next.badge&&
+                (best.number+best.badge-next.number-next.badge)/2>=.12&&
+                scores.slice(1).every(({candidate})=>compare(best.candidate.pixels,candidate.pixels,badgeRegion,8,7)<.9))
+                choices.push({candidate:best.candidate,photo,score:(best.number+best.badge)/2})
         }
     }
     measure?.('printing-family-comparison',performance.now()-started)

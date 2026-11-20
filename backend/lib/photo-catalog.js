@@ -251,6 +251,29 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
             })
             if(upright)return {...upright,transform,detectedLanguage:upright.indexCards[0].language,warnings:[]}
         }catch{checkAbort(signal)}
+        if(initialPrinting&&dialect==='postgres'&&(!language||language==='ko'))try{
+            const regional=await stage('upright-korean-printing',async()=>{
+                const candidate=await compareKoreanPrintings(buffer,{signal,readColor,readEdges})
+                if(!candidate)return null
+                const id=candidate.indexCards[0].id
+                const verified=await require('./card-keypoints').verifyIndexedPrinting(buffer,id,{signal,measure})
+                return verified?.indexCards[0]?.id===id?verified:null
+            })
+            if(regional)return {...regional,transform,detectedLanguage:regional.indexCards[0].language,warnings:[]}
+        }catch{checkAbort(signal)}
+        if(dialect==='postgres')try{
+            const reframe=await readReframe()
+            if(reframe){
+                const printing=await stage('reframed-printing',async()=>{
+                    const candidate=await comparePhotographedPrinting(reframe,{signal})
+                    if(!candidate)return null
+                    const verified=await require('./card-keypoints').verifyIndexedPrinting(reframe,candidate.indexCards[0].id,{signal,measure})
+                    if(verified===null)return null
+                    return {...(verified||candidate),printingFamilyVerified:true}
+                })
+                if(printing)return {...printing,transform,detectedLanguage:printing.indexCards[0].language,warnings:[]}
+            }
+        }catch{checkAbort(signal)}
         if(promoEligible)readPromoHint()
         if(initialPrinting)try{
             const local=await stage('initial-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,initial:true,state:keypointState}))
@@ -262,19 +285,17 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
                 if(result)return result
             }catch{checkAbort(signal)}
         }
-        try{
-            const local=await stage('ordinary-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,deferWeak:true,state:keypointState,readBoundary:readKeypointBoundary}))
+        let boundaryGeometry
+        if(!initialPrinting)try{
+            boundaryGeometry=await stage('boundary-geometry',()=>require('./card-keypoints').hasStrongBoundaryGeometry(buffer,{signal,measure,readBoundary:readKeypointBoundary}))
+        }catch{checkAbort(signal)}
+        if(boundaryGeometry!==false)try{
+            const local=await stage('ordinary-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,deferWeak:boundaryGeometry!==true,state:keypointState,readBoundary:readKeypointBoundary}))
             if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
         }catch{checkAbort(signal)}
         if(promoEligible&&!cachedPromoAttempted&&(!initialPrinting||promoHintReady))try{
             const result=await tryCachedPromo(initialPrinting?promoHintResult:await waitPromoHint(750))
             if(result)return result
-        }catch{checkAbort(signal)}
-        if(!initialPrinting)try{
-            if(await readKeypointBoundary()){
-                const local=await stage('boundary-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,dense:true,boundaryOnly:true,readBoundary:readKeypointBoundary}))
-                if(local)return {...local,transform,detectedLanguage:local.indexCards[0].language,warnings:[]}
-            }
         }catch{checkAbort(signal)}
         try{
             const local=await stage('dense-keypoints',()=>require('./card-keypoints').compareKeypoints(buffer,{signal,measure,dense:true,state:denseKeypointState,readBoundary:readKeypointBoundary}))
@@ -299,15 +320,6 @@ async function recognizePhoto(buffer,{signal,language,referenceCardId,measure}={
                     return verifyPromo(hint,rows,promoSignal)
                 })
                 if(result)return result
-            }
-        }catch{checkAbort(signal)}
-    }
-    if(referenceCardId===undefined&&process.env.POCKETBOOK_COMPACT_INDEX&&dialect==='postgres'){
-        try{
-            const reframe=await readReframe()
-            if(reframe){
-                const printing=await stage('reframed-printing',()=>comparePhotographedPrinting(reframe,{signal}))
-                if(printing)return {...printing,transform,detectedLanguage:printing.indexCards[0].language,warnings:[]}
             }
         }catch{checkAbort(signal)}
     }

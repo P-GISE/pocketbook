@@ -5,7 +5,7 @@ const deferred=()=>{let resolve;const promise=new Promise(done=>{resolve=done});
 const indexed={indexCards:[{id:'verified-image',language:'ja'}],candidates:[],ocr:{}}
 const row={id:'mep-116',name:'Seel',localId:'116'},hint={title:'Seel',titleConfidence:90}
 
-function fixture({readHint=async()=>hint,preload=async()=>{},cached=()=>[row],keypoints=async()=>null,manualTimers=false,art=1,fingerprint=async()=>({}),dimensions={width:600,height:840}}={}){
+function fixture({readHint=async()=>hint,preload=async()=>{},cached=()=>[row],keypoints=async()=>null,manualTimers=false,art=1,fingerprint=async()=>({}),dimensions={width:600,height:840},geometry}={}){
  const events=[],timers=[],input=Buffer.from('photo'),crop=Buffer.from('crop'),module={exports:{}}
  let hintSignal,requestSignal,hintCalls=0,preloadCalls=0
  const deps={
@@ -25,7 +25,7 @@ function fixture({readHint=async()=>hint,preload=async()=>{},cached=()=>[row],ke
   './compact-photo-index':{compareCompactIndex:async()=>null,comparePhotographedPrinting:async()=>null,compareKoreanPrintings:async()=>null},
   './catalog-photo-index':{catalogIndexPath:()=>null},
   './printing-comparison':{pixels:async()=>Buffer.alloc(1),createCorrelation:()=>((_,__,region)=>region[0]===75?art:1)},
-  './card-keypoints':{preloadKeypoints:()=>{},compareKeypoints:async(_,options)=>{
+  './card-keypoints':{preloadKeypoints:()=>{},hasStrongBoundaryGeometry:async()=>geometry,compareKeypoints:async(_,options)=>{
    requestSignal=options.signal
    const phase=options.initial?'initial':options.dense?'dense':'full';events.push(phase);if(options.state)options.state.dispose=()=>events.push('dispose-'+phase)
    return keypoints(phase)
@@ -105,6 +105,19 @@ test('an out-of-aspect photo waits once after ordinary preparation for a nearly 
  assert.equal((await result).indexCards[0].id,'tcgdex:en:mep-116')
  assert.equal(f.timers[0].cleared,true);assert.equal(f.hintCalls,1)
  assert.ok(!f.events.includes('dense'));assert.ok(!f.events.includes('live'))
+})
+
+test('weak boundary geometry retains one promo readiness wait before either full search',async()=>{
+ const pending=deferred(),f=fixture({manualTimers:true,dimensions:{width:900,height:1054},geometry:false,readHint:()=>pending.promise})
+ const result=f.match();result.catch(()=>{})
+ try{
+  await turn();assert.equal(f.timers.length,1)
+  assert.ok(!f.events.includes('full'));assert.ok(!f.events.includes('dense'))
+  pending.resolve(hint)
+  assert.equal((await result).indexCards[0].id,'tcgdex:en:mep-116')
+  assert.equal(f.timers[0].cleared,true);assert.equal(f.hintCalls,1)
+  assert.ok(!f.events.includes('full'));assert.ok(!f.events.includes('dense'));assert.ok(!f.events.includes('live'))
+ }finally{pending.resolve(null);await result.catch(()=>{})}
 })
 
 test('request cancellation ends the readiness wait immediately and forbids external work',async()=>{
