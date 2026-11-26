@@ -8,7 +8,7 @@ const source=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),
 const {newBinder,readCollection,parseCollectionBackup,STORAGE_KEY,MAX_BACKUP_BYTES,coverStyle,BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 const viewSource=await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8')
 const parsed=parse(viewSource)
-const script=parsed.descriptor.script.content.replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CardInfoFields = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}; return')
+const script=parsed.descriptor.script.content.replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CardInfoFields = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}, JourneyBackdrop = {}, CardShowcase = {}, GYM_ROAD = []; return')
 const collection=binder=>({version:2,cards:[],binders:[binder],activeBinderId:binder.id})
 function fixture(){
  const component=new Function('BinderEditor','CardRegistration','CardReferenceEditor','CollectionTracker','coverStyle','BOOKMARK_COLORS','parseCollectionBackup','MAX_BACKUP_BYTES','STORAGE_KEY','readCollection','newBinder','setInterval',script)({}, {}, {}, {},coverStyle,BOOKMARK_COLORS,parseCollectionBackup,MAX_BACKUP_BYTES,STORAGE_KEY,readCollection,newBinder,()=>1)

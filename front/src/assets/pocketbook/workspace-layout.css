@@ -178,3 +178,6 @@
 .pocketbook .workspace > .collection #library .librarycard img { outline:none; margin:0; }
 .pocketbook .workspace > .collection #library .librarycard strong { margin:0; }
 .pocketbook .workspace > .collection .sectiontitle { margin:0; flex:none; }
+
+/* The journey is scenery behind the book, never part of its size or saved theme. */
+.workspace .binderarea .book-stage { position:relative; isolation:isolate; }

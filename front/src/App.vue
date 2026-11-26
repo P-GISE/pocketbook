@@ -12,6 +12,7 @@
 <script>
 import AccountNav from '@/components/account/AccountNav.vue'
 import {accountState} from '@/lib/account-session'
+import '@/assets/pocketbook/trainer-theme.css'
 
 export default {
   name: 'App',

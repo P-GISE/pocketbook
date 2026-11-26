@@ -4,11 +4,20 @@
         <span v-else class="account-back">▦ pocketbook</span>
         <div class="account-shell" :class="{'account-shell-wide':mode==='mypage'}">
             <section class="account-story">
-                <span class="account-eyebrow">POCKETBOOK · MY ACCOUNT</span>
+                <span class="account-eyebrow">{{ mode === 'mypage' ? 'POCKETBOOK · TRAINER PROFILE' : mode === 'signup' ? 'A NEW ADVENTURE' : 'WELCOME BACK, TRAINER!' }}</span>
                 <h1>{{ heading }}</h1>
                 <p>{{ description }}</p>
-                <div class="account-art" aria-hidden="true"><div class="mini-card card-one">little<br><b>joys.</b></div><div class="mini-card card-two">▦<br><span>YOUR COLLECTION</span></div></div>
+                <div class="account-art" aria-hidden="true">
+                    <div class="art-orbit"></div>
+                    <div class="mini-card card-one"><span>COLLECT</span><b>little<br>joys.</b></div>
+                    <div class="mini-card card-two"><span>MY BINDER</span><i></i><b>나만의<br>컬렉션</b></div>
+                    <img class="story-pikachu" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" />
+                    <img class="story-eevee" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="" />
+                    <span class="story-spark spark-one">✦</span><span class="story-spark spark-two">✧</span>
+                </div>
+                <span v-if="mode !== 'mypage'" class="account-story-footnote">COLLECT LITTLE JOYS · 나만의 모험을 한 장씩</span>
             </section>
+            <TrainerProfileCard v-if="mode === 'mypage' && state.ready && state.user" :key="state.user.id" :user="state.user" :joined-date="joinedDate" />
             <section class="account-content" :aria-busy="busy">
                 <p v-if="error" class="account-message account-error" role="alert">{{ error }}</p>
                 <p v-if="notice" class="account-message account-success" role="status">{{ notice }}</p>
@@ -16,8 +25,7 @@
                 <template v-else-if="mode==='mypage' && state.user">
                     <div class="account-settings-grid">
                     <section>
-                    <div class="account-section-title"><h2>내 정보</h2><span class="account-pill">로그인됨</span></div>
-                    <p class="account-joined">가입일 {{ joinedDate }}</p>
+                    <div class="account-section-title"><div><span class="account-section-kicker">MY ACCOUNT</span><h2>나의 계정 정보</h2></div><span class="account-pill">로그인됨</span></div>
                     <form @submit.prevent="saveProfile">
                         <fieldset :disabled="busy">
                             <label for="profileNickname">닉네임</label>
@@ -34,7 +42,7 @@
                     </form>
                     </section>
                     <section>
-                    <div class="account-section-title account-separated"><h2>비밀번호 변경</h2></div>
+                    <div class="account-section-title account-separated"><div><span class="account-section-kicker">ACCOUNT SECURITY</span><h2>계정 보안</h2></div></div>
                     <form @submit.prevent="savePassword">
                         <fieldset :disabled="busy">
                             <label for="currentPassword">현재 비밀번호</label>
@@ -72,7 +80,7 @@
                 </template>
                 <template v-else>
                     <div class="account-tabs" aria-label="로그인 또는 회원가입">
-                        <router-link to="/login" :class="{active:mode==='login'}">로그인</router-link><router-link to="/signup" :class="{active:mode==='signup'}">회원가입</router-link>
+                        <router-link to="/login" :class="{active:mode==='login'}" :aria-current="mode==='login'?'page':undefined">로그인</router-link><router-link to="/signup" :class="{active:mode==='signup'}" :aria-current="mode==='signup'?'page':undefined">회원가입</router-link>
                     </div>
                     <form @submit.prevent="submitAuth">
                         <fieldset :disabled="busy">
@@ -80,7 +88,7 @@
                             <label for="accountEmail">이메일</label><input id="accountEmail" v-model="email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="254" />
                             <label for="accountPassword">비밀번호</label><input id="accountPassword" v-model="password" type="password" :autocomplete="mode==='signup'?'new-password':'current-password'" :minlength="mode==='signup'?12:undefined" required maxlength="128" :aria-describedby="mode==='signup'?'signupPasswordHint':undefined" />
                             <template v-if="mode==='signup'"><p id="signupPasswordHint" class="account-hint">비밀번호는 12~128자로 입력해주세요.</p><label for="accountPasswordConfirm">비밀번호 확인</label><input id="accountPasswordConfirm" v-model="passwordConfirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128" /></template>
-                            <button class="account-primary" type="submit">{{ busy?'처리 중…':mode==='signup'?'가입하고 시작하기':'로그인' }}</button>
+                            <button class="account-primary" type="submit">{{ busy?'처리 중…':mode==='signup'?'회원가입 · 모험 시작하기':'로그인 · 모험 이어가기' }}</button>
                         </fieldset>
                     </form>
                 </template>
@@ -90,13 +98,15 @@
 </template>
 <script>
 import {accountClient,accountState,refreshAccount,setAccount} from '@/lib/account-session'
+import TrainerProfileCard from '@/components/account/TrainerProfileCard.vue'
 export default {
     name:'AccountView',
+    components:{TrainerProfileCard},
     data:()=>({state:accountState,email:'',nickname:'',password:'',passwordConfirm:'',profilePassword:'',currentPassword:'',newPassword:'',newPasswordConfirm:'',deletePassword:'',deleteConfirmation:'',showDelete:false,busy:false,error:'',notice:'',alive:true}),
     computed:{
         mode(){return this.$route.name||'login'},
-        heading(){return this.mode==='signup'?'작은 기쁨을 모으는 시작.':this.mode==='mypage'?'나를 위한 작은 공간.':'다시 만나 반가워요.'},
-        description(){return this.mode==='signup'?'나만의 계정을 만들고 Pocketbook을 시작하세요.':this.mode==='mypage'?'계정 정보를 확인하고 나답게 관리해보세요.':'좋아하는 것들을 모으는 나만의 시간으로 돌아오세요.'},
+        heading(){return this.mode==='signup'?'첫 모험을 시작해요!':this.mode==='mypage'?'나의 트레이너 기록':'다시 만나 반가워요!'},
+        description(){return this.mode==='signup'?'나만의 작은 컬렉션을 만들어 보세요.':this.mode==='mypage'?'지금까지 모아온 나만의 소중한 모험':'오늘도 나만의 컬렉션을 이어가 볼까요?'},
         joinedDate(){return this.state.user?new Date(this.state.user.createdAt).toLocaleDateString('ko-KR'):''}
     },
     watch:{'$route.name'(){this.resetForm()},'state.user'(){this.fillProfile()}},
@@ -139,30 +149,17 @@ export default {
 }
 </script>
 <style scoped>
-.account-page{max-width:1040px;margin:0 auto;padding:34px 24px 72px;color:#293d36}.account-back{display:inline-block;margin-bottom:26px;color:#64736a;text-decoration:none;font-size:13px}.account-back:hover{text-decoration:underline}.account-shell{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid #e2e5db;border-radius:22px;background:#fff;box-shadow:0 18px 65px #293d3609}.account-story{position:relative;padding:46px 36px;background:#edf1e8}.account-eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;color:#65806a}.account-story h1{margin:24px 0 16px;font-size:32px;line-height:1.5;letter-spacing:-.055em;font-weight:600;word-break:keep-all}.account-story>p{font-size:14px;line-height:1.9;color:#64746a;word-break:keep-all}.account-story .account-local-note{font-size:12px;line-height:1.8;max-width:310px;margin-top:24px}.account-art{position:relative;height:225px;margin-top:40px}.mini-card{position:absolute;width:138px;height:184px;padding:24px;border-radius:10px;box-shadow:0 10px 25px #293d3617;border:6px solid #fff}.card-one{left:16px;top:12px;transform:rotate(-13deg);background:#d8dcbc;font:26px/1.25 Georgia,serif;color:#55714e}.card-two{left:140px;top:32px;transform:rotate(11deg);background:#c58c86;color:#fff;text-align:center;font-size:70px;line-height:1.3}.card-two span{display:block;margin-top:20px;font-size:8px;letter-spacing:.13em}.account-content{padding:36px}.account-tabs{display:flex;gap:24px;border-bottom:1px solid #e5e6dd;margin-bottom:28px}.account-tabs a{padding:4px 0 14px;text-decoration:none;color:#89928a;font-size:15px}.account-tabs a.active{color:#315b47;font-weight:700;border-bottom:2px solid #315b47}.account-content fieldset{min-width:0;border:0;padding:0;margin:0}.account-content label{display:block;margin:18px 0 8px;font-size:13px;font-weight:500}.account-content input{display:block;width:100%;min-height:44px;border:1px solid #dfe3da;border-radius:9px;padding:11px 12px;color:#293d36;background:#fcfcf9;font:inherit;font-size:14px}.account-content input:focus{outline:2px solid #7a9c80;outline-offset:2px}.account-content button:focus-visible,.account-content a:focus-visible,.account-back:focus-visible{outline:2px solid #315b47;outline-offset:3px}.account-content button{font:inherit;font-size:13px;min-height:42px;border-radius:9px;cursor:pointer;padding:11px 16px}.account-content button:disabled{cursor:wait;opacity:.5}.account-primary,.account-secondary,.account-danger{width:100%;margin-top:24px}.account-content .account-primary{color:#fff;background:#315b47;border:1px solid #315b47}.account-content .account-primary:hover{background:#224332}.account-content .account-secondary{color:#315b47;background:#fff;border:1px solid #c5d2c4}.account-hint,.account-footer-note,.account-joined{color:#7c877e;font-size:12px;line-height:1.8;margin-top:8px}.account-footer-note{margin-top:22px;text-align:center}.account-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.account-content h2{font-size:18px;line-height:1.5;margin:0;font-weight:600;letter-spacing:-.03em}.account-pill{padding:4px 9px;border-radius:20px;background:#edf3e9;color:#4d7352;font-size:10px}.account-separated{padding-top:28px;margin-top:28px;border-top:1px solid #e5e6dd}.account-message{border-radius:9px;padding:12px 14px;margin:0 0 20px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}.account-error{background:#fbefeb;color:#9d4e3c;border:1px solid #efd4cb}.account-success{background:#edf4e9;color:#446947;border:1px solid #d1e1c9}.account-session-actions{display:flex;justify-content:space-between;gap:16px;margin-top:28px;border-top:1px solid #e5e6dd;padding-top:22px}.account-content .account-text-danger{color:#a66358;border-color:transparent;background:transparent}.account-delete{margin-top:20px;background:#fcf5f1;border:1px solid #efd9d1;padding:20px;border-radius:12px}.account-delete>p{font-size:12px;line-height:1.8;color:#906c61}.account-content .account-danger{color:#fff;background:#a25445;border:0}.account-link-button{display:block;text-align:center;padding:12px;margin-top:24px;border-radius:9px;background:#315b47;color:#fff;text-decoration:none;font-size:14px}.account-shell-wide .account-story{align-self:stretch}@media(min-width:800px){.account-story{padding-top:54px}.account-shell-wide .account-art{position:sticky;top:32px}}@media(max-width:900px){.account-page{padding:20px 16px 45px}.account-shell{grid-template-columns:1fr;border-radius:16px}.account-story{padding:26px 25px}.account-story h1{font-size:26px;margin:12px 0 10px}.account-art{display:none}.account-story .account-local-note{margin-top:16px;max-width:none}.account-content{padding:26px 25px}.account-shell-wide .account-story .account-local-note{margin-bottom:0}}
-
-.account-page{width:100%;padding:32px var(--page-gutter,16px) 64px;overflow-wrap:anywhere}
-.account-shell{grid-template-columns:repeat(2,minmax(0,1fr))}
-.account-story,.account-content{min-width:0;padding:var(--panel-padding,32px)}
-.account-art{max-width:300px;margin-inline:auto}
-.account-content input{min-width:0}
-.account-content button,.account-link-button,.account-back{min-height:var(--touch-size,44px)}
-.account-back{display:inline-flex;align-items:center;margin-bottom:16px}
-.account-shell-wide{grid-template-columns:minmax(0,1fr)}
-.account-shell-wide .account-art{display:none}
-.account-shell-wide .account-story h1{margin:12px 0 8px;font-size:28px}
-.account-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.account-settings-grid>section{min-width:0}
-.account-settings-grid .account-separated{padding:0;margin:0;border:0}
-.account-session-actions{flex-wrap:wrap}
-.account-tabs{justify-content:center}
-.account-tabs a{min-height:44px}
-@media(max-width:900px){
-    .account-shell,.account-settings-grid{grid-template-columns:minmax(0,1fr)}
-    .account-settings-grid .account-separated{padding-top:24px;border-top:1px solid #e5e6dd}
-    .account-story h1,.account-shell-wide .account-story h1{font-size:24px}
-    .account-page{padding-top:16px;padding-bottom:40px}
-    .account-content input{font-size:16px}
-    .account-delete{padding:16px}
-}
+.account-page{width:100%;max-width:1160px;margin:0 auto;padding:24px var(--page-gutter,24px) 64px;color:var(--trainer-navy,#263c5d);overflow-wrap:anywhere}
+.account-back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;color:#59647d;text-decoration:none;font-size:13px}.account-back:hover{text-decoration:underline}
+.account-shell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;border:1px solid var(--trainer-line,#dce5f4);border-radius:24px;background:#fff;box-shadow:0 14px 45px #263c5d0b}
+.account-story,.account-content{min-width:0;padding:32px}.account-story{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:620px;overflow:hidden;background:var(--trainer-warm,linear-gradient(118deg,#ffd354,#ffb45d 48%,#ff887d));color:#263c5d}
+.account-story::before{content:'';position:absolute;z-index:-1;right:-75px;top:-75px;width:245px;height:245px;border:1px solid #fff8;border-radius:50%;box-shadow:0 0 0 22px #ffffff24,0 0 0 48px #ffffff18}
+.account-eyebrow,.account-section-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;line-height:1.5}.account-eyebrow{color:#624b3f}.account-story h1{margin:20px 0 12px;font-size:31px;line-height:1.35;letter-spacing:-.05em;font-weight:800;word-break:keep-all}.account-story>p{font-size:14px;line-height:1.8;color:#554b45;word-break:keep-all;margin:0;max-width:290px}
+.account-art{position:relative;height:280px;width:100%;max-width:340px;margin:auto;isolation:isolate}.art-orbit{position:absolute;inset:35px 20px 0;border:1px solid #ffffff8a;border-radius:50%;box-shadow:0 0 0 17px #ffffff18}.mini-card{position:absolute;border-radius:10px;border:5px solid #fff9;box-shadow:0 12px 18px #714c3324;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.mini-card>span{font-size:8px;letter-spacing:.12em;font-weight:800}.card-one{left:16px;top:34px;width:122px;height:175px;padding:15px;transform:rotate(-13deg);background:#f2edff;color:#59647d}.card-one b{font:29px/1.05 Georgia,serif;margin-bottom:14px}.card-two{left:130px;top:40px;width:140px;height:192px;padding:17px 14px 18px 20px;transform:rotate(8deg);background:#fff8d2;color:#263c5d;box-shadow:3px 5px #d7bd85,5px 7px 12px #714c3324}.card-two::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:#d7bd85}.card-two b{font-size:21px;line-height:1.5;letter-spacing:-.04em;margin-top:15px}.card-two i{position:absolute;top:78px;right:0;width:19px;height:28px;border-radius:7px 0 0 7px;background:#ffd354;border:1px solid #d7bd85}.account-art img{position:absolute;object-fit:contain;filter:drop-shadow(0 5px 3px #714c3326)}.story-pikachu{right:-8px;bottom:0;width:117px;height:117px}.story-eevee{left:0;bottom:-6px;width:100px;height:100px}.story-spark{position:absolute;color:#fff8d2;font-size:23px}.spark-one{right:12px;top:10px}.spark-two{left:55px;top:1px;font-size:16px}.account-story-footnote{font-size:9px;letter-spacing:.08em;color:#624b3f;text-align:center;margin-top:18px}
+.account-content{align-self:center}.account-tabs{display:flex;gap:4px;padding:4px;margin-bottom:22px;border-radius:999px;background:#f2f4fa}.account-tabs a{display:flex;align-items:center;justify-content:center;flex:1;min-height:40px;padding:8px 12px;border-radius:999px;text-decoration:none;color:#59647d;font-size:14px;font-weight:600;transition:background-color 180ms}.account-tabs a.active{color:#fff;background:#263c5d;box-shadow:0 3px 8px #263c5d1f}.account-tabs a:not(.active):hover{background:#e4eaf6}
+.account-content fieldset{min-width:0;border:0;padding:0;margin:0}.account-content label{display:block;margin:16px 0 7px;font-size:13px;font-weight:600}.account-content input{display:block;width:100%;min-width:0;min-height:44px;border:1px solid #dce5f4;border-radius:10px;padding:10px 12px;color:#263c5d;background:#fcfdff;font:inherit;font-size:14px}.account-content input:focus{outline:2px solid #263c5d;outline-offset:2px}.account-content button:focus-visible,.account-content a:focus-visible,.account-back:focus-visible{outline:2px solid #263c5d;outline-offset:3px}.account-content button{font:inherit;font-size:13px;min-height:44px;border-radius:999px;cursor:pointer;padding:10px 16px;transition:transform 180ms}.account-content button:active:not(:disabled){transform:translateY(1px)}.account-content button:disabled{cursor:default;opacity:.55}.account-primary,.account-secondary,.account-danger{width:100%;margin-top:22px}.account-content .account-primary,.account-content .account-secondary{color:#fff;background:#263c5d;border:1px solid transparent;box-shadow:0 3px 8px #263c5d1f}.account-content .account-primary:hover:not(:disabled),.account-content .account-secondary:hover:not(:disabled){background:#172b49}.account-hint,.account-footer-note,.account-joined{color:#687898;font-size:12px;line-height:1.7;margin-top:8px}.account-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.account-content h2{font-size:19px;line-height:1.5;margin:2px 0 0;font-weight:750;letter-spacing:-.03em}.account-section-kicker{font-size:9px;color:#687898}.account-pill{padding:4px 9px;border-radius:999px;background:#fff8d2;color:#624b3f;font-size:10px}.account-message{border-radius:10px;padding:12px 14px;margin:0 0 18px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}.account-error{background:#fbefeb;color:#9d4e3c;border:1px solid #efd4cb}.account-success{background:#edf4ff;color:#263c5d;border:1px solid #dce5f4}.account-session-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:24px;border-top:1px solid #dce5f4;padding-top:18px}.account-session-actions>button{color:#263c5d;background:#fff;border:1px solid #dce5f4}.account-content .account-text-danger{color:#9d4e3c;border-color:transparent;background:transparent}.account-delete{margin-top:18px;background:#fcf5f1;border:1px solid #efd9d1;padding:20px;border-radius:14px}.account-delete>p{font-size:12px;line-height:1.8;color:#906c61}.account-content .account-danger{color:#fff;background:#a25445;border:0}.account-link-button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;margin-top:22px;border-radius:999px;background:#263c5d;color:#fff;text-decoration:none;font-size:14px}
+.account-shell-wide{grid-template-columns:minmax(0,1fr)}.account-shell-wide .account-story{min-height:0;padding:24px 32px}.account-shell-wide .account-art{display:none}.account-shell-wide .account-story h1{margin:8px 0 5px;font-size:27px}.account-shell-wide .account-story>p{max-width:none}.account-shell-wide .trainer-profile-card{margin:24px 28px 0}.account-shell-wide .account-content{padding-top:24px}.account-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}.account-settings-grid>section{min-width:0}.account-settings-grid>section+section{padding-left:30px;border-left:1px solid #dce5f4}
+@media(max-width:900px){.account-shell{grid-template-columns:minmax(0,1fr);border-radius:18px}.account-story{min-height:0;padding:26px}.account-story h1{font-size:27px;margin:12px 0 8px}.account-art{height:180px;max-width:280px;margin:14px auto 0}.card-one{width:90px;height:128px;padding:10px;top:10px;left:35px}.card-one b{font-size:24px;margin-bottom:0}.card-two{width:104px;height:144px;top:12px;left:130px;padding:12px 12px 12px 15px}.card-two b{font-size:16px;margin-top:6px}.card-two i{top:60px}.story-pikachu{width:84px!important;height:84px!important;right:2px}.story-eevee{width:74px!important;height:74px!important;left:22px}.account-story-footnote{display:none}.account-content{padding:26px}.account-settings-grid{gap:24px}.account-settings-grid>section+section{padding-left:24px}.account-shell-wide .account-story{padding:24px}.account-shell-wide .trainer-profile-card{margin:20px 24px 0}}
+@media(max-width:700px){.account-page{padding-top:12px;padding-bottom:40px}.account-settings-grid{grid-template-columns:minmax(0,1fr)}.account-settings-grid>section+section{padding-left:0;padding-top:22px;border-left:0;border-top:1px solid #dce5f4}.account-content input{font-size:16px}.account-story,.account-content{padding:22px}.account-shell-wide .trainer-profile-card{margin:18px 18px 0}.account-shell-wide .account-content{padding:22px}.account-shell-wide .account-story h1{font-size:24px}.account-delete{padding:16px}}
+@media(prefers-reduced-motion:reduce){.account-tabs a,.account-content button{transition:none}}
 </style>

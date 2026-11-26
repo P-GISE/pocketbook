@@ -176,6 +176,7 @@
                             </div>
                         </div>
                         <div class="book-stage" role="region" aria-label="바인더 페이지 · 좁은 화면에서는 좌우로 이동할 수 있습니다" tabindex="0" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
+                        <JourneyBackdrop :card-count="cards.length" :closed="bookPosition === -1 || bookPosition === spreadCount" />
                         <button type="button" class="book-side-arrow book-side-prev" :disabled="bookPosition === -1 || !!pageTurn" aria-label="이전 페이지" @click="turnPage(-1)">‹</button>
                         <button type="button" class="book-side-arrow book-side-next" :disabled="bookPosition === spreadCount || !!pageTurn" aria-label="다음 페이지" @click="turnPage(1)">›</button>
                         <div
@@ -322,33 +323,33 @@
         />
         <dialog ref="imageZoom" class="image-zoom" aria-labelledby="zoom-title" @click="onZoomBackdrop" @close="zoomOpen = false; detailDraft = null">
             <div class="zoom-heading">
-                <h2 id="zoom-title">카드 상세보기</h2>
+                <div><span class="trainer-kicker">TRAINER’S CARD GALLERY</span><h2 id="zoom-title"><span class="trainer-mark" aria-hidden="true"></span> 나의 소중한 카드</h2><p>한 장 한 장 모아온 나만의 컬렉션</p></div>
                 <button type="button" aria-label="카드 상세보기 닫기" @click="$refs.imageZoom.close()">✕</button>
             </div>
             <div v-if="zoomOpen && selectedCard" class="card-detail-grid">
-                <div class="card-detail-photo">
-                    <img :src="selectedCard.image" :alt="selectedCard.name" />
-                </div>
-                <div class="card-detail-info">
+                <div class="card-detail-photo"><CardShowcase :key="selectedCard.id" :image="selectedCard.image" :name="selectedCard.name" /></div>
+                <div class="card-detail-info" tabindex="0" role="region" aria-label="카드 기록과 마켓 정보">
+                    <div class="gallery-info-heading"><div><span class="trainer-kicker">COLLECTION FILE</span><h3>{{ selectedCard.name }}</h3></div><button v-if="!detailDraft" type="button" class="trainer-button secondary" :disabled="Boolean(storageError)" @click="startDetailEdit">정보 수정</button></div>
                     <form v-if="detailDraft" class="detail-edit" @submit.prevent="saveDetailEdit">
                         <CardInfoFields :form="detailDraft" id-prefix="detail-" />
                         <div class="detail-edit-actions">
-                            <button type="button" @click="detailDraft = null">취소</button>
-                            <button type="submit" class="primary">저장</button>
+                            <button type="button" class="trainer-button secondary" @click="detailDraft = null">취소</button>
+                            <button type="submit" class="primary trainer-button">저장</button>
                         </div>
                     </form>
                     <template v-else>
                         <dl class="detail-fields detail-summary">
-                            <div><dt>카드 이름</dt><dd>{{ selectedCard.name }}</dd></div>
-                            <div><dt>인물·그룹</dt><dd>{{ selectedCard.person || '등록 정보 없음' }}</dd></div>
-                            <div><dt>{{ selectedCard.cardType === 'pokemon' ? '확장팩' : '앨범·세트' }}</dt><dd>{{ selectedCard.clue || '등록 정보 없음' }}</dd></div>
-                            <div><dt>메모</dt><dd>{{ selectedCard.memo || '등록 정보 없음' }}</dd></div>
+                            <div><dt>인물·그룹·캐릭터</dt><dd :class="{ unfilled: !selectedCard.person }">{{ selectedCard.person || '등록 정보 없음' }}</dd></div>
+                            <div><dt>{{ selectedCard.cardType === 'pokemon' ? '확장팩' : '앨범·세트' }}</dt><dd :class="{ unfilled: !selectedCard.clue }">{{ selectedCard.clue || '등록 정보 없음' }}</dd></div>
+                            <div><dt>메모</dt><dd :class="{ unfilled: !selectedCard.memo }">{{ selectedCard.memo || '등록 정보 없음' }}</dd></div>
                         </dl>
-                        <button type="button" :disabled="Boolean(storageError)" @click="startDetailEdit">수정하기</button>
+
                     </template>
-                <div v-if="selectedCatalogId" class="pricebox">
+                <section class="gallery-market" aria-labelledby="gallery-market-title">
+                    <div class="market-heading"><span class="trainer-kicker">CARD MARKET</span><h3 id="gallery-market-title">카드 마켓</h3></div>
+                <div v-if="selectedCatalogId" class="pricebox market-offers">
                     <div class="price-heading">구매 가능 최저가</div>
-                    <label class="price-selector">배송 국가 코드
+                    <div class="market-settings"><label class="price-selector">배송 국가 코드
                         <input v-model.trim="offerCountry" maxlength="2" placeholder="KR, JP, US" @change="loadOffers">
                     </label>
                     <label class="price-selector">등급
@@ -356,6 +357,7 @@
                             <option v-for="[value,label] in offerGrades" :key="value" :value="value">{{ label }}</option>
                         </select>
                     </label>
+                    </div>
                     <p role="status" v-if="offerBusy">매물을 확인하고 있어요.</p>
                     <p role="status" v-else-if="!offers.totals.length && !offers.shippingUnknown.length">{{ offerMessage }}</p>
                     <template v-for="offer in offers.totals" :key="offer.currency">
@@ -385,9 +387,9 @@
                     <div class="price-heading">판매가</div>
                     <a class="purchase-link" :href="offers.buybackLink.url" target="_blank" rel="noopener noreferrer">{{ offers.buybackLink.seller }}에서 현금 매입가 확인 ↗</a>
                 </div>
-                <div class="pricebox">
+                <div class="market-quotes"><div class="pricebox">
                     <div class="price-heading"><span>해외 시세</span><span>{{ providerLabel(currentQuote?.provider) }}</span></div>
-                    <strong>{{ currentQuote ? formatQuote(currentQuote) : priceBusy ? '가격 조회 중…' : '가격 정보 없음' }}</strong>
+                    <strong :class="{ 'market-empty': !currentQuote }">{{ currentQuote ? formatQuote(currentQuote) : priceBusy ? '가격 조회 중…' : '가격 정보 없음' }}</strong>
                     <template v-if="currentQuote">
                         <div class="quote-controls">
                             <label v-if="quoteProviders.length>1" class="price-selector provider-selector">거래처<select :value="currentQuote.provider" aria-label="시세 거래처" @change="selectQuote('provider',$event.target.value)"><option v-for="provider in quoteProviders" :key="provider" :value="provider">{{ providerLabel(provider) }}</option></select></label>
@@ -403,8 +405,10 @@
                 </div>
                 <div class="pricebox">
                     <div class="price-heading">국내 시세</div>
-                    <strong>가격 정보 없음</strong>
-                </div>
+                    <p class="price-status">아직 제공되는 시세 정보가 없어요.</p>
+                </div></div>
+                </section>
+                <div class="gallery-danger"><button type="button" :disabled="Boolean(storageError)" @click="deleteCard">카드 삭제</button><span>모든 바인더에서도 제거됩니다.</span></div>
                 </div>
             </div>
         </dialog>
@@ -459,6 +463,9 @@ import CardRegistration from '@/components/pocketbook/CardRegistration.vue'
 import CardReferenceEditor from '@/components/pocketbook/CardReferenceEditor.vue'
 import CardDetailPanel from '@/components/pocketbook/CardDetailPanel.vue'
 import GymBadgePanel from '@/components/pocketbook/GymBadgePanel.vue'
+import CardShowcase from '@/components/pocketbook/CardShowcase.vue'
+import JourneyBackdrop from '@/components/pocketbook/JourneyBackdrop.vue'
+import { GYM_ROAD } from '@/lib/trainerJourney'
 import BinderCover from '@/components/pocketbook/BinderCover.vue'
 import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
 import {correctCardReference} from '@/lib/cardCatalog'
@@ -482,7 +489,7 @@ const BOOKMARK_COLOR_LABELS={rose:'로즈',sage:'세이지',sky:'스카이',lave
 export default {
     name: 'PocketbookView',
     props: { collectionAdapter: { type: Object, default: null } },
-    components: { BinderEditor, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker, BinderCover, CardDetailPanel, GymBadgePanel },
+    components: { BinderEditor, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker, BinderCover, CardDetailPanel, GymBadgePanel, CardShowcase, JourneyBackdrop },
     data() {
         return {
             cards: [],
@@ -518,18 +525,7 @@ export default {
     },
     computed: {
         activeBinderLabel() { return this.hoveredBinder || this.focusedBinder },
-        gymRoad() {
-            return [
-                {leader:'웅', badge:'회색 배지', type:'rock', threshold:1, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/95.png'},
-                {leader:'이슬', badge:'블루 배지', type:'water', threshold:3, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/121.png'},
-                {leader:'마티스', badge:'오렌지 배지', type:'electric', threshold:5, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/26.png'},
-                {leader:'민화', badge:'레인보우 배지', type:'grass', threshold:8, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/45.png'},
-                {leader:'독수', badge:'핑크 배지', type:'poison', threshold:12, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/110.png'},
-                {leader:'초련', badge:'골드 배지', type:'psychic', threshold:18, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/65.png'},
-                {leader:'강연', badge:'진홍 배지', type:'fire', threshold:26, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/59.png'},
-                {leader:'비주기', badge:'그린 배지', type:'ground', threshold:36, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/112.png'}
-            ]
-        },
+        gymRoad() { return GYM_ROAD },
         nextGym() { return this.gymRoad.find(gym => this.cards.length < gym.threshold) },
         unlockedGymCount() { return this.gymRoad.filter(gym => this.cards.length >= gym.threshold).length },
         activeBinder() {
@@ -1053,6 +1049,7 @@ export default {
                 })
             ) {
                 this.endDrag()
+                this.$refs?.imageZoom?.close()
                 this.notify('카드를 삭제했어요.')
             }
         },
@@ -1523,3 +1520,5 @@ header a.logo {
     .workspace > .collection #library { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 </style>
+
+<style scoped src="@/assets/pocketbook/card-gallery.css"></style>
