@@ -91,6 +91,48 @@
                 카드 서랍을 준비하는 중…
             </p>
             <template v-if="activeBinder">
+                <section class="champion-road" aria-labelledby="champion-road-title">
+                    <div class="champion-road-hero">
+                        <span class="champion-road-kicker">KANTO · TRAINER'S JOURNEY</span>
+                        <div class="champion-road-heading">
+                            <div>
+                                <h1 id="champion-road-title">챔피언 로드</h1>
+                                <p>카드를 모으며 관동의 체육관에 도전해요</p>
+                            </div>
+                            <span class="champion-road-count"><strong>{{ cards.length }}</strong><small>COLLECTED</small></span>
+                        </div>
+                        <div class="champion-road-cta-row">
+                            <button type="button" class="champion-road-cta" @click="$refs.registration.open()">카드 모으기 <span>↗</span></button>
+                            <span class="champion-road-caption">{{ unlockedGymCount }} / 8 GYM BADGES</span>
+                        </div>
+                        <div class="champion-art" aria-hidden="true">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" />
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="" />
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="" />
+                        </div>
+                        <span class="hero-orbit hero-orbit-one" aria-hidden="true">✦</span>
+                        <span class="hero-orbit hero-orbit-two" aria-hidden="true">✧</span>
+                    </div>
+                    <div class="champion-road-route">
+                        <div class="road-topline">
+                            <div><span class="road-kicker">YOUR KANTO ROUTE</span><strong>체육관 배지</strong></div>
+                            <span class="road-progress">카드 {{ cards.length }}장 수집</span>
+                        </div>
+                        <div class="gym-route" role="list" aria-label="관동 체육관 배지 진행 상황">
+                            <div v-for="(gym,index) in gymRoad" :key="gym.leader" class="gym-stop" :class="['gym-'+gym.type,{ 'is-cleared': cards.length >= gym.threshold }]" role="listitem" :title="gym.leader + ' 체육관 · ' + gym.badge + ' · 카드 ' + gym.threshold + '장'">
+                                <span class="gym-badge"><img :src="gym.sprite" alt="" loading="lazy" /><i>{{ cards.length >= gym.threshold ? '✓' : String(index+1).padStart(2,'0') }}</i></span>
+                                <strong>{{ gym.leader }}</strong>
+                                <small>{{ gym.badge }}</small>
+                                <span class="gym-threshold">{{ gym.threshold }}장</span>
+                            </div>
+                            <span class="road-line" aria-hidden="true"></span>
+                        </div>
+                        <div class="champion-finale" :class="{ 'is-cleared': cards.length >= 40 }">
+                            <span class="finale-star">✦</span><span><small>FINAL BATTLE</small><strong>챔피언</strong></span>
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png" alt="" loading="lazy" />
+                        </div>
+                    </div>
+                </section>
                 <div class="workspace">
                     <aside
                         class="collection"
@@ -118,6 +160,13 @@
                             placeholder="⌕  카드 이름 검색"
                             aria-label="카드 이름 검색"
                         />
+                        <p class="hint">
+                            카드를 북으로 끌어 넣어보세요.
+                            <br />
+                            북에서 이 서랍으로 끌어오면 꺼낼 수 있어요.
+                            <br />
+                            or 터치하고 카드 선택 → 빈 포켓 선택
+                        </p>
                         <div id="library">
                             <button
                                 v-for="c in filteredCards"
@@ -153,7 +202,7 @@
                         <div class="toolbar">
                             <div class="toolbar-title">
                                 <b>{{ activeBinder.name }}</b>
-
+                                <span>나만의 아카이브 · 바인더별 자동 저장</span>
                             </div>
                             <div class="toolbar-actions" role="group" aria-label="바인더 도구">
                                 <label class="layout-control" for="layout">
@@ -318,7 +367,7 @@
                             </button>
                             <dl class="detail-fields">
                                 <div><dt>인물·그룹·캐릭터</dt><dd>{{ selectedCard.person || '미입력' }}</dd></div>
-                                <div><dt>앨범·특전·세트</dt><dd>{{ selectedCard.clue || '미입력' }}</dd></div>
+                                <div><dt>{{ selectedCard.cardType === 'pokemon' ? '확장팩' : '앨범·특전·세트' }}</dt><dd>{{ selectedCard.clue || '미입력' }}</dd></div>
                                 <div><dt>메모</dt><dd>{{ selectedCard.memo || '미입력' }}</dd></div>
                             </dl>
                         </template>
@@ -369,7 +418,7 @@
                         <dl class="detail-fields detail-summary">
                             <div><dt>카드 이름</dt><dd>{{ selectedCard.name }}</dd></div>
                             <div><dt>인물·그룹</dt><dd>{{ selectedCard.person || '등록 정보 없음' }}</dd></div>
-                            <div><dt>앨범·세트</dt><dd>{{ selectedCard.clue || '등록 정보 없음' }}</dd></div>
+                            <div><dt>{{ selectedCard.cardType === 'pokemon' ? '확장팩' : '앨범·세트' }}</dt><dd>{{ selectedCard.clue || '등록 정보 없음' }}</dd></div>
                             <div><dt>메모</dt><dd>{{ selectedCard.memo || '등록 정보 없음' }}</dd></div>
                         </dl>
                         <button type="button" :disabled="Boolean(storageError)" @click="startDetailEdit">수정하기</button>
@@ -485,6 +534,19 @@ export default {
         }
     },
     computed: {
+        gymRoad() {
+            return [
+                {leader:'웅', badge:'회색 배지', type:'rock', threshold:1, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/95.png'},
+                {leader:'이슬', badge:'블루 배지', type:'water', threshold:3, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/121.png'},
+                {leader:'마티스', badge:'오렌지 배지', type:'electric', threshold:5, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/26.png'},
+                {leader:'민화', badge:'레인보우 배지', type:'grass', threshold:8, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/45.png'},
+                {leader:'독수', badge:'핑크 배지', type:'poison', threshold:12, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/110.png'},
+                {leader:'초련', badge:'골드 배지', type:'psychic', threshold:18, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/65.png'},
+                {leader:'강연', badge:'진홍 배지', type:'fire', threshold:26, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/59.png'},
+                {leader:'비주기', badge:'그린 배지', type:'ground', threshold:36, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/112.png'}
+            ]
+        },
+        unlockedGymCount() { return this.gymRoad.filter(gym => this.cards.length >= gym.threshold).length },
         activeBinder() {
             return this.binders.find(b => b.id === this.activeBinderId)
         },
@@ -1051,6 +1113,7 @@ export default {
 <style scoped src="@/assets/pocketbook/book-motion.css"></style>
 <style scoped>
 .collection-overview { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:12px; margin-bottom:10px; min-height:48px; }
+.shelf-heading { align-items:center; }
 .collection-backup { display:flex; align-items:center; gap:5px; min-width:0; }
 .collection-backup button { display:inline-flex; align-items:center; gap:4px; min-height:24px; padding:3px 8px; border:1px solid #e8e8e8; border-radius:6px; background:#fff; color:#171a18; font-size:11px; line-height:1; box-shadow:none; white-space:nowrap; }
 .collection-backup button:hover { background:#f7f8f7; }
@@ -1374,4 +1437,71 @@ header a.logo {
 .pocketbook > header .header-binders { position:relative; overflow:visible; }
 .header-binders > .shelf-view-switch { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:6px; white-space:nowrap; }
 .pocketbook > header { padding-bottom:42px; }
+
+/* Kanto Champion Road: a colorful event banner that keeps collection controls intact. */
+.pocketbook > main { display:flex; flex-direction:column; gap:12px; }
+.champion-road { display:grid; grid-template-columns:minmax(300px,.92fr) minmax(0,2fr); gap:12px; min-width:0; }
+.champion-road-hero,.champion-road-route { position:relative; min-width:0; min-height:100px; overflow:hidden; border-radius:18px; }
+.champion-road-hero { isolation:isolate; padding:11px 16px; color:#202b38; background:radial-gradient(circle at 91% 19%,#fff18c 0 8%,transparent 8.5%),radial-gradient(circle at 78% 112%,#ffed9b 0 17%,transparent 17.5%),linear-gradient(118deg,#ffd354 0%,#ffb45d 48%,#ff887d 100%); box-shadow:0 8px 18px #f29b5140; }
+.champion-road-hero::before { content:""; position:absolute; z-index:-1; width:190px; height:190px; right:20px; top:-85px; border:1px solid #ffffff80; border-radius:50%; box-shadow:0 0 0 15px #ffffff24,0 0 0 31px #ffffff1c; }
+.champion-road-kicker,.road-kicker { display:block; color:#684e45; font-size:9px; font-weight:800; letter-spacing:1.8px; }
+.champion-road-heading { position:relative; z-index:2; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-top:4px; }
+.champion-road-heading h1 { margin:0; font-size:clamp(21px,2vw,28px); line-height:1.1; letter-spacing:-.8px; }
+.champion-road-heading p { margin:6px 0 0; font-size:11px; color:#554b45; }
+.champion-road-count { display:grid; place-items:center; width:48px; height:48px; flex:0 0 48px; border:2px solid #fff9; border-radius:50%; background:#fff9; box-shadow:0 3px 8px #8c50202b; }
+.champion-road-count strong { font-size:19px; line-height:1; }
+.champion-road-count small { margin-top:-8px; font-size:6px; font-weight:800; letter-spacing:.6px; }
+.champion-road-cta-row { position:relative; z-index:2; display:flex; align-items:center; gap:10px; margin-top:7px; }
+.champion-road-cta { min-height:29px; padding:5px 11px; border:0; border-radius:999px; background:#263c5d; color:#fff; font-size:10px; font-weight:700; box-shadow:0 3px 8px #52341f25; }
+.champion-road-cta:hover { background:#172b49; }
+.champion-road-cta span { margin-left:5px; }
+.champion-road-caption { color:#604c44; font-size:8px; font-weight:800; letter-spacing:.8px; }
+.champion-art { position:absolute; right:8px; bottom:-3px; z-index:1; display:flex; align-items:flex-end; height:78px; pointer-events:none; }
+.champion-art img { width:62px; height:62px; object-fit:contain; filter:drop-shadow(0 5px 3px #65442532); }
+.champion-art img:nth-child(2) { width:52px; height:52px; margin:0 -14px 1px -12px; z-index:1; }
+.champion-art img:nth-child(3) { width:76px; height:76px; }
+.hero-orbit { position:absolute; z-index:0; color:#fff9c9; text-shadow:0 1px 4px #b95d4460; }
+.hero-orbit-one { top:24px; right:42%; font-size:22px; }.hero-orbit-two { bottom:27px; right:27%; font-size:15px; }
+.champion-road-route { display:flex; flex-direction:column; justify-content:space-between; padding:8px 12px 6px; background:linear-gradient(115deg,#e4f8ff 0%,#f2edff 52%,#fff0dc 100%); border:1px solid #dce5f4; box-shadow:0 8px 18px #98b1d11f; }
+.champion-road-route::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.27; background-image:radial-gradient(#93a8d5 1px,transparent 1px); background-size:13px 13px; mask-image:linear-gradient(90deg,transparent,#000 38%,#000); }
+.road-topline { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.road-topline > div { display:flex; align-items:baseline; gap:8px; }.road-kicker { color:#687898; font-size:7px; letter-spacing:1.3px; }.road-topline strong { font-size:11px; }
+.road-progress { padding:4px 8px; border-radius:999px; background:#ffffffb8; color:#59647d; font-size:8px; font-weight:700; }
+.gym-route { position:relative; z-index:1; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); align-items:center; gap:2px; margin:1px 76px 0 0; }
+.road-line { position:absolute; z-index:-1; left:5%; right:0; top:20px; height:4px; border-radius:9px; background:linear-gradient(90deg,#9b7c54,#63b9d5,#f0bf39,#6cb56d,#cb76a4,#9371d4,#ee795e,#648b70); box-shadow:0 2px 0 #fff8; }
+.gym-stop { display:grid; justify-items:center; align-content:start; gap:2px; min-width:0; text-align:center; }
+.gym-badge { position:relative; display:grid; place-items:center; width:40px; height:40px; border:3px solid #fff; border-radius:50%; background:var(--gym-color); box-shadow:0 2px 5px #35405a24; transition:transform .2s,filter .2s; }
+.gym-badge img { width:33px; height:33px; object-fit:contain; image-rendering:pixelated; filter:drop-shadow(0 2px 2px #2223); }
+.gym-badge i { position:absolute; right:-2px; bottom:-1px; display:grid; place-items:center; width:16px; height:16px; border:2px solid #fff; border-radius:50%; background:#566174; color:#fff; font-size:7px; font-style:normal; font-weight:800; }
+.gym-stop.is-cleared .gym-badge { transform:translateY(-2px); filter:saturate(1.15); box-shadow:0 3px 9px color-mix(in srgb,var(--gym-color),transparent 34%); }.gym-stop.is-cleared .gym-badge i { background:#39a66d; }
+.gym-stop strong { max-width:100%; overflow:hidden; color:#354057; font-size:8px; line-height:1.3; text-overflow:ellipsis; white-space:nowrap; }
+.gym-stop small { display:none; color:#74809a; font-size:6px; white-space:nowrap; }.gym-stop.is-cleared small { display:block; }
+.gym-threshold { color:#778096; font-size:7px; }
+.gym-rock { --gym-color:#d8c7a6 }.gym-water { --gym-color:#80c9eb }.gym-electric { --gym-color:#ffe176 }.gym-grass { --gym-color:#a6d78d }.gym-poison { --gym-color:#d8a2d3 }.gym-psychic { --gym-color:#c8a3ee }.gym-fire { --gym-color:#ffad7b }.gym-ground { --gym-color:#c8b883 }
+.champion-finale { position:absolute; z-index:2; top:50%; right:10px; display:flex; align-items:center; gap:4px; width:75px; min-height:63px; padding:5px; transform:translateY(-39%); border:1px solid #fff; border-radius:12px; background:linear-gradient(145deg,#fff8d2,#ffcc87); color:#563e3b; box-shadow:0 4px 9px #68658524; }
+.champion-finale img { position:absolute; right:-5px; bottom:-5px; width:40px; height:40px; object-fit:contain; filter:drop-shadow(0 2px 2px #5535); }.finale-star { align-self:flex-start; color:#d58c2e; font-size:15px; }.champion-finale > span:nth-child(2) { display:grid; align-self:flex-start; gap:2px; }.champion-finale small { font-size:5px; font-weight:800; letter-spacing:.4px; }.champion-finale strong { font-size:9px; }.champion-finale.is-cleared { box-shadow:0 0 0 2px #ffd554,0 4px 9px #68658524; }
+@media(min-width:1180px) {
+    .pocketbook > main { min-height:0; overflow:hidden; }
+    .champion-road { flex:0 0 102px; }
+    .workspace { flex:1 1 auto; height:auto !important; min-height:0; }
+    .workspace > .collection,.workspace > .binderarea,.workspace > .detail { height:100%; min-height:0; }
+}
+@media(max-width:1179px) {
+    .champion-road { grid-template-columns:minmax(0,1fr); }
+    .champion-road-hero { min-height:100px; }
+    .champion-road-route { min-height:100px; }
+    .gym-stop small { display:none !important; }
+}
+@media(max-width:640px) {
+    .pocketbook > main { gap:9px; padding:8px 10px 12px; }
+    .champion-road { gap:8px; }
+    .champion-road-hero { min-height:132px; padding:15px; border-radius:15px; }
+    .champion-road-heading h1 { font-size:22px; }.champion-road-heading p { max-width:210px; font-size:10px; }
+    .champion-art { right:-8px; transform:scale(.82); transform-origin:bottom right; }
+    .champion-road-route { min-height:132px; padding:10px 9px 8px; border-radius:15px; }
+    .gym-route { grid-template-columns:repeat(8,54px); overflow-x:auto; overflow-y:hidden; margin-right:0; padding:3px 2px 5px; scrollbar-width:thin; }
+    .road-line { left:25px; right:auto; width:calc(7 * 54px); }
+    .champion-finale { display:none; }
+}
+@media(prefers-reduced-motion:reduce) { .gym-badge { transition:none; } }
 </style>

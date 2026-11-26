@@ -121,11 +121,11 @@ export async function matchCatalog(photo, client, rank, isCurrent=()=>true, sign
     return withWarnings(records.filter(c=>c.visualScore>=.75).sort((a,b)=>b.visualScore-a.visualScore).slice(0,3).map(c=>({...c,needsReview:true})))
 }
 
-export function registrationRecord({form,manual,match,selectedImage,scan,original,id}) {
+export function registrationRecord({form,manual,match,selectedImage,scan,original,id,cardType}) {
     const info=manual?form:match
     if(!info?.name?.trim())throw Error('카드를 선택하거나 카드 정보 수동 입력에서 이름을 입력하세요.')
     if(selectedImage==='reference'&&!match?.image)throw Error('DB 기준 이미지가 없습니다.')
-    return {id,name:info.name.trim(),person:(info.person||'').trim(),clue:(info.clue||'').trim(),memo:(info.memo||'').trim(),...printingFields(match),
+    return {id,name:info.name.trim(),person:(info.person||'').trim(),clue:(info.clue||'').trim(),memo:(info.memo||'').trim(),cardType,...printingFields(match),
         image:selectedImage==='reference'?match.image:scan,
         scannedImage:scan,originalImage:original,referenceImage:match?.image||null,catalogId:match?.id||null,
         source:match?.source||null,sourceImage:match?.image||null,imageChoice:selectedImage,prices:match?.prices||[],sample:false}

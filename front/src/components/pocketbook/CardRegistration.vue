@@ -2,7 +2,7 @@
     <dialog
         ref="dialog"
         id="modal"
-        :class="{ 'info-dialog': step === 2 }"
+        :class="{ 'info-dialog': step === 3 }"
         @close="
             stopCamera();
             invalidate();
@@ -26,18 +26,34 @@
                 </button>
             </div>
             <ol class="scan-progress" aria-label="등록 단계">
-                <li v-for="(label, index) in ['촬영', '이미지 편집', '정보 입력']" :key="label" :class="{ active: step === index, complete: step > index }" :aria-current="step === index ? 'step' : undefined">
+                <li v-for="(label, index) in ['카드 종류', '촬영', '이미지 편집', '정보 입력']" :key="label" :class="{ active: step === index, complete: step > index }" :aria-current="step === index ? 'step' : undefined">
                     <span>{{ index + 1 }}</span>{{ label }}
                 </li>
             </ol>
             <div class="scan-viewport">
             <div class="scan-track" :style="{ transform: `translateX(-${step * 100}%)` }">
-                <section class="scan-step capture-step" :class="{ current: step === 0 }" :inert="step !== 0 ? '' : null">
-
-                    <h3>
-                        <em>01</em>
-                        카드를 촬영해주세요
-                    </h3>
+                <section class="scan-step kind-step" :class="{ current: step === 0 }" :inert="step !== 0 ? '' : null">
+                    <h3><em>01</em>어떤 카드를 등록할까요?</h3>
+                    <p class="kind-intro">카드 종류에 맞춰 촬영과 정보 확인 방식을 준비할게요.</p>
+                    <div class="card-kind-options" role="group" aria-label="등록할 카드 종류">
+                        <button type="button" class="card-kind-card pokemon-kind" @click="chooseCardType('pokemon')">
+                            <span class="kind-visual pokemon-visual" aria-hidden="true"><i></i><b>TCG</b><span>✦</span></span>
+                            <span class="kind-copy"><strong>포켓몬 카드</strong><small>포켓몬 도감과 판본을 비교해요</small><em>Pokémon TCG</em></span>
+                            <span class="kind-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <button type="button" class="card-kind-card general-kind" @click="chooseCardType('photo')">
+                            <span class="kind-visual general-visual" aria-hidden="true"><i>★</i><b>PHOTO</b></span>
+                            <span class="kind-copy"><strong>일반 포토카드</strong><small>아이돌 · 야구 · 기념 카드</small><em>MY COLLECTION</em></span>
+                            <span class="kind-arrow" aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                    <p class="kind-note"><span>✦</span> 종류를 고르면 바로 촬영 단계로 이동합니다.</p>
+                </section>
+                <section class="scan-step capture-step" :class="{ current: step === 1 }" :inert="step !== 1 ? '' : null">
+                    <div class="capture-heading-row">
+                        <h3><em>02</em>카드를 촬영해주세요</h3>
+                        <button type="button" class="step-back-compact" @click="goStep(0)">← 카드 종류</button>
+                    </div>
                     <div class="capturebar">
                         <button
                             id="cameraStart"
@@ -97,10 +113,10 @@
                         <span>◎</span><strong>포토카드 한 장을 준비해주세요</strong>
                         <p>카메라를 켜거나 사진을 업로드하세요.</p>
                     </div>
-                    <button v-if="photo" type="button" class="primary wide" @click="goStep(1)">이 사진 편집하기 →</button>
+                    <button v-if="photo" type="button" class="primary wide" @click="goStep(2)">이 사진 편집하기 →</button>
                 </section>
-                <section class="scan-step edit-step" :class="{ current: step === 1 }" :inert="step !== 1 ? '' : null">
-                    <h3><em>02</em>이미지를 다듬어주세요</h3>
+                <section class="scan-step edit-step" :class="{ current: step === 2 }" :inert="step !== 2 ? '' : null">
+                    <h3><em>03</em>이미지를 다듬어주세요</h3>
                     <div class="edit-toolbar">
                         <p class="hint">{{ cornerPoints ? '노란 점 네 개를 카드의 바깥 꼭짓점으로 옮긴 뒤 적용하세요.' : '자동 추출하거나 모서리 조절로 카드의 네 꼭짓점을 맞춰주세요.' }}</p>
                         <button type="button" :disabled="visionBusy" @click="restoreOriginal">원본 되돌리기</button>
@@ -133,7 +149,7 @@
                         {{ visionStatus }}
                     </p>
                 </section>
-                <section class="scan-step info-step" :class="{ current: step === 2 }" :inert="step !== 2 ? '' : null">
+                <section class="scan-step info-step" :class="{ current: step === 3 }" :inert="step !== 3 ? '' : null">
                     <div class="image-options" aria-label="등록할 이미지 선택">
                         <button type="button" class="image-option" :class="{ selected: selectedImage === 'scan' }" :aria-pressed="selectedImage === 'scan'" @click="selectedImage = 'scan'">
                             <img v-if="scanPreview" :src="scanPreview" alt="이미지 편집에서 보정한 카드" />
@@ -180,11 +196,11 @@
                         <button type="button" :aria-expanded="manualInfo" :class="{ primary: manualInfo }" @click="toggleManualInfo">카드 정보 수동 입력</button>
                         <span class="hint">{{ manualInfo ? '찾은 정보를 수정하거나 직접 입력하세요.' : '수정하지 않으면 선택한 카드 정보를 사용해요.' }}</span>
                     </div>
-                    <CardInfoFields v-if="manualInfo" :form="form" />
+                    <CardInfoFields v-if="manualInfo" :form="form" :clue-label="clueLabel" />
                     <dl v-else-if="catalogMatch" class="catalog-info">
                         <div><dt>카드 이름</dt><dd>{{ catalogMatch.name }}</dd></div>
                         <div><dt>인물·그룹</dt><dd>{{ catalogMatch.person || '등록 정보 없음' }}</dd></div>
-                        <div><dt>앨범·세트</dt><dd>{{ catalogMatch.clue || '등록 정보 없음' }}</dd></div>
+                        <div><dt>{{ clueLabel }}</dt><dd>{{ catalogMatch.clue || '등록 정보 없음' }}</dd></div>
                         <div><dt>메모</dt><dd>{{ catalogMatch.memo || '등록 정보 없음' }}</dd></div>
                     </dl>
                     <p v-if="catalogMatch?.badgeEvidence" class="hint">ex 배지 영역이 기준 이미지와 유사합니다. 카드명과 번호도 함께 확인하세요.</p>
@@ -194,11 +210,11 @@
             </div>
             </div>
             <div class="step-navigation">
-                <button v-if="step > 0" type="button" :disabled="visionBusy || imageBusy" @click="goStep(step - 1)">← 이전</button>
-                <span>{{ step + 1 }} / 3</span>
-                <button v-if="step === 1 && visionBusy" type="button" class="primary" @click="continueOriginal">원본으로 계속</button>
-                <button v-else-if="step === 1" type="button" class="primary" :disabled="!photo" @click="goStep(2)">편집 완료 · 다음 →</button>
-                <button v-if="step === 2" type="submit" class="primary" :disabled="catalogBusy || imageBusy || (!manualInfo && !catalogMatch)">바인더에 등록</button>
+                <button v-if="step > 1" type="button" :disabled="visionBusy || imageBusy" @click="goStep(step - 1)">← 이전</button>
+                <span>{{ step + 1 }} / 4</span>
+                <button v-if="step === 2 && visionBusy" type="button" class="primary" @click="continueOriginal">원본으로 계속</button>
+                <button v-else-if="step === 2" type="button" class="primary" :disabled="!photo" @click="goStep(3)">편집 완료 · 다음 →</button>
+                <button v-if="step === 3" type="submit" class="primary" :disabled="catalogBusy || imageBusy || (!manualInfo && !catalogMatch)">바인더에 등록</button>
             </div>
         </form>
     </dialog>
@@ -217,6 +233,7 @@ export default {
     data() {
         return {
             step: 0,
+            registrationMode: '',
             cameraRequest: 0,
             autoTimer: null,
             autoProgress: 0,
@@ -275,23 +292,54 @@ export default {
         this.stopCamera()
         this.invalidate()
     },
+    computed: {
+        clueLabel() { return this.registrationMode === 'pokemon' ? '확장팩' : '앨범·특전·세트' }
+    },
     methods: {
         open() {
             this.step = 0
+            this.registrationMode = ''
+            this.form = { name: '', person: '', clue: '', memo: '' }
+            this.photo = this.sourcePhoto = this.original = null
+            this.box = this.point = this.cornerPoints = null
+            this.catalogMatch = null
+            this.catalogMatches = []
+            this.manualInfo = false
+            this.scanPreview = ''
+            this.cameraStatus = ''
+            this.$refs.file.value = ''
+            this.invalidate()
             this.$refs.dialog.showModal()
-            this.startCamera()
+        },
+        chooseCardType(type) {
+            if (type !== 'pokemon' && type !== 'photo') return
+            this.registrationMode = type
+            this.goStep(1)
         },
         goStep(step) {
-            if (step > 0 && !this.photo) return
-            if (step !== 0) this.stopCamera()
+            if (step > 1 && !this.photo) return
+            if (step !== 1) this.stopCamera()
             if (step === 0) {
                 this.invalidate()
                 this.scanJob++
                 this.visionBusy = false
                 this.$refs.file.value = ''
+                this.registrationMode = ''
+                this.photo = this.sourcePhoto = this.original = null
+                this.box = this.point = this.cornerPoints = null
+                this.scanPreview = ''
+                this.draw()
             }
             this.step = step
-            if (step === 2) this.findCatalogCard()
+            if (step === 3) {
+                if (this.registrationMode === 'pokemon') this.findCatalogCard()
+                else {
+                    this.cancelCatalog()
+                    this.scanPreview = this.cropped(1800, 2400).toDataURL('image/jpeg', .94)
+                    this.manualInfo = true
+                    this.catalogStatus = '사진을 바인더에 바로 등록합니다. 이름과 메모를 적어 수집 기록을 남겨보세요.'
+                }
+            }
             else {this.cancelCatalog();this.cancelReferenceSearch()}
             this.$refs.dialog.scrollTop = 0
             const request = this.cameraRequest
@@ -301,7 +349,7 @@ export default {
                 const heading = this.$refs.dialog.querySelector('.scan-step.current h3')
                 heading?.setAttribute('tabindex', '-1')
                 heading?.focus({ preventScroll: true })
-                if (step === 0) this.startCamera()
+                if (step === 1) this.startCamera()
             })
         },
         finish() {
@@ -324,6 +372,7 @@ export default {
             this.manualInfo = false
             this.scanPreview = ''
             this.selectedImage = 'scan'
+            this.registrationMode = ''
             this.$refs.file.value = ''
             this.draw()
         },
@@ -364,7 +413,7 @@ export default {
                 if (request !== this.cameraRequest || !this.$refs.dialog.open) return
                 accepted = true
                 this.setPhoto(image)
-                this.goStep(1)
+                this.goStep(2)
                 await this.straighten()
             } catch (error) {
                 if (accepted || (request === this.cameraRequest && this.$refs.dialog?.open))
@@ -377,11 +426,11 @@ export default {
             this.visionStatus = '업로드·촬영한 원본입니다. 다시 자동 추출하거나 카드 영역을 직접 선택할 수 있어요.'
         },
         continueOriginal() {
-            if(this.step!==1 || !this.sourcePhoto)return
+            if(this.step!==2 || !this.sourcePhoto)return
             this.scanJob++
             this.visionBusy=false
             this.restoreOriginal()
-            this.goStep(2)
+            this.goStep(3)
         },
         draw() {
             const canvas = this.$refs.crop
@@ -489,7 +538,7 @@ export default {
             return out
         },
         async startCamera() {
-            if (this.cameraPending || !this.$refs.dialog?.open || this.step !== 0) return
+            if (this.cameraPending || !this.$refs.dialog?.open || this.step !== 1) return
             this.stopCamera()
             const request = this.cameraRequest
             this.cameraPending = true
@@ -500,7 +549,7 @@ export default {
                     video: { facingMode: { ideal: 'environment' }, width: { ideal: 1080 }, height: { ideal: 1440 }, aspectRatio: { ideal: 0.75 } },
                     audio: false
                 })
-                if (request !== this.cameraRequest || !this.$refs.dialog?.open || this.step !== 0) {
+                if (request !== this.cameraRequest || !this.$refs.dialog?.open || this.step !== 1) {
                     stream.getTracks().forEach(t => t.stop())
                     return
                 }
@@ -514,7 +563,7 @@ export default {
                 this.cameraActive = true
                 await this.$nextTick()
                 if (request !== this.cameraRequest) return
-                if (!this.$refs.dialog?.open || this.step !== 0) { this.stopCamera(); return }
+                if (!this.$refs.dialog?.open || this.step !== 1) { this.stopCamera(); return }
                 this.$refs.video.srcObject = stream
                 await this.$refs.video.play()
                 if (request !== this.cameraRequest) return
@@ -557,7 +606,7 @@ export default {
                     this.autoProgress = 0
                 }
                 const inspect = () => {
-                    if (request !== this.cameraRequest || !this.cameraActive || this.step !== 0 || !this.$refs.dialog.open) return
+                    if (request !== this.cameraRequest || !this.cameraActive || this.step !== 1 || !this.$refs.dialog.open) return
                     try {
                         if (document.hidden || this.$refs.video.readyState < 2) {
                             reset()
@@ -598,7 +647,7 @@ export default {
             frame.getContext('2d').drawImage(video, (video.videoWidth - width) / 2, (video.videoHeight - height) / 2, width, height, 0, 0, frame.width, frame.height)
         },
         async capture() {
-            if (this.capturing || !this.cameraActive || !this.$refs.video.videoWidth || this.step !== 0 || !this.$refs.dialog.open) return
+            if (this.capturing || !this.cameraActive || !this.$refs.video.videoWidth || this.step !== 1 || !this.$refs.dialog.open) return
             this.capturing = true
             try {
             const frame = document.createElement('canvas')
@@ -606,7 +655,7 @@ export default {
             frame.height = Math.max(1, Math.round(frame.width * 4 / 3))
             this.drawCameraFrame(frame)
             this.setPhoto(frame)
-            this.goStep(1)
+            this.goStep(2)
             this.cameraStatus = ''
             await this.straighten()
             } finally {
@@ -682,7 +731,7 @@ export default {
             this.referenceParams=null
         },
         async searchReferences(reset) {
-            if(this.step!==2||!this.$refs.dialog.open||this.catalogBusy)return
+            if(this.step!==3||!this.$refs.dialog.open||this.catalogBusy)return
             if(!reset&&(this.referenceSearching||!this.referenceHasMore))return
             const job=++this.referenceJob
             this.referenceAbort?.abort()
@@ -693,7 +742,7 @@ export default {
             }
             const controller=new AbortController()
             this.referenceAbort=controller;this.referenceSearching=true;this.referenceStatus='API에서 기준 이미지를 찾는 중…'
-            const current=()=>job===this.referenceJob&&this.step===2&&this.$refs.dialog.open
+            const current=()=>job===this.referenceJob&&this.step===3&&this.$refs.dialog.open
             try{
                 const params={...this.referenceParams,limit:12,offset:this.referenceOffset}
                 const data=await searchCatalogPage(this.$axios,params,controller.signal)
@@ -715,7 +764,7 @@ export default {
             const job=++this.catalogJob
             const controller=new AbortController()
             this.catalogAbort=controller
-            const current=()=>job===this.catalogJob&&this.step===2&&this.$refs.dialog.open
+            const current=()=>job===this.catalogJob&&this.step===3&&this.$refs.dialog.open
             this.scanPreview=this.cropped(1800,2400).toDataURL('image/jpeg',.94)
             this.catalogBusy=true
             this.catalogStatus='API 후보와 인식 캐시의 이미지를 비교하는 중…'
@@ -829,9 +878,9 @@ export default {
             }
         },
         submit() {
-            if (this.step !== 2 || this.visionBusy || this.imageBusy || this.catalogBusy) return
+            if (this.step !== 3 || this.visionBusy || this.imageBusy || this.catalogBusy) return
             try {
-                this.$emit('register', registrationRecord({form:this.form,manual:this.manualInfo,match:this.catalogMatch,selectedImage:this.selectedImage,scan:this.scanPreview,original:this.original,id:crypto.randomUUID()}))
+                this.$emit('register', registrationRecord({form:this.form,manual:this.manualInfo,match:this.catalogMatch,selectedImage:this.selectedImage,scan:this.scanPreview,original:this.original,id:crypto.randomUUID(),cardType:this.registrationMode}))
             } catch (error) {
                 this.$emit('notice', error.message)
             }
