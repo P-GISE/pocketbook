@@ -1,4 +1,4 @@
-const {readFile}=require('node:fs/promises')
+const {readFile,stat}=require('node:fs/promises')
 const {fetchBounded}=require('./upstream')
 const kreamProducts=new Map([
     ['pokemon-korea:ko:BS2023001092','805318'],
@@ -10,6 +10,30 @@ const fullcompProducts=new Map([
     ['tcgdex:ja:M6a-158',{handle:'pdtd5o1rpyxc',name:'[M6a]ソルガレオGX【No Mark】158/103'}]
 ])
 const fullcompCache=new Map()
+let verifiedOffersCache
+
+async function verifiedOffers(path,key){
+    const info=await stat(path,{bigint:true})
+    const version=`${info.dev}:${info.ino}:${info.size}:${info.mtimeNs}:${info.ctimeNs}`
+    if(verifiedOffersCache?.path!==path||verifiedOffersCache.version!==version){
+        const index=readFile(path,'utf8').then(raw=>{
+            const rows=JSON.parse(raw)
+            if(!Array.isArray(rows))throw Error('Invalid offer feed')
+            const byKey=new Map()
+            for(const row of rows){
+                if(typeof row?.key!=='string')continue
+                const group=byKey.get(row.key)
+                if(group)group.push(row)
+                else byKey.set(row.key,[row])
+            }
+            return byKey
+        })
+        const entry={path,version,index}
+        verifiedOffersCache=entry
+        index.catch(()=>{if(verifiedOffersCache===entry)verifiedOffersCache=undefined})
+    }
+    return (await verifiedOffersCache.index).get(key)||[]
+}
 const sweetsProduct='https://www.sweetsandgeeks.com/products/charizard-vstar-secrethp-swsh09-brilliant-stars-174-172'
 let sweetsCache
 const foilCityProduct='https://foilcitycards.com/products/charizard-vstar-174-172-brilliant-stars/'
@@ -214,8 +238,7 @@ async function readPurchaseOffers(params){
     if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang?'unavailable':'not_configured',
         ...lowestOffers(shopRows||[],params),productLinks}
     try{
-        const rows=JSON.parse(await readFile(path,'utf8'))
-        if(!Array.isArray(rows))throw Error('Invalid offer feed')
+        const rows=await verifiedOffers(path,params.key)
         return {status:'available',...lowestOffers([...rows,...(shopRows||[])],params),productLinks}
     }catch{return {status:shopRows?'available':'unavailable',...lowestOffers(shopRows||[],params),productLinks}}
 }

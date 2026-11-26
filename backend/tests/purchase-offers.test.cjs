@@ -1,5 +1,31 @@
 const {test}=require('node:test'),assert=require('node:assert/strict')
 const {lowestOffers,purchaseOffers,fullcompOffers}=require('../lib/purchase-offers')
+const {mkdtemp,writeFile,rename,rm}=require('node:fs/promises')
+const {tmpdir}=require('node:os'),{join}=require('node:path')
+
+test('verified catalog feed updates after an atomic replacement and isolates printings',async()=>{
+    const directory=await mkdtemp(join(tmpdir(),'pocketbook-offers-'))
+    const path=join(directory,'offers.json')
+    const previous=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
+    process.env.POCKETBOOK_VERIFIED_OFFERS_FILE=path
+    const query={key:'tcgdex:en:base1-63',country:'US',grade:'raw'}
+    const offer={...query,currency:'USD',seller:'Example',url:'https://example.com/item',
+        priceMinor:400,shippingMinor:100,available:true,expiresAt:Date.now()+60000}
+    try{
+        await writeFile(path,JSON.stringify([offer,{...offer,key:'tcgdex:ja:base1-63',priceMinor:1}]))
+        assert.equal((await purchaseOffers(query)).totals[0].amountMinor,500)
+        const replacement=join(directory,'next.json')
+        await writeFile(replacement,JSON.stringify([{...offer,priceMinor:800}]))
+        await rename(replacement,path)
+        assert.equal((await purchaseOffers(query)).totals[0].amountMinor,900)
+        await writeFile(path,'invalid')
+        assert.equal((await purchaseOffers(query)).status,'unavailable')
+    }finally{
+        if(previous===undefined)delete process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
+        else process.env.POCKETBOOK_VERIFIED_OFFERS_FILE=previous
+        await rm(directory,{recursive:true,force:true})
+    }
+})
 
 test('compares shipping totals only for an exact purchasable printing and destination',()=>{
     const row={key:'pokemon-korea:ko:BS2023001092m',country:'US',grade:'psa-10',
