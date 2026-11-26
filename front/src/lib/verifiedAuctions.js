@@ -14,6 +14,13 @@ export const verifiedAuctions = {
         amountMinor: 102000000, currency: 'USD',
         url: 'https://www.fanaticscollect.com/premier/2e2a0268-92b2-11f1-b9c1-0a58a9feac02'
     }],
+    'tcgdex:en:ex13-103': [{
+        // Heritage's release 5535 confirms the price for lot 36060.
+        printing: '영어판 · EX Holon Phantoms · 103/110 · Gold Star Holo',
+        grade: 'PSA 10', date: '2026-09-18', venue: 'Heritage Auctions',
+        amountMinor: 26250000, currency: 'USD',
+        url: 'https://comics.ha.com/itm/memorabilia/trading-cards/pokemon-gold-star-mewtwo-103-ex-holon-phantoms-psa-trading-card-game-gem-mint-10-the-pokemon-company-2006-ultra-rare-holo/a/7459-36060.s'
+    }],
     'tcgdex:en:ex15-100': [{
         printing: '영어판 · EX Dragon Frontiers · 100/101 · Gold Star Holo',
         grade: 'PSA 10', date: '2026-09-18', venue: 'Heritage Auctions',
