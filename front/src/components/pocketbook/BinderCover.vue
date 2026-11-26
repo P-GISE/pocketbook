@@ -6,12 +6,16 @@
         :aria-hidden="miniature ? 'true' : undefined">
         <span v-if="!miniature" class="cover-kicker">{{ back ? 'COLLECT LITTLE JOYS' : 'MY COLLECTION' }}</span>
         <strong>{{ binder.name }}</strong>
-        <span v-if="!miniature" class="cover-caption">{{ back ? '다시 펼쳐보기 ←' : '표지를 눌러 펼치기 →' }}</span>
+        <span v-if="!miniature && !workshop" class="cover-caption">{{ back ? '다시 펼쳐보기 ←' : '표지를 눌러 펼치기 →' }}</span>
+        <slot name="photos">
         <img v-for="(layer, index) in binder.theme.imageLayers" :key="'photo' + index" class="cover-photo-layer"
             :src="layer.src" :style="imageLayerStyle(layer)" alt="" />
+        </slot>
         <span v-if="binder.theme.closure !== 'none'" class="cover-closure" :class="binder.theme.closure" aria-hidden="true"></span>
+        <slot name="stickers">
         <span v-for="(sticker, index) in binder.theme.stickers" :key="index" class="book-sticker"
             :style="{ left: sticker.x + '%', top: sticker.y + '%' }">{{ sticker.symbol }}</span>
+        </slot>
     </component>
 </template>
 
@@ -22,7 +26,8 @@ defineProps({
     binder: { type: Object, required: true },
     back: Boolean,
     interactive: Boolean,
-    miniature: Boolean
+    miniature: Boolean,
+    workshop: Boolean
 })
 </script>
 
