@@ -1,5 +1,19 @@
 const {test}=require('node:test'),assert=require('node:assert/strict')
-const {lowestOffers,purchaseOffers,fullcompOffers}=require('../lib/purchase-offers')
+const {lowestOffers,purchaseOffers,fullcompOffers,fullcompCollectionOffers}=require('../lib/purchase-offers')
+
+test('Fullcomp collection verifies exact printing, available stock and domestic shipping bands',()=>{
+    const key='tcgdex:ja:M6a-160'
+    const [{handle,name}]=require('../lib/fullcomp-m6a-market.json')[key]
+    const product={handle,title:name,variants:[
+        {id:1,title:'中古B',available:false,price:'100'},
+        {id:2,title:'中古B',available:true,price:'1344'},
+        {id:3,title:'中古A',available:true,price:'5000'},
+        {id:4,title:'中古A',available:true,price:'0'}
+    ]}
+    const rows=fullcompCollectionOffers([product],1000).get(key)
+    assert.deepEqual(rows.map(row=>[row.priceMinor,row.shippingMinor]),[[1344,250],[5000,0]])
+    assert.deepEqual(fullcompCollectionOffers([{...product,title:name.replace('/103','/100')}],1000).get(key),[])
+})
 const {mkdtemp,writeFile,rename,rm}=require('node:fs/promises')
 const {tmpdir}=require('node:os'),{join}=require('node:path')
 

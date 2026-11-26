@@ -10,6 +10,48 @@ const fullcompProducts=new Map([
     ['tcgdex:ja:M6a-158',{handle:'pdtd5o1rpyxc',name:'[M6a]ソルガレオGX【No Mark】158/103'}]
 ])
 const fullcompCache=new Map()
+const fullcompM6a=new Map(Object.entries(require('./fullcomp-m6a-market.json')))
+let fullcompM6aCache
+
+function fullcompCollectionOffers(products,now){
+    if(!Array.isArray(products))throw Error('Invalid Fullcomp collection')
+    const byHandle=new Map(products.map(product=>[product.handle,product]))
+    const offers=new Map()
+    for(const [key,references] of fullcompM6a){
+        const rows=[]
+        for(const {handle,name} of references){
+            const product=byHandle.get(handle)
+            if(product?.title!==name||!Array.isArray(product.variants))continue
+            for(const variant of product.variants){
+                if(variant.available!==true||!['中古A','中古B'].includes(variant.title)||
+                    !/^\d{1,8}$/.test(variant.price)||!Number.isSafeInteger(variant.id)||variant.id<=0)continue
+                const priceMinor=Number(variant.price)
+                if(priceMinor<=0)continue
+                rows.push({key,country:'JP',grade:'raw',seller:'Fullcomp · '+variant.title,
+                    url:'https://shopping.fullcomp.jp/products/'+handle+'?variant='+variant.id,
+                    currency:'JPY',priceMinor,shippingMinor:priceMinor>=5000?0:250,
+                    available:true,expiresAt:now+300000})
+            }
+        }
+        offers.set(key,rows)
+    }
+    return offers
+}
+
+async function readFullcompMarket(key){
+    if(!fullcompM6a.has(key))return readFullcomp(key)
+    const now=Date.now()
+    if(!(fullcompM6aCache?.until>now)){
+        const result=fetchBounded('https://shopping.fullcomp.jp/collections/p_m6a/products.json?limit=250',
+            {timeoutMs:7000,maxBytes:4194304,contentType:/^application\/json\b/i})
+            .then(({bytes})=>fullcompCollectionOffers(JSON.parse(bytes.toString('utf8')).products,Date.now()))
+            .catch(()=>null)
+        fullcompM6aCache={until:now+300000,result}
+    }
+    const offers=await fullcompM6aCache.result
+    if(offers)return offers.get(key)
+    return fullcompProducts.has(key)?readFullcomp(key):null
+}
 let verifiedOffersCache
 
 async function verifiedOfferIndex(path){
@@ -228,11 +270,11 @@ async function readPurchaseOffers(params){
             productLinks.push({seller:'번개장터',url:bunjangProduct})
     }
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
-    const usesFullcomp=fullcompProducts.has(params.key)&&params.country==='JP'&&params.grade==='raw'
+    const usesFullcomp=(fullcompM6a.has(params.key)||fullcompProducts.has(params.key))&&params.country==='JP'&&params.grade==='raw'
     const usesSweets=params.key==='tcgdex:en:swsh9-174'&&params.country==='US'&&params.grade==='raw'
     const usesFoilCity=params.key==='tcgdex:en:swsh9-174'&&params.country==='CA'&&params.grade==='raw'
     const usesBunjang=params.key==='pokemon-korea:ko:BS2026002061'&&params.country==='KR'&&params.grade==='raw'
-    const shopRows=usesFullcomp?await readFullcomp(params.key):usesSweets?await readSweets():
+    const shopRows=usesFullcomp?await readFullcompMarket(params.key):usesSweets?await readSweets():
         usesFoilCity?await readFoilCity():usesBunjang?await readBunjang():null
     if(shopRows?.length&&usesBunjang)productLinks.pop()
     if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang?'unavailable':'not_configured',
@@ -251,6 +293,7 @@ async function snapshotMarkets(){
         markets.set(JSON.stringify([key,country,grade]),{key,country,grade})
     }
     for(const key of fullcompProducts.keys())add(key,'JP')
+    for(const key of fullcompM6a.keys())add(key,'JP')
     add('pokemon-korea:ko:BS2026002061','KR')
     add('tcgdex:en:swsh9-174','CA')
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
@@ -260,4 +303,4 @@ async function snapshotMarkets(){
     }
     return [...markets.values()]
 }
-module.exports={lowestOffers,purchaseOffers,fullcompOffers,snapshotMarkets}
+module.exports={lowestOffers,purchaseOffers,fullcompOffers,fullcompCollectionOffers,snapshotMarkets}
