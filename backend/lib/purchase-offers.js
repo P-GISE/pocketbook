@@ -12,7 +12,7 @@ const fullcompProducts=new Map([
 const fullcompCache=new Map()
 let verifiedOffersCache
 
-async function verifiedOffers(path,key){
+async function verifiedOfferIndex(path){
     const info=await stat(path,{bigint:true})
     const version=`${info.dev}:${info.ino}:${info.size}:${info.mtimeNs}:${info.ctimeNs}`
     if(verifiedOffersCache?.path!==path||verifiedOffersCache.version!==version){
@@ -32,7 +32,7 @@ async function verifiedOffers(path,key){
         verifiedOffersCache=entry
         index.catch(()=>{if(verifiedOffersCache===entry)verifiedOffersCache=undefined})
     }
-    return (await verifiedOffersCache.index).get(key)||[]
+    return verifiedOffersCache.index
 }
 const sweetsProduct='https://www.sweetsandgeeks.com/products/charizard-vstar-secrethp-swsh09-brilliant-stars-174-172'
 let sweetsCache
@@ -238,8 +238,26 @@ async function readPurchaseOffers(params){
     if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang?'unavailable':'not_configured',
         ...lowestOffers(shopRows||[],params),productLinks}
     try{
-        const rows=await verifiedOffers(path,params.key)
+        const rows=(await verifiedOfferIndex(path)).get(params.key)||[]
         return {status:'available',...lowestOffers([...rows,...(shopRows||[])],params),productLinks}
     }catch{return {status:shopRows?'available':'unavailable',...lowestOffers(shopRows||[],params),productLinks}}
 }
-module.exports={lowestOffers,purchaseOffers,fullcompOffers}
+async function snapshotMarkets(){
+    const markets=new Map()
+    const add=(key,country,grade='raw')=>{
+        if(typeof key!=='string'||!/^[-\w]+:(ko|ja|en):[-\w]+$/.test(key)||
+            typeof country!=='string'||!(/^[A-Z]{2}$/).test(country)||
+            typeof grade!=='string'||!(/^[a-z0-9-]{1,36}$/).test(grade))return
+        markets.set(JSON.stringify([key,country,grade]),{key,country,grade})
+    }
+    for(const key of fullcompProducts.keys())add(key,'JP')
+    add('pokemon-korea:ko:BS2026002061','KR')
+    add('tcgdex:en:swsh9-174','CA')
+    const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
+    if(path){
+        for(const [key,rows] of await verifiedOfferIndex(path))
+            for(const row of rows)add(key,row.country,row.grade)
+    }
+    return [...markets.values()]
+}
+module.exports={lowestOffers,purchaseOffers,fullcompOffers,snapshotMarkets}

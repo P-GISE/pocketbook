@@ -63,7 +63,9 @@ router.get('/offers/:key',handle(async(req,res)=>forResponse(res,async signal=>{
  if(/^[1-9]\d{0,15}$/.test(key))key=await keyForId(key,signal)
  if(!key)return res.sendStatus(404)
  if(!/^official-printing:ko:[A-Za-z0-9_-]{1,120}$/.test(key))parseKey(key)
- const result=await require('../lib/purchase-offers').purchaseOffers({key,country,grade})
+ const params={key,country,grade}
+ const offers=await require('../lib/purchase-offers').purchaseOffers(params)
+ const result=await require('../lib/market-price-history').withHistory(params,offers)
  checkAbort(signal)
  res.set('Cache-Control','no-store').json(result)
 })))

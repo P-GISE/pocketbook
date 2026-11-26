@@ -452,6 +452,7 @@
                     <p role="status" v-else-if="!offers.totals.length && !offers.shippingUnknown.length">{{ offerMessage }}</p>
                     <template v-for="offer in offers.totals" :key="offer.currency">
                         <strong>{{ formatOffer(offer) }} · 배송비 포함</strong>
+                        <small v-if="offer.previousDay">{{ formatPriceChange(offer) }}</small>
                         <a class="purchase-link" :href="offer.url" target="_blank" rel="noopener noreferrer">{{ offer.seller }}에서 구매하기 ↗</a>
                     </template>
                     <template v-for="offer in offers.shippingUnknown" :key="'unknown-'+offer.currency">
@@ -468,6 +469,7 @@
                 <div v-if="offers.buyback" class="pricebox">
                     <div class="price-heading">판매가 · 매입처 공시 가격</div>
                     <strong>{{ formatOffer(offers.buyback) }}</strong>
+                    <small v-if="offers.buyback.previousDay">{{ formatPriceChange(offers.buyback) }}</small>
                     <a class="purchase-link" :href="offers.buyback.url" target="_blank" rel="noopener noreferrer">{{ offers.buyback.seller }} 매입 조건 보기 ↗</a>
                     <small>매입처 기준이며 카드 상태에 따라 감액될 수 있어요.</small>
                 </div>
@@ -760,6 +762,12 @@ export default {
         variantLabel(value) { return ({unspecified:'미지정',holo:'홀로',holofoil:'홀로',normal:'일반','reverse-holofoil':'리버스 홀로',reverse:'리버스 홀로'})[value]||value },
         priceTypeLabel(value) { return ({trend:'추세가',marketPrice:'시장가',low:'최저가',lowPrice:'최저가',midPrice:'중간가',highPrice:'최고가',directLowPrice:'Direct 최저가',avg:'평균가',avg1:'1일 평균',avg7:'7일 평균',avg30:'30일 평균'})[value]||value },
         formatQuote(quote) { return new Intl.NumberFormat('ko-KR',{style:'currency',currency:quote.currency}).format(quote.amount) },
+        formatPriceChange(offer) {
+            const previous=this.formatOffer({...offer,amountMinor:offer.previousAmountMinor})
+            if(!offer.changeMinor)return `${offer.previousDay} 대비 변동 없음`
+            const change=this.formatOffer({...offer,amountMinor:Math.abs(offer.changeMinor)})
+            return `${offer.previousDay} ${previous} 대비 ${change} ${offer.changeMinor>0?'상승':'하락'}`
+        },
         formatOffer(offer) {
             const formatter=new Intl.NumberFormat('ko-KR',{style:'currency',currency:offer.currency})
             return formatter.format(offer.amountMinor/10**formatter.resolvedOptions().maximumFractionDigits)
