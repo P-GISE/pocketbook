@@ -5,6 +5,36 @@ const source=await readFile(new URL('../src/lib/cardCatalog.js',import.meta.url)
 const {matchCatalog,registrationRecord,normalizeCatalog,priceSummary}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 const card={id:1,name:'Alakazam',image:'/api/cards/catalog/1/image',visualScore:.99,person:'Pokémon',clue:'Base Set · 1 · en',prices:[{amount:47.99,currency:'EUR',provider:'cardmarket',type:'trend',variant:'unspecified',observedAt:'2026-10-19T10:00:00Z'}]}
 
+test('evidence labels report only observed matches and disclose comparison-only correction',async()=>{
+    const {recognitionSummary}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
+    const label=recognitionSummary({evidence:{numberMatch:true,hpMatch:true,bodyMatch:false,iconScore:.9},recognition:{transform:{rotation:90,mirrored:true,enhanced:true},evidenceLimited:true}})
+    assert.match(label,/번호.*HP/);assert.doesNotMatch(label,/설명 일치/)
+    assert.match(label,/90.*좌우반전.*밝기.*일부.*원본/)
+    assert.equal(recognitionSummary(null),'')
+})
+
+test('clear printed identity conflicts cannot pass any image matching path',async()=>{
+    for(const method of ['ocr+edges','image-candidates',null]){
+        for(const conflict of ['nameConflict','numberConflict','setConflict']){
+            const cards=[{...card,ocrScore:.99,edgeScore:.99,evidence:{[conflict]:true,hpMatch:true,bodyMatch:true}}]
+            const result=await matchCatalog({toDataURL:()=> 'photo'},{post:async()=>({data:{cards,recognition:method?{method}:undefined}})},async(photo,items)=>items.map(c=>({...c,score:.99})))
+            assert.deepEqual(result,[],`${method}/${conflict}`)
+        }
+    }
+})
+
+test('catalog keeps bounded evidence and preserves manual review requirements',async()=>{
+    const evidence={hpMatch:true,bodyMatch:true,setMatch:true,nameConflict:false,iconScore:.85,queryHp:70,refHp:70,untrusted:'discard'}
+    const candidate={...card,ocrScore:.9,edgeScore:.9,evidence,evidenceStatus:'limited',needsReview:true}
+    const normalized=normalizeCatalog([candidate])[0]
+    assert.equal(normalized.evidence.hpMatch,true)
+    assert.equal(normalized.evidence.untrusted,undefined)
+    assert.equal(normalized.evidenceStatus,'limited')
+    const matches=await matchCatalog({toDataURL:()=> 'photo'},{post:async()=>({data:{cards:[candidate],recognition:{method:'ocr+edges'}}})},()=>{throw Error('no neural load')})
+    assert.equal(matches[0].needsReview,true)
+    assert.equal(normalizeCatalog([{...candidate,evidence:{iconScore:Infinity,queryHp:-1,hpMatch:'true'}}])[0].evidence.iconScore,undefined)
+})
+
 test('strict server image and edge evidence skips optional neural preparation',async()=>{
     const recognition={method:'image-candidates',ocr:{title:'noise'}}
     const cards=[{...card,id:'pineco',visualScore:.967059,edgeScore:.946429,ocrScore:.33},

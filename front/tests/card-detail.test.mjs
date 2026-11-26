@@ -6,10 +6,8 @@ const require=createRequire(import.meta.url)
 const {parse,compileTemplate}=require('@vue/compiler-sfc')
 const source=await readFile(new URL('../src/lib/cardDetail.js',import.meta.url),'utf8')
 const {catalogIdFor,preferredPrice,priceKey}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
-const pocketbookSource=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),'utf8')
-const {BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(pocketbookSource).toString('base64')}`)
 const parsed=parse(await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8'))
-const script=`const BOOKMARK_COLORS=${JSON.stringify(BOOKMARK_COLORS)};\n`+parsed.descriptor.script.content.replace(/^import[\s\S]*?from ['"][^'"]+['"]\r?$/gm,'').replace('export default','return')
+const script=parsed.descriptor.script.content.replace(/^import[\s\S]*?from ['"][^'"]+['"]\r?$/gm,'').replace('export default','const CardInfoFields = {}; return')
 test('price lookup uses stored catalog identity, never guessing by a user-edited name',()=>{
     assert.equal(catalogIdFor({catalogId:4,name:'내 리자몽'}),'4')
     assert.equal(catalogIdFor({image:'/api/cards/catalog/4/image?v=hash'}),'4')
@@ -23,7 +21,7 @@ test('detail component compiles with saved metadata, keyboard-accessible zoom an
     assert.match(parsed.descriptor.template.content,/selectedCard.person/)
     assert.match(parsed.descriptor.template.content,/selectedCard.clue/)
     assert.match(parsed.descriptor.template.content,/selectedCard.memo/)
-    assert.match(parsed.descriptor.template.content,/이미지 확대/)
+    assert.match(parsed.descriptor.template.content,/상세 보기/)
     assert.ok(!parsed.descriptor.template.content.includes('currency(selectedCard.price)'))
 })
 test('prices use the encoded provider identity for API cards and numeric identity for older binders',async()=>{
@@ -96,16 +94,13 @@ test('overlapping timer ticks do not invalidate an in-flight price response',asy
     assert.equal(ctx.priceBusy,false)
 })
 
-test('domestic markets omit X and foreign shops for Pokemon, and include Phocamarket for idol cards',()=>{
-    const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle','searchQuery',script)(preferredPrice,priceKey,{},{},{},{},()=>{},c=>[c.name,c.person].filter(Boolean).join(' '))
-    const pokemon=component.computed.marketLinks.call({selectedCard:{name:'Charizard',person:'Pokémon'}})
-    assert.equal(pokemon.length,2)
-    assert.ok(pokemon.every(link=>!/x\.com|tcgplayer|phocamarket/.test(link.url)))
-    const idol=component.computed.marketLinks.call({selectedCard:{name:'앨범 포카',person:'아이브 장원영'}})
-    assert.ok(idol.some(link=>link.url==='https://phocamarket.com/'&&link.action==='열기'))
-    assert.ok(idol.some(link=>link.url.startsWith('https://x.com/')))
+test('detail window shows both price sections and edits card info inline',()=>{
+    const template=parsed.descriptor.template.content
+    assert.match(template,/detail-fields detail-summary/)
+    assert.match(template,/국내 시세/)
+    assert.match(template,/saveDetailEdit/)
+    assert.doesNotMatch(template,/국내에서 찾아보기/)
 })
-
 test('changing the short price selectors preserves the chosen provider and metric when available',()=>{
     const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},{},{},()=>{})
     const quotes=[{provider:'cardmarket',variant:'holo',type:'trend',currency:'EUR'},{provider:'cardmarket',variant:'normal',type:'trend',currency:'EUR'},{provider:'cardmarket',variant:'normal',type:'avg7',currency:'EUR'}]

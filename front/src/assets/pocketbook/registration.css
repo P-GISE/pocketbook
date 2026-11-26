@@ -368,8 +368,8 @@ dialog#modal[open] { overflow: hidden; }
 .info-step .catalog-choices .active { background:#3d5b47; color:white; }
 .info-step .manual-toggle { display:flex; align-items:center; gap:8px; }
 .info-step .manual-fields { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-.info-step .manual-fields label { margin:0; font-size:10px; }
-.info-step .manual-fields input { padding:6px; margin-top:3px; font-size:12px; }
+.info-step .manual-fields :deep(label) { margin:0; font-size:10px; }
+.info-step .manual-fields :deep(input) { padding:6px; margin-top:3px; font-size:12px; }
 .info-step .catalog-info { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin:0; font-size:11px; }
 .info-step .catalog-info div { display:flex; gap:5px; }
 .info-step .catalog-info dt { color:#7c8879; }
@@ -381,8 +381,8 @@ dialog#modal.info-dialog { width:min(1120px,calc(100vw - 32px)); }
 .info-step .image-option b { font-size:16px; }
 .info-step .image-option span { font-size:14px; }
 .info-step .manual-toggle button { font-size:15px; padding:10px 14px; }
-.info-step .manual-fields label { font-size:14px; }
-.info-step .manual-fields input { font-size:16px; padding:10px; }
+.info-step .manual-fields :deep(label) { font-size:14px; }
+.info-step .manual-fields :deep(input) { font-size:16px; padding:10px; }
 .info-step .catalog-info { font-size:16px; gap:14px; }
 .info-step .catalog-info div { flex-direction:column; gap:5px; min-width:0; }
 .info-step .catalog-info dt { font-size:14px; color:#63715f; }
@@ -403,8 +403,8 @@ dialog#modal.info-dialog { width:min(1120px,calc(100vw - 32px)); }
     .info-step.current { gap:6px; }
     .info-step .hint { font-size:12px; line-height:1.4; }
     .info-step .manual-toggle button { font-size:13px; padding:8px 10px; }
-    .info-step .manual-fields label,.info-step .catalog-info dt { font-size:12px; }
-    .info-step .manual-fields input { font-size:14px; padding:7px; }
+    .info-step .manual-fields :deep(label),.info-step .catalog-info dt { font-size:12px; }
+    .info-step .manual-fields :deep(input) { font-size:14px; padding:7px; }
     .info-step .catalog-info { font-size:14px; gap:6px; }
     .info-step .catalog-info div { flex-direction:row; }
     .info-step .price-info { padding:6px 8px; }
@@ -438,7 +438,7 @@ dialog#modal.info-dialog { width:min(1120px,calc(100vw - 32px)); }
     .edit-step .cropactions button { flex-basis:calc(50% - 8px); min-height:44px; }
     .info-step .manual-fields,.info-step .catalog-info { grid-template-columns:minmax(0,1fr); }
     .info-step .catalog-info div { flex-wrap:wrap; }
-    .info-step .manual-fields input { font-size:16px; }
+    .info-step .manual-fields :deep(input) { font-size:16px; }
 }
 @media(max-width:360px) {
     .step-navigation { grid-template-columns:minmax(0,1fr) auto; }

@@ -29,3 +29,35 @@
 새 검사에서 이전 코드의 실패를 확인한 뒤 backend190/190·front129/129 통과했다. 후보 보존·원본 진행·취소·늦은 결과·비동기 시간 초과·중복 ONNX·텐서/URL 정리, 압축/협상/경로/조건부 응답, 가격 상태·45초 캐시·강제 조회·실패 후 캐시 보존·관측 시각/통화/판본을 포함한다. 기존 의존성·기존 자산으로 Vite1442모듈/12.50초 빌드와 압축 해제 원본/SRI 일치를 확인했다.
 
 독립 소스 검토 WATCH/APPROVE·차단 없음. 일부 타임아웃 검사가 소스 문자열 형식에 의존하는 점은 비차단 유지보수 위험으로 기록했다. 실제 운영 image/receipt·공개 등록/시세·원래 데이터 보존과 main 동기화 결과는 실행 후 아래에 기록한다.
+
+## 실제 배포와 공개 등록 검증
+
+PR #63 운영 소스 `3595a716569fb2b5e245f905b7fed0e8814fb015`의 push [41789996927](https://github.com/P-GISE/pocketbook/actions/runs/41789996927)은 성공했다. 최초 자동 event41790300908은 보호 Dockerfile 변경 때문에 중단했다. 보호 정의·모든 변경 blob·정확한 push artifact를 새 검토 기록에 묶고, 격리된 부정 검사17개와 실제 설치 트랜잭션의 rollback3개를 검증했다. 독립 검토 승인 후 기존 잠금·프로젝트 제한·자료 보존 검사를 유지하는 일회 실행으로 image `sha256:fa9b401263b6b865fe35311863e28416d3178ee48483867284006095404917f8` 및 receipt를 승격했다. 정상 poller는 수정하지 않았다. 공식 재시도 [41792221172](https://github.com/P-GISE/pocketbook/actions/runs/41792221172)도 성공했다.
+
+공개 사이트의 개인 자료와 분리한 일시 시험 컬렉션에서 파일 업로드→이미지 편집→실제 API 비교→등록을 실행했다. 테스트로 저장한 세 카드의 ID·언어·사진·원본·한국어 메모가 iframe 새로고침 전후 동일함을 확인했다. 실제 휴대폰 카메라·권한·반사/흔들림 표본을 검사한 결과는 아니다.
+
+| 사진 | 실제 등록 경로와 결과 | 가격 화면 |
+| --- | --- | --- |
+| 한국어 나로테 SVAM005 | 도구 준비 중 원본으로 계속→OCR 후보→등록, `pokemon-korea:ko:BS2023002005` | 한국 공식 원천 미지원·가격 정보 없음·자동 갱신 안 함 |
+| 일본어 ロズレイド SV5K002 | 자동 보정 후 비교 시간 초과/잘못된 영역을 확인. 원본 되돌리기→API 일본어 검색→정확한 판본 선택→MobileNet 비교→등록, `tcgdex:ja:SV5K-002` | Cardmarket EUR·가격 기준 시각/최근 확인·해외 참고가 경고 |
+| 영어 Pineco sv05-002 | 자동 테두리 검증 실패 안내 후 원본 유지→OCR 후보→등록, `tcgdex:en:sv05-002` | Cardmarket EUR에서 TCGplayer USD 거래처 전환·버전/가격 기준/구매 상품ID 표시 |
+
+일본어 자동 보정·자동 매칭이 항상 성공했다고 기록하지 않는다. 공개 QA에서 선택적 rankImages 준비 시간 초과가 서버 후보까지 버리는 경로를 추가 발견했다. PR #64는 finite 이미지 점수 .75~1 및 윤곽 .3~1을 모두 갖춘 후보만 검토 대상으로 유지한다. 취소·지난 요청·약한 후보는 제외하고 neural score를 만들지 않는다. `visual+edges`와 경고·직접 확인 필요를 표시한다. 이전 코드 RED37/41→최종 frontend134/134 GREEN, 최종 문구 관련12/12 및 독립 CLEAR/APPROVE를 확인했다.
+
+배포 후 원점의 실제 압축 응답을 읽어 원본 일치·OpenCV SRI·MIME·Vary·정책·Brotli ETag304를 검증했다. 해시 JS350,435바이트는 gzip119,855/Brotli111,285바이트였다. 원점 각 전송/해제0.05~0.28초는 공개 브라우저의 최초 로딩 시간 측정이 아니다. 준비 중 원본 진행이 가능하고 비동기 모델 대기가15초에 종료됨을 회귀로 확인했지만, 동기 계산·전체 API 검색의15초 완료 보장은 아니다.
+
+운영 실제 가격 API의 강제 조회→45초 캐시 적중→강제 재조회에서 `cached`·동일 캐시 시각·새 조회 시각과 no-store를 확인했다. 해당 시점 일본어 SV5K-002는7개 EUR, 영어 sv05-002는22개 EUR/USD, 한국 공식 BS2023002005는0개/unsupported_source/lastSuccessAt=null이었다. 가격 개수와 금액은 원천 갱신에 따라 바뀐다. 가격 원문·상품ID는 `post-prices.json`, 자산 원문은 `post-assets.json`, 브라우저 저장 전후는 `ui-storage-before.json`/`ui-storage-after.json`, 시세 화면은 `ja-prices.png`/`en-prices.png`/`ko-price-unsupported.png`에 기록했다.
+
+Iron Laws MCP는 `pocketbook/front/src/lib/cardCatalog.js` 경로가 해당 서비스에 없어 검사하지 못했다. 통과로 해석하지 않는다. 실제 저장소 소스 검토·기존 서버 테스트·GitHub 보안/런타임 이미지 gate와 구분한다. 로컬 설치·설정·앱 실행 및 다른 프로젝트 DB 작업은 하지 않았다.
+
+## 후속 수정 최종 배포
+
+PR #64의 정확한 검토 head `0e191201cc5a94985623e78d2099a658025af5bd`는 PR CI [41793694534](https://github.com/P-GISE/pocketbook/actions/runs/41793694534) 성공 후 운영에 통합했다. 최종 운영 소스는 `e4bea12d57b6469357fb02f93b9e9c6894b34aa4`, 이미지 `sha256:4894737428bd90aeabf13cf7147345afaef09f7ad70448e4a29d8c3db1f3dea9`다. push CI [41794023550](https://github.com/P-GISE/pocketbook/actions/runs/41794023550)와 정상 자동 배포 [41794341584](https://github.com/P-GISE/pocketbook/actions/runs/41794341584) 성공, 실제 OCI revision·receipt·image·push run 일치, healthy/OOMfalse/배포 진행표시 없음까지 확인했다. 후속 변경에는 보호 정의 수정이나 추가 일회 승격을 사용하지 않았다.
+
+새 자산 `/assets/index-DU3Ll3jf.js` 351,229바이트의 gzip120,046/Brotli111,405와 원본 동일성·정책·ETag304를 재확인했다. OpenCV/ONNX/runtime도 최종 이미지에서 원본 해제/SRI/304 통과했다(`post-assets-final.json`).
+
+최종 공개 자산 DU3Ll3jf를 실제 브라우저에서 확인하고 기존 시험3장의 모든 카드 필드를 다시 대조했다. 최종 버전에서도 영어 사진 업로드→도구 준비 중 원본으로 계속→Pineco OCR 후보→등록을 추가 실행했다. 시험 컬렉션은 같은 영어 카드2장을 포함한4장이고, 다시 새로고침한 저장 문자열이 전과 완전히 같았다(`ui-final-storage.json`). 실제 휴대폰과 강제로 모델 장애를 일으킨 공개 시험은 하지 않았으며 후자는 서버 회귀로 검증했다.
+
+최종 가격 재검사 중 일본어 강제 재조회와 영어 최초 조회 경로에서 일시502가 관측됐다. 같은 시점 앱 health는200/healthy·OOMfalse였고, 다음 영어 조회와 재실행한 한일영 강제/캐시/강제9요청은 모두200으로 복구됐다. 따라서 외부 가격 요청의 상시 성공이나 무장애를 주장하지 않는다. 오류 시 마지막 정상 가격 보존/경고는 회귀 검사 범위다. 최종 DB 재대조도 기존22건·8개 테이블 데이터 해시 동일, 추가 참조0·가격0·다른17컨테이너 ID/이미지/실행 상태 보존을 통과했다.
+
+일시 시험 iframe과 캡처용 높이 변경은 마지막에 페이지 새로고침으로 제거했다. 원래 개인 컬렉션은 기존 ID의 나오하1장·바인더1개 그대로 표시됨을 확인했다. 최종 일본어 사진/시세 전체 화면은 `final-ja-full.png`다. 가이드16개와 본 실행 기록을 갱신했으며 기존 서버 문서 검사12개·로컬 링크262개·상태/완료/작업 참조/AGENTS 진입점과 CRLF 공백 검사를 통과했다. main 동기화 앱 트리(front/backend/Dockerfile/compose)는 운영e4bea12와 동일하며 워크플로는 main 정의를 유지한다. [main 동기화 PR #65](https://github.com/P-GISE/pocketbook/pull/65)는 앱 추가 배포가 아니다.

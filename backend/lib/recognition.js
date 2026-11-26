@@ -5,7 +5,7 @@ const {readCardText}=require('./card-ocr')
 const {exBadgeEvidence}=require('./card-badges')
 const {checkAbort,query:dbQuery}=require('./request-abort')
 const descriptorCache=require('./recognition-cache')
-const {eastAsian,usableTitleHint}=require('./ocr-evidence')
+const {eastAsian,logoOnly,usableTitleHint}=require('./ocr-evidence')
 const parse=value=>typeof value==='string'?JSON.parse(value):value
 const normalize=text=>String(text||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'')
 const withoutHp=text=>text.replace(/\b\d+\s*HP\b|\bHP\s*\d+\b/gi,'')
@@ -31,10 +31,13 @@ function textEvidence(ocr,card){
         if(stem.length>=4&&title.includes(stem)){nameScore=.85;badgeBackedName=true}
     }
     if(nameScore<.78)nameScore=0
-    const fractions=Array.from(String(ocr.footer||'').normalize('NFKC').matchAll(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/g))
+    const fractions=ocr.footerConfidence!==undefined&&(!Number.isFinite(ocr.footerConfidence)||ocr.footerConfidence<70)?[]:Array.from(String(ocr.footer||'').normalize('NFKC').matchAll(/\b(\d{1,3})\s*\/\s*(\d{2,3})\b/g))
     const numberMatch=fractions.some(m=>Number(m[1])===Number(card.number)&&Number(m[2])===Number(card.total))
     const numberConflict=fractions.length>0&&!numberMatch
-    return {nameScore,fuzzyName,badgeBackedName,numberMatch,numberConflict,score:Math.max(0,Math.min(1,Math.max(nameScore*.8+(numberMatch ? .2 : 0),numberMatch ? .75 : 0)-(numberConflict ? .35 : 0)))}
+    const lines=titleText.split('\n').map(line=>normalize(withoutHp(line))).filter(Boolean)
+    const label=lines[0]||'',generic=logoOnly(label)||/^(?:basic|trainer|trainers|stage[12]|기본|진화|[12]진화|たね|進化|[12]進化|トレーナーズ)$/iu.test(label)
+    const nameConflict=Number.isFinite(ocr.titleConfidence)&&ocr.titleConfidence>=85&&ocr.titleConfidence<=100&&lines.length===1&&label.length>=(eastAsian(label)?2:4)&&!generic&&nameScore===0
+    return {nameScore,fuzzyName,badgeBackedName,numberMatch,numberConflict,nameConflict,score:Math.max(0,Math.min(1,Math.max(nameScore*.8+(numberMatch ? .2 : 0),numberMatch ? .75 : 0)-(numberConflict ? .35 : 0)))}
 }
 async function storeRecognition(connection,id,image,imageHash){
     const edges=await edgeDescriptor(image)
@@ -122,8 +125,8 @@ function createRecognizer({pool,readText=readCardText,now=Date.now}={}){
     }
 }
 function confidentOcrCandidate(card){
-    const {nameScore,fuzzyName,badgeBackedName,numberMatch,numberConflict}=card.evidence
-    if(numberConflict)return false
+    const {nameScore,fuzzyName,badgeBackedName,numberMatch,numberConflict,nameConflict,setConflict}=card.evidence
+    if(numberConflict||nameConflict||setConflict)return false
     if(fuzzyName||badgeBackedName)return card.visualScore>=.95&&card.edgeScore>=.9
     if(nameScore>=.78&&numberMatch)return card.visualScore>=.6&&card.edgeScore>=.3
     if(nameScore>=.78)return card.visualScore>=.75&&card.edgeScore>=.5

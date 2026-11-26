@@ -1,11 +1,14 @@
+.tools/
 node_modules/
-dist/
+.codegraph/
+.codegraph-*/
+strix_runs/
 .env
 .env.*
 !.env.example
+__pycache__/
+dist/
 *.log
 .omo/evidence/
 backend/.catalog-qa/
-
-.tools/
 backend/data/

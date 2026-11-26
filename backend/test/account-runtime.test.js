@@ -39,3 +39,14 @@ test('collection limits belong to the authenticated owner rather than the shared
     assert.equal((await request('one')).status,200);assert.equal((await request('one')).status,200)
     assert.equal((await request('one')).status,429);assert.equal((await request('two')).status,200)
 })
+
+test('account rotation cannot monopolize a long global window',async t=>{
+    let time=0
+    const store={register:async()=>({id:'new'}),logout:async()=>{}}
+    const base=await serve(t,createAccountRouter({store,origins:['https://pocketbook.pigs0516.com'],now:()=>time}))
+    const request=email=>fetch(base+'/register',{method:'POST',headers:{Origin:'https://pocketbook.pigs0516.com','Content-Type':'application/json','X-Pocketbook-Request':'1'},body:JSON.stringify({email})})
+    for(let i=0;i<20;i++)assert.equal((await request('user'+i+'@example.com')).status,201)
+    assert.equal((await request('fresh@example.com')).status,429)
+    time=1000
+    assert.equal((await request('fresh@example.com')).status,201)
+})
