@@ -110,5 +110,17 @@ export const verifiedAuctions = {
         grade: 'PSA 10', date: '2026-09-07', venue: 'Fanatics Collect',
         amountMinor: 123000, currency: 'USD',
         url: 'https://www.fanaticscollect.com/weekly/442ff100-a3b3-11f1-90ed-065d41047819'
+    }],
+    'tcgdex:en:swsh7-192': [{
+        printing: '영어판 · Evolving Skies · 192/203 · Alternate Art',
+        grade: 'PSA 10', date: '2026-07-13', venue: 'Fanatics Collect',
+        amountMinor: 108000, currency: 'USD',
+        url: 'https://www.fanaticscollect.com/weekly/a64e5b40-7192-11f1-84ac-0690aa0dd45f'
+    }],
+    'tcgdex:en:swsh10-172': [{
+        printing: '영어판 · Astral Radiance · 172/189 · Alternate Art',
+        grade: 'PSA 10', date: '2026-02-22', venue: 'Fanatics Collect',
+        amountMinor: 27600, currency: 'USD',
+        url: 'https://www.fanaticscollect.com/weekly/abf2a3c4-0222-11f1-9e39-0a58a9feac02'
     }]
 }

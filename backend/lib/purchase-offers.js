@@ -87,7 +87,60 @@ async function verifiedOfferIndex(path){
 }
 const sweetsProduct='https://www.sweetsandgeeks.com/products/charizard-vstar-secrethp-swsh09-brilliant-stars-174-172'
 let sweetsCache
+const games401Products=new Map([
+    ['tcgdex:en:svp-196',{id:'lec3kRUy4Y',name:'Charizard ex - SVP196 - Promo'}],
+    ['tcgdex:en:svp-161',{id:'JeWhDUpEtu',name:'Charizard ex - SVP161 - Promo'}]
+])
+const games401Page='https://buylist.401games.ca/retailer/buylist?product_line=Pokemon&q=Charizard'
+const games401Search='https://buylist.401games.ca/saas/search?store_id=USYSFNJ9bg&product_line=Pokemon&mongo=true&sort=Relevance&name=Charizard&buylist_products=true'
+let games401Cache
+
+async function readGames401Buyback(key){
+    const now=Date.now()
+    if(!games401Cache||games401Cache.until<=now){
+        const result=fetchBounded(games401Search,{timeoutMs:4500,maxBytes:1048576,contentType:/^application\/json\b/i})
+            .then(({bytes})=>JSON.parse(bytes.toString('utf8')).products)
+            .catch(()=>null)
+        games401Cache={until:now+300000,result}
+    }
+    const rows=await games401Cache.result
+    if(!Array.isArray(rows))return null
+    const expected=games401Products.get(key)
+    const matching=rows.filter(row=>row.id===expected.id&&row.display_name===expected.name&&
+        row.vendor==='Scarlet & Violet Promos'&&row.selectedFinish==='Holofoil'&&row.productType==='Pokemon Singles')
+    if(matching.length!==1)return null
+    const offer=matching[0].store_pass_variant_info?.find(row=>row.title==='NM'&&row.offer_hidden===false&&row.selected_finish==='Holofoil')
+    if(typeof offer?.offer_price!=='number'||!Number.isFinite(offer.offer_price)||offer.offer_price<=0)return null
+    const amountMinor=Math.round(offer.offer_price*100)
+    if(!Number.isSafeInteger(amountMinor)||amountMinor<=0)return null
+    return {seller:'401 Games · NM',url:games401Page,currency:'CAD',amountMinor}
+}
+
 const foilCityProducts=new Map([
+    ['tcgdex:en:sv10.5b-172',{slug:'zekrom-ex-172-086-black-bolt',name:'Zekrom EX - 172/086 (Black Bolt)',
+        image:'/site/assets/files/10244/1600_-_2026-10-12t114049_614.600x0.jpg'}],
+    ['tcgdex:en:sv10.5w-173',{slug:'reshiram-ex-173-086-white-flare',name:'Reshiram EX - 173/086 (White Flare)',
+        image:'/site/assets/files/11211/642289_in_1000x1000.600x0.jpg'}],
+    ['tcgdex:en:me02.5-290',{slug:'mega-dragonite-ex-290-217',name:'Mega Dragonite EX - 290/217 (Ascended Heroes)',
+        image:'/site/assets/files/5535/803bc95767851a5ac1af4dd444dbf40fb2662408_asset_sin_pkm_me025_290_eng_u.600x0.jpg'}],
+    ['tcgdex:en:sv04.5-234',{slug:'charizard-ex-234-091',name:'Charizard EX - 234/091 (Paldean Fates)',
+        image:'/site/assets/files/5550/1600_-_2026-09-08t115608_479.600x0.jpg'}],
+    ['tcgdex:en:swsh3.5-79',{slug:'charizard-v-079-073',name:'Charizard V (Secret) - 079/073 (Champion&#039;s Path)',
+        image:'/site/assets/files/5573/1600_-_2026-09-08t121304_400.600x0.jpg'}],
+    ['tcgdex:en:sv08.5-155',{slug:'espeon-ex-155-131-prismatic-evolutions',name:'Espeon EX - 155/131 (Prismatic Evolutions)',
+        image:'/site/assets/files/9495/1600_-_2026-10-06t152917_426.600x0.jpg'}],
+    ['tcgdex:en:swsh3.5-74',{slug:'charizard-vmax-secret-74-73-champions-path',name:'Charizard VMAX (Secret) - 074/073 (Champion&#039;s Path)',
+        image:'/site/assets/files/9717/images_-_2026-10-07t185129_159.600x0.jpeg'}],
+    ['tcgdex:en:me02-130',{slug:'mega-charizard-x-ex',name:'Mega Charizard X EX - 130/094 (Phantasmal Flames)',
+        image:'/site/assets/files/5007/qktmp2gdg7hhpfaeuwq1uevzf_66457.600x0.jpeg'}],
+    ['tcgdex:en:sv03.5-200',{slug:'blastoise-ex-200-165-pokemon-151',name:'Blastoise EX - 200/165 (Pok&eacute;mon 151)',
+        image:'/site/assets/files/8547/images_24.600x0.jpeg'}],
+    ['tcgdex:en:swsh7-217',{slug:'rayquaza-vmax-secret-217-203-evolving-skies',name:'Rayquaza VMAX (Secret) - 217/203 (Evolving Skies)',
+        image:'/site/assets/files/8611/images_33.600x0.jpeg'}],
+    ['tcgdex:en:me02.5-286',{slug:'ns-zoroark-ex-286-217-ascended-heroes',name:'N&#039;s Zoroark EX - 286/217 (Ascended Heroes)',
+        image:'/site/assets/files/8481/1600_9.600x0.jpg'}],
+    ['tcgdex:en:sv08.5-147',{slug:'ceruledge-ex-147-131-prismatic-evolutions',name:'Ceruledge EX - 147/131 (Prismatic Evolutions)',
+        image:'/site/assets/files/11521/1600_-_2026-10-26t142315_878.600x0.jpg'}],
     ['tcgdex:en:sv04.5-232',{slug:'mew-ex-232-091',name:'Mew EX - 232/091 (Paldean Fates)',
         image:'/site/assets/files/4997/1600_6.600x0.jpg'}],
     ['tcgdex:en:swsh6-201',{slug:'blaziken-vmax-alternate-art-secret-201-198-chilling-reign',name:'Blaziken VMAX (Alternate Art) - 201/198 (Chilling Reign)',
@@ -283,7 +336,8 @@ async function purchaseOffers(params){
         readPurchaseOffers(params),
         params.grade!=='raw' ? null :
             params.key==='tcgdex:ja:M6a-160' ? readHare2Buyback() :
-            params.key==='pokemon-korea:ko:BS2026002061' ? readTrainersBuyback() : null
+            params.key==='pokemon-korea:ko:BS2026002061' ? readTrainersBuyback() :
+            games401Products.has(params.key) ? readGames401Buyback(params.key) : null
     ])
     if(buyback)return {...offers,buyback}
     if(params.grade==='raw'&&params.key==='tcgdex:en:swsh9-174')
@@ -326,6 +380,7 @@ async function snapshotMarkets(){
     for(const key of fullcompCollectionsByKey.keys())add(key,'JP')
     add('pokemon-korea:ko:BS2026002061','KR')
     for(const key of foilCityProducts.keys())add(key,'CA')
+    for(const key of games401Products.keys())add(key,'CA')
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
     if(path){
         for(const [key,rows] of await verifiedOfferIndex(path))
