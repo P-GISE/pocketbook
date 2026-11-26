@@ -71,7 +71,10 @@
                             ↙ 여기에 놓으면 서랍으로 꺼내집니다
                         </div>
                         <div class="sectiontitle">
-                            <h2>내 카드 서랍</h2>
+                            <div>
+                                <span class="collection-kicker">MY CARD COLLECTION</span>
+                                <h2><span class="trainer-mark" aria-hidden="true"></span>내 카드 서랍</h2>
+                            </div>
                             <span id="count">{{ drawerCards.length }}장</span>
                         </div>
                         <input
@@ -105,6 +108,7 @@
                                     draggable="false"
                                 />
                                 <strong>{{ c.name }}</strong>
+                                <span v-if="placedCardIds.has(c.id)" class="drawer-card-status">바인더에 배치됨</span>
                                 <small v-if="c.person">{{ c.person }}</small>
                             </button>
                         </div>
@@ -124,9 +128,10 @@
                             }}
                         </p>
                     </aside>
-                    <section class="binderarea">
+                    <section class="binderarea" :class="{ 'placing-card': drag || selectedId && drawerCards.some(card => card.id === selectedId) && !placedCardIds.has(selectedId) }">
                         <div class="toolbar">
                             <div class="toolbar-title">
+                                <span class="collection-kicker">TRAINER’S COLLECTION</span>
                                 <b>{{ activeBinder.name }}</b>
                                 <span>나만의 아카이브 · 바인더별 자동 저장</span>
                             </div>
@@ -280,45 +285,10 @@
                         </div>
                         <p class="book-scroll-hint">바인더를 좌우로 움직이면 양쪽 페이지를 볼 수 있어요.</p>
                     </section>
-                    <aside
-                        id="detail"
-                        class="detail"
-                    >
-                        <template v-if="selectedCard">
-                            <div class="card-preview-heading"><h2>{{ selectedCard.name }}</h2></div>
-                            <button type="button" class="preview-button" :aria-label="selectedCard.name + ' 상세 보기'" @click="openImageZoom">
-                                <img class="preview" :src="selectedCard.image" :alt="selectedCard.name" />
-                                <span>카드 상세보기 ↗</span>
-                            </button>
-                            <dl class="detail-fields">
-                                <div><dt>인물·그룹·캐릭터</dt><dd>{{ selectedCard.person || '미입력' }}</dd></div>
-                                <div><dt>{{ selectedCard.cardType === 'pokemon' ? '확장팩' : '앨범·특전·세트' }}</dt><dd>{{ selectedCard.clue || '미입력' }}</dd></div>
-                                <div><dt>메모</dt><dd>{{ selectedCard.memo || '미입력' }}</dd></div>
-                            </dl>
-                        </template>
-                        <template v-else>
-                            <h2>나의 카드</h2>
-                            <p>카드를 등록하거나 서랍에서 선택해보세요.</p>
-                        </template>
-                        <div class="champion-road-route">
-                            <div class="road-topline">
-                                <div><span class="road-kicker">YOUR KANTO ROUTE</span><strong>체육관 배지</strong></div>
-                                <span class="road-progress">{{ unlockedGymCount }} / {{ gymRoad.length }}</span>
-                            </div>
-                            <div class="gym-route" role="list" aria-label="관동 체육관 배지 진행 상황">
-                                <div v-for="(gym,index) in gymRoad" :key="gym.leader" class="gym-stop" :class="['gym-'+gym.type,{ 'is-cleared': cards.length >= gym.threshold }]" role="listitem" :title="gym.leader + ' 체육관 · ' + gym.badge + ' · 카드 ' + gym.threshold + '장'">
-                                    <span class="gym-badge"><img :src="gym.sprite" alt="" loading="lazy" /><i>{{ cards.length >= gym.threshold ? '✓' : String(index+1).padStart(2,'0') }}</i></span>
-                                    <strong>{{ gym.leader }}</strong>
-                                    <small>{{ gym.badge }}</small>
-                                    <span class="gym-threshold">{{ gym.threshold }}장</span>
-                                </div>
-                            </div>
-                            <p class="road-next"><template v-if="nextGym">다음 배지까지 {{ nextGym.threshold - cards.length }}장</template><template v-else>모든 체육관 배지 획득</template> · 카드 {{ cards.length }}장 수집</p>
-                            <div class="champion-finale" :class="{ 'is-cleared': cards.length >= 40 }">
-                                <span class="finale-star">✦</span><span><small>FINAL BATTLE</small><strong>챔피언</strong><small>{{ cards.length >= 40 ? '달성' : '40장까지 ' + (40 - cards.length) + '장' }}</small></span>
-                                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png" alt="" loading="lazy" />
-                            </div>
-                        </div>
+                    <aside class="collection-sidebar" aria-label="카드 정보와 체육관 배지">
+                        <CardDetailPanel :selected-card="selectedCard" @open-detail="openImageZoom" />
+                        <GymBadgePanel :gyms="gymRoad" :card-count="cards.length"
+                            :next-gym="nextGym" :unlocked-gym-count="unlockedGymCount" />
                     </aside>
                 </div>
             </template>
@@ -466,6 +436,7 @@
             id="toast"
             role="status"
             :style="{ opacity: toast ? 1 : 0 }"
+            :class="{ 'collection-celebration': toast && celebrating }"
         >
             {{ toast }}
         </div>
@@ -477,6 +448,8 @@ import BinderEditor from '@/components/pocketbook/BinderEditor.vue'
 import CardInfoFields from '@/components/pocketbook/CardInfoFields.vue'
 import CardRegistration from '@/components/pocketbook/CardRegistration.vue'
 import CardReferenceEditor from '@/components/pocketbook/CardReferenceEditor.vue'
+import CardDetailPanel from '@/components/pocketbook/CardDetailPanel.vue'
+import GymBadgePanel from '@/components/pocketbook/GymBadgePanel.vue'
 import BinderCover from '@/components/pocketbook/BinderCover.vue'
 import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
 import {correctCardReference} from '@/lib/cardCatalog'
@@ -501,7 +474,7 @@ const BOOKMARK_COLOR_LABELS={rose:'로즈',sage:'세이지',sky:'스카이',lave
 export default {
     name: 'PocketbookView',
     props: { collectionAdapter: { type: Object, default: null } },
-    components: { BinderEditor, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker, BinderCover },
+    components: { BinderEditor, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker, BinderCover, CardDetailPanel, GymBadgePanel },
     data() {
         return {
             cards: [],
@@ -519,7 +492,7 @@ export default {
             dragScrollCleanup:null,
             drawerHover: false,
             hoverPocket: null,
-            toast: '',
+            toast: '', celebrating: false,
             toastTimer: null,
             loading: true,
             storageError: '',
@@ -775,7 +748,8 @@ export default {
         currency(n) {
             return '₩' + Number(n || 0).toLocaleString('ko-KR')
         },
-        notify(text) {
+        notify(text, celebrating = false) {
+            this.celebrating = celebrating
             this.toast = text
             clearTimeout(this.toastTimer)
             this.toastTimer = setTimeout(() => (this.toast = ''), 2800)
@@ -992,7 +966,7 @@ export default {
                 })
             ) {
                 this.$refs.registration.finish()
-                this.notify('새 카드를 등록했어요.')
+                this.notify('소중한 한 장이 추가되었어요.', true)
             }
         },
         addCopy() {
@@ -1107,7 +1081,7 @@ export default {
                     this.selectedId = data.id
                 })
             )
-                this.notify('포켓에 정리했어요.')
+                this.notify('포켓에 정리했어요.', true)
         },
         removeFromBinder(id, binderId = this.activeBinderId, slot) {
             const b = this.binders.find(b => b.id === binderId)
@@ -1221,10 +1195,6 @@ export default {
 .edition-copies li button { width:100%; text-align:left; overflow-wrap:anywhere; }
 .edition-copies [aria-current="true"] { border-color:var(--line); background:var(--surface-muted); font-weight:700; }
 .edition-copies small { color:#536951; }
-.detail .preview-button { display:block; border:0; background:transparent; padding:0; margin:0; cursor:zoom-in; }
-.detail .preview-button .preview { float:none; width:min(100%,180px); max-height:280px; margin:16px auto; object-fit:contain; transition:transform 160ms ease; }
-.detail .preview-button:hover .preview { transform:scale(1.035); }
-.detail .preview-button span { display:block; font-size:13px; color:#536951; }
 .detail-fields { margin:16px 0; display:grid; gap:14px; }
 .detail-fields dt { font-size:13px; color:#64725f; margin-bottom:4px; }
 .detail-fields dd { margin:0; font-size:15px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
@@ -1264,7 +1234,7 @@ dialog.image-zoom { position:fixed; inset:0; margin:auto; width:min(1120px, calc
 }
 :global(html:has(dialog.image-zoom[open])), :global(body:has(dialog.image-zoom[open])) { overflow:hidden !important; }
 @keyframes card-enlarge { from { opacity:0; transform:scale(.95); } to { opacity:1; transform:scale(1); } }
-@media(prefers-reduced-motion:reduce) { .image-zoom > img { animation:none; } .detail .preview-button .preview { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .image-zoom > img { animation:none; } }
 .pocketbook {
     --ink: #171a18;
     --muted: #707572;
@@ -1366,8 +1336,6 @@ header a.logo {
     .bookmark-delete { flex-basis:auto !important; }
 }
 @media(prefers-reduced-motion:reduce) { .bookmark-tab { transition:none; } }
-.card-preview-heading { display:flex; justify-content:center; padding:4px 0 18px; margin:0 0 20px; border-bottom:1px solid #e5e9e1; }
-.card-preview-heading h2 { margin:0; max-width:100%; color:#293d36; font-size:clamp(16px,1.2vw,20px); font-weight:700; line-height:1.4; letter-spacing:-.035em; text-align:center; overflow-wrap:anywhere; }
 .binderarea .toolbar-actions { display:flex; align-items:center; gap:8px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
 .binderarea .layout-control { display:flex; align-items:center; gap:8px; margin:0 4px 0 0; padding:0; border:0; }
 .binderarea .layout-control > span { color:#858a85; font-size:11px; font-weight:400; }
@@ -1392,13 +1360,12 @@ header a.logo {
     .pocketbook { height:calc(100dvh - var(--account-nav-height, 150px)); min-height:0; display:flex; flex-direction:column; overflow:hidden; }
     .pocketbook > main { flex:1; min-height:0; display:flex; flex-direction:column; padding-top:10px; padding-bottom:12px; }
     .pocketbook > main > .workspace { flex:1; min-height:0; height:auto; margin:0; }
-    .workspace > .collection,.workspace > .binderarea,.workspace > .detail { height:100%; min-height:0; padding:14px; }
+    .workspace > .collection,.workspace > .binderarea { height:100%; min-height:0; padding:14px; }
     .workspace > .binderarea .book-stage { box-sizing:border-box; padding-top:18px; padding-bottom:26px; }
     .workspace > .binderarea .book { width:min(100%,calc((100cqh - 44px) * var(--book-ratio))); }
     .workspace > .binderarea .toolbar { margin-bottom:6px; padding-bottom:8px; }
     .workspace > .binderarea > .hint { margin:6px 0 0; font-size:10px; }
     .pocketbook > main > footer { display:none; }
-    .card-preview-heading { margin-bottom:10px; padding-bottom:10px; }
 }
 @media(min-width:1180px) {
     .pocketbook > main { padding-top:12px; padding-bottom:12px; }
@@ -1466,34 +1433,16 @@ header a.logo {
 .champion-art img:nth-child(3) { width:76px; height:76px; }
 .hero-orbit { position:absolute; z-index:0; color:#fff9c9; text-shadow:0 1px 4px #b95d4460; }
 .hero-orbit-one { top:24px; right:42%; font-size:22px; }.hero-orbit-two { bottom:27px; right:27%; font-size:15px; }
-.champion-road-route { display:flex; flex-direction:column; justify-content:space-between; padding:8px 12px 6px; background:linear-gradient(115deg,#e4f8ff 0%,#f2edff 52%,#fff0dc 100%); border:1px solid #dce5f4; box-shadow:0 8px 18px #98b1d11f; }
-.champion-road-route::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.27; background-image:radial-gradient(#93a8d5 1px,transparent 1px); background-size:13px 13px; mask-image:linear-gradient(90deg,transparent,#000 38%,#000); }
-.road-topline { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.road-topline > div { display:flex; align-items:baseline; gap:8px; }.road-kicker { color:#687898; font-size:7px; letter-spacing:1.3px; }.road-topline strong { font-size:11px; }
-.road-progress { padding:4px 8px; border-radius:999px; background:#ffffffb8; color:#59647d; font-size:8px; font-weight:700; }
-.gym-route { position:relative; z-index:1; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); align-items:center; gap:2px; margin:1px 76px 0 0; }
-.gym-stop { display:grid; justify-items:center; align-content:start; gap:2px; min-width:0; text-align:center; }
-.gym-badge { position:relative; display:grid; place-items:center; width:40px; height:40px; border:3px solid #fff; border-radius:50%; background:var(--gym-color); box-shadow:0 2px 5px #35405a24; transition:transform .2s,filter .2s; }
-.gym-badge img { width:33px; height:33px; object-fit:contain; image-rendering:pixelated; filter:drop-shadow(0 2px 2px #2223); }
-.gym-badge i { position:absolute; right:-2px; bottom:-1px; display:grid; place-items:center; width:16px; height:16px; border:2px solid #fff; border-radius:50%; background:#566174; color:#fff; font-size:7px; font-style:normal; font-weight:800; }
-.gym-stop.is-cleared .gym-badge { transform:translateY(-2px); filter:saturate(1.15); box-shadow:0 3px 9px color-mix(in srgb,var(--gym-color),transparent 34%); }.gym-stop.is-cleared .gym-badge i { background:#39a66d; }
-.gym-stop strong { max-width:100%; overflow:hidden; color:#354057; font-size:8px; line-height:1.3; text-overflow:ellipsis; white-space:nowrap; }
-.gym-stop small { display:none; color:#74809a; font-size:6px; white-space:nowrap; }.gym-stop.is-cleared small { display:block; }
-.gym-threshold { color:#778096; font-size:7px; }
-.gym-rock { --gym-color:#d8c7a6 }.gym-water { --gym-color:#80c9eb }.gym-electric { --gym-color:#ffe176 }.gym-grass { --gym-color:#a6d78d }.gym-poison { --gym-color:#d8a2d3 }.gym-psychic { --gym-color:#c8a3ee }.gym-fire { --gym-color:#ffad7b }.gym-ground { --gym-color:#c8b883 }
-.champion-finale { position:absolute; z-index:2; top:50%; right:10px; display:flex; align-items:center; gap:4px; width:75px; min-height:63px; padding:5px; transform:translateY(-39%); border:1px solid #fff; border-radius:12px; background:linear-gradient(145deg,#fff8d2,#ffcc87); color:#563e3b; box-shadow:0 4px 9px #68658524; }
-.champion-finale img { position:absolute; right:-5px; bottom:-5px; width:40px; height:40px; object-fit:contain; filter:drop-shadow(0 2px 2px #5535); }.finale-star { align-self:flex-start; color:#d58c2e; font-size:15px; }.champion-finale > span:nth-child(2) { display:grid; align-self:flex-start; gap:2px; }.champion-finale small { font-size:5px; font-weight:800; letter-spacing:.4px; }.champion-finale strong { font-size:9px; }.champion-finale.is-cleared { box-shadow:0 0 0 2px #ffd554,0 4px 9px #68658524; }
 @media(min-width:1180px) {
     .pocketbook > main { min-height:0; overflow:hidden; }
     .workspace { flex:1 1 auto; height:auto !important; min-height:0; }
-    .workspace > .collection,.workspace > .binderarea,.workspace > .detail { height:100%; min-height:0; }
+    .workspace > .collection,.workspace > .binderarea { height:100%; min-height:0; }
 }
 @media(max-width:640px) {
     .pocketbook > main { gap:9px; padding:8px 10px 12px; }
     .champion-road-heading h1 { font-size:22px; }.champion-road-heading p { max-width:210px; font-size:10px; }
     .champion-art { right:-8px; transform:scale(.82); transform-origin:bottom right; }
 }
-@media(prefers-reduced-motion:reduce) { .gym-badge { transition:none; } }
 
 /* Keep drawer card artwork readable across image sources with inconsistent intrinsic sizes. */
 .workspace > .collection #library { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:max-content; align-items:start; }
@@ -1509,7 +1458,6 @@ header a.logo {
 <style scoped src="@/assets/pocketbook/workspace-layout.css"></style>
 <style scoped>
 .librarycard { position:relative; }
-.librarycard.registered img { opacity:.45; }
 .drawer-card-status { display:block; color:#52614e; font-size:10px; line-height:1.5; margin-top:4px; }
 .binder-name-preview { position:fixed; z-index:2000; box-sizing:border-box; max-width:min(270px,calc(100vw - 16px)); border-color:#e3e5e1; white-space:normal; line-height:1.5; }
 @media(min-width:1180px) {
@@ -1519,8 +1467,6 @@ header a.logo {
     .workspace > .collection #library .librarycard strong,.workspace > .collection #library .librarycard small { flex-shrink:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .drawer-card-status { flex-shrink:0; font-size:9px; }
 }
-.workspace > .collection #library .librarycard.registered { opacity:.4; }
-.workspace > .collection #library .librarycard.registered img { opacity:1; }
 .workspace > .collection { overflow:hidden; }
 @media(max-width:1179px) {
     .workspace > .collection #library { max-height:none; overflow:visible; }
