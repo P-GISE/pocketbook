@@ -62,12 +62,20 @@ router.get('/offers/:key',handle(async(req,res)=>forResponse(res,async signal=>{
  let key=req.params.key
  if(/^[1-9]\d{0,15}$/.test(key))key=await keyForId(key,signal)
  if(!key)return res.sendStatus(404)
- if(!/^official-printing:ko:[A-Za-z0-9_-]{1,120}$/.test(key))parseKey(key)
+ if(key.length>200)return res.sendStatus(400)
+ let printing
+ try {
+  printing=await require('../lib/market-printing').marketPrinting(key,signal)
+ } catch(error) {
+  checkAbort(signal)
+  console.error('Market printing lookup failed',error.code||'UNKNOWN')
+ }
+ if(!printing&&!/^official-printing:ko:[A-Za-z0-9_-]{1,120}$/.test(key))parseKey(key)
  const params={key,country,grade}
  const offers=await require('../lib/purchase-offers').purchaseOffers(params)
  const result=await require('../lib/market-price-history').withHistory(params,offers)
  checkAbort(signal)
- res.set('Cache-Control','no-store').json(result)
+ res.set('Cache-Control','no-store').json(printing?{...result,printing}:result)
 })))
 router.get('/:id/prices',handle(async(req,res)=>forResponse(res,async signal=>{if(!/^[1-9]\d{0,15}$/.test(req.params.id))return res.sendStatus(404);const key=await keyForId(req.params.id,signal);if(!key)return res.sendStatus(404);res.set('Cache-Control','no-store').json(await priceResponse(key,signal,req.query.refresh==='1'))})))
 for(const kind of ['image','edges'])router.get('/:id/'+kind,handle(async(req,res)=>forResponse(res,async signal=>{
