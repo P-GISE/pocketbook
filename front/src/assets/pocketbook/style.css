@@ -85,13 +85,6 @@ header {
     font-size: 11px;
 }
 
-#addBinder {
-    font-size: 12px;
-    color: var(--ink);
-    background: var(--surface);
-    border-color: var(--line);
-}
-
 .logo {
     font-size: 27px;
     font-weight: 700;

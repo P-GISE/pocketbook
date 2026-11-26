@@ -1,89 +1,5 @@
 <template>
     <div class="pocketbook">
-        <header>
-            <div class="binder-toolbar-group">
-            <div class="binder-view-controls">
-                    <div class="shelf-heading">
-                        <div>
-                            <span class="eyebrow">MY BINDERS</span>
-                            <h2>
-                                나의 바인더
-                                <small>{{ binders.length }}개</small>
-                            </h2>
-                        </div>
-                    </div>
-            </div>
-            <div v-if="activeBinder" class="header-binders">
-                <div class="collection-overview">
-                <section class="binder-shelf shelf-spines">
-                    <div
-                        id="binderTabs"
-                        role="group"
-                        aria-label="바인더 선택"
-                    >
-                        <button
-                            v-for="b in binders"
-                            :key="b.id"
-                            class="binder-tab"
-                            :data-binder-id="b.id"
-                            :class="{ active: b.id === activeBinderId }"
-                            :style="{ backgroundColor: b.theme.cover, color: contrastColor(b.theme.cover), height: binderSpineHeight(b) + 'px' }"
-                            :aria-pressed="b.id === activeBinderId"
-                            :aria-label="b.name"
-                            @mouseenter="hoveredBinder = binderLabel($event, b)"
-                            @mouseleave="hoveredBinder = null"
-                            @focus="focusedBinder = binderLabel($event, b)"
-                            @blur="focusedBinder = null"
-                            @keydown.esc="hoveredBinder = focusedBinder = null"
-                            @click="openBinderReader(b.id)"
-                        >
-                            <span
-                                class="binder-icon custom-cover"
-                                :style="coverStyle(b.theme)"
-                            >
-                                <span v-if="!b.theme.image">✧</span>
-                                <span
-                                    v-for="(s, i) in b.theme.stickers"
-                                    :key="i"
-                                    class="cover-sticker"
-                                    :style="{ left: s.x + '%', top: s.y + '%' }"
-                                >
-                                    {{ s.symbol }}
-                                </span>
-                            </span>
-                            <span>
-                                <strong>{{ b.name }}</strong>
-                                <small>
-                                    {{ b.cols }} × {{ b.rows }} ·
-                                    {{ b.pages.flat().filter(Boolean).length }}장
-                                </small>
-                            </span>
-                        </button>
-                    </div>
-                </section>
-                </div>
-
-            </div>
-            </div>
-            <div class="header-actions">
-            <button
-                id="addBinder"
-                :disabled="Boolean(storageError)"
-                @click="$refs.editor.open()"
-            >
-                ＋ 새 바인더
-            </button>
-            <button
-                id="upload"
-                class="primary"
-                :disabled="Boolean(storageError)"
-                @click="$refs.registration.open()"
-            >
-                ＋ 카드 등록
-            </button>
-            <button type="button" :disabled="loading || Boolean(storageError)" @click="$refs.tracker.open()">수집 관리</button>
-            </div>
-        </header>
         <Teleport to="body">
                 <span v-if="activeBinderLabel" class="binder-name-preview" :style="{ left: activeBinderLabel.left + 'px', top: activeBinderLabel.top + 'px' }" aria-hidden="true">{{ activeBinderLabel.name }}</span>
         </Teleport>
@@ -95,49 +11,48 @@
             >
                 카드 서랍을 준비하는 중…
             </p>
-            <template v-if="activeBinder">
-                <section class="champion-road" aria-labelledby="champion-road-title">
-                    <div class="champion-road-hero">
+            <section class="champion-road" aria-labelledby="champion-road-title">
+                <div class="champion-road-hero">
+                    <div class="champion-road-intro">
                         <span class="champion-road-kicker">KANTO · TRAINER'S JOURNEY</span>
                         <div class="champion-road-heading">
-                            <div>
-                                <h1 id="champion-road-title">챔피언 로드</h1>
-                                <p>카드를 모으며 관동의 체육관에 도전해요</p>
-                            </div>
-                            <span class="champion-road-count"><strong>{{ cards.length }}</strong><small>COLLECTED</small></span>
+                            <h1 id="champion-road-title">챔피언 로드</h1>
+                            <p>카드를 모으며 관동의 체육관에 도전해요</p>
                         </div>
                         <div class="champion-road-cta-row">
-                            <button type="button" class="champion-road-cta" @click="$refs.registration.open()">카드 모으기 <span>↗</span></button>
-                            <span class="champion-road-caption">{{ unlockedGymCount }} / 8 GYM BADGES</span>
+                            <button id="upload" type="button" class="champion-road-cta" :disabled="Boolean(storageError)" @click="$refs.registration.open()">카드 모으기 <span aria-hidden="true">↗</span></button>
+                            <button id="addBinder" type="button" class="champion-road-cta" :disabled="Boolean(storageError)" @click="$refs.editor.open()"><span aria-hidden="true">＋</span> 새 바인더</button>
+                            <button type="button" class="champion-road-cta" :disabled="loading || Boolean(storageError)" @click="$refs.tracker.open()">수집 관리 <span aria-hidden="true">↗</span></button>
                         </div>
+                    </div>
+                    <section class="champion-binders" aria-labelledby="champion-binders-title">
+                        <h2 id="champion-binders-title" class="champion-road-kicker">MY BINDERS <span>{{ binders.length }}개</span></h2>
+                        <div ref="binderTabs" class="champion-binders-scroll" @scroll="hoveredBinder = focusedBinder = null">
+                            <TransitionGroup id="binderTabs" tag="div" name="mini-binder" role="group" aria-label="바인더 선택">
+                                <button v-for="b in [...binders].reverse()" :key="b.id" type="button"
+                                    class="mini-binder" :data-binder-id="b.id" :data-closure="b.theme.closure" :data-shape="b.theme.shape"
+                                    :style="{'--binder-cover':b.theme.cover}" :aria-label="b.name" :aria-pressed="b.id === activeBinderId"
+                                    @mouseenter="hoveredBinder = binderLabel($event, b)" @mouseleave="hoveredBinder = null"
+                                    @focus="focusedBinder = binderLabel($event, b)" @blur="focusedBinder = null"
+                                    @keydown.esc="hoveredBinder = focusedBinder = null" @click="openBinderReader(b.id)">
+                                    <BinderCover :binder="b" miniature :style="coverStyle(b.theme)" />
+                                </button>
+                            </TransitionGroup>
+                        </div>
+                    </section>
+                    <div class="champion-road-artwork">
+                        <span class="champion-road-count"><strong>{{ cards.length }}</strong><small>COLLECTED</small></span>
                         <div class="champion-art" aria-hidden="true">
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" />
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="" />
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="" />
                         </div>
-                        <span class="hero-orbit hero-orbit-one" aria-hidden="true">✦</span>
-                        <span class="hero-orbit hero-orbit-two" aria-hidden="true">✧</span>
                     </div>
-                    <div class="champion-road-route">
-                        <div class="road-topline">
-                            <div><span class="road-kicker">YOUR KANTO ROUTE</span><strong>체육관 배지</strong></div>
-                            <span class="road-progress">카드 {{ cards.length }}장 수집</span>
-                        </div>
-                        <div class="gym-route" role="list" aria-label="관동 체육관 배지 진행 상황">
-                            <div v-for="(gym,index) in gymRoad" :key="gym.leader" class="gym-stop" :class="['gym-'+gym.type,{ 'is-cleared': cards.length >= gym.threshold }]" role="listitem" :title="gym.leader + ' 체육관 · ' + gym.badge + ' · 카드 ' + gym.threshold + '장'">
-                                <span class="gym-badge"><img :src="gym.sprite" alt="" loading="lazy" /><i>{{ cards.length >= gym.threshold ? '✓' : String(index+1).padStart(2,'0') }}</i></span>
-                                <strong>{{ gym.leader }}</strong>
-                                <small>{{ gym.badge }}</small>
-                                <span class="gym-threshold">{{ gym.threshold }}장</span>
-                            </div>
-                            <span class="road-line" aria-hidden="true"></span>
-                        </div>
-                        <div class="champion-finale" :class="{ 'is-cleared': cards.length >= 40 }">
-                            <span class="finale-star">✦</span><span><small>FINAL BATTLE</small><strong>챔피언</strong></span>
-                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png" alt="" loading="lazy" />
-                        </div>
-                    </div>
-                </section>
+                    <span class="hero-orbit hero-orbit-one" aria-hidden="true">✦</span>
+                    <span class="hero-orbit hero-orbit-two" aria-hidden="true">✧</span>
+                </div>
+            </section>
+            <template v-if="activeBinder">
                 <div class="workspace">
                     <aside
                         class="collection"
@@ -271,14 +186,9 @@
                                 :aria-current="visibleSheets[j].kind==='page' && bookmarkTargetPage===displayPageNumbers[j] ? 'page' : null"
                                 :tabindex="visibleSheets[j].kind==='page' ? -1 : null"
                             >
-                                <button v-if="visibleSheets[j].kind === 'cover'" class="cover-content" :class="{'serif-cover':activeBinder.theme.font==='serif'}" @click="turnPage(bookPosition===-1?1:-1)" :disabled="!!pageTurn" :aria-label="visibleSheets[j].back ? '뒤표지 열기' : '앞표지 열기'">
-                                    <span class="cover-kicker">{{ visibleSheets[j].back ? 'COLLECT LITTLE JOYS' : 'MY COLLECTION' }}</span>
-                                    <strong>{{ activeBinder.name }}</strong>
-                                    <span class="cover-caption">{{ visibleSheets[j].back ? '다시 펼쳐보기 ←' : '표지를 눌러 펼치기 →' }}</span>
-                                    <img v-for="(layer,i) in activeBinder.theme.imageLayers" :key="'photo'+i" class="cover-photo-layer" :src="layer.src" alt="" :style="layerStyle(layer)" />
-                                    <span v-if="activeBinder.theme.closure!=='none'" class="cover-closure" :class="activeBinder.theme.closure" aria-hidden="true"></span>
-                                    <span v-for="(sticker,i) in activeBinder.theme.stickers" :key="i" class="book-sticker" :style="{left:sticker.x+'%',top:sticker.y+'%'}">{{ sticker.symbol }}</span>
-                                </button>
+                                <BinderCover v-if="visibleSheets[j].kind === 'cover'" :binder="activeBinder"
+                                    :back="visibleSheets[j].back" interactive :disabled="!!pageTurn"
+                                    @click="turnPage(bookPosition === -1 ? 1 : -1)" />
                                 <div v-if="visibleSheets[j].kind === 'page'" class="pagetop">
                                     page
                                     {{ String(displayPageNumbers[j]).padStart(2, '0') }}
@@ -355,7 +265,7 @@
                             </div>
                             <div v-if="pageTurn" class="turn-leaf" :class="[pageTurn.direction > 0 ? 'turn-forward' : 'turn-backward',{'turn-preparing':!pageTurn.started}]" aria-hidden="true" @animationend.self="finishPageTurn">
                                 <div v-for="(face,k) in turnFaces" :key="k" class="turn-face page" :class="{ 'turn-face-back': k===1, 'cover-page': face.kind==='cover', 'blank-page':face.kind==='blank' }" :style="face.kind==='cover'?coverStyle(activeBinder.theme):null">
-                                    <div v-if="face.kind==='cover'" class="cover-content" :class="{'serif-cover':activeBinder.theme.font==='serif'}"><span class="cover-kicker">{{face.back?'COLLECT LITTLE JOYS':'MY COLLECTION'}}</span><strong>{{activeBinder.name}}</strong><span class="cover-caption">{{face.back?'다시 펼쳐보기 ←':'표지를 눌러 펼치기 →'}}</span><img v-for="(layer,i) in activeBinder.theme.imageLayers" :key="'photo'+i" class="cover-photo-layer" :src="layer.src" alt="" :style="layerStyle(layer)" /><span v-if="activeBinder.theme.closure!=='none'" class="cover-closure" :class="activeBinder.theme.closure" aria-hidden="true"></span><span v-for="(sticker,i) in activeBinder.theme.stickers" :key="i" class="book-sticker" :style="{left:sticker.x+'%',top:sticker.y+'%'}">{{sticker.symbol}}</span></div>
+                                    <BinderCover v-if="face.kind === 'cover'" :binder="activeBinder" :back="face.back" />
                                     <div v-if="face.kind==='page'" class="pagetop">page {{ String(face.number).padStart(2,'0') }}</div>
                                     <div v-if="face.kind==='page'" class="pockets" :style="{gridTemplateColumns:'repeat('+activeBinder.cols+',1fr)'}">
                                         <div v-for="(id,i) in face.cards.slice(0,pocketCount)" :key="i" class="pocket" :class="{empty:!cardById[id]}"><img v-if="cardById[id]" :src="cardById[id].image" alt="" /></div>
@@ -390,6 +300,25 @@
                             <h2>나의 카드</h2>
                             <p>카드를 등록하거나 서랍에서 선택해보세요.</p>
                         </template>
+                        <div class="champion-road-route">
+                            <div class="road-topline">
+                                <div><span class="road-kicker">YOUR KANTO ROUTE</span><strong>체육관 배지</strong></div>
+                                <span class="road-progress">{{ unlockedGymCount }} / {{ gymRoad.length }}</span>
+                            </div>
+                            <div class="gym-route" role="list" aria-label="관동 체육관 배지 진행 상황">
+                                <div v-for="(gym,index) in gymRoad" :key="gym.leader" class="gym-stop" :class="['gym-'+gym.type,{ 'is-cleared': cards.length >= gym.threshold }]" role="listitem" :title="gym.leader + ' 체육관 · ' + gym.badge + ' · 카드 ' + gym.threshold + '장'">
+                                    <span class="gym-badge"><img :src="gym.sprite" alt="" loading="lazy" /><i>{{ cards.length >= gym.threshold ? '✓' : String(index+1).padStart(2,'0') }}</i></span>
+                                    <strong>{{ gym.leader }}</strong>
+                                    <small>{{ gym.badge }}</small>
+                                    <span class="gym-threshold">{{ gym.threshold }}장</span>
+                                </div>
+                            </div>
+                            <p class="road-next"><template v-if="nextGym">다음 배지까지 {{ nextGym.threshold - cards.length }}장</template><template v-else>모든 체육관 배지 획득</template> · 카드 {{ cards.length }}장 수집</p>
+                            <div class="champion-finale" :class="{ 'is-cleared': cards.length >= 40 }">
+                                <span class="finale-star">✦</span><span><small>FINAL BATTLE</small><strong>챔피언</strong><small>{{ cards.length >= 40 ? '달성' : '40장까지 ' + (40 - cards.length) + '장' }}</small></span>
+                                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png" alt="" loading="lazy" />
+                            </div>
+                        </div>
                     </aside>
                 </div>
             </template>
@@ -548,6 +477,7 @@ import BinderEditor from '@/components/pocketbook/BinderEditor.vue'
 import CardInfoFields from '@/components/pocketbook/CardInfoFields.vue'
 import CardRegistration from '@/components/pocketbook/CardRegistration.vue'
 import CardReferenceEditor from '@/components/pocketbook/CardReferenceEditor.vue'
+import BinderCover from '@/components/pocketbook/BinderCover.vue'
 import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
 import {correctCardReference} from '@/lib/cardCatalog'
 import {catalogKey,copiesFor,locationsByCard} from '@/lib/collectionTools'
@@ -564,14 +494,14 @@ import {
     coverStyle,
     contrastColor,
     patternBackground
-    ,imageLayerStyle,binderStacks
+    ,binderStacks
 } from '@/lib/pocketbook'
 const DRAWER_PAGE_SIZE=8
 const BOOKMARK_COLOR_LABELS={rose:'로즈',sage:'세이지',sky:'스카이',lavender:'라벤더',yellow:'옐로'}
 export default {
     name: 'PocketbookView',
     props: { collectionAdapter: { type: Object, default: null } },
-    components: { BinderEditor, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker },
+    components: { BinderEditor, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker, BinderCover },
     data() {
         return {
             cards: [],
@@ -619,6 +549,7 @@ export default {
                 {leader:'비주기', badge:'그린 배지', type:'ground', threshold:36, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/112.png'}
             ]
         },
+        nextGym() { return this.gymRoad.find(gym => this.cards.length < gym.threshold) },
         unlockedGymCount() { return this.gymRoad.filter(gym => this.cards.length >= gym.threshold).length },
         activeBinder() {
             return this.binders.find(b => b.id === this.activeBinderId)
@@ -748,7 +679,6 @@ export default {
         this.endDrag()
     },
     methods: {
-        layerStyle(layer){return imageLayerStyle(layer)},
         sheetsAt(position){const blank={kind:'blank',cards:[]};if(position<0)return [blank,{kind:'cover',back:false,cards:[]}];if(position>=Math.ceil(this.activeBinder.pages.length/2))return [{kind:'cover',back:true,cards:[]},blank];return [0,1].map(side=>({kind:'page',cards:this.activeBinder.pages[position*2+side]||[],number:position*2+side+1}))},
         providerLabel(value){return ({cardmarket:'Cardmarket',tcgplayer:'TCGplayer'})[value]||''},
         compactPriceTime(value){return new Date(value).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})},
@@ -957,11 +887,6 @@ export default {
                 top: rect.bottom + 8
             }
         },
-        binderSpineHeight(binder) {
-            const shapeScale = binder.theme.shape === 'slim' ? .82 : 1
-            const coverRatio = binder.cols / (binder.rows / .715 + .55) * shapeScale
-            return Math.round(32 / coverRatio)
-        },
         openBinderReader(id) {
             this.switchBinder(id)
             this.$nextTick(() => {
@@ -1046,9 +971,14 @@ export default {
                 this.bookmarkTargetPage = null
                 this.$refs.editor.close()
                 this.$nextTick(() => {
-                    const tabs = this.$el?.querySelector('#binderTabs')
-                    const item = Array.from(tabs?.children || []).find(node => node.dataset.binderId === this.activeBinderId)
-                    if (item) tabs.scrollLeft = Math.max(0, item.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - item.offsetWidth) / 2)
+                    const tabs = this.$refs.binderTabs
+                    const item = Array.from(tabs?.querySelectorAll('.mini-binder') || [])
+                        .find(node => node.dataset.binderId === this.activeBinderId)
+                    if (item && tabs.scrollWidth > tabs.clientWidth) {
+                        const shelf = tabs.getBoundingClientRect()
+                        const cover = item.getBoundingClientRect()
+                        tabs.scrollLeft += Math.min(0, cover.left - shelf.left) + Math.max(0, cover.right - shelf.right)
+                    }
                 })
                 this.notify('바인더를 저장했어요.')
             }
@@ -1281,7 +1211,6 @@ export default {
 <style scoped src="@/assets/pocketbook/book-motion.css"></style>
 <style scoped>
 .collection-overview { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:12px; margin-bottom:10px; min-height:48px; }
-.shelf-heading { align-items:center; }
 .collection-backup { display:flex; align-items:center; gap:5px; min-width:0; }
 .collection-backup button { display:inline-flex; align-items:center; gap:4px; min-height:24px; padding:3px 8px; border:1px solid #e8e8e8; border-radius:6px; background:#fff; color:#171a18; font-size:11px; line-height:1; box-shadow:none; white-space:nowrap; }
 .collection-backup button:hover { background:#f7f8f7; }
@@ -1453,49 +1382,14 @@ header a.logo {
     .binderarea .toolbar-button { padding:7px 8px; }
 }
 
-.collection-overview:has(.binder-shelf) { display:flex; justify-content:center; }
-.binder-shelf.shelf-spines,.binder-shelf.shelf-covers { display:flex; align-items:center; gap:16px; padding:0; margin-inline:auto; justify-content:center; }
-.shelf-view-switch { display:flex; gap:2px; flex-shrink:0; }
-.shelf-view-switch button { padding:4px 6px; min-height:26px; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; font-size:10px; color:#868b83; }
-.shelf-view-switch button[aria-pressed="true"] { color:#293d36; border-bottom-color:#536951; }
-.shelf-spines #binderTabs { display:flex; align-items:flex-end; justify-content:center; gap:3px; min-height:0; padding:7px 12px 0; border-bottom:5px solid #bca481; background:linear-gradient(180deg,#f5f1e8,#e9e1cf); box-shadow:0 4px 6px #59462714; overflow-x:auto; }
-.shelf-spines .binder-tab { position:relative; display:block; flex:0 0 34px; width:34px; min-width:34px; height:72px; margin:0; padding:4px 3px; border:1px solid #0002; border-radius:2px 3px 1px 1px; background:var(--spine-color); color:var(--spine-ink); box-shadow:inset 2px 0 3px #fff4,inset -2px 0 3px #0002,2px 0 2px #0002; transition:transform .25s; }
 
 
-.shelf-spines .binder-tab:hover { transform:translateY(-4px); }
-.shelf-spines .binder-icon { display:none; }
-.shelf-spines .binder-tab > span:last-child { display:flex; flex-direction:column; align-items:center; height:100%; width:100%; }
-.shelf-spines .binder-tab strong { writing-mode:vertical-rl; flex:1; min-height:0; overflow:hidden; letter-spacing:.08em; font-size:10px; padding:2px 0; color:inherit; }
-.shelf-spines .binder-tab small { display:block; font-size:6px; line-height:1.3; white-space:normal; background:#fff9; color:#4b493e; padding:2px 1px; border-radius:2px; }
-.shelf-covers #binderTabs { display:flex; justify-content:center; gap:18px; padding:4px 8px; overflow-x:auto; align-items:flex-start; background:transparent; border:0; }
-.shelf-covers .binder-tab { display:flex; flex-direction:column; align-items:center; flex:0 0 58px; width:58px; min-width:58px; height:auto; padding:0; background:transparent; border:0; box-shadow:none; text-align:center; gap:5px; }
-.shelf-covers .binder-icon { display:block; width:48px; min-width:48px; height:66px; border-radius:1px 3px 3px 1px; box-shadow:inset 3px 0 4px #0002,2px 3px 5px #0002; transition:transform .25s; }
-.shelf-covers .binder-tab:hover .binder-icon { transform:translateY(-3px) rotate(-2deg); }
-.shelf-covers .binder-tab strong { display:block; font-size:10px; line-height:1.3; margin-bottom:2px; }
-.shelf-covers .binder-tab small { display:block; color:#858d82; font-size:7px; line-height:1.3; }
-@media(max-width:680px) { .binder-shelf.shelf-spines,.binder-shelf.shelf-covers { flex-wrap:wrap; gap:8px; } }
-/* Keep the binder collection centered independently of its heading. */
-.collection-overview:has(.binder-shelf) { display:block; }
-.binder-shelf.shelf-spines,.binder-shelf.shelf-covers { display:grid; grid-template-columns:1fr; justify-items:center; gap:10px; width:100%; min-width:0; margin:0; }
-.binder-shelf .shelf-view-switch { grid-row:1; margin:0; }
-.binder-shelf .shelf-heading { grid-row:2; margin:0; }
-.binder-shelf.shelf-spines #binderTabs,.binder-shelf.shelf-covers #binderTabs { grid-row:3; box-sizing:border-box; width:max-content; max-width:100%; min-width:0; justify-content:flex-start; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#b4bba9 transparent; }
-.binder-shelf.shelf-spines #binderTabs { max-width:min(100%,391px); }
-.binder-shelf.shelf-covers #binderTabs { max-width:min(100%,758px); }
 .binder-shelf #binderTabs .binder-tab { flex-shrink:0; }
 .binder-shelf #binderTabs::-webkit-scrollbar { height:5px; }
 .binder-shelf #binderTabs::-webkit-scrollbar-thumb { border-radius:5px; background:#b4bba9; }
-.header-binders { min-width:0; width:100%; }
-.header-binders .collection-overview { padding:0; margin:0; border:0; }
-.header-binders .binder-shelf { gap:6px; }
-.pocketbook > header { align-items:center; }
-@media(min-width:1100px) { .pocketbook > header { grid-template-columns:minmax(180px,1fr) minmax(0,758px) minmax(260px,1fr); } }
-@media(max-width:1099px) { .header-binders { grid-column:1/-1; order:3; margin-top:14px; } }
-.pocketbook > header .header-binders { grid-column:2; }
 
 @media (min-width:1180px) {
     .pocketbook { height:calc(100dvh - var(--account-nav-height, 150px)); min-height:0; display:flex; flex-direction:column; overflow:hidden; }
-    .pocketbook > header { flex:0 0 auto; min-height:0; padding-top:8px; padding-bottom:8px; gap:12px; }
     .pocketbook > main { flex:1; min-height:0; display:flex; flex-direction:column; padding-top:10px; padding-bottom:12px; }
     .pocketbook > main > .workspace { flex:1; min-height:0; height:auto; margin:0; }
     .workspace > .collection,.workspace > .binderarea,.workspace > .detail { height:100%; min-height:0; padding:14px; }
@@ -1504,48 +1398,16 @@ header a.logo {
     .workspace > .binderarea .toolbar { margin-bottom:6px; padding-bottom:8px; }
     .workspace > .binderarea > .hint { margin:6px 0 0; font-size:10px; }
     .pocketbook > main > footer { display:none; }
-    .header-binders .binder-shelf { grid-template-columns:auto minmax(0,max-content); gap:4px 12px; justify-content:center; }
-    .header-binders .shelf-view-switch { grid-row:1; grid-column:1; align-self:end; }
-    .header-binders .shelf-heading { grid-row:2; grid-column:1; align-self:start; }
-    .header-binders #binderTabs { grid-column:2; grid-row:1 / 3; }
-    .header-binders .shelf-heading h2 { font-size:13px; }
-    .header-actions { flex-wrap:nowrap; gap:6px; }
-    .header-actions button { padding:8px 10px; min-height:36px; font-size:12px; white-space:nowrap; }
-    .header-binders .shelf-spines #binderTabs { zoom:.8; }
-    .header-binders .shelf-covers #binderTabs { zoom:.8; }
     .card-preview-heading { margin-bottom:10px; padding-bottom:10px; }
 }
-.header-binders .binder-shelf { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:12px; }
-.header-binders .shelf-heading { margin:0; }
-.header-binders .shelf-view-switch { flex-direction:column; }
-@media(min-width:1180px) { .pocketbook > header { display:flex; justify-content:flex-end; padding-top:6px; padding-bottom:6px; } }
-.binder-view-controls { display:flex; align-items:center; gap:20px; margin-right:auto; }
-.binder-view-controls .shelf-heading { order:-1; }
-.binder-view-controls .shelf-heading h2 { margin:0; font-size:15px; }
-.binder-view-controls .shelf-view-switch { display:flex; flex-direction:row; gap:6px; }
-@media(min-width:1180px) { .pocketbook > header { justify-content:space-between; } }
-@media(min-width:1180px) {
-    .pocketbook > header { position:relative; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
-    .pocketbook > header .binder-view-controls { grid-column:2; grid-row:1; margin:0; justify-content:center; }
-    .pocketbook > header .header-actions { grid-column:3; grid-row:1; justify-self:end; }
-}
-@media(max-width:1179px) {
-    .binder-view-controls { margin-inline:auto; justify-content:center; }
-}
-.pocketbook > header { border-top:0; border-bottom:0; box-shadow:none; }
-.header-binders .collection-overview { border:0; }
 @media(min-width:1180px) {
     .pocketbook > main { padding-top:12px; padding-bottom:12px; }
 }
 @media(min-width:1180px) {
-    .pocketbook > header { padding-top:8px; padding-bottom:8px; min-height:0; }
     .pocketbook > main { padding-top:0; margin-top:0; }
 }
 
 @media(min-width:1180px) {
-    .header-binders .shelf-spines #binderTabs,.header-binders .shelf-covers #binderTabs { zoom:.6; }
-    .pocketbook > header { padding-top:4px; padding-bottom:4px; }
-    .header-actions button { min-height:30px; padding:6px 10px; }
     .workspace > .binderarea { padding:10px; }
     .workspace > .binderarea .toolbar { min-height:0; padding:0 0 6px; margin-bottom:0; }
     .workspace > .binderarea .book-stage { padding:8px 0 14px; max-width:none; }
@@ -1561,20 +1423,10 @@ header a.logo {
 .book-side-arrow:hover { background:#e9ede5; }
 .book-side-arrow:disabled { opacity:.2; cursor:default; }
 @media(min-width:1180px) { .workspace > .binderarea .book-stage { padding-left:44px; padding-right:44px; } }
-.pocketbook > header { border-bottom:1px solid #e3e5e1; }
-.pocketbook > header { padding-top:10px; padding-bottom:10px; }
 .pocketbook > main { padding-top:14px; }
 
 
-.header-binders { box-sizing:border-box; display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:8px 12px; border:1px solid #dfe3dc; border-radius:10px; background:#fff; }
-.header-binders .binder-view-controls { display:flex; flex-direction:row; align-items:center; justify-content:space-between; width:100%; margin:0; gap:12px; }
-.header-binders .shelf-view-switch { flex-direction:row; }
-.header-binders .shelf-heading { order:-1; }
-.header-binders .shelf-heading h2 { font-size:12px; margin:0; }
-.header-binders .collection-overview { border:0; padding:0; margin:0; }
-.header-binders .binder-shelf { width:100%; justify-content:center; }
 @media(min-width:1180px) {
-    .pocketbook > header { display:flex; justify-content:flex-end; }
     .workspace { grid-template-columns:minmax(170px,190px) minmax(0,1fr) minmax(170px,190px); gap:16px; }
     .workspace > .binderarea { padding:0; min-width:0; }
     .workspace > .binderarea .book-stage { padding:8px 38px 14px; width:100%; max-width:none; }
@@ -1583,38 +1435,17 @@ header a.logo {
 }
 
 @media(min-width:1180px) {
-    .pocketbook > header { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:center; }
-    .pocketbook > header .header-binders { grid-column:1; grid-row:1; width:100%; max-width:none; display:flex; flex-direction:row; align-items:center; gap:16px; padding:6px 10px; }
-    .header-binders .binder-view-controls { width:auto; flex:0 0 auto; flex-direction:column; align-items:flex-start; gap:4px; }
-    .header-binders .collection-overview { flex:1; min-width:0; }
-    .header-binders .binder-shelf { justify-content:flex-start; }
-    .header-binders .shelf-spines #binderTabs,.header-binders .shelf-covers #binderTabs { margin:0; max-width:100%; }
-    .pocketbook > header .header-actions { grid-column:2; grid-row:1; }
     .workspace > .binderarea .book-stage { padding:10px 40px 18px; }
     .workspace > .binderarea .book.custom-book { width:min(100%,calc((100cqh - 24px) * var(--book-ratio))); height:auto; max-width:none; aspect-ratio:var(--book-ratio); box-sizing:border-box; }
     .workspace > .binderarea .book .page { min-height:0; }
     .workspace > .binderarea .book .pockets { min-height:0; }
 }
-.account-binder-slot .binder-view-controls { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; margin:0; }
-.account-binder-slot .binder-view-controls .shelf-heading { order:-1; }
-.account-binder-slot .shelf-view-switch { flex-direction:row; }
 @media(min-width:1180px) {
-    .pocketbook > header { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
-    .pocketbook > header .header-binders { grid-column:2; width:auto; max-width:758px; margin:0; }
-    .pocketbook > header .header-actions { grid-column:3; justify-self:end; }
-    .header-binders .collection-overview { width:100%; }
-    .header-binders .binder-shelf { justify-content:center; }
     .workspace > .binderarea .pocket img { object-fit:contain; }
 }
-.header-binders > .shelf-view-switch { display:flex; flex-direction:row; justify-content:center; align-self:center; gap:6px; margin:3px 0 0; }
-@media(min-width:1180px) { .pocketbook > header .header-binders { flex-direction:column; gap:4px; } }
-.pocketbook > header .header-binders { position:relative; overflow:visible; }
-.header-binders > .shelf-view-switch { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:6px; white-space:nowrap; }
-.pocketbook > header { padding-bottom:42px; }
 
 /* Kanto Champion Road: a colorful event banner that keeps collection controls intact. */
 .pocketbook > main { display:flex; flex-direction:column; gap:12px; }
-.champion-road { display:grid; grid-template-columns:minmax(300px,.92fr) minmax(0,2fr); gap:12px; min-width:0; }
 .champion-road-hero,.champion-road-route { position:relative; min-width:0; min-height:100px; overflow:hidden; border-radius:18px; }
 .champion-road-hero { isolation:isolate; padding:11px 16px; color:#202b38; background:radial-gradient(circle at 91% 19%,#fff18c 0 8%,transparent 8.5%),radial-gradient(circle at 78% 112%,#ffed9b 0 17%,transparent 17.5%),linear-gradient(118deg,#ffd354 0%,#ffb45d 48%,#ff887d 100%); box-shadow:0 8px 18px #f29b5140; }
 .champion-road-hero::before { content:""; position:absolute; z-index:-1; width:190px; height:190px; right:20px; top:-85px; border:1px solid #ffffff80; border-radius:50%; box-shadow:0 0 0 15px #ffffff24,0 0 0 31px #ffffff1c; }
@@ -1629,7 +1460,6 @@ header a.logo {
 .champion-road-cta { min-height:29px; padding:5px 11px; border:0; border-radius:999px; background:#263c5d; color:#fff; font-size:10px; font-weight:700; box-shadow:0 3px 8px #52341f25; }
 .champion-road-cta:hover { background:#172b49; }
 .champion-road-cta span { margin-left:5px; }
-.champion-road-caption { color:#604c44; font-size:8px; font-weight:800; letter-spacing:.8px; }
 .champion-art { position:absolute; right:8px; bottom:-3px; z-index:1; display:flex; align-items:flex-end; height:78px; pointer-events:none; }
 .champion-art img { width:62px; height:62px; object-fit:contain; filter:drop-shadow(0 5px 3px #65442532); }
 .champion-art img:nth-child(2) { width:52px; height:52px; margin:0 -14px 1px -12px; z-index:1; }
@@ -1642,7 +1472,6 @@ header a.logo {
 .road-topline > div { display:flex; align-items:baseline; gap:8px; }.road-kicker { color:#687898; font-size:7px; letter-spacing:1.3px; }.road-topline strong { font-size:11px; }
 .road-progress { padding:4px 8px; border-radius:999px; background:#ffffffb8; color:#59647d; font-size:8px; font-weight:700; }
 .gym-route { position:relative; z-index:1; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); align-items:center; gap:2px; margin:1px 76px 0 0; }
-.road-line { position:absolute; z-index:-1; left:5%; right:0; top:20px; height:4px; border-radius:9px; background:linear-gradient(90deg,#9b7c54,#63b9d5,#f0bf39,#6cb56d,#cb76a4,#9371d4,#ee795e,#648b70); box-shadow:0 2px 0 #fff8; }
 .gym-stop { display:grid; justify-items:center; align-content:start; gap:2px; min-width:0; text-align:center; }
 .gym-badge { position:relative; display:grid; place-items:center; width:40px; height:40px; border:3px solid #fff; border-radius:50%; background:var(--gym-color); box-shadow:0 2px 5px #35405a24; transition:transform .2s,filter .2s; }
 .gym-badge img { width:33px; height:33px; object-fit:contain; image-rendering:pixelated; filter:drop-shadow(0 2px 2px #2223); }
@@ -1656,26 +1485,13 @@ header a.logo {
 .champion-finale img { position:absolute; right:-5px; bottom:-5px; width:40px; height:40px; object-fit:contain; filter:drop-shadow(0 2px 2px #5535); }.finale-star { align-self:flex-start; color:#d58c2e; font-size:15px; }.champion-finale > span:nth-child(2) { display:grid; align-self:flex-start; gap:2px; }.champion-finale small { font-size:5px; font-weight:800; letter-spacing:.4px; }.champion-finale strong { font-size:9px; }.champion-finale.is-cleared { box-shadow:0 0 0 2px #ffd554,0 4px 9px #68658524; }
 @media(min-width:1180px) {
     .pocketbook > main { min-height:0; overflow:hidden; }
-    .champion-road { flex:0 0 102px; }
     .workspace { flex:1 1 auto; height:auto !important; min-height:0; }
     .workspace > .collection,.workspace > .binderarea,.workspace > .detail { height:100%; min-height:0; }
 }
-@media(max-width:1179px) {
-    .champion-road { grid-template-columns:minmax(0,1fr); }
-    .champion-road-hero { min-height:100px; }
-    .champion-road-route { min-height:100px; }
-    .gym-stop small { display:none !important; }
-}
 @media(max-width:640px) {
     .pocketbook > main { gap:9px; padding:8px 10px 12px; }
-    .champion-road { gap:8px; }
-    .champion-road-hero { min-height:132px; padding:15px; border-radius:15px; }
     .champion-road-heading h1 { font-size:22px; }.champion-road-heading p { max-width:210px; font-size:10px; }
     .champion-art { right:-8px; transform:scale(.82); transform-origin:bottom right; }
-    .champion-road-route { min-height:132px; padding:10px 9px 8px; border-radius:15px; }
-    .gym-route { grid-template-columns:repeat(8,54px); overflow-x:auto; overflow-y:hidden; margin-right:0; padding:3px 2px 5px; scrollbar-width:thin; }
-    .road-line { left:25px; right:auto; width:calc(7 * 54px); }
-    .champion-finale { display:none; }
 }
 @media(prefers-reduced-motion:reduce) { .gym-badge { transition:none; } }
 
@@ -1688,13 +1504,6 @@ header a.logo {
     .workspace > .binderarea .book { width:min(100%,calc((100cqh - 24px) * var(--book-ratio) * 1.06)); }
 }
 
-/* Stack the Kanto badge route immediately below its Champion Road introduction. */
-.champion-road { grid-template-columns:minmax(0,1fr); gap:10px; }
-@media(min-width:1180px) {
-    .champion-road { flex:0 0 230px; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(96px,auto) minmax(120px,auto); }
-    .champion-road-hero { min-height:96px; }
-    .champion-road-route { min-height:120px; }
-}
 </style>
 
 <style scoped src="@/assets/pocketbook/workspace-layout.css"></style>
@@ -1702,9 +1511,6 @@ header a.logo {
 .librarycard { position:relative; }
 .librarycard.registered img { opacity:.45; }
 .drawer-card-status { display:block; color:#52614e; font-size:10px; line-height:1.5; margin-top:4px; }
-.header-binders .shelf-spines .binder-tab { transition:opacity .16s,box-shadow .16s; }
-.header-binders .shelf-spines .binder-tab:hover,.header-binders .shelf-spines .binder-tab:focus-visible { opacity:.65; box-shadow:0 2px 8px #27382930; }
-.header-binders .shelf-spines .binder-tab strong { visibility:hidden; }
 .binder-name-preview { position:fixed; z-index:2000; box-sizing:border-box; max-width:min(270px,calc(100vw - 16px)); border-color:#e3e5e1; white-space:normal; line-height:1.5; }
 @media(min-width:1180px) {
     .workspace > .collection #library { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr)); grid-auto-rows:auto; gap:10px; overflow:hidden; }
@@ -1713,19 +1519,6 @@ header a.logo {
     .workspace > .collection #library .librarycard strong,.workspace > .collection #library .librarycard small { flex-shrink:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .drawer-card-status { flex-shrink:0; font-size:9px; }
 }
-.header-binders #binderTabs { padding-top:8px; padding-bottom:4px; }
-.header-binders #binderTabs .binder-tab { transition:transform .2s ease,opacity .2s ease,box-shadow .2s ease; transform:translateY(0); }
-.header-binders #binderTabs .binder-tab:hover,
-.header-binders #binderTabs .binder-tab:focus-visible { transform:translateY(-6px); opacity:.72; box-shadow:0 6px 10px #22352930; }
-.header-binders #binderTabs .binder-tab:hover strong,
-.header-binders #binderTabs .binder-tab:focus-visible strong { transform:none; }
-@media(prefers-reduced-motion:reduce) { .header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab { transition:none; } }
-.header-binders .binder-shelf.shelf-spines { box-sizing:border-box; height:76px; min-height:76px; padding:0; overflow:visible; align-items:center; }
-.header-binders .binder-shelf.shelf-spines #binderTabs { box-sizing:border-box; height:76px; min-height:76px; padding:12px 6px 6px; align-items:flex-end; overflow-x:auto; overflow-y:hidden; }
-.header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab { box-sizing:border-box; min-height:0; max-height:52px; flex-shrink:0; transform:translateY(0); }
-.header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab:hover,
-.header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab:focus-visible { transform:translateY(-7px); opacity:.72; box-shadow:0 6px 10px #22352930; }
-.header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab strong { transform:none; }
 .workspace > .collection #library .librarycard.registered { opacity:.4; }
 .workspace > .collection #library .librarycard.registered img { opacity:1; }
 .workspace > .collection { overflow:hidden; }
@@ -1737,13 +1530,6 @@ header a.logo {
     .workspace > .collection #library .librarycard { width:100%; min-width:0; }
 }
 .drawer-pagination { flex-shrink:0; }
-@media(min-width:1180px) {
-    .pocketbook > header .binder-toolbar-group .header-binders { height:64px; padding:0; align-self:center; }
-    .header-binders .collection-overview { height:64px; }
-    .header-binders .binder-shelf.shelf-spines { height:64px; min-height:64px; width:auto; padding:0; align-items:center; overflow:hidden; }
-    .header-binders .binder-shelf.shelf-spines #binderTabs { height:62px; min-height:62px; padding:10px 6px 4px; align-items:flex-end; }
-    .header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab { max-height:46px; min-height:0; }
-}
 .collection .drawer-pagination { display:flex; align-items:center; justify-content:center; gap:8px; padding-top:10px; min-height:40px; flex-shrink:0; }
 .collection .drawer-pagination button { flex:0 0 auto; min-width:42px; min-height:44px; width:auto; padding:5px 8px; font-size:11px; line-height:1.2; white-space:nowrap; margin:0; }
 .collection .drawer-pagination > span { flex:0 0 auto; min-width:34px; font-size:11px; line-height:1.2; white-space:nowrap; text-align:center; }
@@ -1756,16 +1542,9 @@ header a.logo {
 .detail-fields dt,.pricebox small,.drawer-card-status { font-size:var(--ui-label); }
 .pricebox { padding:clamp(12px,1.5vw,20px); min-width:0; overflow-wrap:anywhere; }
 .pricebox strong { font-variant-numeric:tabular-nums; }
-.pocketbook > header .header-actions button { font-size:var(--ui-label); min-height:40px; }
 .collection .drawer-pagination :is(button,span) { font-size:var(--ui-label); }
 @media(min-width:1180px) {
     .workspace { grid-template-columns:minmax(180px,clamp(185px,15vw,244px)) minmax(0,1fr) minmax(180px,clamp(185px,15vw,244px)); }
-}
-@media(max-width:900px) {
-    .pocketbook > header { height:auto; min-height:0; grid-template-columns:minmax(0,1fr); padding:8px var(--page-gutter,16px); }
-    .pocketbook > header .binder-toolbar-group { grid-column:1; grid-row:1; min-width:0; }
-    .pocketbook > header .header-actions { grid-column:1; grid-row:2; justify-self:start; flex-wrap:wrap; }
-    .pocketbook > header .header-actions button { min-height:44px; }
 }
 @media(max-width:700px) {
     .workspace > .collection #library { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
