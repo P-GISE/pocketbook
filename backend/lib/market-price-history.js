@@ -1,4 +1,5 @@
 const {getPool,dialect}=require('./db')
+const {setTimeout:sleep}=require('node:timers/promises')
 
 const enabled=()=>dialect==='postgres'&&process.env.POCKETBOOK_MARKET_PRICE_HISTORY==='1'
 const day=now=>new Date(now+9*60*60*1000).toISOString().slice(0,10)
@@ -41,11 +42,13 @@ async function withHistory(params,offers,now=Date.now()){
 }
 
 async function refresh(now=Date.now()){
-    const {purchaseOffers,snapshotMarkets}=require('./purchase-offers')
+    const {purchaseOffers,snapshotMarkets,isFoilCityMarket}=require('./purchase-offers')
     const markets=await snapshotMarkets()
     const observedDay=day(now)
     let rows=[]
     for(const params of markets){
+        // Foil City requests a five-second crawl interval.
+        if(isFoilCityMarket(params))await sleep(5000)
         const offers=await purchaseOffers(params)
         for(const offer of offers.totals)rows.push({params,kind:'purchase',offer})
         if(offers.buyback)rows.push({params,kind:'buyback',offer:offers.buyback})

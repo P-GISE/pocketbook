@@ -122,5 +122,13 @@ export const verifiedAuctions = {
         grade: 'PSA 10', date: '2026-02-22', venue: 'Fanatics Collect',
         amountMinor: 27600, currency: 'USD',
         url: 'https://www.fanaticscollect.com/weekly/abf2a3c4-0222-11f1-9e39-0a58a9feac02'
+    }],
+    'tcgdex:en:sv02-203': [{
+        printing: '영어판 · Paldea Evolved · 203/193 · Illustration Rare', grade: 'PSA 10', date: '2026-08-10', venue: 'Fanatics Collect',
+        amountMinor: 408000, currency: 'USD', url: 'https://www.fanaticscollect.com/weekly/6e219010-8aac-11f1-90d8-0a58a9feac02'
+    }],
+    'tcgdex:en:sv06-214': [{
+        printing: '영어판 · Twilight Masquerade · 214/167 · Special Illustration Rare', grade: 'PSA 10', date: '2025-09-15', venue: 'Fanatics Collect',
+        amountMinor: 93000, currency: 'USD', url: 'https://www.fanaticscollect.com/weekly/de2319b8-88e3-11f0-bc83-0a58a9feac02'
     }]
 }

@@ -88,35 +88,47 @@ async function verifiedOfferIndex(path){
 const sweetsProduct='https://www.sweetsandgeeks.com/products/charizard-vstar-secrethp-swsh09-brilliant-stars-174-172'
 let sweetsCache
 const games401Products=new Map([
-    ['tcgdex:en:svp-196',{id:'lec3kRUy4Y',name:'Charizard ex - SVP196 - Promo'}],
-    ['tcgdex:en:svp-161',{id:'JeWhDUpEtu',name:'Charizard ex - SVP161 - Promo'}]
+    ['tcgdex:en:svp-196',{id:'lec3kRUy4Y',query:'Charizard',vendor:'Scarlet & Violet Promos',name:'Charizard ex - SVP196 - Promo'}],
+    ['tcgdex:en:svp-161',{id:'JeWhDUpEtu',query:'Charizard',vendor:'Scarlet & Violet Promos',name:'Charizard ex - SVP161 - Promo'}],
+    ['tcgdex:en:sv03.5-199',{"id":"GnwtkHPbyF","query":"Charizard ex 199","name":"Charizard ex - 199/165 - Special Illustration Rare","vendor":"Scarlet & Violet: 151"}],
+    ['tcgdex:en:sv04.5-232',{"id":"NCzSSulO9Y","query":"Mew ex 232","name":"Mew ex - 232/091 - Special Illustration Rare","vendor":"Scarlet & Violet: Paldean Fates"}],
+    ['tcgdex:en:sv03.5-200',{"id":"zetva7ANrl","query":"Blastoise ex 200","name":"Blastoise ex - 200/165 - Special Illustration Rare","vendor":"Scarlet & Violet: 151"}],
+    ['tcgdex:en:sv02-201',{"id":"1tibYvAvmT","query":"Fuecoco","name":"Fuecoco - 201/193 - Illustration Rare","vendor":"Scarlet & Violet: Paldea Evolved"}]
 ])
-const games401Page='https://buylist.401games.ca/retailer/buylist?product_line=Pokemon&q=Charizard'
-const games401Search='https://buylist.401games.ca/saas/search?store_id=USYSFNJ9bg&product_line=Pokemon&mongo=true&sort=Relevance&name=Charizard&buylist_products=true'
-let games401Cache
+const games401Page='https://buylist.401games.ca/retailer/buylist?product_line=Pokemon&q='
+const games401Search='https://buylist.401games.ca/saas/search?store_id=USYSFNJ9bg&product_line=Pokemon&mongo=true&sort=Relevance&buylist_products=true&name='
+const games401Cache=new Map()
 
 async function readGames401Buyback(key){
     const now=Date.now()
-    if(!games401Cache||games401Cache.until<=now){
-        const result=fetchBounded(games401Search,{timeoutMs:4500,maxBytes:1048576,contentType:/^application\/json\b/i})
+    const expected=games401Products.get(key)
+    const query=encodeURIComponent(expected.query)
+    let state=games401Cache.get(query)
+    if(!state||state.until<=now){
+        const result=fetchBounded(games401Search+query,{timeoutMs:4500,maxBytes:1048576,contentType:/^application\/json\b/i})
             .then(({bytes})=>JSON.parse(bytes.toString('utf8')).products)
             .catch(()=>null)
-        games401Cache={until:now+300000,result}
+        state={until:now+300000,result}
+        games401Cache.set(query,state)
     }
-    const rows=await games401Cache.result
+    const rows=await state.result
     if(!Array.isArray(rows))return null
-    const expected=games401Products.get(key)
-    const matching=rows.filter(row=>row.id===expected.id&&row.display_name===expected.name&&
-        row.vendor==='Scarlet & Violet Promos'&&row.selectedFinish==='Holofoil'&&row.productType==='Pokemon Singles')
+    const matching=rows.filter(row=>row?.id===expected.id&&row.display_name===expected.name&&
+        row.vendor===expected.vendor&&row.selectedFinish==='Holofoil'&&row.productType==='Pokemon Singles')
     if(matching.length!==1)return null
-    const offer=matching[0].store_pass_variant_info?.find(row=>row.title==='NM'&&row.offer_hidden===false&&row.selected_finish==='Holofoil')
+    const variants=matching[0].store_pass_variant_info
+    if(!Array.isArray(variants))return null
+    const offers=variants.filter(row=>row?.title==='NM'&&row.offer_hidden===false&&row.selected_finish==='Holofoil')
+    if(offers.length!==1)return null
+    const [offer]=offers
     if(typeof offer?.offer_price!=='number'||!Number.isFinite(offer.offer_price)||offer.offer_price<=0)return null
     const amountMinor=Math.round(offer.offer_price*100)
     if(!Number.isSafeInteger(amountMinor)||amountMinor<=0)return null
-    return {seller:'401 Games · NM',url:games401Page,currency:'CAD',amountMinor}
+    return {seller:'401 Games · NM',url:games401Page+query,currency:'CAD',amountMinor}
 }
 
 const foilCityProducts=new Map([
+    ...Object.entries(require('./foil-city-verified-products.json')),
     ['tcgdex:en:sv10.5b-172',{slug:'zekrom-ex-172-086-black-bolt',name:'Zekrom EX - 172/086 (Black Bolt)',
         image:'/site/assets/files/10244/1600_-_2026-10-12t114049_614.600x0.jpg'}],
     ['tcgdex:en:sv10.5w-173',{slug:'reshiram-ex-173-086-white-flare',name:'Reshiram EX - 173/086 (White Flare)',
@@ -160,6 +172,7 @@ const foilCityProducts=new Map([
         name:'Dragonair - 181/165 (Pok&eacute;mon 151)',image:'/site/assets/files/5559/1600_-_2026-09-08t120224_571.600x0.jpg'}]
 ])
 const foilCityCache=new Map()
+const isFoilCityMarket=({key,country,grade})=>country==='CA'&&grade==='raw'&&foilCityProducts.has(key)
 
 function readFoilCity(key){
     const now=Date.now()
@@ -356,7 +369,7 @@ async function readPurchaseOffers(params){
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
     const usesFullcomp=(fullcompCollectionsByKey.has(params.key)||fullcompProducts.has(params.key))&&params.country==='JP'&&params.grade==='raw'
     const usesSweets=params.key==='tcgdex:en:swsh9-174'&&params.country==='US'&&params.grade==='raw'
-    const usesFoilCity=foilCityProducts.has(params.key)&&params.country==='CA'&&params.grade==='raw'
+    const usesFoilCity=isFoilCityMarket(params)
     const usesBunjang=params.key==='pokemon-korea:ko:BS2026002061'&&params.country==='KR'&&params.grade==='raw'
     const shopRows=usesFullcomp?await readFullcompMarket(params.key):usesSweets?await readSweets():
         usesFoilCity?await readFoilCity(params.key):usesBunjang?await readBunjang():null
@@ -388,4 +401,4 @@ async function snapshotMarkets(){
     }
     return [...markets.values()]
 }
-module.exports={lowestOffers,purchaseOffers,fullcompOffers,fullcompCollectionOffers,snapshotMarkets}
+module.exports={lowestOffers,purchaseOffers,fullcompOffers,fullcompCollectionOffers,snapshotMarkets,isFoilCityMarket}
