@@ -8,7 +8,7 @@ const source=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),
 const {normalizeTheme,binderStacks,imageLayerStyle,coverStyle}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3ioAAAAASUVORK5CYII='
 const parsed=parse(await readFile(new URL('../src/components/pocketbook/BinderEditor.vue',import.meta.url),'utf8'))
-const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}; return')
+const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}, BinderCover = {}; return')
 const layoutCss=(await readFile(new URL('../src/assets/pocketbook/style.css',import.meta.url),'utf8')).replace(/\s+/g,' ')
 const binderCss=(await readFile(new URL('../src/assets/pocketbook/binders.css',import.meta.url),'utf8')).replace(/\s+/g,' ')
 const motionCss=(await readFile(new URL('../src/assets/pocketbook/book-motion.css',import.meta.url),'utf8')).replace(/\s+/g,' ')
@@ -42,7 +42,8 @@ test('the app uses one neutral background and quiet one-pixel boundaries',()=>{
 test('binder shelf uses the bookshelf view without view switches',()=>{
     assert.match(accountNav,/height:48px/)
     assert.doesNotMatch(viewSource,/<Teleport to="#accountBinderSlot">/)
-    assert.match(viewSource,/class="binder-shelf shelf-spines"/)
+    assert.match(viewSource,/class="champion-binders"/)
+    assert.match(viewSource,/class="mini-binder"/)
     assert.doesNotMatch(viewSource,/aria-label="바인더 표시 방식"/)
     assert.match(viewSource,/book-side-prev/)
     assert.match(viewSource,/book-side-next/)

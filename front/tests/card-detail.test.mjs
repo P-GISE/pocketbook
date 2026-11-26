@@ -9,7 +9,7 @@ const {catalogIdFor,preferredPrice,priceKey}=await import(`data:text/javascript;
 const pocketbookSource=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),'utf8')
 const {BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(pocketbookSource).toString('base64')}`)
 const parsed=parse(await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8'))
-const script=`const BOOKMARK_COLORS=${JSON.stringify(BOOKMARK_COLORS)};\n`+parsed.descriptor.script.content.replace(/^import[\s\S]*?from ['"][^'"]+['"]\r?$/gm,'').replace('export default','const CardInfoFields = {}; return')
+const script=`const BOOKMARK_COLORS=${JSON.stringify(BOOKMARK_COLORS)};\n`+parsed.descriptor.script.content.replace(/^import[\s\S]*?from ['"][^'"]+['"]\r?$/gm,'').replace('export default','const CardInfoFields = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}; return')
 test('price lookup uses stored catalog identity, never guessing by a user-edited name',()=>{
     assert.equal(catalogIdFor({catalogId:4,name:'내 리자몽'}),'4')
     assert.equal(catalogIdFor({image:'/api/cards/catalog/4/image?v=hash'}),'4')
@@ -23,7 +23,7 @@ test('detail component compiles with saved metadata, keyboard-accessible zoom an
     assert.match(parsed.descriptor.template.content,/selectedCard.person/)
     assert.match(parsed.descriptor.template.content,/selectedCard.clue/)
     assert.match(parsed.descriptor.template.content,/selectedCard.memo/)
-    assert.match(parsed.descriptor.template.content,/상세 보기/)
+    assert.match(parsed.descriptor.template.content,/<CardDetailPanel[^>]*@open-detail="openImageZoom"/)
     assert.ok(!parsed.descriptor.template.content.includes('currency(selectedCard.price)'))
 })
 test('prices use the encoded provider identity for API cards and numeric identity for older binders',async()=>{

@@ -77,12 +77,15 @@
                             </div>
                             <span id="count">{{ drawerCards.length }}장</span>
                         </div>
+                        <div class="drawer-search">
                         <input
                             id="search"
                             v-model="search"
                             placeholder="⌕  카드 이름 검색"
                             aria-label="카드 이름 검색"
                         />
+                        <details class="drawer-help">
+                        <summary aria-label="카드 서랍 사용 방법">?</summary>
                         <p class="hint">
                             카드를 북으로 끌어 넣어보세요.
                             <br />
@@ -90,11 +93,15 @@
                             <br />
                             or 터치하고 카드 선택 → 빈 포켓 선택
                         </p>
-                        <div id="library">
+                        </details>
+                        </div>
+                        <div id="library" ref="drawerLibrary" :style="{ '--drawer-rows': drawerPageSize / 2 }">
                             <button
                                 v-for="c in drawerPageCards"
                                 :key="c.id"
                                 class="librarycard"
+                                :aria-pressed="selectedId === c.id"
+                                :title="c.name + (placedCardIds.has(c.id) ? ' · 바인더에 배치됨' : '')"
                                 :class="{ active: selectedId === c.id, registered: placedCardIds.has(c.id) }"
                                 draggable="true"
                                 @click="selectedId = c.id"
@@ -107,15 +114,17 @@
                                     :alt="c.name"
                                     draggable="false"
                                 />
-                                <strong>{{ c.name }}</strong>
-                                <span v-if="placedCardIds.has(c.id)" class="drawer-card-status">바인더에 배치됨</span>
-                                <small v-if="c.person">{{ c.person }}</small>
+                                <strong :title="c.name">{{ c.name }}</strong>
+                                <span v-if="placedCardIds.has(c.id)" class="drawer-card-status" aria-label="바인더에 배치됨">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 3v18M12 7h4M12 11h4" /></svg>
+                                    <span class="drawer-status-label">바인더에 배치됨</span>
+                                </span>
                             </button>
                         </div>
-                        <nav v-if="drawerPageCount > 1" class="drawer-pagination" aria-label="카드 서랍 페이지">
-                            <button type="button" :disabled="drawerPage === 1" @click="drawerPage--">이전</button>
-                            <span role="status">{{ drawerPage }} / {{ drawerPageCount }}</span>
-                            <button type="button" :disabled="drawerPage === drawerPageCount" @click="drawerPage++">다음</button>
+                        <nav class="drawer-pagination" aria-label="카드 서랍 페이지">
+                            <button type="button" :disabled="drawerPage === 1" @click="drawerPage--">‹ 이전</button>
+                            <span role="status">{{ String(drawerPage).padStart(2, '0') }} / {{ String(drawerPageCount).padStart(2, '0') }}</span>
+                            <button type="button" :disabled="drawerPage === drawerPageCount" @click="drawerPage++">다음 ›</button>
                         </nav>
                         <p
                             v-if="!filteredCards.length"
@@ -469,7 +478,6 @@ import {
     patternBackground
     ,binderStacks
 } from '@/lib/pocketbook'
-const DRAWER_PAGE_SIZE=8
 const BOOKMARK_COLOR_LABELS={rose:'로즈',sage:'세이지',sky:'스카이',lavender:'라벤더',yellow:'옐로'}
 export default {
     name: 'PocketbookView',
@@ -479,7 +487,7 @@ export default {
         return {
             cards: [],
             wishlist: [], trackedSets: [],
-            hoveredBinder: null, focusedBinder: null, drawerPage: 1,
+            hoveredBinder: null, focusedBinder: null, drawerPage: 1, drawerPageSize: 4,
             pageTurn:null, pageTurnTimer:null, pageTurnFrame:null, bookPosition:-1,
             bookmarkForm:{binderId:null,page:1,label:'',color:'rose'},
             bookmarkColors:Object.entries(BOOKMARK_COLORS).map(([key,value])=>({key,value,label:BOOKMARK_COLOR_LABELS[key]})),
@@ -553,11 +561,11 @@ export default {
             return this.drawerCards.filter(c => c.name.includes(this.search.trim()))
         },
         drawerPageCount() {
-            return Math.max(1, Math.ceil(this.filteredCards.length / DRAWER_PAGE_SIZE))
+            return Math.max(1, Math.ceil(this.filteredCards.length / this.drawerPageSize))
         },
         drawerPageCards() {
-            const start = (this.drawerPage - 1) * DRAWER_PAGE_SIZE
-            return this.filteredCards.slice(start, start + DRAWER_PAGE_SIZE)
+            const start = (this.drawerPage - 1) * this.drawerPageSize
+            return this.filteredCards.slice(start, start + this.drawerPageSize)
         },
         selectedPocket() {
             if (this.pageTurn || this.bookPosition < 0 || this.bookPosition >= this.spreadCount) return null
@@ -640,11 +648,25 @@ export default {
         }
         this.selectedId = this.cards[10]?.id || this.cards[0]?.id || null
         this.loading = false
+        await this.$nextTick()
+        if (typeof ResizeObserver !== 'undefined' && this.$refs.drawerLibrary) {
+            this.drawerSizeObserver = new ResizeObserver(entries => {
+                const height = entries[0].contentRect.height
+                const size = 2 * Math.max(2, Math.min(4, Math.floor((height + 10) / 158)))
+                if (size !== this.drawerPageSize) {
+                    const first = (this.drawerPage - 1) * this.drawerPageSize
+                    this.drawerPageSize = size
+                    this.drawerPage = Math.floor(first / size) + 1
+                }
+            })
+            this.drawerSizeObserver.observe(this.$refs.drawerLibrary)
+        }
         if (!this.storageError) this.save()
         this.priceTimer=setInterval(()=>{if(this.zoomOpen && !document.hidden)this.loadSelectedPrices()},60000)
     },
     beforeUnmount() {
         this.accountNavObserver?.disconnect()
+        this.drawerSizeObserver?.disconnect()
         this.cancelPageTurn()
         clearTimeout(this.toastTimer)
         clearInterval(this.priceTimer)
