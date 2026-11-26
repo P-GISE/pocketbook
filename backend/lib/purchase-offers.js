@@ -88,6 +88,18 @@ async function verifiedOfferIndex(path){
 const sweetsProduct='https://www.sweetsandgeeks.com/products/charizard-vstar-secrethp-swsh09-brilliant-stars-174-172'
 let sweetsCache
 const foilCityProducts=new Map([
+    ['tcgdex:en:sv04.5-232',{slug:'mew-ex-232-091',name:'Mew EX - 232/091 (Paldean Fates)',
+        image:'/site/assets/files/4997/1600_6.600x0.jpg'}],
+    ['tcgdex:en:swsh6-201',{slug:'blaziken-vmax-alternate-art-secret-201-198-chilling-reign',name:'Blaziken VMAX (Alternate Art) - 201/198 (Chilling Reign)',
+        image:'/site/assets/files/8569/1600_19.600x0.jpg'}],
+    ['tcgdex:en:sv03.5-199',{slug:'charizard-ex-199-165',name:'Charizard EX - 199/165 (Pok&eacute;mon 151)',
+        image:'/site/assets/files/5029/1600_14.600x0.jpg'}],
+    ['tcgdex:en:swsh9-154',{slug:'charizard-v-154-172',name:'Charizard V (Alternate Full Art) - 154/172 (Brilliant Stars)',
+        image:'/site/assets/files/5607/686153d8-67db-52b8-a0ec-bdbf563c67d8_800x.600x0.jpeg'}],
+    ['tcgdex:en:sv08-238',{slug:'pikachu-ex-238-191-surging-sparks',name:'Pikachu EX - 238/191 (Surging Sparks)',
+        image:'/site/assets/files/11214/1600_-_2026-10-23t133425_827.600x0.jpg'}],
+    ['tcgdex:en:swsh5-155',{slug:'tyranitar-v-alternate-full-art-155-163-battle-styles',name:'Tyranitar V (Alternate Full Art) - 155/163 (Battle Styles)',
+        image:'/site/assets/files/10591/1600_-_2026-10-17t174312_788.600x0.jpg'}],
     ['tcgdex:en:swsh9-174',{slug:'charizard-vstar-174-172-brilliant-stars',name:'Charizard VSTAR - 174/172 (Brilliant Stars)'}],
     ['tcgdex:en:swsh10.5-081',{slug:'dragonite-vstar-secret-081-078-pokemon-go',
         name:'Dragonite VSTAR (Secret) - 081/078 (Pok&egrave;mon Go)',image:'/site/assets/files/11585/1600_-_2026-10-26t160943_398.600x0.jpg'}],

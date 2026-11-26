@@ -88,5 +88,27 @@ export const verifiedAuctions = {
         grade: 'PSA 10', date: '2026-05-18', venue: 'Fanatics Collect',
         amountMinor: 276000, currency: 'USD',
         url: 'https://www.fanaticscollect.com/weekly/f08e81d4-48a3-11f1-b7b9-0a58a9feac02'
+    }],
+    'tcgdex:en:swsh8-270': [{
+        printing: '영어판 · Fusion Strike · 270/264 · Alternate Art Secret Rare',
+        grade: 'CGC 10 Gem Mint', date: '2026-08-31', venue: 'Fanatics Collect',
+        amountMinor: 28800, currency: 'USD',
+        url: 'https://www.fanaticscollect.com/weekly/1a01c866-905a-11f1-9171-0a2225b56657'
+    }, {
+        printing: '영어판 · Fusion Strike · 270/264 · Alternate Art Secret Rare',
+        grade: 'PSA 10', date: '2025-10-06', venue: 'Fanatics Collect',
+        amountMinor: 69000, currency: 'USD',
+        url: 'https://www.fanaticscollect.com/weekly/ffcf71ba-9d65-11f0-ae4b-0a58a9feac02'
+    }],
+    'tcgdex:en:swsh12-186': [{
+        printing: '영어판 · Silver Tempest · 186/195 · Alternate Art',
+        grade: 'PSA 10', date: '2026-09-14', venue: 'Fanatics Collect',
+        amountMinor: 117000, currency: 'USD',
+        url: 'https://www.fanaticscollect.com/weekly/67d2db4a-a89a-11f1-b324-06d19b0b9c59'
+    }, {
+        printing: '영어판 · Silver Tempest · 186/195 · Alternate Art',
+        grade: 'PSA 10', date: '2026-09-07', venue: 'Fanatics Collect',
+        amountMinor: 123000, currency: 'USD',
+        url: 'https://www.fanaticscollect.com/weekly/442ff100-a3b3-11f1-90ed-065d41047819'
     }]
 }
