@@ -1,0 +1,112 @@
+{
+  "source": "f3af55bba16915bf635cb5ef75e5104acd869ff8",
+  "deployment": {
+    "passed": true,
+    "image": "sha256:245f29d240dab9576b13f79dd7923e25c7798440fe5f60b6e709b6217a22376",
+    "previousSource": "9ed27c05aff5c6d438f45acc3bf349c510f15fff",
+    "healthy": true,
+    "mountsPreserved": true,
+    "otherContainersPreserved": true,
+    "backendUnchanged": true,
+    "receiptObservedVia": "AWS Lightsail SSH"
+  },
+  "automatedTests": {
+    "passed": 232,
+    "failed": 0
+  },
+  "browserMatrix": {
+    "passed": true,
+    "viewports": [
+      {
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "width": 1366,
+        "height": 768
+      },
+      {
+        "width": 1024,
+        "height": 900
+      },
+      {
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "errors": []
+  },
+  "loadingAndRotation": {
+    "passed": true,
+    "failedLoginNoOverlay": true,
+    "realPendingOverlay": true,
+    "errorTerminatesOverlay": true,
+    "retryLoadsCollection": true,
+    "headerStableOnSelection": true,
+    "headerChangesOnReload": true
+  },
+  "publicAssets": {
+    "passed": true,
+    "health": 200,
+    "hashes": [
+      {
+        "url": "/assets/index-DLehvojE.js",
+        "sha256": "260ba9bae4f5c1a8d1608daffe94de36da7ea594f993f29eb91b6acf2b25131b"
+      },
+      {
+        "url": "/assets/index-DBwXqVb3.css",
+        "sha256": "f4c49ad675b8b6ccb5dc43d946f60fb516eda8d6e319cfad3a89eaded4035b4c"
+      }
+    ]
+  },
+  "liveCollection": {
+    "passed": true,
+    "checks": [
+      "existing owned test collection preserved across deployment",
+      "binder and Champion Road dimensions unchanged; sidebar50:50",
+      "new square photo registration and persistence",
+      "live badge unlock at6cards and relock after deleting to5cards",
+      "bookmark live preview, create, persisted edit and delete",
+      "profile real3cards1binder0badges and nextBrock",
+      "real native drag both directions, duplicate prevention, placement persistence",
+      "real gallery effects reset and image enlargement",
+      "card metadata edit persists through existing save",
+      "restored card deletion cancel then confirm, removes binder placement and survives reload",
+      "nickname and email change with existing current-password verification",
+      "password change, logout and login with new credentials preserve owned cards",
+      "only owned test account deleted and rejected on login"
+    ],
+    "existingUserDataAccessed": false,
+    "testAccountCleaned": true
+  },
+  "liveWorkshop": {
+    "passed": true,
+    "signup": true,
+    "login": true,
+    "workshopTabs": true,
+    "binderCreate": true,
+    "newBinderFirst": true,
+    "binderEdit": true,
+    "actualBinderCount": true,
+    "ownedAccountDeleted": true
+  },
+  "independentReview": {
+    "recommendation": "APPROVE",
+    "blockers": 0,
+    "independentTestsPassed": 68,
+    "scrollFindingFixed": true
+  },
+  "limits": [
+    "Physical camera and mobile device not tested",
+    "Full real-card recognition and all external prices not tested",
+    "Existing upload is single image; new batch registration not added"
+  ]
+}
