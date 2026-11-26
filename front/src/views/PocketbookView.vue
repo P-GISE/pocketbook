@@ -358,7 +358,7 @@
                             <a :href="sale.url" target="_blank" rel="noopener noreferrer">경매 원문 보기 ↗</a>
                         </li>
                     </ul>
-                    <small>출처 <a :href="auctionRegister" target="_blank" rel="noopener noreferrer">CardTrack</a> ·
+                    <small v-if="auctionSales.some(sale => sale.fromCardTrack)">출처 <a :href="auctionRegister" target="_blank" rel="noopener noreferrer">CardTrack</a> ·
                         <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small>
                 </section>
                 <div v-if="selectedCatalogId" class="pricebox market-offers">
