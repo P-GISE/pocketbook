@@ -1,6 +1,6 @@
 <template>
     <component :is="interactive ? 'button' : miniature ? 'span' : 'div'" class="cover-content"
-        :class="{ 'serif-cover': binder.theme.font === 'serif', 'miniature-cover': miniature }"
+        :class="{ 'serif-cover': binder.theme.font === 'serif', 'miniature-cover': miniature, 'long-title': binder.name.length > 24 }"
         :type="interactive ? 'button' : undefined"
         :aria-label="interactive ? (back ? '뒤표지 열기' : '앞표지 열기') : undefined"
         :aria-hidden="miniature ? 'true' : undefined">
@@ -32,9 +32,10 @@ defineProps({
 </script>
 
 <style scoped>
-.cover-content { position:relative; display:flex; flex:1; width:100%; min-height:0; box-sizing:border-box; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:30px 24px; border:0; border-radius:inherit; background:transparent; color:inherit; text-align:center; overflow:hidden; }
+.cover-content { position:relative; display:flex; flex:1; width:100%; min-height:0; box-sizing:border-box; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:30px 24px; border:0; border-radius:inherit; background:transparent; color:inherit; text-align:center; overflow:hidden; container-type:inline-size; }
 button.cover-content:hover { background:#ffffff0c; }
-.cover-content strong { position:relative; z-index:1; font-size:clamp(18px,2.6vw,34px); line-height:1.45; overflow-wrap:anywhere; text-shadow:0 1px 1px #ffffff28; }
+.cover-content strong { position:relative; z-index:1; max-width:100%; font-size:clamp(16px,11cqi,34px); line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance; text-shadow:0 1px 1px #ffffff28; }
+.cover-content.long-title strong { font-size:clamp(13px,9cqi,28px); }
 .cover-kicker { font-size:10px; letter-spacing:3px; opacity:.75; }
 .cover-caption { font-size:12px; opacity:.8; }
 .serif-cover { font-family:Georgia,'Noto Serif KR',serif; }
@@ -55,6 +56,7 @@ button.cover-content:hover { background:#ffffff0c; }
 .miniature-cover::before { width:clamp(3px,calc(var(--cover-spine) * .27),7px); z-index:1; }
 .miniature-cover::after { content:""; position:absolute; inset:0; background-image:var(--cover-finish); pointer-events:none; }
 .miniature-cover strong { display:block; overflow:hidden; max-width:100%; font-size:9px; white-space:nowrap; text-overflow:ellipsis; }
+.miniature-cover.long-title strong { font-size:9px; }
 .miniature-cover .book-sticker { font-size:11px; }
 .miniature-cover .cover-closure.zipper { width:4px; height:9px; }
 </style>

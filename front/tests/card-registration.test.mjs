@@ -215,17 +215,34 @@ test('information step initially selects the strongest candidate and can switch 
     assert.equal(ctx.catalogMatch,second)
 })
 
-test('back to capture restarts the camera and allows the same upload again',()=>{
+test('back to capture preserves the current photo without replacing it through auto capture',()=>{
     const component=new Function(script)()
     let starts=0
     const ctx={...component.data(),registrationMode:'pokemon',photo:{},$refs:{file:{value:'same.png'},dialog:{open:true,scrollTop:20,querySelector:()=>null}},$nextTick:fn=>fn()}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.draw=()=>{};ctx.startCamera=()=>starts++
     ctx.goStep(1)
-    assert.equal(starts,1)
+    assert.equal(starts,0)
     assert.equal(ctx.step,1)
     assert.equal(ctx.$refs.file.value,'')
     assert.equal(ctx.visionBusy,false)
+})
+
+test('back through edit and capture retains the photo crop and entered details until an explicit kind reset',()=>{
+    const component=new Function(script)(),photo={},source={},box={x:12,y:8,w:60,h:90},corners=[{x:0,y:0}]
+    const ctx={...component.data(),step:3,registrationMode:'photo',photo,sourcePhoto:source,original:'original',box,cornerPoints:corners,form:{name:'내 카드',person:'이름',clue:'세트',memo:'메모'},$refs:{viewport:{scrollTop:200},file:{value:'same.png'},dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn()}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    let starts=0
+    ctx.draw=()=>{};ctx.startCamera=()=>starts++;ctx.cropped=()=>({toDataURL:()=> 'edited'})
+    const form=ctx.form
+    ctx.goStep(2);ctx.goStep(1)
+    assert.equal(ctx.photo,photo);assert.equal(ctx.sourcePhoto,source);assert.equal(ctx.original,'original')
+    assert.equal(ctx.box,box);assert.equal(ctx.cornerPoints,corners);assert.equal(ctx.form,form);assert.equal(starts,0)
+    ctx.goStep(2);ctx.goStep(3)
+    assert.equal(ctx.scanPreview,'edited');assert.equal(ctx.form.name,'내 카드');assert.equal(ctx.photo,photo)
+    ctx.goStep(0)
+    assert.equal(ctx.photo,null);assert.equal(ctx.sourcePhoto,null);assert.equal(ctx.original,null);assert.equal(ctx.box,null)
+    ctx.chooseCardType('photo');assert.equal(starts,1)
 })
 
 test('camera capture enters the same automatic correction path as upload',async()=>{

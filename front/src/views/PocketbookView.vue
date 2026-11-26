@@ -20,7 +20,7 @@
                             <p>카드를 모으며 관동의 체육관에 도전해요</p>
                         </div>
                         <div class="champion-road-cta-row">
-                            <button id="upload" type="button" class="champion-road-cta" :disabled="Boolean(storageError)" @click="$refs.registration.open()">카드 모으기 <span aria-hidden="true">↗</span></button>
+                            <button id="upload" type="button" class="champion-road-cta" :disabled="registrationPending || Boolean(storageError)" @click="$refs.registration.open()">카드 모으기 <span aria-hidden="true">↗</span></button>
                             <button id="addBinder" type="button" class="champion-road-cta" :disabled="Boolean(storageError)" @click="$refs.editor.open()"><span aria-hidden="true">＋</span> 새 바인더</button>
                             <button type="button" class="champion-road-cta" :disabled="loading || Boolean(storageError)" @click="$refs.tracker.open()">수집 관리 <span aria-hidden="true">↗</span></button>
                         </div>
@@ -102,18 +102,19 @@
                                 class="librarycard"
                                 :aria-pressed="selectedId === c.id"
                                 :title="c.name + (placedCardIds.has(c.id) ? ' · 바인더에 배치됨' : '')"
-                                :class="{ active: selectedId === c.id, registered: placedCardIds.has(c.id) }"
+                                :class="{ active: selectedId === c.id, registered: placedCardIds.has(c.id), dragging: drag?.id === c.id }"
                                 draggable="true"
                                 @click="selectedId = c.id"
                                 @dblclick="placeFromDrawer(c.id)"
                                 @dragstart="startDrag($event, { id: c.id })"
                                 @dragend="endDrag"
                             >
-                                <img
+                                <span class="drawer-artwork"><img
                                     :src="c.image"
                                     :alt="c.name"
                                     draggable="false"
                                 />
+                                <span class="drawer-card-sheen" aria-hidden="true"></span></span>
                                 <strong :title="c.name">{{ c.name }}</strong>
                                 <span v-if="placedCardIds.has(c.id)" class="drawer-card-status" aria-label="바인더에 배치됨">
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 3v18M12 7h4M12 11h4" /></svg>
@@ -423,6 +424,7 @@
                 </div>
                 <div class="bookmark-dialog-body">
                     <p id="bookmark-description" class="hint">페이지에 이름을 붙여 원하는 컬렉션을 빠르게 다시 열 수 있어요.</p>
+                    <div class="bookmark-live-preview" :style="bookmarkStyle(bookmarkForm.color)" aria-label="북마크 미리보기"><span class="trainer-kicker">LIVE PREVIEW</span><strong>{{ bookmarkForm.label.trim() || bookmarkForm.page + '쪽 컬렉션' }}</strong><span>{{ bookmarkForm.page }}쪽 · {{ bookmarkColors.find(color => color.key === bookmarkForm.color)?.label }}</span></div>
                     <div class="bookmark-fields">
                         <label><span>페이지</span><select :value="bookmarkForm.page" @change="openBookmark(Number($event.target.value))"><option v-for="page in activeBinder?.pages.length || 0" :key="page" :value="page">{{ page }}쪽</option></select></label>
                         <label><span>북마크 이름</span><input ref="bookmarkLabel" v-model="bookmarkForm.label" maxlength="32" :placeholder="bookmarkForm.page+'쪽 컬렉션'" /></label>
@@ -465,7 +467,7 @@ import CardDetailPanel from '@/components/pocketbook/CardDetailPanel.vue'
 import GymBadgePanel from '@/components/pocketbook/GymBadgePanel.vue'
 import CardShowcase from '@/components/pocketbook/CardShowcase.vue'
 import JourneyBackdrop from '@/components/pocketbook/JourneyBackdrop.vue'
-import { GYM_ROAD } from '@/lib/trainerJourney'
+import { GYM_ROAD, getJourney } from '@/lib/trainerJourney'
 import BinderCover from '@/components/pocketbook/BinderCover.vue'
 import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
 import {correctCardReference} from '@/lib/cardCatalog'
@@ -507,7 +509,7 @@ export default {
             dragScrollCleanup:null,
             drawerHover: false,
             hoverPocket: null,
-            toast: '', celebrating: false,
+            toast: '', celebrating: false, registrationPending: false, registrationToken: 0, registrationAlive: true,
             toastTimer: null,
             loading: true,
             storageError: '',
@@ -661,6 +663,8 @@ export default {
         this.priceTimer=setInterval(()=>{if(this.zoomOpen && !document.hidden)this.loadSelectedPrices()},60000)
     },
     beforeUnmount() {
+        this.registrationAlive = false
+        this.registrationToken++
         this.accountNavObserver?.disconnect()
         this.drawerSizeObserver?.disconnect()
         this.cancelPageTurn()
@@ -975,16 +979,23 @@ export default {
                 this.notify('바인더를 저장했어요.')
             }
         },
-        registerCard(card) {
-            if (!card.name.trim()) return
-            if (
-                this.transaction(() => {
-                    this.cards.push(card)
-                    this.selectedId = card.id
-                })
-            ) {
-                this.$refs.registration.finish()
-                this.notify('소중한 한 장이 추가되었어요.', true)
+        async registerCard(card) {
+            if (!card.name.trim() || this.registrationPending) return
+            const before = getJourney(this.cards.length)
+            if (!this.transaction(() => { this.cards.push(card); this.selectedId = card.id })) return
+            const adapter = this.collectionAdapter, token = ++this.registrationToken
+            this.registrationPending = true
+            this.$refs.registration.finish()
+            try {
+                if (typeof adapter?.flush === 'function') await adapter.flush()
+                if (!this.registrationAlive || token !== this.registrationToken || adapter !== this.collectionAdapter) return
+                const after = getJourney(this.cards.length)
+                const message = after.isChampion && !before.isChampion ? '챔피언 달성! 나만의 모험을 완성했어요.' : after.unlockedGymCount > before.unlockedGymCount ? '새로운 체육관 배지를 획득했어요!' : '소중한 한 장이 추가되었어요.'
+                this.notify(message, true)
+            } catch {
+                if (this.registrationAlive && token === this.registrationToken && adapter === this.collectionAdapter) this.notify('서버 저장을 완료하지 못했어요. 저장 상태를 확인해주세요.')
+            } finally {
+                if (token === this.registrationToken) this.registrationPending = false
             }
         },
         addCopy() {

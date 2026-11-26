@@ -1,5 +1,7 @@
 <template>
-    <main class="account-page">
+    <main class="account-page" :class="{ 'account-adventure': mode !== 'mypage' }">
+        <AdventureLoading v-if="enteringCollection" />
+        <div v-if="mode !== 'mypage'" class="account-landscape" aria-hidden="true"><span></span><img :src="ambientCompanions[2].src" alt="" /></div>
         <router-link v-if="state.user" class="account-back" to="/">← 카드북으로 돌아가기</router-link>
         <span v-else class="account-back">▦ pocketbook</span>
         <div class="account-shell" :class="{'account-shell-wide':mode==='mypage'}">
@@ -11,8 +13,8 @@
                     <div class="art-orbit"></div>
                     <div class="mini-card card-one"><span>COLLECT</span><b>little<br>joys.</b></div>
                     <div class="mini-card card-two"><span>MY BINDER</span><i></i><b>나만의<br>컬렉션</b></div>
-                    <img class="story-pikachu" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" />
-                    <img class="story-eevee" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="" />
+                    <img class="story-pikachu" :src="ambientCompanions[0].src" alt="" />
+                    <img class="story-eevee" :src="ambientCompanions[1].src" alt="" />
                     <span class="story-spark spark-one">✦</span><span class="story-spark spark-two">✧</span>
                 </div>
                 <span v-if="mode !== 'mypage'" class="account-story-footnote">COLLECT LITTLE JOYS · 나만의 모험을 한 장씩</span>
@@ -99,10 +101,12 @@
 <script>
 import {accountClient,accountState,refreshAccount,setAccount} from '@/lib/account-session'
 import TrainerProfileCard from '@/components/account/TrainerProfileCard.vue'
+import AdventureLoading from '@/components/account/AdventureLoading.vue'
+import {selectCompanions} from '@/lib/decorPokemon'
 export default {
     name:'AccountView',
-    components:{TrainerProfileCard},
-    data:()=>({state:accountState,email:'',nickname:'',password:'',passwordConfirm:'',profilePassword:'',currentPassword:'',newPassword:'',newPasswordConfirm:'',deletePassword:'',deleteConfirmation:'',showDelete:false,busy:false,error:'',notice:'',alive:true}),
+    components:{TrainerProfileCard,AdventureLoading},
+    data:()=>({state:accountState,ambientCompanions:selectCompanions('grass',3),enteringCollection:false,email:'',nickname:'',password:'',passwordConfirm:'',profilePassword:'',currentPassword:'',newPassword:'',newPasswordConfirm:'',deletePassword:'',deleteConfirmation:'',showDelete:false,busy:false,error:'',notice:'',alive:true}),
     computed:{
         mode(){return this.$route.name||'login'},
         heading(){return this.mode==='signup'?'첫 모험을 시작해요!':this.mode==='mypage'?'나의 트레이너 기록':'다시 만나 반가워요!'},
@@ -120,7 +124,7 @@ export default {
             if(this.busy)return
             this.busy=true;this.error='';this.notice=''
             try{await operation()}catch(error){if(this.alive)this.error=error.message}
-            finally{this.clearPasswords();if(this.alive)this.busy=false}
+            finally{this.clearPasswords();if(this.alive){this.busy=false;this.enteringCollection=false}}
         },
         submitAuth(){
             if(this.mode==='signup'&&this.password!==this.passwordConfirm){this.error='비밀번호가 일치하지 않습니다.';return}
@@ -131,6 +135,7 @@ export default {
                     setAccount(null)
                     if(this.alive){await this.$router.replace('/login');this.email=body.email;this.notice='회원가입이 완료됐어요. 로그인해주세요.'}
                 }else{
+                    this.enteringCollection=true
                     setAccount(data.user)
                     if(this.alive)await this.$router.replace('/')
                 }
@@ -162,4 +167,16 @@ export default {
 @media(max-width:900px){.account-shell{grid-template-columns:minmax(0,1fr);border-radius:18px}.account-story{min-height:0;padding:26px}.account-story h1{font-size:27px;margin:12px 0 8px}.account-art{height:180px;max-width:280px;margin:14px auto 0}.card-one{width:90px;height:128px;padding:10px;top:10px;left:35px}.card-one b{font-size:24px;margin-bottom:0}.card-two{width:104px;height:144px;top:12px;left:130px;padding:12px 12px 12px 15px}.card-two b{font-size:16px;margin-top:6px}.card-two i{top:60px}.story-pikachu{width:84px!important;height:84px!important;right:2px}.story-eevee{width:74px!important;height:74px!important;left:22px}.account-story-footnote{display:none}.account-content{padding:26px}.account-settings-grid{gap:24px}.account-settings-grid>section+section{padding-left:24px}.account-shell-wide .account-story{padding:24px}.account-shell-wide .trainer-profile-card{margin:20px 24px 0}}
 @media(max-width:700px){.account-page{padding-top:12px;padding-bottom:40px}.account-settings-grid{grid-template-columns:minmax(0,1fr)}.account-settings-grid>section+section{padding-left:0;padding-top:22px;border-left:0;border-top:1px solid #dce5f4}.account-content input{font-size:16px}.account-story,.account-content{padding:22px}.account-shell-wide .trainer-profile-card{margin:18px 18px 0}.account-shell-wide .account-content{padding:22px}.account-shell-wide .account-story h1{font-size:24px}.account-delete{padding:16px}}
 @media(prefers-reduced-motion:reduce){.account-tabs a,.account-content button{transition:none}}
+</style>
+
+<style scoped>
+.account-adventure { position:relative; isolation:isolate; min-height:calc(100dvh - 48px); }
+.account-adventure::before { content:''; position:fixed; z-index:-2; inset:48px 0 0; pointer-events:none; background:radial-gradient(ellipse at 12% 75%,#ffe1762b,transparent 40%),radial-gradient(ellipse at 92% 20%,#c8a3ee24,transparent 40%),linear-gradient(#fcfdfb,#fff8d21a); }
+.account-landscape { position:fixed; z-index:-1; inset:48px 0 0; pointer-events:none; overflow:hidden; }
+.account-landscape::before { content:''; position:absolute; left:-80px; bottom:-120px; width:330px; height:330px; border:2px solid #dce5f466; border-radius:50%; box-shadow:0 0 0 24px #fff8d233; }
+.account-landscape span { position:absolute; right:2%; top:22%; width:13%; height:50%; border:2px dashed #dce5f4; border-left:0; border-bottom:0; border-radius:0 100% 0 0; opacity:.65; }
+.account-landscape img { position:absolute; right:3%; bottom:5%; width:110px; height:110px; object-fit:contain; filter:drop-shadow(0 5px 2px #263c5d16); }
+@media(max-width:1350px) { .account-landscape img { right:0; bottom:0; width:75px; height:75px; opacity:.45; } }
+@media(max-width:900px) { .account-landscape img,.account-landscape span { display:none; } }
+
 </style>

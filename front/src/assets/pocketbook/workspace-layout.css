@@ -181,3 +181,41 @@
 
 /* The journey is scenery behind the book, never part of its size or saved theme. */
 .workspace .binderarea .book-stage { position:relative; isolation:isolate; }
+
+/* Selected artwork gets one gentle pass; the label and saved image remain untouched. */
+.pocketbook .workspace > .collection #library .librarycard .drawer-artwork { position:relative; display:block; width:100%; min-height:110px; flex:1 1 0; overflow:hidden; border-radius:6px; }
+.pocketbook .workspace > .collection #library .librarycard .drawer-artwork img { position:absolute; inset:0; display:block; width:100%; height:100%; min-height:0; object-fit:contain; }
+.drawer-card-sheen { position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:0; background:linear-gradient(125deg,transparent 30%,#ffffff38 47%,#fff8d23b 51%,transparent 68%); }
+.librarycard.active .drawer-card-sheen { opacity:1; background:linear-gradient(120deg,transparent 25%,#e4f8ff13 42%,#f2edff1f 57%,transparent 75%); }
+.librarycard.active .drawer-card-sheen::after { content:''; position:absolute; inset:-15%; background:linear-gradient(110deg,transparent 35%,#ffffff73 48%,#ffe17642 51%,transparent 66%); transform:translateX(150%); animation:drawer-selected-sheen 750ms ease-out 1; }
+.pocketbook .workspace > .collection #library .librarycard.active { border-color:var(--trainer-navy); box-shadow:0 3px 9px #263c5d20,0 0 13px #ffe1763b; }
+.pocketbook .workspace > .collection #library .librarycard.active::after { content:'✦'; width:12px; height:12px; line-height:12px; top:7px; left:7px; color:#d58c2e; background:#fff8d2; font-size:9px; }
+.pocketbook .workspace > .collection #library .librarycard:not(.active):hover { box-shadow:0 4px 10px #263c5d19; background:#f2edff55; }
+.librarycard:not(.active):hover .drawer-card-sheen { opacity:.45; }
+.pocketbook .workspace > .collection #library .librarycard.dragging { border-style:dashed; border-color:var(--trainer-navy); background:#fff8d259; box-shadow:0 5px 12px #263c5d25; }
+@keyframes drawer-selected-sheen { from { transform:translateX(-150%); } to { transform:translateX(150%); } }
+
+.pocketbook dialog.bookmark-dialog { width:min(660px,calc(100vw - 24px)); max-height:90dvh; overflow:auto; border:1px solid var(--trainer-line); border-radius:18px; color:var(--trainer-navy); }
+.pocketbook .bookmark-dialog-heading { padding:16px 20px; background:var(--trainer-warm); border-color:var(--trainer-line); }
+.pocketbook .bookmark-dialog-heading h2 { color:var(--trainer-navy); font-size:20px; }
+.pocketbook .bookmark-dialog-heading .eyebrow { color:#563e3b; font-size:10px; }
+.pocketbook .bookmark-dialog-heading .dialog-close { color:var(--trainer-navy); border:1px solid #ffffff80; background:#ffffffb8; border-radius:50%; width:44px; height:44px; }
+.pocketbook .bookmark-dialog-body { padding:18px 20px 8px; }
+.pocketbook .bookmark-dialog .hint { color:var(--trainer-muted); font-size:12px; margin-top:0; }
+.bookmark-live-preview { display:grid; gap:5px; padding:14px 16px; margin:12px 0 16px; border-radius:10px 10px 3px 3px; background:linear-gradient(#ffffff4d,transparent 30%),var(--bookmark-color); color:var(--trainer-navy); box-shadow:0 3px 8px #263c5d17; min-height:80px; overflow-wrap:anywhere; }
+.bookmark-live-preview strong { font-size:17px; line-height:1.4; }
+.bookmark-live-preview > span:last-child { font-size:12px; }
+.pocketbook .bookmark-fields label { color:var(--trainer-muted); font-size:12px; }
+.pocketbook .bookmark-fields :is(input,select) { color:var(--trainer-navy); border-color:var(--trainer-line); border-radius:8px; min-height:42px; }
+.pocketbook .bookmark-color-fieldset { display:flex; flex-wrap:wrap; gap:8px; border:0; padding:10px 0 0; }
+.pocketbook .bookmark-color-fieldset legend { color:var(--trainer-muted); font-size:12px; }
+.pocketbook .bookmark-color-fieldset label { display:flex; align-items:center; gap:5px; min-height:40px; border:1px solid var(--trainer-line); border-radius:999px; padding:5px 9px; background:#fff; color:var(--trainer-navy); }
+.pocketbook .bookmark-color-fieldset label:has(input:checked) { background:#f2edff; border-color:var(--trainer-navy); }
+.pocketbook .bookmark-color-fieldset input { accent-color:var(--trainer-navy); }
+.pocketbook .bookmark-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:14px 20px 18px; }
+.pocketbook .bookmark-actions button { width:auto; min-height:36px; padding:6px 13px; border:1px solid var(--trainer-line); border-radius:999px; color:var(--trainer-navy); background:#fff; font-size:13px; }
+.pocketbook .bookmark-actions button.primary { color:#fff; background:var(--trainer-navy); }
+.pocketbook .bookmark-actions button.bookmark-delete { color:#97434b; }
+@media(max-width:700px) { .pocketbook .bookmark-actions { flex-direction:row; } .pocketbook .bookmark-actions button { flex:0 0 auto; } .pocketbook .bookmark-action-spacer { display:block; flex:1; } }
+@media(pointer:coarse) { .pocketbook .bookmark-actions button,.pocketbook .bookmark-color-fieldset label { min-height:44px; } }
+@media(prefers-reduced-motion:reduce) { .librarycard.active .drawer-card-sheen::after { animation:none; } }

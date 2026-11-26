@@ -39,7 +39,7 @@ test('an old in-flight save cannot clear a newer adapter draft for the same owne
 })
 test('conflicting drafts keep their original revision across repeated workspace loads',async()=>{
     const vue=await readFile(new URL('../src/views/CollectionWorkspace.vue',import.meta.url),'utf8')
-    const script=vue.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace(/if\(typeof window[\s\S]*?\n\}\)\n/,'').replace('export default','return')
+    const script=vue.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace(/if\(typeof window[\s\S]*?\n\}\)\n/,'').replace('export default','const AdventureLoading={}; return')
     const owner='E',state={user:{id:owner}},raw='{"version":2,"draft":true}',server={ownerId:owner,revision:5,collection:{version:2,server:true}}
     pendingCollections.set(owner,{ownerId:owner,revision:2,raw})
     let writes=0
@@ -53,7 +53,7 @@ test('conflicting drafts keep their original revision across repeated workspace 
 
 test('empty account opens its binder without reading or importing legacy browser data',async()=>{
     const vue=await readFile(new URL('../src/views/CollectionWorkspace.vue',import.meta.url),'utf8')
-    const script=vue.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace(/if\(typeof window[\s\S]*?\n\}\)\n/,'').replace('export default','return')
+    const script=vue.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace(/if\(typeof window[\s\S]*?\n\}\)\n/,'').replace('export default','const AdventureLoading={}; return')
     const owner='fresh-account',snapshot={ownerId:owner,revision:0,collection:null}
     let legacyReads=0,installed
     const component=new Function('markRaw','PocketbookView','accountState','STORAGE_KEY','readCollection','parseCollectionBackup','collectionApi','createCollectionAdapter','readDraft','pendingCollections','localStorage',script)(x=>x,{}, {user:{id:owner}},'pocketbook-v1',()=>{legacyReads++;return {cards:[],binders:[]}},()=>{},()=>async()=>snapshot,()=>({}),()=>null,new Map(),{getItem:()=>{legacyReads++;return 'old-private-data'}})

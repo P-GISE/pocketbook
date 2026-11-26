@@ -20,13 +20,14 @@
                     </details>
                 </div>
             </div>
+            <p class="criteria-note">배지는 카드 {{ gyms[0]?.threshold }}장마다 · 챔피언은 {{ journey.championTarget }}장부터</p>
             <p class="road-next"><template v-if="nextGym">다음 배지까지 {{ nextGym.threshold - cardCount }}장</template><template v-else>모든 체육관 배지 획득</template></p>
-            <div class="champion-finale" :class="{ 'is-cleared': cardCount >= 40 }">
+            <div class="champion-finale" :class="{ 'is-cleared': journey.isChampion }">
                 <span class="finale-star" aria-hidden="true">✦</span>
                 <div class="finale-info">
                     <small>FINAL BATTLE</small>
-                    <div class="finale-count"><strong>챔피언</strong><span>{{ cardCount }} / 40장</span></div>
-                    <small>{{ cardCount >= 40 ? '챔피언 달성' : '달성까지 ' + (40 - cardCount) + '장' }}</small>
+                    <div class="finale-count"><strong>챔피언</strong><span>{{ cardCount }} / {{ journey.championTarget }}장</span></div>
+                    <small>{{ journey.isChampion ? '챔피언 달성' : '달성까지 ' + journey.championRemaining + '장' }}</small>
                 </div>
                 <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png" alt="" loading="lazy" />
             </div>
@@ -35,12 +36,15 @@
 </template>
 
 <script setup>
-defineProps({
+import { computed } from 'vue'
+import { getJourney } from '@/lib/trainerJourney'
+const props = defineProps({
     gyms: { type: Array, required: true },
     cardCount: { type: Number, required: true },
     nextGym: { type: Object, default: null },
     unlockedGymCount: { type: Number, required: true }
 })
+const journey = computed(() => getJourney(props.cardCount))
 </script>
 
 <style scoped>
@@ -67,6 +71,7 @@ defineProps({
 .gym-stop:not([open]) .badge-description { display:none; }
 .gym-stop:has(summary:focus-visible) .badge-description { display:block; }
 .gym-rock { --gym-color:#d8c7a6 }.gym-water { --gym-color:#80c9eb }.gym-electric { --gym-color:#ffe176 }.gym-grass { --gym-color:#a6d78d }.gym-poison { --gym-color:#d8a2d3 }.gym-psychic { --gym-color:#c8a3ee }.gym-fire { --gym-color:#ffad7b }.gym-ground { --gym-color:#c8b883 }
+.criteria-note { margin:0; color:#687898; font-size:10px; line-height:1.4; }
 .road-next { margin:0; color:#59647d; font-size:12px; line-height:1.4; }
 .champion-finale { position:relative; display:flex; align-items:center; gap:6px; min-height:56px; padding:6px 44px 6px 8px; border-radius:10px; background:linear-gradient(145deg,#fff8d2,#ffcc87); color:#563e3b; }
 .finale-star { align-self:flex-start; color:#d58c2e; font-size:15px; }

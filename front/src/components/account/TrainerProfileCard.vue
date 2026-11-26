@@ -13,7 +13,7 @@
                 <div><dt>체육관 배지</dt><dd>{{ journey.unlockedGymCount }}<small> / 8</small></dd></div>
             </dl>
             <div class="profile-journey">
-                <div><span class="trainer-kicker">{{ journey.isChampion ? 'CHAMPION’S RECORD' : 'CURRENT JOURNEY' }}</span><strong>{{ journey.label }}</strong><p>{{ journey.isChampion ? '40장 이상의 카드를 모아 챔피언에 도달했어요.' : journey.nextGym ? '다음 배지까지 ' + journey.remaining + '장' : '챔피언까지 ' + journey.remaining + '장' }}</p></div>
+                <div><span class="trainer-kicker">{{ journey.isChampion ? 'CHAMPION’S RECORD' : 'CURRENT JOURNEY' }}</span><strong>{{ journey.label }}</strong><p>{{ journey.isChampion ? journey.championTarget + '장 이상의 카드를 모아 챔피언에 도달했어요.' : journey.nextGym ? '다음 배지까지 ' + journey.remaining + '장' : '챔피언까지 ' + journey.remaining + '장' }}</p></div>
                 <span class="profile-journey-count">{{ summary.cards }} / {{ journey.target }}장</span>
             </div>
             <progress :value="Math.min(summary.cards, journey.target)" :max="journey.target" :aria-label="journey.label + ' 수집 진행도'" />

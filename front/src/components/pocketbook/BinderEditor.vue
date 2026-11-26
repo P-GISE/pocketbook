@@ -22,12 +22,16 @@
                             <label>바인더 이름
                                 <input id="binderName" ref="binderName" v-model="name" required @input="$event.target.setCustomValidity('')" maxlength="60" placeholder="예: 관동 컬렉션" />
                             </label>
+                            <div class="studio-basic-options" :class="{ 'editing-layout': editing }">
                             <div v-if="!editing">
                         <fieldset class="studio-choices">
                             <legend>포켓 크기</legend>
-                            <div class="studio-chip-list">
-                                <label v-for="[value,label] in layouts" :key="value" class="studio-chip">
+                            <div class="studio-chip-list pocket-layout-choices">
+                                <label v-for="[value,label] in layouts" :key="value" class="studio-chip pocket-layout-choice">
                                     <input v-model="layout" type="radio" name="layout" :value="value" />
+                                    <span class="pocket-layout-miniature" aria-hidden="true" :style="{ gridTemplateColumns: 'repeat(' + value.split(',')[0] + ',1fr)' }">
+                                        <i v-for="pocket in Number(value.split(',')[0]) * Number(value.split(',')[1])" :key="pocket"></i>
+                                    </span>
                                     <span>{{ label }}</span>
                                 </label>
                             </div>
@@ -37,6 +41,7 @@
                             <label>속지 페이지 수
                                 <input ref="pageCount" v-model.number="pageCount" type="number" min="2" max="60" step="2" required aria-label="속지 페이지 수" />
                             </label>
+                            </div>
                         </section>
                         <section v-show="activeTab==='style'" id="workshop-panel-style" role="tabpanel" aria-labelledby="workshop-tab-style">
                             <h3>스타일</h3>
@@ -251,7 +256,8 @@
                         <li>{{ currentStyle }}</li>
                         <li>{{ materials.find(([value])=>value===theme.material)?.[1] }}</li>
                         <li>{{ layout.replace(',', ' × ') }}</li>
-                        <li><i :style="{backgroundColor:theme.cover}" aria-hidden="true"></i>{{ theme.cover.toUpperCase() }}</li>
+                        <li>{{ pageCount }}쪽</li>
+                        <li :title="'표지 색상 ' + theme.cover.toUpperCase()"><i :style="{backgroundColor:theme.cover}" aria-hidden="true"></i>표지 색상</li>
                     </ul>
                 </aside>
             </div>

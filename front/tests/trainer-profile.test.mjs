@@ -13,16 +13,16 @@ function profile(api){
     const ctx={...component.data(),...component.methods,user:{id:'a',nickname:'테스트'}}
     return {ctx,component}
 }
-test('trainer profile reads real collection counts and keeps 36–39 distinct from champion',async()=>{
+test('trainer profile reads real collection counts and keeps 48–59 distinct from champion',async()=>{
     const calls=[]
-    const {ctx,component}=profile(owner=>async()=>{calls.push(owner);return {collection:{cards:Array(37),binders:Array(4)}}})
+    const {ctx,component}=profile(owner=>async()=>{calls.push(owner);return {collection:{cards:Array(49),binders:Array(4)}}})
     await ctx.load()
     assert.deepEqual(calls,['a'])
-    assert.deepEqual(ctx.summary,{owner:'a',cards:37,binders:4})
+    assert.deepEqual(ctx.summary,{owner:'a',cards:49,binders:4})
     const journey=component.computed.journey.call(ctx)
     assert.equal(journey.unlockedGymCount,8)
     assert.equal(journey.isChampion,false)
-    assert.equal(journey.remaining,3)
+    assert.equal(journey.remaining,11)
     assert.match(journey.label,/FINAL BATTLE/)
 })
 test('empty collection is real zero while failed or malformed loads do not invent counts',async()=>{

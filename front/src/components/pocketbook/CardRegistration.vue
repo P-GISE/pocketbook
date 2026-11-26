@@ -2,6 +2,9 @@
     <dialog
         ref="dialog"
         id="modal"
+        class="card-scanner"
+        :data-step="step"
+        :aria-label="'카드 등록 · ' + ['카드 종류', '촬영', '이미지 편집', '정보 입력'][step]"
         :class="{ 'info-dialog': step === 3 }"
         @close="
             stopCamera();
@@ -14,8 +17,9 @@
         >
             <div class="sectiontitle">
                 <div>
-                    <p class="eyebrow">SCAN · FIND · COLLECT</p>
-                    <h2>나의 카드 등록하기</h2>
+                    <p class="eyebrow">TRAINER'S CARD SCANNER</p>
+                    <h2><span class="scanner-ball" aria-hidden="true"></span>새로운 카드 발견!</h2>
+                    <p class="scanner-intro">소중한 한 장을 나만의 컬렉션에 담아보세요.</p>
                 </div>
                 <button
                     type="button"
@@ -27,11 +31,11 @@
             </div>
             <ol class="scan-progress" aria-label="등록 단계">
                 <li v-for="(label, index) in ['카드 종류', '촬영', '이미지 편집', '정보 입력']" :key="label" :class="{ active: step === index, complete: step > index }" :aria-current="step === index ? 'step' : undefined">
-                    <span>{{ index + 1 }}</span>{{ label }}
+                    <span>{{ step > index ? '✓' : index + 1 }}</span>{{ label }}
                 </li>
             </ol>
-            <div class="scan-viewport">
-            <div class="scan-track" :style="{ transform: `translateX(-${step * 100}%)` }">
+            <div ref="viewport" class="scan-viewport">
+            <div class="scan-track">
                 <section class="scan-step kind-step" :class="{ current: step === 0 }" :inert="step !== 0 ? '' : null">
                     <h3><em>01</em>어떤 카드를 등록할까요?</h3>
                     <p class="kind-intro">카드 종류에 맞춰 촬영과 정보 확인 방식을 준비할게요.</p>
@@ -51,7 +55,7 @@
                 </section>
                 <section class="scan-step capture-step" :class="{ current: step === 1 }" :inert="step !== 1 ? '' : null">
                     <div class="capture-heading-row">
-                        <h3><em>02</em>카드를 촬영해주세요</h3>
+                        <h3><em>SCAN YOUR CARD</em>새로운 카드를 발견해 볼까요?</h3>
                         <button type="button" class="step-back-compact" @click="goStep(0)">← 카드 종류</button>
                     </div>
                     <div class="capturebar">
@@ -111,17 +115,14 @@
                         {{ cameraStatus }}
                     </p>
                     <div v-if="!cameraActive" class="capture-placeholder">
-                        <span>◎</span><strong>포토카드 한 장을 준비해주세요</strong>
-                        <p>카메라를 켜거나 사진을 업로드하세요.</p>
+                        <span class="scanner-ball" aria-hidden="true"></span><strong>카드 한 장을 준비해주세요</strong>
+                        <p>카메라를 켜거나 사진 한 장을 업로드하세요.</p>
                     </div>
                     <button v-if="photo" type="button" class="primary wide" @click="goStep(2)">이 사진 편집하기 →</button>
                 </section>
                 <section class="scan-step edit-step" :class="{ current: step === 2 }" :inert="step !== 2 ? '' : null">
-                    <h3><em>03</em>이미지를 다듬어주세요</h3>
-                    <div class="edit-toolbar">
-                        <p class="hint">{{ cornerPoints ? '노란 점 네 개를 카드의 바깥 꼭짓점으로 옮긴 뒤 적용하세요.' : '자동 추출하거나 모서리 조절로 카드의 네 꼭짓점을 맞춰주세요.' }}</p>
-                        <button type="button" :disabled="visionBusy" @click="restoreOriginal">원본 되돌리기</button>
-                    </div>
+                    <h3><em>CARD WORKSHOP</em>소중한 카드를 다듬어 볼까요?</h3>
+                    <div class="edit-studio">
                     <div ref="cropFrame" class="edit-preview">
                     <canvas
                         ref="crop"
@@ -131,6 +132,12 @@
                         @pointerup="cropEnd"
                         @pointercancel="cropEnd"
                     ></canvas>
+                    </div>
+                    <aside class="edit-tools" aria-label="카드 이미지 편집 도구">
+                    <div class="edit-toolbar">
+                        <strong>이미지 편집</strong>
+                        <p class="hint">{{ cornerPoints ? '노란 점 네 개를 카드의 바깥 꼭짓점으로 옮긴 뒤 적용하세요.' : '자동 추출하거나 모서리 조절로 카드의 네 꼭짓점을 맞춰주세요.' }}</p>
+                        <button type="button" :disabled="visionBusy" @click="restoreOriginal">↶ 원본 되돌리기</button>
                     </div>
                     <div class="cropactions">
                         <button type="button" :class="{ 'corners-active': !!cornerPoints }" :aria-pressed="!!cornerPoints" :disabled="visionBusy" @click="cornerPoints ? applyCorners() : editCorners()">{{ cornerPoints ? '모서리 적용' : '모서리 사용' }}</button>
@@ -149,6 +156,9 @@
                     >
                         {{ visionStatus }}
                     </p>
+                    <p class="scanner-image-note">꾸밈 요소는 저장되는 사진에 포함되지 않아요.</p>
+                    </aside>
+                    </div>
                 </section>
                 <section class="scan-step info-step" :class="{ current: step === 3 }" :inert="step !== 3 ? '' : null">
                     <template v-if="registrationMode === 'photo'">
@@ -156,7 +166,7 @@
                             <img v-if="scanPreview" :src="scanPreview" decoding="async" alt="등록할 사진" />
                         </figure>
                         <div class="registration-result">
-                            <h3>카드 정보 입력</h3>
+                            <h3><em>CARD DISCOVERY</em>새로운 컬렉션을 확인해요.</h3>
                             <CardInfoFields :form="form" />
                         </div>
                     </template>
@@ -170,20 +180,22 @@
                         <button type="button" class="image-option" :class="{ selected: selectedImage === 'reference', 'is-searching': catalogBusy && !catalogMatch }" :aria-pressed="selectedImage === 'reference'" :disabled="!catalogMatch?.image" @click="selectedImage = 'reference'">
                             <img v-if="catalogMatch?.image" :src="catalogMatch.image" decoding="async" fetchpriority="high" :alt="catalogMatch.name + ' 찾은 이미지'" />
                             <span v-else-if="catalogBusy" class="reference-empty">
-                                <span class="catalog-search">
+                                <span class="catalog-search" aria-hidden="true">
+                                    <span class="scanner-ball"></span>
                                     <span class="catalog-search-caption">
-                                        <strong>카드 찾는 중</strong>
+                                        <strong>도감에서 카드 찾는 중</strong>
                                         <small class="catalog-elapsed">{{ catalogElapsed }}초</small>
                                     </span>
                                     <span class="catalog-search-track" aria-hidden="true"></span>
                                 </span>
                             </span>
                             <span v-else class="reference-empty">{{ catalogMatch ? '기준 이미지 없음' : '자동 비교 후보 없음' }}</span>
-                            <b>찾은 이미지</b>
-                            <span>{{ selectedImage === 'reference' ? '선택됨' : '이 이미지 사용' }}</span>
+                            <b>{{ catalogMatch?.image ? '찾은 이미지' : '기준 이미지' }}</b>
+                            <span>{{ catalogBusy && !catalogMatch ? '조회 중' : !catalogMatch?.image ? '선택할 이미지 없음' : selectedImage === 'reference' ? '선택됨' : '이 이미지 사용' }}</span>
                         </button>
                     </div>
                     <div class="registration-result">
+                    <h3><em>CARD DISCOVERY</em>새로운 컬렉션을 확인해요.</h3>
                     <p class="hint catalog-status" :class="{ 'catalog-status-busy': catalogBusy && !catalogMatch }" role="status">{{ catalogStatus }}</p>
                     <p v-if="catalogMatch && describeRecognition(catalogMatch)" class="hint" role="status">{{ describeRecognition(catalogMatch) }}</p>
                     <fieldset v-if="catalogMatches.length > 1" class="candidate-comparison" aria-label="카드 후보 선택">
@@ -374,11 +386,13 @@ export default {
                 this.scanJob++
                 this.visionBusy = false
                 this.$refs.file.value = ''
-                if (step === 0) this.registrationMode = ''
-                this.photo = this.sourcePhoto = this.original = null
-                this.box = this.point = this.cornerPoints = null
-                this.scanPreview = ''
-                this.draw()
+                if (step === 0) {
+                    this.registrationMode = ''
+                    this.photo = this.sourcePhoto = this.original = null
+                    this.box = this.point = this.cornerPoints = null
+                    this.scanPreview = ''
+                    this.draw()
+                }
             }
             this.step = step
             if (step === 3) {
@@ -395,11 +409,12 @@ export default {
             const request = this.cameraRequest
             this.$nextTick(() => {
                 if (request !== this.cameraRequest || this.step !== step || !this.$refs.dialog?.open) return
+                if (this.$refs.viewport) this.$refs.viewport.scrollTop = 0
                 if (step === 1) this.draw()
                 const heading = this.$refs.dialog.querySelector('.scan-step.current h3')
                 heading?.setAttribute('tabindex', '-1')
                 heading?.focus({ preventScroll: true })
-                if (step === 1) this.startCamera()
+                if (step === 1 && !this.photo) this.startCamera()
             })
         },
         finish() {
@@ -1058,3 +1073,4 @@ export default {
 .reference-results li div { flex:1; min-width:0; font-size:13px; overflow-wrap:anywhere; }
 .reference-results span,.reference-results a { display:block; }
 </style>
+<style scoped src="@/assets/pocketbook/card-scanner.css"></style>
