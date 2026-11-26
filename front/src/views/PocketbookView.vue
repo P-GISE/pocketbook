@@ -347,6 +347,20 @@
                     </template>
                 <section class="gallery-market" aria-labelledby="gallery-market-title">
                     <div class="market-heading"><span class="trainer-kicker">CARD MARKET</span><h3 id="gallery-market-title">카드 마켓</h3></div>
+                <section v-if="auctionSales.length" class="pricebox auction-sales" aria-labelledby="auction-sales-title">
+                    <h3 id="auction-sales-title" class="price-heading">확인된 경매 거래</h3>
+                    <p>과거 낙찰 기록 · 구매자 수수료 포함</p>
+                    <ul>
+                        <li v-for="sale in auctionSales" :key="sale.url">
+                            <b>{{ sale.grade }}</b> · {{ formatOffer(sale) }}
+                            <small>{{ sale.printing }}</small>
+                            <small>{{ sale.date }} · {{ sale.venue }}</small>
+                            <a :href="sale.url" target="_blank" rel="noopener noreferrer">경매 원문 보기 ↗</a>
+                        </li>
+                    </ul>
+                    <small>출처 <a :href="auctionRegister" target="_blank" rel="noopener noreferrer">CardTrack</a> ·
+                        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small>
+                </section>
                 <div v-if="selectedCatalogId" class="pricebox market-offers">
                     <div class="price-heading">구매 가능 최저가</div>
                     <div class="market-settings"><label class="price-selector">배송 국가 코드
@@ -470,6 +484,7 @@ import BinderCover from '@/components/pocketbook/BinderCover.vue'
 import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
 import {correctCardReference} from '@/lib/cardCatalog'
 import {catalogKey,copiesFor,locationsByCard} from '@/lib/collectionTools'
+import { auctionRegister, verifiedAuctions } from '@/lib/verifiedAuctions'
 import { catalogIdFor, priceKey, preferredPrice } from '@/lib/cardDetail'
 import {
     STORAGE_KEY,
@@ -534,6 +549,8 @@ export default {
         selectedCard() {
             return this.cards.find(c => c.id === this.selectedId)
         },
+        auctionRegister() { return auctionRegister },
+        auctionSales() { return Object.hasOwn(verifiedAuctions,this.selectedCatalogId) ? verifiedAuctions[this.selectedCatalogId] : [] },
         selectedCatalogId() { return catalogIdFor(this.selectedCard) },
         selectedCopies() {
             const copies=copiesFor(this.cards,this.selectedCard)
@@ -1506,6 +1523,10 @@ header a.logo {
 .detail-fields :is(dt,dd) { overflow-wrap:anywhere; }
 .detail-fields dt,.pricebox small,.drawer-card-status { font-size:var(--ui-label); }
 .pricebox { padding:clamp(12px,1.5vw,20px); min-width:0; overflow-wrap:anywhere; }
+.auction-sales h3 { margin:0; }
+.auction-sales ul { list-style:none; padding:0; margin:8px 0; }
+.auction-sales li { padding:8px 0; border-block:1px solid var(--line); }
+.auction-sales li small { display:block; }
 .pricebox strong { font-variant-numeric:tabular-nums; }
 .collection .drawer-pagination :is(button,span) { font-size:var(--ui-label); }
 @media(min-width:1180px) {
