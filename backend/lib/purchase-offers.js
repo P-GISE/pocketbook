@@ -10,14 +10,20 @@ const fullcompProducts=new Map([
     ['tcgdex:ja:M6a-158',{handle:'pdtd5o1rpyxc',name:'[M6a]ソルガレオGX【No Mark】158/103'}]
 ])
 const fullcompCache=new Map()
-const fullcompM6a=new Map(Object.entries(require('./fullcomp-m6a-market.json')))
-let fullcompM6aCache
+const fullcompCollections=new Map(Object.entries({
+    p_m6a:require('./fullcomp-m6a-market.json'),
+    ...require('./fullcomp-more-markets.json')
+}))
+const fullcompCollectionsByKey=new Map()
+for(const [collection,printings] of fullcompCollections)
+    for(const key of Object.keys(printings))fullcompCollectionsByKey.set(key,collection)
+const fullcompCollectionCache=new Map()
 
-function fullcompCollectionOffers(products,now){
+function fullcompCollectionOffers(products,now,collection='p_m6a'){
     if(!Array.isArray(products))throw Error('Invalid Fullcomp collection')
     const byHandle=new Map(products.map(product=>[product.handle,product]))
     const offers=new Map()
-    for(const [key,references] of fullcompM6a){
+    for(const [key,references] of Object.entries(fullcompCollections.get(collection)||{})){
         const rows=[]
         for(const {handle,name} of references){
             const product=byHandle.get(handle)
@@ -39,16 +45,19 @@ function fullcompCollectionOffers(products,now){
 }
 
 async function readFullcompMarket(key){
-    if(!fullcompM6a.has(key))return readFullcomp(key)
+    const collection=fullcompCollectionsByKey.get(key)
+    if(!collection)return readFullcomp(key)
     const now=Date.now()
-    if(!(fullcompM6aCache?.until>now)){
-        const result=fetchBounded('https://shopping.fullcomp.jp/collections/p_m6a/products.json?limit=250',
+    let cached=fullcompCollectionCache.get(collection)
+    if(!(cached?.until>now)){
+        const result=fetchBounded('https://shopping.fullcomp.jp/collections/'+collection+'/products.json?limit=250',
             {timeoutMs:7000,maxBytes:4194304,contentType:/^application\/json\b/i})
-            .then(({bytes})=>fullcompCollectionOffers(JSON.parse(bytes.toString('utf8')).products,Date.now()))
+            .then(({bytes})=>fullcompCollectionOffers(JSON.parse(bytes.toString('utf8')).products,Date.now(),collection))
             .catch(()=>null)
-        fullcompM6aCache={until:now+300000,result}
+        cached={until:now+300000,result}
+        fullcompCollectionCache.set(collection,cached)
     }
-    const offers=await fullcompM6aCache.result
+    const offers=await cached.result
     if(offers)return offers.get(key)
     return fullcompProducts.has(key)?readFullcomp(key):null
 }
@@ -78,16 +87,25 @@ async function verifiedOfferIndex(path){
 }
 const sweetsProduct='https://www.sweetsandgeeks.com/products/charizard-vstar-secrethp-swsh09-brilliant-stars-174-172'
 let sweetsCache
-const foilCityProduct='https://foilcitycards.com/products/charizard-vstar-174-172-brilliant-stars/'
-let foilCityCache
+const foilCityProducts=new Map([
+    ['tcgdex:en:swsh9-174',{slug:'charizard-vstar-174-172-brilliant-stars',name:'Charizard VSTAR - 174/172 (Brilliant Stars)'}],
+    ['tcgdex:en:swsh10.5-081',{slug:'dragonite-vstar-secret-081-078-pokemon-go',
+        name:'Dragonite VSTAR (Secret) - 081/078 (Pok&egrave;mon Go)',image:'/site/assets/files/11585/1600_-_2026-10-26t160943_398.600x0.jpg'}],
+    ['tcgdex:en:sv03.5-181',{slug:'dragonair-181-165',
+        name:'Dragonair - 181/165 (Pok&eacute;mon 151)',image:'/site/assets/files/5559/1600_-_2026-09-08t120224_571.600x0.jpg'}]
+])
+const foilCityCache=new Map()
 
-function readFoilCity(){
+function readFoilCity(key){
     const now=Date.now()
-    if(foilCityCache?.until>now)return foilCityCache.result
+    const cached=foilCityCache.get(key)
+    if(cached?.until>now)return cached.result
+    const expected=foilCityProducts.get(key)
+    const foilCityProduct='https://foilcitycards.com/products/'+expected.slug+'/'
     const result=fetchBounded(foilCityProduct,{timeoutMs:4500,maxBytes:1048576,contentType:/^text\/html\b/i})
         .then(({bytes})=>{
             const html=bytes.toString('utf8')
-            if(!html.includes('Charizard VSTAR - 174/172 (Brilliant Stars)'))return null
+            if(!html.includes(expected.name)||(expected.image&&!html.includes('src="'+expected.image+'"')))return null
             const shipping=html.match(/\$(\d+)\.(\d{2}) shipping anywhere in Canada &mdash; free on orders of \$(\d+) or more/)
             const data=html.match(/const conditionsData = (\[[^\r\n]+\]);/)?.[1]
             if(!shipping||!data)return null
@@ -95,11 +113,11 @@ function readFoilCity(){
                 if(condition.ref_value!=='nm'||condition.stock<=0||!Number.isSafeInteger(condition.stock)||
                     !Number.isSafeInteger(condition.price)||condition.price<=0)return []
                 const shippingMinor=condition.price>=Number(shipping[3])*100?0:Number(shipping[1])*100+Number(shipping[2])
-                return [{key:'tcgdex:en:swsh9-174',country:'CA',grade:'raw',seller:'Foil City Cards · NM',
+                return [{key,country:'CA',grade:'raw',seller:'Foil City Cards · NM',
                     url:foilCityProduct,currency:'CAD',priceMinor:condition.price,shippingMinor,available:true,expiresAt:Date.now()+300000}]
             })
         }).catch(()=>null)
-    foilCityCache={until:now+300000,result}
+    foilCityCache.set(key,{until:now+300000,result})
     return result
 }
 const hare2Product='https://www.hare2buy.com/product/23612'
@@ -270,12 +288,12 @@ async function readPurchaseOffers(params){
             productLinks.push({seller:'번개장터',url:bunjangProduct})
     }
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
-    const usesFullcomp=(fullcompM6a.has(params.key)||fullcompProducts.has(params.key))&&params.country==='JP'&&params.grade==='raw'
+    const usesFullcomp=(fullcompCollectionsByKey.has(params.key)||fullcompProducts.has(params.key))&&params.country==='JP'&&params.grade==='raw'
     const usesSweets=params.key==='tcgdex:en:swsh9-174'&&params.country==='US'&&params.grade==='raw'
-    const usesFoilCity=params.key==='tcgdex:en:swsh9-174'&&params.country==='CA'&&params.grade==='raw'
+    const usesFoilCity=foilCityProducts.has(params.key)&&params.country==='CA'&&params.grade==='raw'
     const usesBunjang=params.key==='pokemon-korea:ko:BS2026002061'&&params.country==='KR'&&params.grade==='raw'
     const shopRows=usesFullcomp?await readFullcompMarket(params.key):usesSweets?await readSweets():
-        usesFoilCity?await readFoilCity():usesBunjang?await readBunjang():null
+        usesFoilCity?await readFoilCity(params.key):usesBunjang?await readBunjang():null
     if(shopRows?.length&&usesBunjang)productLinks.pop()
     if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang?'unavailable':'not_configured',
         ...lowestOffers(shopRows||[],params),productLinks}
@@ -287,15 +305,15 @@ async function readPurchaseOffers(params){
 async function snapshotMarkets(){
     const markets=new Map()
     const add=(key,country,grade='raw')=>{
-        if(typeof key!=='string'||!/^[-\w]+:(ko|ja|en):[-\w]+$/.test(key)||
+        if(typeof key!=='string'||!/^[-\w]+:(ko|ja|en):[-.\w]+$/.test(key)||
             typeof country!=='string'||!(/^[A-Z]{2}$/).test(country)||
             typeof grade!=='string'||!(/^[a-z0-9-]{1,36}$/).test(grade))return
         markets.set(JSON.stringify([key,country,grade]),{key,country,grade})
     }
     for(const key of fullcompProducts.keys())add(key,'JP')
-    for(const key of fullcompM6a.keys())add(key,'JP')
+    for(const key of fullcompCollectionsByKey.keys())add(key,'JP')
     add('pokemon-korea:ko:BS2026002061','KR')
-    add('tcgdex:en:swsh9-174','CA')
+    for(const key of foilCityProducts.keys())add(key,'CA')
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
     if(path){
         for(const [key,rows] of await verifiedOfferIndex(path))
