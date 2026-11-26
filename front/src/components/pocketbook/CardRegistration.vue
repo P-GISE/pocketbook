@@ -369,12 +369,12 @@ export default {
         goStep(step) {
             if (step > 1 && !this.photo) return
             if (step !== 1) this.stopCamera()
-            if (step === 0) {
+            if (step <= 1) {
                 this.invalidate()
                 this.scanJob++
                 this.visionBusy = false
                 this.$refs.file.value = ''
-                this.registrationMode = ''
+                if (step === 0) this.registrationMode = ''
                 this.photo = this.sourcePhoto = this.original = null
                 this.box = this.point = this.cornerPoints = null
                 this.scanPreview = ''
@@ -900,7 +900,7 @@ export default {
             this.catalogPriceAbort=controller
             this.catalogPriceBusy=true
             this.catalogPriceMessage=card.prices?.length?'저장된 가격을 표시하며 최신 정보를 확인 중입니다.':'최신 가격을 확인하고 있어요.'
-            const current=()=>job===this.catalogPriceJob&&!controller.signal.aborted&&this.catalogMatch?.id===card.id&&this.step===2&&this.$refs.dialog?.open
+            const current=()=>job===this.catalogPriceJob&&!controller.signal.aborted&&this.catalogMatch?.id===card.id&&this.step===3&&this.$refs.dialog?.open
             try {
                 const segment=/^\d+$/.test(id)?id:'remote/'+encodeURIComponent(id)
                 const {data}=await this.$axios.get(`/cards/catalog/${segment}/prices`,{params:{refresh:'0'},signal:controller.signal,timeout:90000})

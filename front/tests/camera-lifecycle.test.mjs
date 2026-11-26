@@ -6,7 +6,7 @@ const source=await readFile(new URL('../src/components/pocketbook/CardRegistrati
 const script=source.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}; return')
 function fixture(fileImage=async()=>{}){
  const component=new Function('markRaw','fileImage',script)(v=>v,fileImage),notices=[]
- const ctx={...component.data(),$refs:{file:{value:''},video:{srcObject:null},dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn?.(),$emit:(event,message)=>notices.push({event,message})}
+ const ctx={...component.data(),step:1,registrationMode:'pokemon',$refs:{file:{value:''},video:{srcObject:null},dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn?.(),$emit:(event,message)=>notices.push({event,message})}
  for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
  ctx.draw=()=>{};ctx.straighten=async()=>{}
  return {component,ctx,notices}
@@ -92,7 +92,7 @@ test('a queued return to capture cannot restart camera after close or unmount',(
  for(const unmount of [false,true]){
   const {component,ctx}=fixture();let queued,starts=0
   ctx.$nextTick=fn=>{queued=fn};ctx.startCamera=()=>{starts++}
-  ctx.goStep(0);ctx.$refs.dialog.open=false
+  ctx.goStep(1);ctx.$refs.dialog.open=false
   if(unmount){component.beforeUnmount.call(ctx);ctx.$refs={}}
   else{ctx.stopCamera();ctx.invalidate()}
   assert.doesNotThrow(()=>queued());assert.equal(starts,0)
@@ -111,7 +111,7 @@ test('closing and reopening registration discards a previous pending decode',asy
  const pending=ctx.upload({target:{files:[{}]}})
  ctx.$refs.dialog.open=false;ctx.stopCamera();ctx.invalidate();ctx.$refs.dialog.open=true
  resolve(photo('previous session'));await pending
- assert.equal(ctx.photo,null);assert.equal(ctx.step,0)
+ assert.equal(ctx.photo,null);assert.equal(ctx.step,1)
 })
 
 test('a stale decode rejection cannot replace the current upload status',async()=>{
@@ -124,7 +124,7 @@ test('a stale decode rejection cannot replace the current upload status',async()
 test('the current invalid image reports its error and leaves the dialog usable',async()=>{
  const {ctx,notices}=fixture(async()=>{throw Error('invalid image')})
  await ctx.upload({target:{files:[{}]}})
- assert.deepEqual(notices,[{event:'notice',message:'invalid image'}]);assert.equal(ctx.step,0);assert.equal(ctx.photo,null)
+ assert.deepEqual(notices,[{event:'notice',message:'invalid image'}]);assert.equal(ctx.step,1);assert.equal(ctx.photo,null)
 })
 
 test('camera permission denial falls back to upload without keeping a stream',async()=>{
