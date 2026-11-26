@@ -1350,7 +1350,7 @@ dialog.image-zoom { position:fixed; inset:0; margin:auto; width:min(1120px, calc
     min-height: calc(100dvh - 33px);
     background: var(--paper);
     color: var(--ink);
-    font: 14px 'DM Sans', 'Noto Sans KR', sans-serif;
+    font: var(--ui-text)/1.5 var(--ui-font);
 }
 .drawer-drop-cue {
     display: block;
@@ -1747,4 +1747,32 @@ header a.logo {
 .collection .drawer-pagination { display:flex; align-items:center; justify-content:center; gap:8px; padding-top:10px; min-height:40px; flex-shrink:0; }
 .collection .drawer-pagination button { flex:0 0 auto; min-width:42px; min-height:44px; width:auto; padding:5px 8px; font-size:11px; line-height:1.2; white-space:nowrap; margin:0; }
 .collection .drawer-pagination > span { flex:0 0 auto; min-width:34px; font-size:11px; line-height:1.2; white-space:nowrap; text-align:center; }
+
+.workspace { gap:var(--ui-gap); }
+.workspace > :is(.collection,.binderarea,.detail) { min-width:0; }
+.workspace > :is(.collection,.detail) { padding:clamp(12px,1.1vw,20px); }
+.workspace h2,.zoom-heading h2 { font-size:var(--ui-heading); line-height:1.3; letter-spacing:-.025em; }
+.detail-fields :is(dt,dd) { overflow-wrap:anywhere; }
+.detail-fields dt,.pricebox small,.drawer-card-status { font-size:var(--ui-label); }
+.pricebox { padding:clamp(12px,1.5vw,20px); min-width:0; overflow-wrap:anywhere; }
+.pricebox strong { font-variant-numeric:tabular-nums; }
+.pocketbook > header .header-actions button { font-size:var(--ui-label); min-height:40px; }
+.collection .drawer-pagination :is(button,span) { font-size:var(--ui-label); }
+@media(min-width:1180px) {
+    .workspace { grid-template-columns:minmax(180px,clamp(185px,15vw,244px)) minmax(0,1fr) minmax(180px,clamp(185px,15vw,244px)); }
+}
+@media(max-width:900px) {
+    .pocketbook > header { height:auto; min-height:0; grid-template-columns:minmax(0,1fr); padding:8px var(--page-gutter,16px); }
+    .pocketbook > header .binder-toolbar-group { grid-column:1; grid-row:1; min-width:0; }
+    .pocketbook > header .header-actions { grid-column:1; grid-row:2; justify-self:start; flex-wrap:wrap; }
+    .pocketbook > header .header-actions button { min-height:44px; }
+}
+@media(max-width:700px) {
+    .workspace > .collection #library { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .workspace > .collection #library .librarycard img { height:clamp(118px,35vw,176px); }
+    dialog.image-zoom { width:calc(100% - 20px); max-height:calc(100dvh - 20px); padding:14px; }
+}
+@media(min-width:520px) and (max-width:700px) {
+    .workspace > .collection #library { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
 </style>

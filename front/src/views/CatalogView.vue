@@ -155,10 +155,16 @@ export default {
 .comparison{justify-content:center;gap:16px}
 .comparison figure{min-width:min(100%,150px);overflow-wrap:anywhere}
 .edge-proof{justify-content:center}
+.catalog-page { padding-block:clamp(20px,3vw,40px); }
+.catalog-title-row h1 { font-size:clamp(1.5rem,1.2rem + 1vw,2rem); line-height:1.25; letter-spacing:-.03em; }
+.cards { gap:var(--ui-gap); }
+.cards small,.comparison figcaption,.edge-proof figcaption { font-size:var(--ui-label); }
 @media(max-width:600px){
     .catalog-page form{grid-template-columns:minmax(0,1fr) auto}
     .catalog-page form>input{grid-column:1/-1}
     .catalog-page select{width:100%}
     .catalog-page input,.catalog-page select{font-size:16px}
+    .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .cards article { padding:10px; }
 }
 </style>

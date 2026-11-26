@@ -69,5 +69,8 @@ export default {
 .account-nav .account-nav-links { margin-left:auto; }
 .account-nav .account-brand { gap:0; }
 .account-brand strong { font-size:18px; line-height:22px; }
-.account-brand > span { font-size:6px; line-height:10px; }
+.account-brand > span { font-size:.625rem; line-height:1.2; }
+.account-nav .account-nav-links { min-width:0; }
+.account-nav-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.account-nav .account-nav-links a { flex-shrink:0; }
 </style>

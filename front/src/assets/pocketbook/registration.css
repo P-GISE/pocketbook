@@ -544,3 +544,12 @@ dialog#modal.info-dialog { width:min(1120px,calc(100vw - 32px)); }
 }
 @media(max-width:480px) { .step-back-compact { min-height:28px; padding:4px 7px; font-size:9px; } }
 @media(max-height:600px) { .card-kind-card { min-height:110px; } }
+
+.scan-step h3 { font-size:var(--ui-heading); line-height:1.35; }
+.scan-step :is(.hint,.kind-intro,.kind-copy small), .scan-progress li { font-size:var(--ui-label); }
+.scan-step :is(.kind-copy,.registration-result,.catalog-info) { min-width:0; overflow-wrap:anywhere; }
+.scan-step .step-back-compact { min-height:44px; font-size:var(--ui-label); }
+@media(max-width:480px) {
+    .scan-progress { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px; }
+    .scan-step input:not([type=file]),.scan-step select,.scan-step textarea { font-size:16px; }
+}
