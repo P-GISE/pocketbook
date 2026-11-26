@@ -438,6 +438,43 @@
                         </dl>
                         <button type="button" :disabled="Boolean(storageError)" @click="startDetailEdit">수정하기</button>
                     </template>
+                <div v-if="selectedCatalogId" class="pricebox">
+                    <div class="price-heading">구매 가능 최저가</div>
+                    <label class="price-selector">배송 국가 코드
+                        <input v-model.trim="offerCountry" maxlength="2" placeholder="KR, JP, US" @change="loadOffers">
+                    </label>
+                    <label class="price-selector">등급
+                        <select v-model="offerGrade" @change="loadOffers">
+                            <option v-for="[value,label] in offerGrades" :key="value" :value="value">{{ label }}</option>
+                        </select>
+                    </label>
+                    <p role="status" v-if="offerBusy">매물을 확인하고 있어요.</p>
+                    <p role="status" v-else-if="!offers.totals.length && !offers.shippingUnknown.length">{{ offerMessage }}</p>
+                    <template v-for="offer in offers.totals" :key="offer.currency">
+                        <strong>{{ formatOffer(offer) }} · 배송비 포함</strong>
+                        <a class="purchase-link" :href="offer.url" target="_blank" rel="noopener noreferrer">{{ offer.seller }}에서 구매하기 ↗</a>
+                    </template>
+                    <template v-for="offer in offers.shippingUnknown" :key="'unknown-'+offer.currency">
+                        <small>{{ formatOffer(offer) }} · 카드값만 · 배송비 미확인</small>
+                        <a :href="offer.url" target="_blank" rel="noopener noreferrer">{{ offer.seller }} 매물 확인 ↗</a>
+                    </template>
+                    <small v-if="offers.totals.length>1">통화별 최저가 · 세금 별도</small>
+                    <small v-else-if="offers.totals.length">세금 별도</small>
+                    <template v-for="product in offers.productLinks" :key="product.url">
+                        <a class="purchase-link" :href="product.url" target="_blank" rel="noopener noreferrer">{{ product.seller }}에서 상품 보기 ↗</a>
+                        <small>구매가와 배송 가능 여부는 상품 페이지에서 확인해주세요.</small>
+                    </template>
+                </div>
+                <div v-if="offers.buyback" class="pricebox">
+                    <div class="price-heading">판매가 · 매입처 공시 가격</div>
+                    <strong>{{ formatOffer(offers.buyback) }}</strong>
+                    <a class="purchase-link" :href="offers.buyback.url" target="_blank" rel="noopener noreferrer">{{ offers.buyback.seller }} 매입 조건 보기 ↗</a>
+                    <small>매입처 기준이며 카드 상태에 따라 감액될 수 있어요.</small>
+                </div>
+                <div v-else-if="offers.buybackLink" class="pricebox">
+                    <div class="price-heading">판매가</div>
+                    <a class="purchase-link" :href="offers.buybackLink.url" target="_blank" rel="noopener noreferrer">{{ offers.buybackLink.seller }}에서 현금 매입가 확인 ↗</a>
+                </div>
                 <div class="pricebox">
                     <div class="price-heading"><span>해외 시세</span><span>{{ providerLabel(currentQuote?.provider) }}</span></div>
                     <strong>{{ currentQuote ? formatQuote(currentQuote) : priceBusy ? '가격 조회 중…' : '가격 정보 없음' }}</strong>
@@ -556,6 +593,11 @@ export default {
             storageError: '',
             backupBusy: false,
             detailDraft: null,
+            offerCountry:'KR',offerGrade:'raw',offerJob:0,offerBusy:false,offerMessage:'',
+            offers:{totals:[],shippingUnknown:[]},
+            offerGrades:[['raw','미등급'],['psa-10','PSA 10'],['bgs-10','BGS 10'],
+                ['bgs-black-label-10','BGS Black Label 10'],['cgc-10','CGC 10'],['cgc-pristine-10','CGC Pristine 10'],
+                ['sgc-10','SGC 10'],['tag-10','TAG 10'],['ace-10','ACE 10']],
             livePrices: [], selectedPriceKey: '', priceBusy: false, priceMessage: '', priceStale:false,
             priceCheckedAt: null, priceJob: 0, priceTimer: null, zoomOpen: false,
             priceStatus: '', priceCached: false, unsupportedPriceId: null, priceLoadingId: null, priceLoadingSelection: null
@@ -718,6 +760,30 @@ export default {
         variantLabel(value) { return ({unspecified:'미지정',holo:'홀로',holofoil:'홀로',normal:'일반','reverse-holofoil':'리버스 홀로',reverse:'리버스 홀로'})[value]||value },
         priceTypeLabel(value) { return ({trend:'추세가',marketPrice:'시장가',low:'최저가',lowPrice:'최저가',midPrice:'중간가',highPrice:'최고가',directLowPrice:'Direct 최저가',avg:'평균가',avg1:'1일 평균',avg7:'7일 평균',avg30:'30일 평균'})[value]||value },
         formatQuote(quote) { return new Intl.NumberFormat('ko-KR',{style:'currency',currency:quote.currency}).format(quote.amount) },
+        formatOffer(offer) {
+            const formatter=new Intl.NumberFormat('ko-KR',{style:'currency',currency:offer.currency})
+            return formatter.format(offer.amountMinor/10**formatter.resolvedOptions().maximumFractionDigits)
+        },
+        async loadOffers(){
+            const key=this.selectedCatalogId,country=this.offerCountry.toUpperCase(),grade=this.offerGrade
+            const job=++this.offerJob
+            this.offers={totals:[],shippingUnknown:[]}
+            this.offerBusy=false
+            if(!key||!(/^[A-Z]{2}$/).test(country)){
+                this.offerMessage='배송 국가 코드 두 글자를 입력해주세요.'
+                return
+            }
+            this.offerBusy=true
+            const current=()=>job===this.offerJob&&key===this.selectedCatalogId
+            try{
+                const {data}=await this.$axios.get('/cards/catalog/offers/'+encodeURIComponent(key),
+                    {params:{country,grade},timeout:10000})
+                if(!current())return
+                this.offers=data
+                this.offerMessage=data.status==='available'?'이 조건으로 구매 가능한 매물이 없습니다.':'매물 정보를 확인할 수 없습니다.'
+            }catch{if(current())this.offerMessage='매물 정보를 불러오지 못했습니다.'}
+            finally{if(current())this.offerBusy=false}
+        },
         formatPriceTime(value) { const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('ko-KR'):'기준 시각 없음' },
         async loadSelectedPrices(force=false) {
             const id=this.selectedCatalogId,selected=this.selectedId
@@ -763,7 +829,7 @@ export default {
                 this.notify('카드 정보를 수정했어요.')
             }
         },
-        openImageZoom() { this.$refs.imageZoom.showModal();this.zoomOpen=true;this.loadSelectedPrices() },
+        openImageZoom() { this.$refs.imageZoom.showModal();this.zoomOpen=true;this.loadSelectedPrices();this.loadOffers() },
         onZoomBackdrop(event) { if(event.target===this.$refs.imageZoom){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close()} },
         coverStyle,
         bookmarkStyle(color){return {'--bookmark-color':BOOKMARK_COLORS[color] || BOOKMARK_COLORS.rose}},

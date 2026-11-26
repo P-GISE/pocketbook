@@ -1,0 +1,222 @@
+const {readFile}=require('node:fs/promises')
+const {fetchBounded}=require('./upstream')
+const kreamProducts=new Map([
+    ['pokemon-korea:ko:BS2023001092','805318'],
+    ['pokemon-korea:ko:BS2023001092m','805317'],
+    ['pokemon-korea:ko:BS2024019152','803129']
+])
+const fullcompProducts=new Map([
+    ['tcgdex:ja:M6a-160',{handle:'pdwdfh2dwb80',name:'[M6a]ピカチュウ&ゼクロムGX【No Mark】160/103'}],
+    ['tcgdex:ja:M6a-158',{handle:'pdtd5o1rpyxc',name:'[M6a]ソルガレオGX【No Mark】158/103'}]
+])
+const fullcompCache=new Map()
+const sweetsProduct='https://www.sweetsandgeeks.com/products/charizard-vstar-secrethp-swsh09-brilliant-stars-174-172'
+let sweetsCache
+const foilCityProduct='https://foilcitycards.com/products/charizard-vstar-174-172-brilliant-stars/'
+let foilCityCache
+
+function readFoilCity(){
+    const now=Date.now()
+    if(foilCityCache?.until>now)return foilCityCache.result
+    const result=fetchBounded(foilCityProduct,{timeoutMs:4500,maxBytes:1048576,contentType:/^text\/html\b/i})
+        .then(({bytes})=>{
+            const html=bytes.toString('utf8')
+            if(!html.includes('Charizard VSTAR - 174/172 (Brilliant Stars)'))return null
+            const shipping=html.match(/\$(\d+)\.(\d{2}) shipping anywhere in Canada &mdash; free on orders of \$(\d+) or more/)
+            const data=html.match(/const conditionsData = (\[[^\r\n]+\]);/)?.[1]
+            if(!shipping||!data)return null
+            return JSON.parse(data).flatMap(condition=>{
+                if(condition.ref_value!=='nm'||condition.stock<=0||!Number.isSafeInteger(condition.stock)||
+                    !Number.isSafeInteger(condition.price)||condition.price<=0)return []
+                const shippingMinor=condition.price>=Number(shipping[3])*100?0:Number(shipping[1])*100+Number(shipping[2])
+                return [{key:'tcgdex:en:swsh9-174',country:'CA',grade:'raw',seller:'Foil City Cards · NM',
+                    url:foilCityProduct,currency:'CAD',priceMinor:condition.price,shippingMinor,available:true,expiresAt:Date.now()+300000}]
+            })
+        }).catch(()=>null)
+    foilCityCache={until:now+300000,result}
+    return result
+}
+const hare2Product='https://www.hare2buy.com/product/23612'
+let hare2Cache
+const trainersProduct='https://buy.trainers.kr/series/M3'
+let trainersCache
+const cardCavernProduct='https://www.cardcaverntradingcards.com/products/charizard-vstar-hyper-rare-174-172-brilliant-stars'
+const bunjangProduct='https://m.bunjang.co.kr/products/450209933'
+let bunjangCache
+
+function readBunjang(){
+    const now=Date.now()
+    if(bunjangCache?.until>now)return bunjangCache.result
+    const result=fetchBounded('https://globalbunjang.com/product/450209933',
+        {timeoutMs:4500,maxBytes:1048576,contentType:/^text\/html\b/i})
+        .then(({bytes})=>{
+            const html=bytes.toString('utf8').replaceAll('\\"','"')
+            const listing=html.match(/"name":"한판 포켓몬 카드 나옹 ex m3 061 080 RR A급","nameGlobal":[^]*?"description":"([^"]{1,2500})","descriptionGlobal":"[^"]{1,2500}","price":(\d{1,8}),[^{}]{0,500}"saleStatus":"SELLING","condition":"LIGHTLY_USED",[^{}]{0,150}"imageUrl":"https:\/\/media\.bunjang\.co\.kr\/product\/450209933_\{cnt\}_[^"]+","imageCount":\d+,"qty":([1-9]\d*)/)
+            if(!listing)return null
+            const shipping=listing[1].match(/모든 택배는 CJ 대한통운으로만 발송 되며, 택배비는 ([1-9]\d?)천원 입니다/)
+            if(!shipping||/최소 주문|이상부터 구매|이상만 주문/.test(listing[1]))return null
+            return [{key:'pokemon-korea:ko:BS2026002061',country:'KR',grade:'raw',seller:'번개장터 · A급 · 도서산간 추가',
+                url:bunjangProduct,currency:'KRW',priceMinor:Number(listing[2]),shippingMinor:Number(shipping[1])*1000,
+                available:true,expiresAt:Date.now()+300000}]
+        }).catch(()=>null)
+    bunjangCache={until:now+300000,result}
+    return result
+}
+
+function readTrainersBuyback(){
+    const now=Date.now()
+    if(trainersCache?.until>now)return trainersCache.result
+    const result=fetchBounded(trainersProduct,{timeoutMs:4500,maxBytes:2097152,contentType:/^text\/html\b/i})
+        .then(({bytes})=>{
+            const html=bytes.toString('utf8')
+            const rows=[...html.matchAll(/<p\b[^>]*title="나옹ex">나옹ex<\/p><p\b[^>]*>061\/080<\/p><div\b[^>]*>[^]*?<\/div>/g)]
+            if(rows.length!==1)return null
+            const price=rows[0][0].match(/<span class="font-display text-control font-extrabold whitespace-nowrap[^"]*">([\d,]+)<!-- -->원<\/span>/)?.[1]
+            const amountMinor=Number(price?.replaceAll(',',''))
+            if(!Number.isSafeInteger(amountMinor)||amountMinor<=0)return null
+            return {seller:'트레이너스',url:trainersProduct,currency:'KRW',amountMinor}
+        }).catch(()=>null)
+    trainersCache={until:now+300000,result}
+    return result
+}
+
+function readHare2Buyback(){
+    const now=Date.now()
+    if(hare2Cache?.until>now)return hare2Cache.result
+    const result=fetchBounded(hare2Product,{timeoutMs:4500,maxBytes:1048576,contentType:/^text\/html\b/i})
+        .then(({bytes})=>{
+            const html=bytes.toString('utf8')
+            if(!html.includes('<span class="goods_name">ピカチュウ&amp;ゼクロムGX(-){雷}〈160/103〉[M6a]</span>')||
+                !/<div class="detail_section box_both_ends_space stock">\s*買取募集中！\s*<\/div>/.test(html))return null
+            const price=html.match(/id="pricech"><span class="currency_label before_price">￥<\/span>(\d{1,3}(?:,\d{3})*)<\/span>/)?.[1]
+            const amountMinor=Number(price?.replaceAll(',',''))
+            if(!Number.isSafeInteger(amountMinor)||amountMinor<=0)return null
+            return {seller:'하루레루야2',url:hare2Product,currency:'JPY',amountMinor}
+        }).catch(()=>null)
+    hare2Cache={until:now+300000,result}
+    return result
+}
+
+function readSweets(){
+    const now=Date.now()
+    if(sweetsCache?.until>now)return sweetsCache.result
+    const result=fetchBounded(sweetsProduct,{timeoutMs:4500,maxBytes:1048576,contentType:/^text\/html\b/i})
+        .then(({bytes})=>{
+            for(const script of bytes.toString('utf8').matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)){
+                let page
+                try{page=JSON.parse(script[1])}catch{continue}
+                if(page?.['@type']!=='Product'||page.name!=='Charizard VSTAR (Secret)(HP) SWSH09: Brilliant Stars # 174/172')continue
+                return (Array.isArray(page.offers)?page.offers:[page.offers]).flatMap(offer=>{
+                    const cents=Math.round(Number(offer?.price)*100)
+                    if(!/^https?:\/\/schema\.org\/InStock$/.test(offer?.availability)||offer.priceCurrency!=='USD'||
+                        !Number.isSafeInteger(cents)||cents<=0||typeof offer.url!=='string'||
+                        !offer.url.startsWith(sweetsProduct+'?variant=')||!/^\d+$/.test(offer.url.slice(sweetsProduct.length+9)))return []
+                    return [{key:'tcgdex:en:swsh9-174',country:'US',grade:'raw',seller:'Sweets and Geeks · HP',
+                        url:offer.url,currency:'USD',priceMinor:cents,shippingMinor:null,available:true,expiresAt:Date.now()+300000}]
+                })
+            }
+            throw Error('Sweets and Geeks printing metadata unavailable')
+        }).catch(()=>null)
+    sweetsCache={until:now+300000,result}
+    return result
+}
+
+function fullcompOffers(html,now,key='tcgdex:ja:M6a-160'){
+    const expected=fullcompProducts.get(key)
+    const productUrl='https://shopping.fullcomp.jp/products/'+expected.handle
+    const rows=[]
+    for(const script of html.matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)){
+        let product
+        try{product=JSON.parse(script[1])}catch{continue}
+        if(product?.['@type']!=='ProductGroup'||
+            product.name!==expected.name)continue
+        for(const variant of Array.isArray(product.hasVariant)?product.hasVariant:[]){
+            const quote=variant?.offers
+            const condition=variant?.name?.slice(expected.name.length)
+            if(!variant?.name?.startsWith(expected.name)||![' - 中古A',' - 中古B'].includes(condition)||
+                !/^https?:\/\/schema\.org\/InStock$/.test(quote?.availability)||
+                quote.priceCurrency!=='JPY'||!/^\d{1,8}$/.test(quote.price)||
+                typeof quote.url!=='string'||!quote.url.startsWith(productUrl+'?variant=')||
+                !/^\d+$/.test(quote.url.slice(productUrl.length+9)))continue
+            const priceMinor=Number(quote.price)
+            rows.push({key,country:'JP',grade:'raw',seller:'Fullcomp · '+variant.name.slice(-3),
+                url:quote.url,currency:'JPY',priceMinor,shippingMinor:priceMinor>=5000?0:250,available:true,expiresAt:now+300000})
+        }
+        return rows
+    }
+    throw Error('Fullcomp printing metadata unavailable')
+}
+
+function readFullcomp(key){
+    const now=Date.now()
+    const cached=fullcompCache.get(key)
+    if(cached?.until>now)return cached.result
+    const url='https://shopping.fullcomp.jp/products/'+fullcompProducts.get(key).handle
+    const result=fetchBounded(url,{timeoutMs:4500,maxBytes:524288,contentType:/^text\/html\b/i})
+        .then(({bytes})=>fullcompOffers(bytes.toString('utf8'),Date.now(),key))
+        .catch(()=>null)
+    fullcompCache.set(key,{until:now+300000,result})
+    return result
+}
+
+function lowestOffers(rows,{key,country,grade,now=Date.now()}){
+    const totals=new Map(),unknown=new Map()
+    for(const item of rows){
+        if(item?.key!==key||item.country!==country||item.grade!==grade||
+            item.available!==true||!Number.isFinite(item.expiresAt)||item.expiresAt<=now||
+            !Number.isSafeInteger(item.priceMinor)||item.priceMinor<=0||
+            typeof item.seller!=='string'||!item.seller.trim()||item.seller.length>120||
+            !/^[A-Z]{3}$/.test(item.currency))continue
+        let url
+        try{url=new URL(item.url)}catch{continue}
+        if(url.protocol!=='https:'||url.username||url.password)continue
+        const shipping=item.shippingMinor
+        if(shipping!==null&&(!Number.isSafeInteger(shipping)||shipping<0||
+            !Number.isSafeInteger(item.priceMinor+shipping)))continue
+        const group=shipping===null?unknown:totals
+        const amount=shipping===null?item.priceMinor:item.priceMinor+shipping
+        if((group.get(item.currency)?.amountMinor??Infinity)<=amount)continue
+        group.set(item.currency,{seller:item.seller,url:url.href,currency:item.currency,
+            priceMinor:item.priceMinor,shippingMinor:shipping,amountMinor:amount})
+    }
+    return {totals:[...totals.values()],shippingUnknown:[...unknown.values()]}
+}
+
+async function purchaseOffers(params){
+    const [offers,buyback]=await Promise.all([
+        readPurchaseOffers(params),
+        params.grade!=='raw' ? null :
+            params.key==='tcgdex:ja:M6a-160' ? readHare2Buyback() :
+            params.key==='pokemon-korea:ko:BS2026002061' ? readTrainersBuyback() : null
+    ])
+    if(buyback)return {...offers,buyback}
+    if(params.grade==='raw'&&params.key==='tcgdex:en:swsh9-174')
+        return {...offers,buybackLink:{seller:'Card Cavern',url:cardCavernProduct}}
+    return offers
+}
+
+async function readPurchaseOffers(params){
+    const product=params.grade==='raw'&&kreamProducts.get(params.key)
+    const productLinks=product?[{seller:'KREAM',url:'https://kream.co.kr/products/'+product}]:[]
+    if(params.grade==='raw'&&params.key==='pokemon-korea:ko:BS2026002061'){
+        productLinks.push({seller:'도감',url:'https://www.dogam.app/cards/01KW1C5R9SN2KF6QBXSY9SZY4W'})
+        if(params.country==='KR')
+            productLinks.push({seller:'번개장터',url:bunjangProduct})
+    }
+    const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
+    const usesFullcomp=fullcompProducts.has(params.key)&&params.country==='JP'&&params.grade==='raw'
+    const usesSweets=params.key==='tcgdex:en:swsh9-174'&&params.country==='US'&&params.grade==='raw'
+    const usesFoilCity=params.key==='tcgdex:en:swsh9-174'&&params.country==='CA'&&params.grade==='raw'
+    const usesBunjang=params.key==='pokemon-korea:ko:BS2026002061'&&params.country==='KR'&&params.grade==='raw'
+    const shopRows=usesFullcomp?await readFullcomp(params.key):usesSweets?await readSweets():
+        usesFoilCity?await readFoilCity():usesBunjang?await readBunjang():null
+    if(shopRows?.length&&usesBunjang)productLinks.pop()
+    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang?'unavailable':'not_configured',
+        ...lowestOffers(shopRows||[],params),productLinks}
+    try{
+        const rows=JSON.parse(await readFile(path,'utf8'))
+        if(!Array.isArray(rows))throw Error('Invalid offer feed')
+        return {status:'available',...lowestOffers([...rows,...(shopRows||[])],params),productLinks}
+    }catch{return {status:shopRows?'available':'unavailable',...lowestOffers(shopRows||[],params),productLinks}}
+}
+module.exports={lowestOffers,purchaseOffers,fullcompOffers}

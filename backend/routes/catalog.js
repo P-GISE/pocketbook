@@ -54,6 +54,19 @@ router.get('/compact-image/:key',handle(async(req,res)=>forResponse(res,async si
 router.get('/remote/:key/image',handle(async(req,res)=>forResponse(res,async signal=>{const image=await proxyImage(req.params.key,signal);checkAbort(signal);sendImage(req,res,image.bytes,image.mime,image.hash)})))
 router.get('/remote/:key/edges',handle(async(req,res)=>forResponse(res,async signal=>{const reference=await ensureReference(req.params.key,{signal});const [[feature]]=await query(getPool(),'SELECT edge_png FROM card_recognition_features WHERE card_id=?',[reference.id],signal);if(!feature)return res.sendStatus(404);sendImage(req,res,feature.edge_png,'image/png')})))
 router.get('/remote/:key/prices',handle(async(req,res)=>forResponse(res,async signal=>res.set('Cache-Control','no-store').json(await priceResponse(req.params.key,signal,req.query.refresh==='1')))))
+router.get('/offers/:key',handle(async(req,res)=>forResponse(res,async signal=>{
+ const {country,grade}=req.query
+ if(typeof country!=='string'||!(/^[A-Z]{2}$/).test(country)||
+    !['raw','psa-10','bgs-10','cgc-10','cgc-pristine-10','bgs-black-label-10','sgc-10','tag-10','ace-10'].includes(grade))
+  return res.status(400).json({error:'배송 국가와 카드 등급을 확인해주세요.'})
+ let key=req.params.key
+ if(/^[1-9]\d{0,15}$/.test(key))key=await keyForId(key,signal)
+ if(!key)return res.sendStatus(404)
+ if(!/^official-printing:ko:[A-Za-z0-9_-]{1,120}$/.test(key))parseKey(key)
+ const result=await require('../lib/purchase-offers').purchaseOffers({key,country,grade})
+ checkAbort(signal)
+ res.set('Cache-Control','no-store').json(result)
+})))
 router.get('/:id/prices',handle(async(req,res)=>forResponse(res,async signal=>{if(!/^[1-9]\d{0,15}$/.test(req.params.id))return res.sendStatus(404);const key=await keyForId(req.params.id,signal);if(!key)return res.sendStatus(404);res.set('Cache-Control','no-store').json(await priceResponse(key,signal,req.query.refresh==='1'))})))
 for(const kind of ['image','edges'])router.get('/:id/'+kind,handle(async(req,res)=>forResponse(res,async signal=>{
  if(!/^[1-9]\d{0,15}$/.test(req.params.id))return res.sendStatus(404)
