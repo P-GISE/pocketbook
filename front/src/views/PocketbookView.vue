@@ -1504,4 +1504,21 @@ header a.logo {
     .champion-finale { display:none; }
 }
 @media(prefers-reduced-motion:reduce) { .gym-badge { transition:none; } }
+
+/* Keep drawer card artwork readable across image sources with inconsistent intrinsic sizes. */
+.workspace > .collection #library { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:max-content; align-items:start; }
+.workspace > .collection .librarycard { align-self:start; height:auto; min-height:0; }
+.workspace > .collection .librarycard img { display:block; width:100%; height:clamp(112px,7.5vw,126px); aspect-ratio:auto; object-fit:contain; }
+@media(min-width:1180px) {
+    /* Give the binder a little more of the available center stage. */
+    .workspace > .binderarea .book { width:min(100%,calc((100cqh - 24px) * var(--book-ratio) * 1.06)); }
+}
+
+/* Stack the Kanto badge route immediately below its Champion Road introduction. */
+.champion-road { grid-template-columns:minmax(0,1fr); gap:10px; }
+@media(min-width:1180px) {
+    .champion-road { flex:0 0 230px; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(96px,auto) minmax(120px,auto); }
+    .champion-road-hero { min-height:96px; }
+    .champion-road-route { min-height:120px; }
+}
 </style>
