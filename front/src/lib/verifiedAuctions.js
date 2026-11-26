@@ -65,5 +65,28 @@ export const verifiedAuctions = {
         grade: 'PSA 10', date: '2026-03-27', venue: 'Heritage Auctions',
         amountMinor: 937500, currency: 'USD',
         url: 'https://comics.ha.com/itm/memorabilia/trading-cards/pokemon-umbreon-ex-161-prismatic-evolutions-psa-trading-card-game-gem-mint-10-the-pokemon-company-2025-mba-gold-diamond/a/7457-36091.s'
+    }],
+    'tcgdex:en:swsh7-215': [{
+        printing: '영어판 · Evolving Skies · 215/203 · Alternate Art Secret Rare',
+        grade: 'BGS Pristine 10', date: '2026-08-10', venue: 'Goldin',
+        amountMinor: 366000, currency: 'USD',
+        url: 'https://goldin.co/item/2021-pokemon-sword-shield-evolving-skies-secret-full-art-215-umbreon-vb550f'
+    }],
+    'tcgdex:en:swsh11-186': [{
+        printing: '영어판 · Lost Origin · 186/196 · Alternate Art',
+        grade: 'PSA 10', date: '2026-10-05', venue: 'Fanatics Collect',
+        amountMinor: 348000, currency: 'USD',
+        url: 'https://www.fanaticscollect.com/weekly/36f53834-b2b2-11f1-ba60-0affdeff6541'
+    }, {
+        printing: '영어판 · Lost Origin · 186/196 · Alternate Art',
+        grade: 'PSA 10', date: '2026-09-14', venue: 'Fanatics Collect',
+        amountMinor: 372000, currency: 'USD',
+        url: 'https://www.fanaticscollect.com/weekly/19b0454c-a9a3-11f1-95dc-0686fa1bd715'
+    }],
+    'tcgdex:en:swsh8-271': [{
+        printing: '영어판 · Fusion Strike · 271/264 · Alternate Art Secret Rare',
+        grade: 'PSA 10', date: '2026-05-18', venue: 'Fanatics Collect',
+        amountMinor: 276000, currency: 'USD',
+        url: 'https://www.fanaticscollect.com/weekly/f08e81d4-48a3-11f1-b7b9-0a58a9feac02'
     }]
 }
