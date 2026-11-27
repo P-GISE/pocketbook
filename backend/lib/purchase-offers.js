@@ -116,6 +116,32 @@ function readClutchBuyOffer(key){
     return result
 }
 
+const pokemonCanadaProducts=new Map([["tcgdex:en:me05-114",["mega-zeraora-ex-114-084-pitch-black-holo-english","Mega Zeraora ex 114/084 - Pitch Black - Holo",43419781824573]],["tcgdex:en:me03-121",["meowth-ex-121-088-perfect-order-holo-english","Meowth ex 121/088 - Perfect Order - Holo",43440451059773]]])
+const pokemonCanadaCache=new Map()
+let pokemonCanadaPolicy
+function readPokemonCanadaOffer(key){
+    const now=Date.now()
+    if(pokemonCanadaCache.get(key)?.until>now)return pokemonCanadaCache.get(key).result
+    if(!(pokemonCanadaPolicy?.until>now)){
+        const result=fetchBounded('https://shop.pokemontcgcanada.ca/policies/shipping-policy',{timeoutMs:4500,maxBytes:1048576,contentType:/^text\/html\b/i})
+            .then(({bytes})=>bytes.toString('utf8').includes('Eligible Canadian orders with a merchandise subtotal of $99 CAD or more after discounts and before taxes qualify for free tracked shipping.'))
+            .catch(()=>false)
+        pokemonCanadaPolicy={until:now+300000,result}
+    }
+    const [slug,title,id]=pokemonCanadaProducts.get(key)
+    const url='https://shop.pokemontcgcanada.ca/products/'+slug
+    const result=Promise.all([pokemonCanadaPolicy.result,fetchBounded(url+'.js',{timeoutMs:4500,maxBytes:1048576,contentType:/^(application\/json|text\/javascript)\b/i})]).then(([policy,{bytes}])=>{
+        const p=JSON.parse(bytes.toString('utf8'))
+        if(!policy||p.handle!==slug||p.title!==title||!Array.isArray(p.variants))return null
+        const v=p.variants.find(v=>v?.id===id&&v.title==='Near Mint'&&v.available===true&&v.requires_shipping===true)
+        if(!Number.isSafeInteger(v?.price)||v.price<9900)return null
+        return [{key,country:'CA',grade:'raw',seller:'Pokémon TCG Canada · NM · Tracked',url:url+'?variant='+id,
+            currency:'CAD',priceMinor:v.price,shippingMinor:0,available:true,expiresAt:Date.now()+300000}]
+    }).catch(()=>null)
+    pokemonCanadaCache.set(key,{until:now+300000,result})
+    return result
+}
+
 const games401Products=new Map([
     ['tcgdex:en:sv04-199',{"id":"qz1qKPGWnu","query":"Groudon 199","name":"Groudon - 199/182 - Illustration Rare","vendor":"Scarlet & Violet: Paradox Rift"}],
     ['tcgdex:en:sv08.5-162',{"id":"pYzEkau5by","query":"Roaring Moon ex 162","name":"Roaring Moon ex - 162/131 - Special Illustration Rare","vendor":"Scarlet & Violet: Prismatic Evolutions"}],
@@ -134,19 +160,23 @@ const games401Products=new Map([
 ])
 const games401Page='https://buylist.401games.ca/retailer/buylist?product_line=Pokemon&q='
 const games401Search='https://buylist.401games.ca/saas/search?store_id=USYSFNJ9bg&product_line=Pokemon&mongo=true&sort=Relevance&buylist_products=true&name='
+for(const [key,product] of Object.entries(require('./games401-verified-products.json')))games401Products.set(key,product)
 const games401Cache=new Map()
+const isGames401Market=({key,country,grade})=>country==='CA'&&grade==='raw'&&games401Products.has(key)
 
 async function readGames401Buyback(key){
     const now=Date.now()
     const expected=games401Products.get(key)
-    const query=encodeURIComponent(expected.query)
-    let state=games401Cache.get(query)
+    const query=encodeURIComponent(expected.query).replace(/[!'()*]/g,char=>'%'+char.charCodeAt(0).toString(16).toUpperCase())
+    const cacheKey=query+'&vendor='+encodeURIComponent(expected.vendor)
+    let state=games401Cache.get(cacheKey)
     if(!state||state.until<=now){
-        const result=fetchBounded(games401Search+query,{timeoutMs:4500,maxBytes:1048576,contentType:/^application\/json\b/i})
+        const result=fetchBounded(games401Search+cacheKey,{timeoutMs:4500,maxBytes:1048576,contentType:/^application\/json\b/i})
             .then(({bytes})=>JSON.parse(bytes.toString('utf8')).products)
             .catch(()=>null)
         state={until:now+300000,result}
-        games401Cache.set(query,state)
+        if(games401Cache.size>=128)games401Cache.delete(games401Cache.keys().next().value)
+        games401Cache.set(cacheKey,state)
     }
     const rows=await state.result
     if(!Array.isArray(rows))return null
@@ -155,7 +185,7 @@ async function readGames401Buyback(key){
     if(matching.length!==1)return null
     const variants=matching[0].store_pass_variant_info
     if(!Array.isArray(variants))return null
-    const offers=variants.filter(row=>row?.title==='NM'&&row.offer_hidden===false&&row.selected_finish==='Holofoil')
+    const offers=variants.filter(row=>row?.title==='NM'&&row.offer_hidden===false&&row.selected_finish==='Holofoil'&&!row.offer_price_quantity_threshold)
     if(offers.length!==1)return null
     const [offer]=offers
     if(typeof offer?.offer_price!=='number'||!Number.isFinite(offer.offer_price)||offer.offer_price<=0)return null
@@ -406,13 +436,14 @@ async function readPurchaseOffers(params){
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
     const usesFullcomp=(fullcompCollectionsByKey.has(params.key)||fullcompProducts.has(params.key))&&params.country==='JP'&&params.grade==='raw'
     const usesSweets=params.key==='tcgdex:en:swsh9-174'&&params.country==='US'&&params.grade==='raw'
+    const usesPokemonCanada=params.country==='CA'&&params.grade==='raw'&&pokemonCanadaProducts.has(params.key)
     const usesClutch=isClutchMarket(params)
     const usesFoilCity=isFoilCityMarket(params)
     const usesBunjang=params.key==='pokemon-korea:ko:BS2026002061'&&params.country==='KR'&&params.grade==='raw'
     const shopRows=usesFullcomp?await readFullcompMarket(params.key):usesSweets?await readSweets():
-        usesFoilCity?await readFoilCity(params.key):usesBunjang?await readBunjang():usesClutch?await readClutchBuyOffer(params.key):null
+        usesFoilCity?await readFoilCity(params.key):usesBunjang?await readBunjang():usesClutch?await readClutchBuyOffer(params.key):usesPokemonCanada?await readPokemonCanadaOffer(params.key):null
     if(shopRows?.length&&usesBunjang)productLinks.pop()
-    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch?'unavailable':'not_configured',
+    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada?'unavailable':'not_configured',
         ...lowestOffers(shopRows||[],params),productLinks}
     try{
         const rows=(await verifiedOfferIndex(path)).get(params.key)||[]
@@ -433,6 +464,7 @@ async function snapshotMarkets(){
     for(const key of foilCityProducts.keys())add(key,'CA')
     for(const key of games401Products.keys())add(key,'CA')
     for(const key of clutchProducts.keys())add(key,'CA')
+    for(const key of pokemonCanadaProducts.keys())add(key,'CA')
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
     if(path){
         for(const [key,rows] of await verifiedOfferIndex(path))
@@ -440,4 +472,4 @@ async function snapshotMarkets(){
     }
     return [...markets.values()]
 }
-module.exports={lowestOffers,purchaseOffers,fullcompOffers,fullcompCollectionOffers,snapshotMarkets,isFoilCityMarket,isClutchMarket}
+module.exports={lowestOffers,purchaseOffers,fullcompOffers,fullcompCollectionOffers,snapshotMarkets,isFoilCityMarket,isClutchMarket,isGames401Market}
