@@ -3820,5 +3820,47 @@
     "query": "Wo-Chien ex 257",
     "name": "Wo-Chien ex - 257/193 - Special Illustration Rare",
     "vendor": "Scarlet & Violet: Paldea Evolved"
+  },
+  "tcgdex:en:swsh12-186": {
+    "id": "aLYyS90ZAd",
+    "query": "Lugia V 186",
+    "name": "Lugia V - 186/195 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Silver Tempest"
+  },
+  "tcgdex:en:swsh7-192": {
+    "id": "51olkJDkNJ",
+    "query": "Dragonite V 192",
+    "name": "Dragonite V - 192/203 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh11-186": {
+    "id": "1kLNTZNGxl",
+    "query": "Giratina V 186",
+    "name": "Giratina V - 186/196 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Lost Origin"
+  },
+  "tcgdex:en:swsh10-172": {
+    "id": "0Mz6WNEFmy",
+    "query": "Machamp V 172",
+    "name": "Machamp V - 172/189 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Astral Radiance"
+  },
+  "tcgdex:en:swsh7-215": {
+    "id": "Asr0NZ5dX2",
+    "query": "Umbreon VMAX 215",
+    "name": "Umbreon VMAX - 215/203 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh8-271": {
+    "id": "VRLeoGDteG",
+    "query": "Gengar VMAX 271",
+    "name": "Gengar VMAX - 271/264 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Fusion Strike"
+  },
+  "tcgdex:en:swsh8-270": {
+    "id": "W5byOWMMzA",
+    "query": "Espeon VMAX 270",
+    "name": "Espeon VMAX - 270/264 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Fusion Strike"
   }
 }

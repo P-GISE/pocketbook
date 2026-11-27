@@ -2,6 +2,7 @@
 export const auctionRegister = 'https://cardtrack.com/data/record-sales'
 
 export const verifiedAuctions = {
+    'tcgdex:en:swsh7-205': [{"printing": "영어판 · Evolving Skies · 205/203 · Alternate Art Secret Rare", "grade": "PSA 10", "date": "2026-07-13", "venue": "Fanatics Collect", "amountMinor": 58800, "currency": "USD", "url": "https://www.fanaticscollect.com/weekly/92f1e226-7573-11f1-847c-02e9ddb6547f"},{"printing": "영어판 · Evolving Skies · 205/203 · Alternate Art Secret Rare", "grade": "PSA 10", "date": "2026-07-06", "venue": "Fanatics Collect", "amountMinor": 55200, "currency": "USD", "url": "https://www.fanaticscollect.com/weekly/5e639008-7015-11f1-92ff-0a58a9feac02"}],
     'tcgdex:en:ex7-107': [{
         fromCardTrack: true,
         printing: '영어판 · EX Team Rocket Returns · 107/109 · Gold Star Holo',
@@ -83,13 +84,13 @@ export const verifiedAuctions = {
         amountMinor: 372000, currency: 'USD',
         url: 'https://www.fanaticscollect.com/weekly/19b0454c-a9a3-11f1-95dc-0686fa1bd715'
     }],
-    'tcgdex:en:swsh8-271': [{
+    'tcgdex:en:swsh8-271': [{"printing": "영어판 · Fusion Strike · 271/264 · Alternate Art Secret Rare", "grade": "PSA 10", "date": "2026-02-22", "venue": "Fanatics Collect", "amountMinor": 168000, "currency": "USD", "url": "https://www.fanaticscollect.com/weekly/be32ca3e-fef1-11f0-93ef-0a58a9feac02"},{
         printing: '영어판 · Fusion Strike · 271/264 · Alternate Art Secret Rare',
         grade: 'PSA 10', date: '2026-05-18', venue: 'Fanatics Collect',
         amountMinor: 276000, currency: 'USD',
         url: 'https://www.fanaticscollect.com/weekly/f08e81d4-48a3-11f1-b7b9-0a58a9feac02'
     }],
-    'tcgdex:en:swsh8-270': [{
+    'tcgdex:en:swsh8-270': [{"printing": "영어판 · Fusion Strike · 270/264 · Alternate Art Secret Rare", "grade": "PSA 10", "date": "2026-07-06", "venue": "Fanatics Collect", "amountMinor": 66000, "currency": "USD", "url": "https://www.fanaticscollect.com/weekly/d2f30a32-7094-11f1-9e50-0a58a9feac02"},{
         printing: '영어판 · Fusion Strike · 270/264 · Alternate Art Secret Rare',
         grade: 'CGC 10 Gem Mint', date: '2026-08-31', venue: 'Fanatics Collect',
         amountMinor: 28800, currency: 'USD',
