@@ -142,6 +142,39 @@ function readPokemonCanadaOffer(key){
     return result
 }
 
+
+const japan2ukOrigin='https://www.japan2uk.com'
+const japan2ukProducts=new Map([
+    ['pokemon-korea:ko:BS2025006124',['pokemon-moltres-ex-sar-glory-of-team-rocket-sv10-124-098-korean-single-card','Pokemon Moltres ex SAR Glory of Team Rocket sv10 124/098 Korean Single Card',63875543302521]],
+    ['pokemon-korea:ko:BS2025008174',['pokemon-reshiram-ex-bwr-white-flare-sv11w-174-086-korean-single-card','Pokemon Reshiram ex BWR White Flare sv11W 174/086 Korean Single Card',63875541860729]]
+])
+const japan2ukCache=new Map()
+let japan2ukPolicy
+function readJapan2ukOffer(key){
+    const now=Date.now()
+    const cached=japan2ukCache.get(key)
+    if(cached?.until>now)return cached.result
+    if(!(japan2ukPolicy?.until>now)){
+        const result=fetchBounded(japan2ukOrigin+'/policies/shipping-policy',{timeoutMs:4500,maxBytes:2097152,contentType:/^text\/html\b/i})
+            .then(({bytes})=>bytes.toString('utf8').includes('Spend £200+ on a single order — postage cost: free'))
+            .catch(()=>false)
+        japan2ukPolicy={until:now+300000,result}
+    }
+    const [slug,title,id]=japan2ukProducts.get(key)
+    const url=japan2ukOrigin+'/products/'+slug
+    const result=Promise.all([japan2ukPolicy.result,fetchBounded(url+'.js?country=GB',{timeoutMs:4500,maxBytes:1048576,contentType:/^(application\/json|text\/javascript)\b/i})])
+        .then(([policy,{bytes}])=>{
+            const body=JSON.parse(bytes.toString('utf8'))
+            if(body.handle!==slug||body.title!==title||!Array.isArray(body.variants))return null
+            const v=body.variants.find(row=>row.id===id&&row.title==='Mint'&&row.available===true&&row.requires_shipping===true)
+            if(!Number.isSafeInteger(v?.price)||v.price<=0)return null
+            return [{key,country:'GB',grade:'raw',seller:'Japan2UK · Mint · 영국 본토',url:url+'?variant='+id,
+                currency:'GBP',priceMinor:v.price,shippingMinor:policy&&v.price>=20000?0:null,available:true,expiresAt:Date.now()+300000}]
+        }).catch(()=>null)
+    japan2ukCache.set(key,{until:now+300000,result})
+    return result
+}
+
 const games401Products=new Map([
     ['tcgdex:en:sv04-199',{"id":"qz1qKPGWnu","query":"Groudon 199","name":"Groudon - 199/182 - Illustration Rare","vendor":"Scarlet & Violet: Paradox Rift"}],
     ['tcgdex:en:sv08.5-162',{"id":"pYzEkau5by","query":"Roaring Moon ex 162","name":"Roaring Moon ex - 162/131 - Special Illustration Rare","vendor":"Scarlet & Violet: Prismatic Evolutions"}],
@@ -433,6 +466,9 @@ async function readPurchaseOffers(params){
         if(params.country==='KR')
             productLinks.push({seller:'번개장터',url:bunjangProduct})
     }
+    const japan2uk=params.grade==='raw'&&japan2ukProducts.get(params.key)
+    if(japan2uk&&params.country!=='GB')productLinks.push({seller:'Japan2UK',url:japan2ukOrigin+'/products/'+japan2uk[0]+'?variant='+japan2uk[2]})
+    const usesJapan2uk=Boolean(japan2uk&&params.country==='GB')
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
     const usesFullcomp=(fullcompCollectionsByKey.has(params.key)||fullcompProducts.has(params.key))&&params.country==='JP'&&params.grade==='raw'
     const usesSweets=params.key==='tcgdex:en:swsh9-174'&&params.country==='US'&&params.grade==='raw'
@@ -441,9 +477,9 @@ async function readPurchaseOffers(params){
     const usesFoilCity=isFoilCityMarket(params)
     const usesBunjang=params.key==='pokemon-korea:ko:BS2026002061'&&params.country==='KR'&&params.grade==='raw'
     const shopRows=usesFullcomp?await readFullcompMarket(params.key):usesSweets?await readSweets():
-        usesFoilCity?await readFoilCity(params.key):usesBunjang?await readBunjang():usesClutch?await readClutchBuyOffer(params.key):usesPokemonCanada?await readPokemonCanadaOffer(params.key):null
+        usesFoilCity?await readFoilCity(params.key):usesBunjang?await readBunjang():usesClutch?await readClutchBuyOffer(params.key):usesPokemonCanada?await readPokemonCanadaOffer(params.key):usesJapan2uk?await readJapan2ukOffer(params.key):null
     if(shopRows?.length&&usesBunjang)productLinks.pop()
-    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada?'unavailable':'not_configured',
+    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada||usesJapan2uk?'unavailable':'not_configured',
         ...lowestOffers(shopRows||[],params),productLinks}
     try{
         const rows=(await verifiedOfferIndex(path)).get(params.key)||[]
@@ -465,6 +501,7 @@ async function snapshotMarkets(){
     for(const key of games401Products.keys())add(key,'CA')
     for(const key of clutchProducts.keys())add(key,'CA')
     for(const key of pokemonCanadaProducts.keys())add(key,'CA')
+    for(const key of japan2ukProducts.keys())add(key,'GB')
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
     if(path){
         for(const [key,rows] of await verifiedOfferIndex(path))
