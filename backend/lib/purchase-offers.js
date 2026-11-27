@@ -175,6 +175,45 @@ function readJapan2ukOffer(key){
     return result
 }
 
+
+const tcgBoxProducts=new Map([
+    ['pokemon-korea:ko:BS2019001031',['7742','피카츄&제크로무GX (SM9 031) - LP등급']],
+    ['pokemon-korea:ko:BS2019017128',['10501','비스트링 (SM12a 128) - LP등급']]
+])
+const tcgBoxCache=new Map()
+function readTcgBoxOffer(key){
+    const now=Date.now()
+    const cached=tcgBoxCache.get(key)
+    if(cached?.until>now)return cached.result
+    const [id,title]=tcgBoxProducts.get(key)
+    const url='https://tcgbox.co.kr/product/detail.html?product_no='+id
+    const result=fetchBounded(url,{timeoutMs:5000,maxBytes:1048576,contentType:/^text\/html\b/i})
+        .then(({bytes})=>{
+            const html=bytes.toString('utf8')
+            if(!html.includes('배송 비용 : 3,000원')||!html.includes('배송 지역 : 전국지역/일부 산간지역제외')||
+                !/class="btnSubmit sizeL "\s+onclick="product_submit\(1,/.test(html)||
+                [...html.matchAll(/<button type="button" class="([^"]+)">SOLD OUT/g)].some(([,classes])=>!classes.split(/\s+/).includes('displaynone')))return null
+            const products=[]
+            for(const [,raw] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){
+                try{
+                    const product=JSON.parse(raw)
+                    if(product?.['@type']==='Product'&&product.name===title)products.push(product)
+                }catch{}
+            }
+            if(products.length!==1)return null
+            const o=products[0].offers
+            const offer=Array.isArray(o)?(o.length===1?o[0]:null):o
+            const price=Number(offer?.price)
+            if(!offer||offer.availability!=='https://schema.org/InStock'||offer.priceCurrency!=='KRW'||
+                !Number.isSafeInteger(price)||price<=0||new URL(offer.url).hostname!=='tcgbox.co.kr'||
+                !new URL(offer.url).pathname.endsWith('/'+id+'/'))return null
+            return [{key,country:'KR',grade:'raw',seller:'TCGBox · LP · 국내 일반배송',url,currency:'KRW',
+                priceMinor:price,shippingMinor:3000,available:true,expiresAt:Date.now()+300000}]
+        }).catch(()=>null)
+    tcgBoxCache.set(key,{until:now+300000,result})
+    return result
+}
+
 const games401Products=new Map([
     ['tcgdex:en:sv04-199',{"id":"qz1qKPGWnu","query":"Groudon 199","name":"Groudon - 199/182 - Illustration Rare","vendor":"Scarlet & Violet: Paradox Rift"}],
     ['tcgdex:en:sv08.5-162',{"id":"pYzEkau5by","query":"Roaring Moon ex 162","name":"Roaring Moon ex - 162/131 - Special Illustration Rare","vendor":"Scarlet & Violet: Prismatic Evolutions"}],
@@ -468,6 +507,7 @@ async function readPurchaseOffers(params){
     }
     const japan2uk=params.grade==='raw'&&japan2ukProducts.get(params.key)
     if(japan2uk&&params.country!=='GB')productLinks.push({seller:'Japan2UK',url:japan2ukOrigin+'/products/'+japan2uk[0]+'?variant='+japan2uk[2]})
+    const usesTcgBox=params.country==='KR'&&params.grade==='raw'&&tcgBoxProducts.has(params.key)
     const usesJapan2uk=Boolean(japan2uk&&params.country==='GB')
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
     const usesFullcomp=(fullcompCollectionsByKey.has(params.key)||fullcompProducts.has(params.key))&&params.country==='JP'&&params.grade==='raw'
@@ -477,9 +517,9 @@ async function readPurchaseOffers(params){
     const usesFoilCity=isFoilCityMarket(params)
     const usesBunjang=params.key==='pokemon-korea:ko:BS2026002061'&&params.country==='KR'&&params.grade==='raw'
     const shopRows=usesFullcomp?await readFullcompMarket(params.key):usesSweets?await readSweets():
-        usesFoilCity?await readFoilCity(params.key):usesBunjang?await readBunjang():usesClutch?await readClutchBuyOffer(params.key):usesPokemonCanada?await readPokemonCanadaOffer(params.key):usesJapan2uk?await readJapan2ukOffer(params.key):null
+        usesFoilCity?await readFoilCity(params.key):usesBunjang?await readBunjang():usesClutch?await readClutchBuyOffer(params.key):usesPokemonCanada?await readPokemonCanadaOffer(params.key):usesJapan2uk?await readJapan2ukOffer(params.key):usesTcgBox?await readTcgBoxOffer(params.key):null
     if(shopRows?.length&&usesBunjang)productLinks.pop()
-    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada||usesJapan2uk?'unavailable':'not_configured',
+    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada||usesJapan2uk||usesTcgBox?'unavailable':'not_configured',
         ...lowestOffers(shopRows||[],params),productLinks}
     try{
         const rows=(await verifiedOfferIndex(path)).get(params.key)||[]
@@ -502,6 +542,7 @@ async function snapshotMarkets(){
     for(const key of clutchProducts.keys())add(key,'CA')
     for(const key of pokemonCanadaProducts.keys())add(key,'CA')
     for(const key of japan2ukProducts.keys())add(key,'GB')
+    for(const key of tcgBoxProducts.keys())add(key,'KR')
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
     if(path){
         for(const [key,rows] of await verifiedOfferIndex(path))
