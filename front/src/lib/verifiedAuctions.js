@@ -130,5 +130,7 @@ export const verifiedAuctions = {
     'tcgdex:en:sv06-214': [{
         printing: '영어판 · Twilight Masquerade · 214/167 · Special Illustration Rare', grade: 'PSA 10', date: '2025-09-15', venue: 'Fanatics Collect',
         amountMinor: 93000, currency: 'USD', url: 'https://www.fanaticscollect.com/weekly/de2319b8-88e3-11f0-bc83-0a58a9feac02'
-    }]
+    }],
+    'tcgdex:en:sv08-238': [{printing:'영어판 · Surging Sparks · 238/191 · Special Illustration Rare',grade:'PSA 10',date:'2026-06-01',venue:'Fanatics Collect',amountMinor:108000,currency:'USD',url:'https://www.fanaticscollect.com/weekly/b26a6d9c-5559-11f1-84eb-0259a6df3a4f'}],
+    'tcgdex:en:sv03.5-199': [{printing:'영어판 · 151 · 199/165 · Special Illustration Rare',grade:'PSA 10',date:'2025-12-29',venue:'Fanatics Collect',amountMinor:93000,currency:'USD',url:'https://www.fanaticscollect.com/weekly/c0ea3490-da13-11f0-bbcf-067ef90bfdc5'}]
 }
