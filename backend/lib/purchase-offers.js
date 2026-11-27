@@ -88,6 +88,8 @@ async function verifiedOfferIndex(path){
 const sweetsProduct='https://www.sweetsandgeeks.com/products/charizard-vstar-secrethp-swsh09-brilliant-stars-174-172'
 let sweetsCache
 const clutchProducts=new Map([["tcgdex:en:sv08.5-162",["roaring-moon-ex-162-131-holofoil-sv-prismatic-evolutions-special-illustration-rare","Roaring Moon EX - 162/131 - Special Illustration Rare","PKM-119-PRE-162-1",47188097073396]],["tcgdex:en:me01-177",["mega-venusaur-ex-177-132-holofoil-me01-mega-evolution-special-illustration-rare","Mega Venusaur EX - 177/132 - Special Illustration Rare","PKM-123-MEG-177-1",47332192944372]],["tcgdex:en:sv04-199",["groudon-199-182-holofoil-sv04-paradox-rift-illustration-rare","Groudon - 199/182 - Illustration Rare","PKM-112-PAR-199-1",46875597144308]],["tcgdex:en:sv03-223",["charizard-ex-223-197-holofoil-sv03-obsidian-flames-special-illustration-rare","Charizard EX - 223/197 - Special Illustration Rare","PKM-110-OBF-223-1",46651519664372]],["tcgdex:en:sv07-169",["dachsbun-ex-169-142-holofoil-sv07-stellar-crown-special-illustration-rare","Dachsbun EX - 169/142 - Special Illustration Rare","PKM-117-SCR-169-1",47647386140916]],["tcgdex:en:sv06-188",["eevee-188-167-holofoil-sv06-twilight-masquerade-illustration-rare","Eevee - 188/167 - Illustration Rare","PKM-115-TWM-188-1",47441416454388]],["tcgdex:en:sv08.5-165",["dragapult-ex-165-131-holofoil-sv-prismatic-evolutions-special-illustration-rare","Dragapult EX - 165/131 - Special Illustration Rare","PKM-119-PRE-165-1",46613854552308]],["tcgdex:en:sv08.5-166",["raging-bolt-ex-166-131-holofoil-sv-prismatic-evolutions-special-illustration-rare","Raging Bolt EX - 166/131 - Special Illustration Rare","PKM-119-PRE-166-1",47555490611444]],["tcgdex:en:me02.5-274",["mega-feraligatr-ex-274-217-holofoil-me-ascended-heroes-special-illustration-rare","Mega Feraligatr EX - 274/217 - Special Illustration Rare","PKM-125-ASC-274-1",47557345935604]],["tcgdex:en:sv10.5w-143",["zoroark-143-086-holofoil-sv-white-flare-illustration-rare","Zoroark - 143/086 - Illustration Rare","PKM-122.5-WHT-143-1",47888575693044]],["tcgdex:en:me01-182",["mega-kangaskhan-ex-182-132-holofoil-me01-mega-evolution-special-illustration-rare","Mega Kangaskhan EX - 182/132 - Special Illustration Rare","PKM-123-MEG-182-1",47214770454772]],["tcgdex:en:sv03.5-173",["pikachu-173-165-holofoil-sv-scarlet-violet-151-illustration-rare","Pikachu - 173/165 - Illustration Rare","PKM-111-MEW-173-1",46819836657908]]])
+for(const [key,product] of Object.entries(require('./clutch-verified-products.json')))clutchProducts.set(key,product)
+const isClutchMarket=({key,country,grade})=>country==='CA'&&grade==='raw'&&clutchProducts.has(key)
 const clutchCache=new Map()
 let clutchPolicy
 function readClutchBuyOffer(key){
@@ -95,7 +97,7 @@ function readClutchBuyOffer(key){
     if(clutchCache.get(key)?.until>now)return clutchCache.get(key).result
     if(!(clutchPolicy?.until>now)){
         const result=fetchBounded('https://clutchgames.ca/policies/shipping-policy',{timeoutMs:4500,maxBytes:1048576,contentType:/^text\/html\b/i})
-            .then(({bytes})=>bytes.toString('utf8').includes('flat rate of $10.95 anywhere in Canada and are eligible for free shipping if the value of the order meets or exceeds $200.00 before taxes'))
+            .then(({bytes})=>bytes.toString('utf8').includes('Free shipping over $500 - For Canadian &amp; US residents only')&&bytes.toString('utf8').includes('flat rate of $10.95 anywhere in Canada and are eligible for free shipping if the value of the order meets or exceeds $200.00 before taxes'))
             .catch(()=>false)
         clutchPolicy={until:now+300000,result}
     }
@@ -106,15 +108,19 @@ function readClutchBuyOffer(key){
             const p=JSON.parse(bytes.toString('utf8'))
             if(!shipping||p.handle!==slug||p.title!==title||!Array.isArray(p.variants))return null
             const v=p.variants.find(v=>v.id===id&&v.sku===sku&&v.title==='Near Mint'&&v.available===true&&v.requires_shipping===true)
-            if(!Number.isSafeInteger(v?.price)||v.price<=0||v.price>=20000)return null
+            if(!Number.isSafeInteger(v?.price)||v.price<=0||(v.price>=20000&&v.price<=50000))return null
             return [{key,country:'CA',grade:'raw',seller:'Clutch Games · NM · Tracked',url:url+'?variant='+id,
-                currency:'CAD',priceMinor:v.price,shippingMinor:1095,available:true,expiresAt:Date.now()+300000}]
+                currency:'CAD',priceMinor:v.price,shippingMinor:v.price>50000?0:1095,available:true,expiresAt:Date.now()+300000}]
         }).catch(()=>null)
     clutchCache.set(key,{until:now+300000,result})
     return result
 }
 
 const games401Products=new Map([
+    ['tcgdex:en:sv04-199',{"id":"qz1qKPGWnu","query":"Groudon 199","name":"Groudon - 199/182 - Illustration Rare","vendor":"Scarlet & Violet: Paradox Rift"}],
+    ['tcgdex:en:sv08.5-162',{"id":"pYzEkau5by","query":"Roaring Moon ex 162","name":"Roaring Moon ex - 162/131 - Special Illustration Rare","vendor":"Scarlet & Violet: Prismatic Evolutions"}],
+    ['tcgdex:en:sv07-169',{"id":"YiHg0lNEwf","query":"Dachsbun ex 169","name":"Dachsbun ex - 169/142 - Special Illustration Rare","vendor":"Scarlet & Violet: Stellar Crown"}],
+    ['tcgdex:en:sv03.5-198',{"id":"cJAxgHqENY","query":"Venusaur ex 198","name":"Venusaur ex - 198/165 - Special Illustration Rare","vendor":"Scarlet & Violet: 151"}],
     ['tcgdex:en:sv06-214',{"id":"qVlOMTrFiH","query":"Greninja ex 214","name":"Greninja ex - 214/167 - Special Illustration Rare","vendor":"Scarlet & Violet: Twilight Masquerade"}],
     ['tcgdex:en:sv08-238',{"id":"JxkzlmjS0H","query":"Pikachu ex 238","name":"Pikachu ex - 238/191 - Special Illustration Rare","vendor":"Scarlet & Violet: Surging Sparks"}],
     ['tcgdex:en:sv06-188',{"id":"3OgS76hdgK","query":"Eevee 188","name":"Eevee - 188/167 - Illustration Rare","vendor":"Scarlet & Violet: Twilight Masquerade"}],
@@ -400,7 +406,7 @@ async function readPurchaseOffers(params){
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
     const usesFullcomp=(fullcompCollectionsByKey.has(params.key)||fullcompProducts.has(params.key))&&params.country==='JP'&&params.grade==='raw'
     const usesSweets=params.key==='tcgdex:en:swsh9-174'&&params.country==='US'&&params.grade==='raw'
-    const usesClutch=params.country==='CA'&&params.grade==='raw'&&clutchProducts.has(params.key)
+    const usesClutch=isClutchMarket(params)
     const usesFoilCity=isFoilCityMarket(params)
     const usesBunjang=params.key==='pokemon-korea:ko:BS2026002061'&&params.country==='KR'&&params.grade==='raw'
     const shopRows=usesFullcomp?await readFullcompMarket(params.key):usesSweets?await readSweets():
@@ -434,4 +440,4 @@ async function snapshotMarkets(){
     }
     return [...markets.values()]
 }
-module.exports={lowestOffers,purchaseOffers,fullcompOffers,fullcompCollectionOffers,snapshotMarkets,isFoilCityMarket}
+module.exports={lowestOffers,purchaseOffers,fullcompOffers,fullcompCollectionOffers,snapshotMarkets,isFoilCityMarket,isClutchMarket}
