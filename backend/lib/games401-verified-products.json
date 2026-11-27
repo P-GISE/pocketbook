@@ -3862,5 +3862,401 @@
     "query": "Espeon VMAX 270",
     "name": "Espeon VMAX - 270/264 - Alternate Art Secret Rare",
     "vendor": "Sword & Shield: Fusion Strike"
+  },
+  "tcgdex:en:swsh12-184": {
+    "id": "LkEx8OEW3n",
+    "query": "Regidrago V 184",
+    "name": "Regidrago V - 184/195 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Silver Tempest"
+  },
+  "tcgdex:en:swsh12-181": {
+    "id": "SNJyDXL67I",
+    "query": "Skuntank V 181",
+    "name": "Skuntank V - 181/195 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Silver Tempest"
+  },
+  "tcgdex:en:swsh12-177": {
+    "id": "WYirZgEypG",
+    "query": "Unown V 177",
+    "name": "Unown V - 177/195 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Silver Tempest"
+  },
+  "tcgdex:en:swsh11-180": {
+    "id": "vMGqEb45Cb",
+    "query": "Aerodactyl V 180",
+    "name": "Aerodactyl V - 180/196 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Lost Origin"
+  },
+  "tcgdex:en:swsh11-184": {
+    "id": "FxOgRD09kV",
+    "query": "Galarian Perrserker V 184",
+    "name": "Galarian Perrserker V - 184/196 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Lost Origin"
+  },
+  "tcgdex:en:swsh11-177": {
+    "id": "aBqpPYTXh9",
+    "query": "Rotom V 177",
+    "name": "Rotom V - 177/196 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Lost Origin"
+  },
+  "tcgdex:en:swsh10.5-074": {
+    "id": "UoGwK4HJTH",
+    "query": "Conkeldurr V 74",
+    "name": "Conkeldurr V - 074/078 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Pokemon GO"
+  },
+  "tcgdex:en:swsh10.5-072": {
+    "id": "7HqXAM9LiT",
+    "query": "Mewtwo V 72",
+    "name": "Mewtwo V - 072/078 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Pokemon GO"
+  },
+  "tcgdex:en:swsh10-161": {
+    "id": "mpF8XQcEEX",
+    "query": "Beedrill V 161",
+    "name": "Beedrill V - 161/189 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Astral Radiance"
+  },
+  "tcgdex:en:swsh10-163": {
+    "id": "AtxtqSwO62",
+    "query": "Hisuian Lilligant V 163",
+    "name": "Hisuian Lilligant V - 163/189 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Astral Radiance"
+  },
+  "tcgdex:en:swsh10-175": {
+    "id": "DW1giJa7Ln",
+    "query": "Hisuian Sneasler V 175",
+    "name": "Hisuian Sneasler V - 175/189 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Astral Radiance"
+  },
+  "tcgdex:en:swsh10-177": {
+    "id": "u3O8ajajpX",
+    "query": "Origin Forme Dialga V 177",
+    "name": "Origin Forme Dialga V - 177/189 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Astral Radiance"
+  },
+  "tcgdex:en:swsh10-167": {
+    "id": "43XAizPgMS",
+    "query": "Origin Forme Palkia V 167",
+    "name": "Origin Forme Palkia V - 167/189 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Astral Radiance"
+  },
+  "tcgdex:en:swsh9-166": {
+    "id": "JW4ffLFUBU",
+    "query": "Arceus V 166",
+    "name": "Arceus V - 166/172 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Brilliant Stars"
+  },
+  "tcgdex:en:swsh9-154": {
+    "id": "lab73yAMZO",
+    "query": "Charizard V 154",
+    "name": "Charizard V - 154/172 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Brilliant Stars"
+  },
+  "tcgdex:en:swsh9-162": {
+    "id": "CgtNOGd3rP",
+    "query": "Honchkrow V 162",
+    "name": "Honchkrow V - 162/172 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Brilliant Stars"
+  },
+  "tcgdex:en:swsh9-156": {
+    "id": "klXw0tA1l5",
+    "query": "Lumineon V 156",
+    "name": "Lumineon V - 156/172 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Brilliant Stars"
+  },
+  "tcgdex:en:swsh8-245": {
+    "id": "89i5MCHPS2",
+    "query": "Celebi V 245",
+    "name": "Celebi V - 245/264 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Fusion Strike"
+  },
+  "tcgdex:en:swsh8-255": {
+    "id": "pUgnz8lCoX",
+    "query": "Genesect V 255",
+    "name": "Genesect V - 255/264 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Fusion Strike"
+  },
+  "tcgdex:en:swsh8-257": {
+    "id": "akMbAPeH6T",
+    "query": "Greedent V 257",
+    "name": "Greedent V - 257/264 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Fusion Strike"
+  },
+  "tcgdex:en:swsh8-266": {
+    "id": "kYmHrjbZR5",
+    "query": "Inteleon VMAX 266",
+    "name": "Inteleon VMAX - 266/264 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Fusion Strike"
+  },
+  "tcgdex:en:swsh8-251": {
+    "id": "fAby3ZJO7W",
+    "query": "Mew V 251",
+    "name": "Mew V - 251/264 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Fusion Strike"
+  },
+  "tcgdex:en:swsh8-269": {
+    "id": "LnNS68JsY1",
+    "query": "Mew VMAX 269",
+    "name": "Mew VMAX - 269/264 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Fusion Strike"
+  },
+  "tcgdex:en:swsh8-252": {
+    "id": "F6uaASXHsL",
+    "query": "Sandaconda V 252",
+    "name": "Sandaconda V - 252/264 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Fusion Strike"
+  },
+  "tcgdex:en:sm11-221": {
+    "id": "v6RawLMBGe",
+    "query": "Raichu & Alolan Raichu GX 221",
+    "name": "Raichu & Alolan Raichu GX - 221/236 - Alternate Art Ultra Rare",
+    "vendor": "Sun & Moon: Unified Minds"
+  },
+  "tcgdex:en:sm11-215": {
+    "id": "zjKal2T3fM",
+    "query": "Rowlet & Alolan Exeggutor GX 215",
+    "name": "Rowlet & Alolan Exeggutor GX - 215/236 - Alternate Art Ultra Rare",
+    "vendor": "Sun & Moon: Unified Minds"
+  },
+  "tcgdex:en:sm11-218": {
+    "id": "nOIoisGJ7V",
+    "query": "Slowpoke & Psyduck GX 218",
+    "name": "Slowpoke & Psyduck GX - 218/236 - Alternate Art Ultra Rare",
+    "vendor": "Sun & Moon: Unified Minds"
+  },
+  "tcgdex:en:sm10-205": {
+    "id": "lSkZw6BCxG",
+    "query": "Gardevoir & Sylveon GX 205",
+    "name": "Gardevoir & Sylveon GX - 205/214 - Alternate Art Ultra Rare",
+    "vendor": "Sun & Moon: Unbroken Bonds"
+  },
+  "tcgdex:en:sm10-201": {
+    "id": "JZqxOAYlOz",
+    "query": "Greninja & Zoroark GX 201",
+    "name": "Greninja & Zoroark GX - 201/214 - Alternate Art Ultra Rare",
+    "vendor": "Sun & Moon: Unbroken Bonds"
+  },
+  "tcgdex:en:sm10-192": {
+    "id": "XVToExrUg1",
+    "query": "Pheromosa & Buzzwole GX 192",
+    "name": "Pheromosa & Buzzwole GX - 192/214 - Alternate Art Ultra Rare",
+    "vendor": "Sun & Moon: Unbroken Bonds"
+  },
+  "tcgdex:en:swsh6-201": {
+    "id": "3WH4o6fnVd",
+    "query": "Blaziken VMAX 201",
+    "name": "Blaziken VMAX - 201/198 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Chilling Reign"
+  },
+  "tcgdex:en:swsh6-183": {
+    "id": "QtJKGdlAfd",
+    "query": "Blissey V 183",
+    "name": "Blissey V - 183/198 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Chilling Reign"
+  },
+  "tcgdex:en:swsh6-170": {
+    "id": "s8GwKrRgAu",
+    "query": "Galarian Articuno V 170",
+    "name": "Galarian Articuno V - 170/198 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Chilling Reign"
+  },
+  "tcgdex:en:swsh6-177": {
+    "id": "XoEzDbyaG5",
+    "query": "Galarian Moltres V 177",
+    "name": "Galarian Moltres V - 177/198 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Chilling Reign"
+  },
+  "tcgdex:en:swsh6-168": {
+    "id": "jejZ6BCyCa",
+    "query": "Galarian Rapidash V 168",
+    "name": "Galarian Rapidash V - 168/198 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Chilling Reign"
+  },
+  "tcgdex:en:swsh6-179": {
+    "id": "NVLkcOqHcB",
+    "query": "Galarian Slowking V 179",
+    "name": "Galarian Slowking V - 179/198 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Chilling Reign"
+  },
+  "tcgdex:en:swsh6-174": {
+    "id": "uWxKGI8UK6",
+    "query": "Galarian Zapdos V 174",
+    "name": "Galarian Zapdos V - 174/198 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Chilling Reign"
+  },
+  "tcgdex:en:swsh6-164": {
+    "id": "1dKxIYNk4m",
+    "query": "Ice Rider Calyrex V 164",
+    "name": "Ice Rider Calyrex V - 164/198 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Chilling Reign"
+  },
+  "tcgdex:en:swsh6-203": {
+    "id": "HbzF2kCu6x",
+    "query": "Ice Rider Calyrex VMAX 203",
+    "name": "Ice Rider Calyrex VMAX - 203/198 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Chilling Reign"
+  },
+  "tcgdex:en:swsh6-172": {
+    "id": "z0r9HDzhJl",
+    "query": "Shadow Rider Calyrex V 172",
+    "name": "Shadow Rider Calyrex V - 172/198 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Chilling Reign"
+  },
+  "tcgdex:en:swsh6-205": {
+    "id": "GhE7SglRpR",
+    "query": "Shadow Rider Calyrex VMAX 205",
+    "name": "Shadow Rider Calyrex VMAX - 205/198 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Chilling Reign"
+  },
+  "tcgdex:en:swsh6-185": {
+    "id": "urZcke5R2c",
+    "query": "Tornadus V 185",
+    "name": "Tornadus V - 185/198 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Chilling Reign"
+  },
+  "tcgdex:en:swsh5-146": {
+    "id": "LTKIgg3FbQ",
+    "query": "Empoleon V 146",
+    "name": "Empoleon V - 146/163 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Battle Styles"
+  },
+  "tcgdex:en:swsh5-153": {
+    "id": "4pWMHyfowB",
+    "query": "Rapid Strike Urshifu V 153",
+    "name": "Rapid Strike Urshifu V - 153/163 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Battle Styles"
+  },
+  "tcgdex:en:swsh5-151": {
+    "id": "yq2WGUue48",
+    "query": "Single Strike Urshifu V 151",
+    "name": "Single Strike Urshifu V - 151/163 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Battle Styles"
+  },
+  "tcgdex:en:swsh5-155": {
+    "id": "lF4wf8QxOF",
+    "query": "Tyranitar V 155",
+    "name": "Tyranitar V - 155/163 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Battle Styles"
+  },
+  "tcgdex:en:sm12-221": {
+    "id": "LPSZGhSVIm",
+    "query": "Arceus & Dialga & Palkia GX 221",
+    "name": "Arceus & Dialga & Palkia GX - 221/236 - Alternate Art Ultra Rare",
+    "vendor": "Sun & Moon: Cosmic Eclipse"
+  },
+  "tcgdex:en:sm12-224": {
+    "id": "BdkZp8TCuv",
+    "query": "Naganadel & Guzzlord GX 224",
+    "name": "Naganadel & Guzzlord GX - 224/236 - Alternate Art Ultra Rare",
+    "vendor": "Sun & Moon: Cosmic Eclipse"
+  },
+  "tcgdex:en:sm9-165": {
+    "id": "2hJe6NxTr1",
+    "query": "Gengar & Mimikyu GX 165",
+    "name": "Gengar & Mimikyu GX - 165/181 - Alternate Art Ultra Rare",
+    "vendor": "Sun & Moon: Team Up"
+  },
+  "tcgdex:en:sm9-170": {
+    "id": "hpb0t0YPUo",
+    "query": "Latias & Latios GX 170",
+    "name": "Latias & Latios GX - 170/181 - Alternate Art Ultra Rare",
+    "vendor": "Sun & Moon: Team Up"
+  },
+  "tcgdex:en:sm9-161": {
+    "id": "eGXIXlAMjx",
+    "query": "Magikarp & Wailord GX 161",
+    "name": "Magikarp & Wailord GX - 161/181 - Alternate Art Ultra Rare",
+    "vendor": "Sun & Moon: Team Up"
+  },
+  "tcgdex:en:swsh7-198": {
+    "id": "uhTMZRZIEW",
+    "query": "Duraludon V 198",
+    "name": "Duraludon V - 198/203 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-220": {
+    "id": "Q70fOvDDi1",
+    "query": "Duraludon VMAX 220",
+    "name": "Duraludon VMAX - 220/203 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-180": {
+    "id": "Dtzs7tmhio",
+    "query": "Espeon V 180",
+    "name": "Espeon V - 180/203 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-175": {
+    "id": "c0zaUktdPO",
+    "query": "Glaceon V 175",
+    "name": "Glaceon V - 175/203 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-209": {
+    "id": "7LUiFqYMqM",
+    "query": "Glaceon VMAX 209",
+    "name": "Glaceon VMAX - 209/203 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-182": {
+    "id": "83H5lwWkk0",
+    "query": "Golurk V 182",
+    "name": "Golurk V - 182/203 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-167": {
+    "id": "TKvIfegCnG",
+    "query": "Leafeon V 167",
+    "name": "Leafeon V - 167/203 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-205": {
+    "id": "W8zgi9ie9q",
+    "query": "Leafeon VMAX 205",
+    "name": "Leafeon VMAX - 205/203 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-186": {
+    "id": "oNOKFj8f8r",
+    "query": "Medicham V 186",
+    "name": "Medicham V - 186/203 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-196": {
+    "id": "zMjEJIzBDt",
+    "query": "Noivern V 196",
+    "name": "Noivern V - 196/203 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-194": {
+    "id": "TCCHh79x3h",
+    "query": "Rayquaza V 194",
+    "name": "Rayquaza V - 194/203 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-218": {
+    "id": "avp9GpEryN",
+    "query": "Rayquaza VMAX 218",
+    "name": "Rayquaza VMAX - 218/203 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-184": {
+    "id": "eMQ4D8PhDk",
+    "query": "Sylveon V 184",
+    "name": "Sylveon V - 184/203 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-212": {
+    "id": "8YKuHM1GjP",
+    "query": "Sylveon VMAX 212",
+    "name": "Sylveon VMAX - 212/203 - Alternate Art Secret Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
+  },
+  "tcgdex:en:swsh7-189": {
+    "id": "Aosepq5nOd",
+    "query": "Umbreon V 189",
+    "name": "Umbreon V - 189/203 - Alternate Art Ultra Rare",
+    "vendor": "Sword & Shield: Evolving Skies"
   }
 }
