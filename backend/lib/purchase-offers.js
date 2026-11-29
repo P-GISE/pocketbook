@@ -3,6 +3,8 @@ const {fetchBounded}=require('./upstream')
 const shiny=require('./shiny-offers')
 const mir=require('./mir-purchase-offers')
 const fullcompExpanded=require('./fullcomp-expanded-offers')
+const totalcardsExpanded=require('./totalcards-expanded-offers')
+const foilcityExpanded=require('./foilcity-expanded-offers')
 const kreamProducts=new Map([
     ['pokemon-korea:ko:BS2023001092','805318'],
     ['pokemon-korea:ko:BS2023001092m','805317'],
@@ -350,31 +352,37 @@ const foilCityProducts=new Map([
         name:'Dragonair - 181/165 (Pok&eacute;mon 151)',image:'/site/assets/files/5559/1600_-_2026-09-08t120224_571.600x0.jpg'}]
 ])
 const foilCityCache=new Map()
-const isFoilCityMarket=({key,country,grade})=>country==='CA'&&grade==='raw'&&foilCityProducts.has(key)
+const isFoilCityMarket=({key,country,grade})=>country==='CA'&&grade==='raw'&&!foilcityExpanded.has(key)&&foilCityProducts.has(key)
 
+async function lookupFoilCity(result,budget=9000){
+    let timer
+    try{return await Promise.race([result,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),budget)})])}
+    finally{clearTimeout(timer)}
+}
 function readFoilCity(key){
     const now=Date.now()
     const cached=foilCityCache.get(key)
-    if(cached?.until>now)return cached.result
+    if(cached?.until>now)return lookupFoilCity(cached.result)
     const expected=foilCityProducts.get(key)
     const foilCityProduct='https://foilcitycards.com/products/'+expected.slug+'/'
-    const result=fetchBounded(foilCityProduct,{timeoutMs:4500,maxBytes:1048576,contentType:/^text\/html\b/i})
+    const result=foilcityExpanded.canonicalHTML(foilCityProduct)
         .then(({bytes})=>{
             const html=bytes.toString('utf8')
             if(!html.includes(expected.name)||(expected.image&&!html.includes('src="'+expected.image+'"')))return null
-            const shipping=html.match(/\$(\d+)\.(\d{2}) shipping anywhere in Canada &mdash; free on orders of \$(\d+) or more/)
             const data=html.match(/const conditionsData = (\[[^\r\n]+\]);/)?.[1]
-            if(!shipping||!data)return null
+            if(!data)return null
             return JSON.parse(data).flatMap(condition=>{
                 if(condition.ref_value!=='nm'||condition.stock<=0||!Number.isSafeInteger(condition.stock)||
                     !Number.isSafeInteger(condition.price)||condition.price<=0)return []
-                const shippingMinor=condition.price>=Number(shipping[3])*100?0:Number(shipping[1])*100+Number(shipping[2])
+                const {priceMinor,shippingMinor,shippingBasis}=foilcityExpanded.publishedConditionPrice(html,condition)
                 return [{key,country:'CA',grade:'raw',seller:'Foil City Cards · NM',
-                    url:foilCityProduct,currency:'CAD',priceMinor:condition.price,shippingMinor,available:true,expiresAt:Date.now()+300000}]
+                    url:foilCityProduct,currency:'CAD',priceMinor,shippingMinor,shippingBasis,available:true,expiresAt:Date.now()+300000}]
             })
         }).catch(()=>null)
-    foilCityCache.set(key,{until:now+300000,result})
-    return result
+    const entry={until:Infinity,result}
+    foilCityCache.set(key,entry)
+    result.finally(()=>{entry.until=Date.now()+300000})
+    return lookupFoilCity(result)
 }
 const cardCavernProduct='https://www.cardcaverntradingcards.com/products/charizard-vstar-hyper-rare-174-172-brilliant-stars'
 const bunjangProduct='https://m.bunjang.co.kr/products/450209933'
@@ -517,23 +525,28 @@ async function readPurchaseOffers(params){
     const usesTcgBox=params.country==='KR'&&params.grade==='raw'&&tcgBoxProducts.has(params.key)
     const usesJapan2uk=Boolean(japan2uk&&params.country==='GB')
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
-    const usesFullcomp=(fullcompCollectionsByKey.has(params.key)||fullcompProducts.has(params.key))&&params.country==='JP'&&params.grade==='raw'
+    const usesExpandedFullcomp=params.country==='JP'&&params.grade==='raw'&&fullcompExpanded.has(params.key)
+    const usesFullcomp=!usesExpandedFullcomp&&(fullcompCollectionsByKey.has(params.key)||fullcompProducts.has(params.key))&&params.country==='JP'&&params.grade==='raw'
     const usesSweets=params.key==='tcgdex:en:swsh9-174'&&params.country==='US'&&params.grade==='raw'
     const usesPokemonCanada=params.country==='CA'&&params.grade==='raw'&&pokemonCanadaProducts.has(params.key)
     const usesClutch=isClutchMarket(params)
     const usesFoilCity=isFoilCityMarket(params)
+    const legacyFoilEligible=params.country==='CA'&&params.grade==='raw'&&foilCityProducts.has(params.key)
     const usesBunjang=params.key==='pokemon-korea:ko:BS2026002061'&&params.country==='KR'&&params.grade==='raw'
     const primaryPromise=usesFullcomp?readFullcompMarket(params.key):usesSweets?readSweets():
-        usesFoilCity?readFoilCity(params.key):usesBunjang?readBunjang():usesClutch?readClutchBuyOffer(params.key):usesPokemonCanada?readPokemonCanadaOffer(params.key):usesJapan2uk?readJapan2ukOffer(params.key):usesTcgBox?readTcgBoxOffer(params.key):usesWrighty?readWrightyOffer(params.key):null
+        legacyFoilEligible?(foilcityExpanded.has(params.key)?null:readFoilCity(params.key)):usesBunjang?readBunjang():usesClutch?readClutchBuyOffer(params.key):usesPokemonCanada?readPokemonCanadaOffer(params.key):usesJapan2uk?readJapan2ukOffer(params.key):usesTcgBox?readTcgBoxOffer(params.key):usesWrighty?readWrightyOffer(params.key):null
     const usesShiny=params.country==='GB'&&params.grade==='raw'&&shiny.has(params.key)
     const usesMir=params.country==='KR'&&params.grade==='raw'&&mir.has(params.key)
-    const usesExpandedFullcomp=params.country==='JP'&&params.grade==='raw'&&fullcompExpanded.has(params.key)
-    const [primaryRows,shinyRows,mirRows,expandedRows]=await Promise.all([primaryPromise,shiny.offers(params),
+    const usesTotalcards=params.country==='GB'&&params.grade==='raw'&&totalcardsExpanded.has(params.key)
+    const usesExpandedFoilCity=params.country==='CA'&&params.grade==='raw'&&foilcityExpanded.has(params.key)
+    const [primaryRows,shinyRows,mirRows,expandedRows,totalcardsRows,foilcityRows]=await Promise.all([primaryPromise,shiny.offers(params),
         usesMir?Promise.resolve().then(()=>mir.offers(params)).catch(()=>[]):[],
-        usesExpandedFullcomp?Promise.resolve().then(()=>fullcompExpanded.offers(params)).catch(()=>[]):[]])
-    const shopRows=primaryRows||shinyRows.length||mirRows.length||expandedRows.length?[...(primaryRows||[]),...shinyRows,...mirRows,...expandedRows]:null
+        usesExpandedFullcomp?Promise.resolve().then(()=>fullcompExpanded.offers(params)).catch(()=>[]):[],
+        usesTotalcards?Promise.resolve().then(()=>totalcardsExpanded.offers(params)).catch(()=>[]):[],
+        usesExpandedFoilCity?Promise.resolve().then(()=>foilcityExpanded.offers(params)).catch(()=>[]):[]])
+    const shopRows=primaryRows||shinyRows.length||mirRows.length||expandedRows.length||totalcardsRows.length||foilcityRows.length?[...(primaryRows||[]),...shinyRows,...mirRows,...expandedRows,...totalcardsRows,...foilcityRows]:null
     if(shopRows?.length&&usesBunjang)productLinks.pop()
-    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada||usesJapan2uk||usesTcgBox||usesWrighty||usesShiny||usesMir||usesExpandedFullcomp?'unavailable':'not_configured',
+    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada||usesJapan2uk||usesTcgBox||usesWrighty||usesShiny||usesMir||usesExpandedFullcomp||usesTotalcards||usesExpandedFoilCity?'unavailable':'not_configured',
         ...lowestOffers(shopRows||[],params),productLinks}
     try{
         const rows=(await verifiedOfferIndex(path)).get(params.key)||[]
@@ -552,7 +565,7 @@ async function snapshotMarkets(){
     for(const key of fullcompCollectionsByKey.keys())add(key,'JP')
     for(const key of fullcompExpanded.keys())add(key,'JP')
     add('pokemon-korea:ko:BS2026002061','KR')
-    for(const key of foilCityProducts.keys())add(key,'CA')
+    for(const key of foilCityProducts.keys())if(!foilcityExpanded.has(key))add(key,'CA')
     for(const key of games401Products.keys())add(key,'CA')
     for(const key of clutchProducts.keys())add(key,'CA')
     for(const key of pokemonCanadaProducts.keys())add(key,'CA')

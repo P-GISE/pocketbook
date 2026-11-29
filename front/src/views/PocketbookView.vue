@@ -384,8 +384,8 @@
                         <small>{{ formatOffer(offer) }} · 카드값만 · 배송비 미확인</small>
                         <a :href="offer.url" target="_blank" rel="noopener noreferrer">{{ offer.seller }} 매물 확인 ↗</a>
                     </template>
-                    <small v-if="offers.totals.length>1">통화별 최저가 · 세금 별도</small>
-                    <small v-else-if="offers.totals.length">세금 별도</small>
+                    <small v-if="offers.totals.length>1">통화별 최저가 · 세금·추가비용은 판매처에서 확인</small>
+                    <small v-else-if="offers.totals.length">세금·추가비용은 판매처에서 확인</small>
                     <template v-for="product in offers.productLinks" :key="product.url">
                         <a class="purchase-link" :href="product.url" target="_blank" rel="noopener noreferrer">{{ product.seller }}에서 상품 보기 ↗</a>
                         <small>구매가와 배송 가능 여부는 상품 페이지에서 확인해주세요.</small>

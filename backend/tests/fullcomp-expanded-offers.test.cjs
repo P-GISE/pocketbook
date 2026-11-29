@@ -9,9 +9,9 @@ function provider(options={}){
  const fetchBounded=async url=>{calls.push(url);const value=url.includes('/pages/')?policy:url.endsWith('.json')?JSON.stringify({collection:fixture.collection}):JSON.stringify({products:fixture.products});return {bytes:Buffer.from(value)}}
  return {api:mod.createProvider({manifest:smallManifest(),clock:()=>now,sleep:async()=>{},fetchBounded,...options}),calls}
 }
-test('pinned map has4541 verified cards78 collections and no reverse or unknown proof',()=>{
+test('pinned map has4935 verified cards82 collections and no reverse or unknown proof',()=>{
  assert.equal(typeof mod.createProvider,'function')
- assert.equal(mod.keys().length,4541);assert.equal(Object.keys(mod.manifest.collections).length,78)
+ assert.equal(mod.keys().length,4935);assert.equal(Object.keys(mod.manifest.collections).length,82)
  for(const c of Object.values(mod.manifest.collections))for(const r of c.products){
   assert.ok(['n','h'].includes(r.finish));assert.equal(r.proof.finishProof,'source_rarity_and_exact_primary_rarity_plus_single_undecorated_literal_finish')
  }

@@ -1,0 +1,2 @@
+# This reviewed approval is hashed as raw bytes at runtime.
+backend/lib/f2f-manufacturer-gx-approved.json -text

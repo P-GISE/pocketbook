@@ -60,6 +60,16 @@ async function refresh(now=Date.now()){
         console.error('Daily Fullcomp purchase offer refresh failed',error.code||'UNKNOWN')
     }
     try{
+        await require('./totalcards-expanded-offers').refreshOffers(now)
+    }catch(error){
+        console.error('Daily Total Cards purchase offer refresh failed',error.code||'UNKNOWN')
+    }
+    try{
+        await require('./foilcity-expanded-offers').refreshOffers(now)
+    }catch(error){
+        console.error('Daily Foil City purchase offer refresh failed',error.code||'UNKNOWN')
+    }
+    try{
         await require('./market-reference').refreshReferences(now)
     }catch(error){
         console.error('Daily market reference refresh failed',error.code||'UNKNOWN')

@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),Module=requ
 const base=path.join(__dirname,'../lib')
 function load(name,overrides={},suffix=''){
  const file=path.join(base,name),m=new Module(file,module);m.filename=file;m.paths=module.paths
- const normal=m.require.bind(m);m.require=id=>Object.hasOwn(overrides,id)?overrides[id]:id==='./fullcomp-expanded-offers'?{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}}:id==='./shiny-offers'?{offers:async()=>[]}:id.endsWith('.json')?{}:id==='./upstream'?{fetchBounded:async()=>{throw Error('Unexpected upstream request')}}:id.startsWith('.')?normal(path.join(base,id)):normal(id)
+ const normal=m.require.bind(m);m.require=id=>Object.hasOwn(overrides,id)?overrides[id]:id==='./foilcity-expanded-offers'?{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}}:id==='./totalcards-expanded-offers'?{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}}:id==='./fullcomp-expanded-offers'?{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}}:id==='./shiny-offers'?{offers:async()=>[]}:id.endsWith('.json')?{}:id==='./upstream'?{fetchBounded:async()=>{throw Error('Unexpected upstream request')}}:id.startsWith('.')?normal(path.join(base,id)):normal(id)
  m._compile(fs.readFileSync(file,'utf8')+suffix,file);return m.exports
 }
 test('purchase offers concatenates three conditional reference arrays, preserves other response arrays and removes old Hare2 buyback',async()=>{

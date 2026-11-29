@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),Module=requ
 const base=path.resolve(__dirname,'../lib')
 function load(name,overrides={},suffix=''){
  const file=path.join(base,name),m=new Module(file,module);m.filename=file;m.paths=module.paths.concat(['/app/backend/node_modules'])
- const normal=m.require.bind(m)
+ overrides={'./foilcity-expanded-offers':{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}},'./totalcards-expanded-offers':{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}},...overrides}; const normal=m.require.bind(m)
  m.require=id=>Object.hasOwn(overrides,id)?overrides[id]:id.endsWith('.json')?{}:id.startsWith('.')?normal(path.join('/app/backend/lib',id)):normal(id)
  m._compile(fs.readFileSync(file,'utf8')+suffix,file);return m.exports
 }

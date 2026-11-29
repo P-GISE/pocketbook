@@ -57,6 +57,14 @@ function createProvider(options={}){
    byKey.set(r.key,handle)
   }
  }
+ const legacyApproval=pinned.legacySnapshotMigration
+ if(legacyApproval&&(legacyApproval.review!=='20261130-strict-legacy-snapshot-v1'||!Array.isArray(legacyApproval.keys)))throw Error('Unreviewed legacy snapshot migration')
+ const legacySnapshotKeys=new Set(legacyApproval?.keys||[])
+ if(legacySnapshotKeys.size!==(legacyApproval?.keys.length||0))throw Error('Duplicate legacy migration key')
+ for(const key of legacySnapshotKeys){
+  const reference=collections.get(byKey.get(key))?.products.find(r=>r.key===key)
+  if(reference?.proof?.legacyConnectionMigration!=='20261130-strict-legacy-snapshot-v1')throw Error('Invalid legacy migration proof')
+ }
  const lookupBudgetMs=options.lookupBudgetMs??9000
  if(!Number.isSafeInteger(lookupBudgetMs)||lookupBudgetMs<1||lookupBudgetMs>9000)throw Error('Invalid Fullcomp lookup budget')
  const cache=new Map(),flights=new Map()
@@ -180,16 +188,16 @@ function createProvider(options={}){
   }
   return flights.get(handle)
  }
- async function lookupSnapshot(handle){
+ async function lookupSnapshot(handle,key){
   const request=current(handle)
-  if(collections.get(handle).completenessMode!=='pinned-product-coverage')return request
+  if(collections.get(handle).completenessMode!=='pinned-product-coverage'&&!legacySnapshotKeys.has(key))return request
   let timer
   try{return await Promise.race([request,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),lookupBudgetMs)})])}
   finally{clearTimeout(timer)}
  }
  async function offers({key,country,grade}){
   if(country!=='JP'||grade!=='raw'||!byKey.has(key))return []
-  try{const snapshot=await lookupSnapshot(byKey.get(key));return snapshot?snapshot.rows.filter(r=>r.key===key&&r.expiresAt>clock()):[]}catch{return []}
+  try{const snapshot=await lookupSnapshot(byKey.get(key),key);return snapshot?snapshot.rows.filter(r=>r.key===key&&r.expiresAt>clock()):[]}catch{return []}
  }
  async function replace(rows,observedAt){
   const connection=await getPool().getConnection()
