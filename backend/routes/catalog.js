@@ -1,6 +1,7 @@
 const express=require('express'),crypto=require('node:crypto')
 const {getPool}=require('../lib/db'),{fingerprint}=require('../lib/image-features')
 const {searchCards,getRemoteCard,getSetCards,parseKey}=require('../lib/live-catalog')
+const {sanitizeCardmarketCard}=require('../lib/cardmarket-price-holds')
 const {ensureReference,resolveCachedKey,downloadReference,getCachedImage}=require('../lib/reference-cache')
 const {matchRemotePhoto}=require('../lib/photo-catalog')
 const {getPreview}=require('../lib/english-promos')
@@ -32,7 +33,7 @@ async function priceResponse(key,signal,refresh=false){
   prices:[],checkedAt:null,lastSuccessAt:null,cached:false,stale:false,preferredVariant:'unspecified',
   status:'unsupported_source',source:'https://pokemoncard.co.kr/cards'
  }
- const {value:card,cached,checkedAt}=await getRemoteCard(key,{signal,refresh,withCacheInfo:true}),prices=card.prices||[]
+ const {value:remoteCard,cached,checkedAt}=await getRemoteCard(key,{signal,refresh,withCacheInfo:true}),card=sanitizeCardmarketCard(key,remoteCard),prices=card.prices||[]
  return {prices,checkedAt,lastSuccessAt:prices.length?checkedAt:null,cached,stale:false,preferredVariant:'unspecified',status:key.startsWith('pokemon-korea:')?'unsupported_source':prices.length?'live':'no_data',source:card.source}
 }
 router.get('/status',handle(async(req,res)=>{const [[count]]=await getPool().query('SELECT COUNT(*) AS cards FROM card_images');res.set('Cache-Control','no-store').json({cards:Number(count.cards),mode:'live-api',cacheOnly:true,source:'TCGdex / Pokémon Korea',fullImport:null})}))

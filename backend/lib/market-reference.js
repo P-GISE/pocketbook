@@ -4,6 +4,7 @@ const mapping=require('./cardmarket-reference-map.json')
 const priceUrl='https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_6.json'
 const productsUrl='https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_6.json'
 const maxAge=7*24*60*60*1000
+const allowedQuotes=new Set(mapping.map(item=>JSON.stringify([item.key,item.productId,item.finish,item.field])))
 
 function validateSnapshot(snapshot,field,now=Date.now()){
     const updated=Date.parse(snapshot?.createdAt)
@@ -15,7 +16,14 @@ function validateSnapshot(snapshot,field,now=Date.now()){
 function priceRows(products,prices,now=Date.now()){
     validateSnapshot(products,'products',now)
     const updated=validateSnapshot(prices,'priceGuides',now)
-    const ids=new Set(products.products.filter(p=>p?.idCategory===51&&Number.isSafeInteger(p.idProduct)).map(p=>p.idProduct))
+    const productIdentities=new Map()
+    for(const product of products.products){
+        if(!Number.isSafeInteger(product?.idProduct))continue
+        const previous=productIdentities.get(product.idProduct)
+        if(previous&&(previous.name!==product.name||previous.idExpansion!==product.idExpansion||
+            previous.idCategory!==product.idCategory))throw Error('Conflicting duplicate Cardmarket product identity')
+        productIdentities.set(product.idProduct,product)
+    }
     const quotes=new Map()
     for(const row of prices.priceGuides){
         if(!Number.isSafeInteger(row?.idProduct)||quotes.has(row.idProduct))throw Error('Duplicate Cardmarket product')
@@ -23,7 +31,9 @@ function priceRows(products,prices,now=Date.now()){
     }
     const rows=[]
     for(const item of mapping){
-        if(!ids.has(item.productId))continue
+        const product=productIdentities.get(item.productId)
+        if(product?.idCategory!==51||product.name!==item.expectedProductName||
+            product.idExpansion!==item.expectedExpansionId)continue
         const quote=quotes.get(item.productId)
         const value=quote?.[item.field]
         const amount=typeof value==='number'&&Number.isFinite(value)?Math.round(value*100):0
@@ -39,8 +49,9 @@ async function referenceQuotes({key,grade}){
     if(dialect!=='postgres'||process.env.POCKETBOOK_MARKET_PRICE_HISTORY!=='1'||grade!=='raw'||
         !/^tcgdex:(en|ja):[-.\w]+$/.test(key))return []
     try{
-        const [rows]=await getPool().execute("SELECT product_id,finish,amount_minor,source_updated_at FROM market_reference_quotes WHERE catalog_key=? AND source='cardmarket' AND source_updated_at>=CURRENT_TIMESTAMP-INTERVAL '7 days' AND source_updated_at<=CURRENT_TIMESTAMP+INTERVAL '5 minutes' ORDER BY finish,product_id",[key])
-        return rows.filter(r=>Number.isSafeInteger(r.amount_minor)&&r.amount_minor>0).map(r=>({
+        const [rows]=await getPool().execute("SELECT product_id,finish,field,amount_minor,source_updated_at FROM market_reference_quotes WHERE catalog_key=? AND source='cardmarket' AND source_updated_at>=CURRENT_TIMESTAMP-INTERVAL '7 days' AND source_updated_at<=CURRENT_TIMESTAMP+INTERVAL '5 minutes' ORDER BY finish,product_id",[key])
+        return rows.filter(r=>Number.isSafeInteger(r.amount_minor)&&r.amount_minor>0&&
+            allowedQuotes.has(JSON.stringify([key,r.product_id,r.finish,r.field]))).map(r=>({
             source:'Cardmarket',currency:'EUR',amountMinor:r.amount_minor,
             finish:{n:'일반',h:'홀로',r:'리버스 홀로'}[r.finish],
             observedAt:r.source_updated_at,productId:r.product_id,url:'https://www.cardmarket.com/Pokemon/Products?idProduct='+r.product_id,

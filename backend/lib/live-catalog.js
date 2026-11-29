@@ -114,7 +114,7 @@ async function physicalCard(raw,language,signal) {
 
 async function getRemoteCard(key, {signal,refresh=false,withCacheInfo=false} = {}) {
     const {provider,language,externalId} = parseKey(key)
-    return cached('detail:'+key,signal,async () => {
+    const result = await cached('detail:'+key,signal,async () => {
         try {
             const raw = provider === 'tcgdex'
                 ? await tcgJson(API+language+'/cards/'+encodeURIComponent(externalId),signal)
@@ -146,6 +146,8 @@ async function getRemoteCard(key, {signal,refresh=false,withCacheInfo=false} = {
             throw error.status ? error : fail(502,'원본 카드 조회에 실패했습니다.')
         }
     },{refresh,withCacheInfo})
+    const {sanitizeCardmarketCard}=require('./cardmarket-price-holds')
+    return withCacheInfo?{...result,value:sanitizeCardmarketCard(key,result.value)}:sanitizeCardmarketCard(key,result)
 }
 
 async function tcgPage(language,q,count,signal,page=1,number='') {
