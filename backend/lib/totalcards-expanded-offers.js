@@ -184,4 +184,7 @@ function createProvider(options={}){
  }
  return {offers,refreshOffers,has:key=>byKey.has(key),keys:()=>[...byKey.keys()]}
 }
-module.exports={...createProvider(),createProvider,scopedInfo,structuredProduct,productOffers,manifest}
+// Keep the verified mapping for isolated evaluation; a blank merchant product
+// browser must not become a public purchase route or a daily collection job.
+const publicHold={has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>({source,held:true,reason:'merchant_product_browser_unavailable',replaced:false})}
+module.exports={...publicHold,createProvider,scopedInfo,structuredProduct,productOffers,manifest}

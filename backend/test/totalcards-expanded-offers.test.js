@@ -1,4 +1,11 @@
 const test=require('node:test'),assert=require('node:assert/strict'),{createProvider,manifest}=require('../lib/totalcards-expanded-offers'),fixtures=require('./fixtures/totalcards-expanded.json')
+test('default public runtime holds Total Cards while the merchant product browser is unavailable',async()=>{
+ const source=require('../lib/totalcards-expanded-offers')
+ assert.equal(source.has(manifest.products[0].key),false)
+ assert.deepEqual(source.keys(),[])
+ assert.deepEqual(await source.offers({key:manifest.products[0].key,country:'GB',grade:'raw'}),[])
+ assert.deepEqual(await source.refreshOffers(),{source:'totalcards-expanded',held:true,reason:'merchant_product_browser_unavailable',replaced:false})
+})
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function page(f,{language='English Print',condition='This card is in Near Mint Condition!',stock='In Stock',currency='GBP',preorder=false,outerLanguage=false,price,availability,country='GB'}={}){
  const r=f.reference,v=f.product.variants[0],data={name:r.title,url:'https://totalcards.net/products/'+r.handle,offers:[{'@type':'Offer',sku:v.sku,availability:availability??'http://schema.org/'+(v.available?'InStock':'OutOfStock'),price:price??v.price/100,priceCurrency:currency,url:'https://totalcards.net/products/'+r.handle+'?variant='+v.id}]}
