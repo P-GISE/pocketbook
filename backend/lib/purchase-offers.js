@@ -214,6 +214,42 @@ function readTcgBoxOffer(key){
     return result
 }
 
+
+const wrightyProducts=new Map(Object.entries(require('./wrighty-products.json')))
+const wrightyCache=new Map()
+function readWrightyOffer(key){
+    const now=Date.now()
+    const cached=wrightyCache.get(key)
+    if(cached?.until>now)return cached.result
+    const expected=wrightyProducts.get(key)
+    const result=fetchBounded(expected.url,{timeoutMs:7000,maxBytes:1048576,contentType:/^text\/html\b/i})
+        .then(({bytes})=>{
+            const products=[]
+            for(const [,raw] of bytes.toString('utf8').matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)){
+                if(!raw.trim().startsWith('{"config"'))continue
+                try{
+                    const state=JSON.parse(raw).state?.['woocommerce/products']?.products
+                    if(state?.[expected.id])products.push(state[expected.id])
+                }catch{}
+            }
+            if(products.length!==1)return null
+            const product=products[0]
+            const description=product.description||''
+            const price=Number(product.prices?.price)
+            if(product.id!==expected.id||product.name!==expected.title||product.permalink!==expected.url||
+                product.is_in_stock!==true||product.is_purchasable!==true||product.prices?.currency_code!=='GBP'||
+                product.prices?.currency_minor_unit!==2||!Number.isSafeInteger(price)||price<=0||price>=5000||
+                !description.includes('Language: Korean')||!description.includes('Condition: Near Mint')||
+                !description.includes('Set: M2a: High Class Pack: MEGA Dream ex')||
+                !description.includes('Number: '+expected.number+'/193')||
+                !description.includes('£3.49 delivery charge altogether per order'))return null
+            return [{key,country:'GB',grade:'raw',seller:'WrightyTCG · NM · UK Tracked 48',url:expected.url,
+                currency:'GBP',priceMinor:price,shippingMinor:349,available:true,expiresAt:Date.now()+300000}]
+        }).catch(()=>null)
+    wrightyCache.set(key,{until:now+300000,result})
+    return result
+}
+
 const games401Products=new Map([
     ['tcgdex:en:sv04-199',{"id":"qz1qKPGWnu","query":"Groudon 199","name":"Groudon - 199/182 - Illustration Rare","vendor":"Scarlet & Violet: Paradox Rift"}],
     ['tcgdex:en:sv08.5-162',{"id":"pYzEkau5by","query":"Roaring Moon ex 162","name":"Roaring Moon ex - 162/131 - Special Illustration Rare","vendor":"Scarlet & Violet: Prismatic Evolutions"}],
@@ -507,6 +543,8 @@ async function readPurchaseOffers(params){
     }
     const japan2uk=params.grade==='raw'&&japan2ukProducts.get(params.key)
     if(japan2uk&&params.country!=='GB')productLinks.push({seller:'Japan2UK',url:japan2ukOrigin+'/products/'+japan2uk[0]+'?variant='+japan2uk[2]})
+    const usesWrighty=params.country==='GB'&&params.grade==='raw'&&wrightyProducts.has(params.key)
+    if(params.grade==='raw'&&wrightyProducts.has(params.key)&&params.country!=='GB')productLinks.push({seller:'WrightyTCG',url:wrightyProducts.get(params.key).url})
     const usesTcgBox=params.country==='KR'&&params.grade==='raw'&&tcgBoxProducts.has(params.key)
     const usesJapan2uk=Boolean(japan2uk&&params.country==='GB')
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
@@ -517,9 +555,9 @@ async function readPurchaseOffers(params){
     const usesFoilCity=isFoilCityMarket(params)
     const usesBunjang=params.key==='pokemon-korea:ko:BS2026002061'&&params.country==='KR'&&params.grade==='raw'
     const shopRows=usesFullcomp?await readFullcompMarket(params.key):usesSweets?await readSweets():
-        usesFoilCity?await readFoilCity(params.key):usesBunjang?await readBunjang():usesClutch?await readClutchBuyOffer(params.key):usesPokemonCanada?await readPokemonCanadaOffer(params.key):usesJapan2uk?await readJapan2ukOffer(params.key):usesTcgBox?await readTcgBoxOffer(params.key):null
+        usesFoilCity?await readFoilCity(params.key):usesBunjang?await readBunjang():usesClutch?await readClutchBuyOffer(params.key):usesPokemonCanada?await readPokemonCanadaOffer(params.key):usesJapan2uk?await readJapan2ukOffer(params.key):usesTcgBox?await readTcgBoxOffer(params.key):usesWrighty?await readWrightyOffer(params.key):null
     if(shopRows?.length&&usesBunjang)productLinks.pop()
-    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada||usesJapan2uk||usesTcgBox?'unavailable':'not_configured',
+    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada||usesJapan2uk||usesTcgBox||usesWrighty?'unavailable':'not_configured',
         ...lowestOffers(shopRows||[],params),productLinks}
     try{
         const rows=(await verifiedOfferIndex(path)).get(params.key)||[]
@@ -543,6 +581,7 @@ async function snapshotMarkets(){
     for(const key of pokemonCanadaProducts.keys())add(key,'CA')
     for(const key of japan2ukProducts.keys())add(key,'GB')
     for(const key of tcgBoxProducts.keys())add(key,'KR')
+    for(const key of wrightyProducts.keys())add(key,'GB')
     const path=process.env.POCKETBOOK_VERIFIED_OFFERS_FILE
     if(path){
         for(const [key,rows] of await verifiedOfferIndex(path))
