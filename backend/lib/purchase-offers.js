@@ -1,5 +1,6 @@
 const {readFile,stat}=require('node:fs/promises')
 const {fetchBounded}=require('./upstream')
+const shiny=require('./shiny-offers')
 const kreamProducts=new Map([
     ['pokemon-korea:ko:BS2023001092','805318'],
     ['pokemon-korea:ko:BS2023001092m','805317'],
@@ -556,10 +557,13 @@ async function readPurchaseOffers(params){
     const usesClutch=isClutchMarket(params)
     const usesFoilCity=isFoilCityMarket(params)
     const usesBunjang=params.key==='pokemon-korea:ko:BS2026002061'&&params.country==='KR'&&params.grade==='raw'
-    const shopRows=usesFullcomp?await readFullcompMarket(params.key):usesSweets?await readSweets():
-        usesFoilCity?await readFoilCity(params.key):usesBunjang?await readBunjang():usesClutch?await readClutchBuyOffer(params.key):usesPokemonCanada?await readPokemonCanadaOffer(params.key):usesJapan2uk?await readJapan2ukOffer(params.key):usesTcgBox?await readTcgBoxOffer(params.key):usesWrighty?await readWrightyOffer(params.key):null
+    const primaryPromise=usesFullcomp?readFullcompMarket(params.key):usesSweets?readSweets():
+        usesFoilCity?readFoilCity(params.key):usesBunjang?readBunjang():usesClutch?readClutchBuyOffer(params.key):usesPokemonCanada?readPokemonCanadaOffer(params.key):usesJapan2uk?readJapan2ukOffer(params.key):usesTcgBox?readTcgBoxOffer(params.key):usesWrighty?readWrightyOffer(params.key):null
+    const usesShiny=params.country==='GB'&&params.grade==='raw'&&shiny.has(params.key)
+    const [primaryRows,shinyRows]=await Promise.all([primaryPromise,shiny.offers(params)])
+    const shopRows=primaryRows||shinyRows.length?[...(primaryRows||[]),...shinyRows]:null
     if(shopRows?.length&&usesBunjang)productLinks.pop()
-    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada||usesJapan2uk||usesTcgBox||usesWrighty?'unavailable':'not_configured',
+    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada||usesJapan2uk||usesTcgBox||usesWrighty||usesShiny?'unavailable':'not_configured',
         ...lowestOffers(shopRows||[],params),productLinks}
     try{
         const rows=(await verifiedOfferIndex(path)).get(params.key)||[]

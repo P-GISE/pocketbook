@@ -1,0 +1,11 @@
+# Pricing expansion validation — 2026-11-29
+
+Base app51170cb plus metadata archive05d3fb and primary mappingf0f3f4c.
+Official tcgdex/cards-database f4c5c759a18d154fba6de71d96c49a56eac73602 was examined in AWS QA as bulk source, not thousands of individual requests.
+Primary mapping: 1,818 additional priced cards;811 ambiguous previously priced cards excluded. Reference21,355 cards (en11,823 ja9,532),28,325 rows. Mixed transaction-language raw references remain separate from exact purchase totals and graded sales.
+57,627 catalog records include2,480 English Pocket digital entries; physical price universe55,147. Catalog and search index retained.
+ShinyCardboard4U:31 examined;5 identity mismatches rejected;26 Korean NM/holo/no-reverse products verified via official metadata and illustrator or Aside image comparison. On-demand GB/raw quotes use public product.js stock plus product HTML JSONLD price/currency/variant/availability agreement, with strict list-label identity guards. Shipping unknown, never included in shipping-inclusive totals. Actual quantity is not claimed.
+Shopify default Node Accept-Language negotiation caused AU404; normal store-default language negotiation and explicit HTML Accept resolved it. Product.js integer minor prices are validated and explicitly normalized. No proxy/cookie/access restriction bypass used.
+AWS tests:26 real public offers; positive stored fixtures26; effective negative identity tests130; transport invalid price controls9; KR/PSA exclusions; existing Wrighty shipping/grade guards; refreshed reference import twice. AWS real browser verified English Lugia/Japanese M6a160 reference panels and Korean Shiny shipping-unknown panel; temporary account cleanup204.
+Existing daily refresh and price-history capture are unchanged. Shiny quotes refresh on demand with5-minute cache and are not added to daily DB price history. This does not claim57,627 numeric market prices or grade10 coverage.
+No local application execution or SSH port forwarding used. Existing worktree edits, production OCR/index mounts and user collection data preserved.
