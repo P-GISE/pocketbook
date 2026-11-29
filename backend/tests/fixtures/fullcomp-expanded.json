@@ -1,0 +1,170 @@
+{
+  "collection": {
+    "id": 287567806558,
+    "handle": "p_m1s",
+    "title": "[M1S]拡張パック メガシンフォニア",
+    "products_count": 2
+  },
+  "references": [
+    {
+      "key": "tcgdex:ja:M1S-087",
+      "id": 7487066439774,
+      "handle": "pdirt2c7bijy",
+      "title": "[M1S]メガサーナイトex【SAR】087/063",
+      "finish": "h",
+      "variantIds": [
+        {
+          "id": 42156074926174,
+          "condition": "中古A"
+        },
+        {
+          "id": 42373277646942,
+          "condition": "中古B"
+        }
+      ],
+      "proof": {
+        "officialCardPath": "data-asia/M/M1S/087.ts",
+        "officialCardSha256": "b4f0c47981e965c393f93706a0d20dc3fb86def63083bdee8ca9dc0346f7b403",
+        "officialVariantSha256": "092780ca3a68d886d10c5f688a39b66f447e3e4e7a466a1b154cf6f30fad4b60",
+        "sourceRarity": "SAR",
+        "primaryRarity": "Special illustration rare",
+        "finishProof": "source_rarity_and_exact_primary_rarity_plus_single_undecorated_literal_finish",
+        "setCode": "M1S",
+        "printedNumber": "087",
+        "printedTotal": "063",
+        "denominatorKind": "numeric",
+        "officialSet": {
+          "official": 63,
+          "path": "data-asia/M/M1S.ts",
+          "sha256": "28155fda364c257911179083958ad008ea43e64a965963dd73b4d18a974557ed"
+        }
+      }
+    },
+    {
+      "key": "tcgdex:ja:M1S-090",
+      "id": 7487065948254,
+      "handle": "pdxb4r1h6n18",
+      "title": "[M1S]アセロラのいたずら【SAR】090/063",
+      "finish": "h",
+      "variantIds": [
+        {
+          "id": 42156074401886,
+          "condition": "中古A"
+        },
+        {
+          "id": 42660713660510,
+          "condition": "中古B"
+        }
+      ],
+      "proof": {
+        "officialCardPath": "data-asia/M/M1S/090.ts",
+        "officialCardSha256": "cc78259af850fb84e01e6b3c69507d7f67c09b61d3d3422b9b474ca3bc97109d",
+        "officialVariantSha256": "17f9d984240437c20a10d3e038b580ee79ebe935a41729451cd472d229cee912",
+        "sourceRarity": "SAR",
+        "primaryRarity": "Special illustration rare",
+        "finishProof": "source_rarity_and_exact_primary_rarity_plus_single_undecorated_literal_finish",
+        "setCode": "M1S",
+        "printedNumber": "090",
+        "printedTotal": "063",
+        "denominatorKind": "numeric",
+        "officialSet": {
+          "official": 63,
+          "path": "data-asia/M/M1S.ts",
+          "sha256": "28155fda364c257911179083958ad008ea43e64a965963dd73b4d18a974557ed"
+        }
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": 7487066439774,
+      "handle": "pdirt2c7bijy",
+      "title": "[M1S]メガサーナイトex【SAR】087/063",
+      "variants": [
+        {
+          "id": 42156074926174,
+          "title": "中古A",
+          "option1": "中古A",
+          "option2": null,
+          "option3": null,
+          "sku": "rc_ITHQYYE4V4WO_l2C4",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "8980",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 7487066439774,
+          "created_at": "2025-11-05T14:18:33+09:00",
+          "updated_at": "2026-11-29T22:46:38+09:00"
+        },
+        {
+          "id": 42373277646942,
+          "title": "中古B",
+          "option1": "中古B",
+          "option2": null,
+          "option3": null,
+          "sku": "rc_ITZFVJKYT264_OHrB",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": false,
+          "price": "7184",
+          "grams": 0,
+          "compare_at_price": "15040",
+          "position": 2,
+          "product_id": 7487066439774,
+          "created_at": "2026-01-12T18:22:45+09:00",
+          "updated_at": "2026-11-29T22:46:38+09:00"
+        }
+      ]
+    },
+    {
+      "id": 7487065948254,
+      "handle": "pdxb4r1h6n18",
+      "title": "[M1S]アセロラのいたずら【SAR】090/063",
+      "variants": [
+        {
+          "id": 42156074401886,
+          "title": "中古A",
+          "option1": "中古A",
+          "option2": null,
+          "option3": null,
+          "sku": "rc_IT61NGFTSNEO_k6fv",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "2980",
+          "grams": 0,
+          "compare_at_price": null,
+          "position": 1,
+          "product_id": 7487065948254,
+          "created_at": "2025-11-05T14:18:02+09:00",
+          "updated_at": "2026-11-29T22:46:38+09:00"
+        },
+        {
+          "id": 42660713660510,
+          "title": "中古B",
+          "option1": "中古B",
+          "option2": null,
+          "option3": null,
+          "sku": "rc_ITRYQ024B5HG_LAs2",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": false,
+          "price": "2384",
+          "grams": 0,
+          "compare_at_price": "0",
+          "position": 2,
+          "product_id": 7487065948254,
+          "created_at": "2026-04-18T11:25:02+09:00",
+          "updated_at": "2026-11-29T22:46:38+09:00"
+        }
+      ]
+    }
+  ]
+}

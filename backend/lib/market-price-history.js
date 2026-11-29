@@ -55,6 +55,11 @@ async function refresh(now=Date.now()){
         console.error('Daily MIR purchase offer refresh failed',error.code||'UNKNOWN')
     }
     try{
+        await require('./fullcomp-expanded-offers').refreshOffers(now)
+    }catch(error){
+        console.error('Daily Fullcomp purchase offer refresh failed',error.code||'UNKNOWN')
+    }
+    try{
         await require('./market-reference').refreshReferences(now)
     }catch(error){
         console.error('Daily market reference refresh failed',error.code||'UNKNOWN')
