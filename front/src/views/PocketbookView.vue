@@ -322,7 +322,7 @@
             @register="registerCard"
             @notice="notify"
         />
-        <dialog ref="imageZoom" class="image-zoom" aria-labelledby="zoom-title" @click="onZoomBackdrop" @close="zoomOpen = false; detailDraft = null">
+        <dialog ref="imageZoom" class="image-zoom" aria-labelledby="zoom-title" @click="onZoomBackdrop" @close="onImageZoomClose">
             <div class="zoom-heading">
                 <div><span class="trainer-kicker">TRAINER’S CARD GALLERY</span><h2 id="zoom-title"><span class="trainer-mark" aria-hidden="true"></span> 나의 소중한 카드</h2><p>한 장 한 장 모아온 나만의 컬렉션</p></div>
                 <button type="button" aria-label="카드 상세보기 닫기" @click="$refs.imageZoom.close()">✕</button>
@@ -391,6 +391,15 @@
                         <small>구매가와 배송 가능 여부는 상품 페이지에서 확인해주세요.</small>
                     </template>
                 </div>
+                <section v-if="offers.cashReferences?.length" class="pricebox" aria-label="검수 전 현금 매입 기준가">
+                    <h3 class="price-heading">검수 전 현금 매입 기준가</h3>
+                    <div v-for="quote in offers.cashReferences" :key="quote.source + quote.url">
+                        <strong>{{ formatOffer(quote) }}</strong>
+                        <small>{{ quote.conditionNote }}</small>
+                        <small>{{ formatPriceTime(quote.observedAt) }} 확인 · 일일 갱신</small>
+                        <a class="purchase-link" :href="quote.url" target="_blank" rel="noopener noreferrer">{{ quote.seller }} 매입 조건 보기 ↗</a>
+                    </div>
+                </section>
                 <section v-if="offers.referenceQuotes?.length" class="pricebox" aria-label="Cardmarket 시장 참고가">
                     <h3 class="price-heading">Cardmarket 시장 참고가</h3>
                     <p>거래 언어 혼합 · 배송비·등급 미포함</p>
@@ -543,7 +552,7 @@ export default {
             backupBusy: false,
             detailDraft: null,
             offerCountry:'KR',offerGrade:'raw',offerJob:0,offerBusy:false,offerMessage:'',
-            offers:{totals:[],shippingUnknown:[]},
+            offers:{totals:[],shippingUnknown:[],cashReferences:[]},
             offerGrades:[['raw','미등급'],['psa-10','PSA 10'],['bgs-10','BGS 10'],
                 ['bgs-black-label-10','BGS Black Label 10'],['cgc-10','CGC 10'],['cgc-pristine-10','CGC Pristine 10'],
                 ['sgc-10','SGC 10'],['tag-10','TAG 10'],['ace-10','ACE 10']],
@@ -729,7 +738,7 @@ export default {
         async loadOffers(){
             const key=this.selectedCatalogId,country=this.offerCountry.toUpperCase(),grade=this.offerGrade
             const job=++this.offerJob
-            this.offers={totals:[],shippingUnknown:[]}
+            this.offers={totals:[],shippingUnknown:[],cashReferences:[]}
             this.offerBusy=false
             if(!key||!(/^[A-Z]{2}$/).test(country)){
                 this.offerMessage='배송 국가 코드 두 글자를 입력해주세요.'
@@ -791,7 +800,13 @@ export default {
                 this.notify('카드 정보를 수정했어요.')
             }
         },
-        openImageZoom() { this.$refs.imageZoom.showModal();this.zoomOpen=true;this.loadSelectedPrices();this.loadOffers() },
+        onImageZoomClose() {
+            // A queued close event can arrive after the dialog has reopened.
+            if(this.$refs.imageZoom?.open)return
+            this.zoomOpen=false
+            this.detailDraft=null
+        },
+        openImageZoom() { this.detailDraft=null;this.$refs.imageZoom.showModal();this.zoomOpen=true;this.loadSelectedPrices();this.loadOffers() },
         onZoomBackdrop(event) { if(event.target===this.$refs.imageZoom){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close()} },
         coverStyle,
         bookmarkStyle(color){return {'--bookmark-color':BOOKMARK_COLORS[color] || BOOKMARK_COLORS.rose}},

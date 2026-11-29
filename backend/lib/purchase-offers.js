@@ -374,10 +374,6 @@ function readFoilCity(key){
     foilCityCache.set(key,{until:now+300000,result})
     return result
 }
-const hare2Product='https://www.hare2buy.com/product/23612'
-let hare2Cache
-const trainersProduct='https://buy.trainers.kr/series/M3'
-let trainersCache
 const cardCavernProduct='https://www.cardcaverntradingcards.com/products/charizard-vstar-hyper-rare-174-172-brilliant-stars'
 const bunjangProduct='https://m.bunjang.co.kr/products/450209933'
 let bunjangCache
@@ -398,40 +394,6 @@ function readBunjang(){
                 available:true,expiresAt:Date.now()+300000}]
         }).catch(()=>null)
     bunjangCache={until:now+300000,result}
-    return result
-}
-
-function readTrainersBuyback(){
-    const now=Date.now()
-    if(trainersCache?.until>now)return trainersCache.result
-    const result=fetchBounded(trainersProduct,{timeoutMs:4500,maxBytes:2097152,contentType:/^text\/html\b/i})
-        .then(({bytes})=>{
-            const html=bytes.toString('utf8')
-            const rows=[...html.matchAll(/<p\b[^>]*title="나옹ex">나옹ex<\/p><p\b[^>]*>061\/080<\/p><div\b[^>]*>[^]*?<\/div>/g)]
-            if(rows.length!==1)return null
-            const price=rows[0][0].match(/<span class="font-display text-control font-extrabold whitespace-nowrap[^"]*">([\d,]+)<!-- -->원<\/span>/)?.[1]
-            const amountMinor=Number(price?.replaceAll(',',''))
-            if(!Number.isSafeInteger(amountMinor)||amountMinor<=0)return null
-            return {seller:'트레이너스',url:trainersProduct,currency:'KRW',amountMinor}
-        }).catch(()=>null)
-    trainersCache={until:now+300000,result}
-    return result
-}
-
-function readHare2Buyback(){
-    const now=Date.now()
-    if(hare2Cache?.until>now)return hare2Cache.result
-    const result=fetchBounded(hare2Product,{timeoutMs:4500,maxBytes:1048576,contentType:/^text\/html\b/i})
-        .then(({bytes})=>{
-            const html=bytes.toString('utf8')
-            if(!html.includes('<span class="goods_name">ピカチュウ&amp;ゼクロムGX(-){雷}〈160/103〉[M6a]</span>')||
-                !/<div class="detail_section box_both_ends_space stock">\s*買取募集中！\s*<\/div>/.test(html))return null
-            const price=html.match(/id="pricech"><span class="currency_label before_price">￥<\/span>(\d{1,3}(?:,\d{3})*)<\/span>/)?.[1]
-            const amountMinor=Number(price?.replaceAll(',',''))
-            if(!Number.isSafeInteger(amountMinor)||amountMinor<=0)return null
-            return {seller:'하루레루야2',url:hare2Product,currency:'JPY',amountMinor}
-        }).catch(()=>null)
-    hare2Cache={until:now+300000,result}
     return result
 }
 
@@ -521,15 +483,17 @@ function lowestOffers(rows,{key,country,grade,now=Date.now()}){
 }
 
 async function purchaseOffers(params){
-    const [offers,buyback,referenceQuotes]=await Promise.all([
+    const [offers,buyback,referenceQuotes,cashReferences]=await Promise.all([
         readPurchaseOffers(params),
         params.grade!=='raw' ? null :
-            params.key==='tcgdex:ja:M6a-160' ? readHare2Buyback() :
-            params.key==='pokemon-korea:ko:BS2026002061' ? readTrainersBuyback() :
             games401Products.has(params.key) ? readGames401Buyback(params.key) : null,
-        require('./market-reference').referenceQuotes(params)
+        require('./market-reference').referenceQuotes(params),
+        Promise.allSettled(['./cash-reference','./capefear-cash-reference','./hare2-cash-reference']
+            .map(source=>Promise.resolve().then(()=>require(source).cashReferences(params))))
+            .then(results=>results.flatMap(result=>result.status==='fulfilled'&&Array.isArray(result.value)?result.value:[]))
     ])
     offers.referenceQuotes=referenceQuotes
+    offers.cashReferences=cashReferences
     if(buyback)return {...offers,buyback}
     if(params.grade==='raw'&&params.key==='tcgdex:en:swsh9-174')
         return {...offers,buybackLink:{seller:'Card Cavern',url:cardCavernProduct}}

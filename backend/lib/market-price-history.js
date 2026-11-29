@@ -42,6 +42,13 @@ async function withHistory(params,offers,now=Date.now()){
 }
 
 async function refresh(now=Date.now()){
+    for(const source of ['./cash-reference','./capefear-cash-reference','./hare2-cash-reference']){
+        try{
+            await require(source).refreshCashReferences(now)
+        }catch(error){
+            console.error('Daily cash reference refresh failed',source,error.code||'UNKNOWN')
+        }
+    }
     try{
         await require('./market-reference').refreshReferences(now)
     }catch(error){
