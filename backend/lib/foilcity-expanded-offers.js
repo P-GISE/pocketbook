@@ -52,16 +52,25 @@ function publishedConditionPrice(html,condition){
  if(nm.length!==1||nm[0].id!==condition?.id||nm[0].label!==condition?.label||condition.ref_value!=='nm')throw Error('Changed or missing exact FoilCity NM condition')
  const v=nm[0]
  for(const k of ['price','stock','price_display','sale_price','sale_display'])if(k in condition&&condition[k]!==v[k])throw Error('Changed supplied FoilCity condition price')
- const base=integer(v.price),stock=integer(v.stock,true)
+ const stock=integer(v.stock,true)
+ const buttons=[...html.matchAll(/<button\b[^>]*class=["'][^"']*\bfcc-cond-btn\b[^"']*["'][^>]*>([\s\S]*?)<\/button>/gi)].filter(m=>Number(attr(m[0],'data-condition-id'))===condition.id)
+ if(buttons.length!==1)throw Error('Missing visible FoilCity NM condition')
+ const button=buttons[0][0],body=text(buttons[0][1])
+ if(attr(button,'data-label')!==condition.label||attr(button,'data-stock')!==String(stock)||!body.includes('NM'))throw Error('FoilCity visible/source amount or stock conflict')
+ const opening=button.match(/^<button\b[^>]*>/i)[0],classes=(attr(opening,'class')||'').split(/\s+/)
+ const disabled=/\sdisabled(?:\s|=|>)/i.test(opening),unavailable=classes.includes('fcc-cond-unavailable'),outOfStock=/\bOut of stock\b/i.test(body)
+ if(stock===0&&(disabled||unavailable||outOfStock)){
+  if(!disabled||!unavailable||!outOfStock)throw Error('Conflicting FoilCity unavailable state')
+  return {stock:0,priceMinor:null,basePriceMinor:null,salePriceMinor:null,shippingMinor:null,shippingBasis:'verified_unavailable',policySha256:null}
+ }
+ if(stock>0&&(disabled||unavailable||outOfStock))throw Error('Conflicting FoilCity positive stock state')
+ const base=integer(v.price)
  if(v.price_display!==money(base))throw Error('FoilCity source currency/base price conflict')
  let price=base,sale=null
  if(v.sale_price!==undefined&&v.sale_price!==null){
   sale=integer(v.sale_price);if(sale>=base||v.sale_display!==money(sale))throw Error('Conflicting FoilCity explicit sale')
   price=sale
  }else if(v.sale_display)throw Error('Unproven FoilCity sale')
- const buttons=[...html.matchAll(/<button\b[^>]*class=["'][^"']*\bfcc-cond-btn\b[^"']*["'][^>]*>([\s\S]*?)<\/button>/gi)].filter(m=>Number(attr(m[0],'data-condition-id'))===condition.id)
- if(buttons.length!==1)throw Error('Missing visible FoilCity NM condition')
- const button=buttons[0][0],body=text(buttons[0][1])
  if(attr(button,'data-label')!==condition.label||attr(button,'data-price')!==String(base)||attr(button,'data-stock')!==String(stock)||attr(button,'data-price-display')!==money(base)||
  !body.includes('NM')||!body.includes(money(price))||(sale?attr(button,'data-sale-display')!==money(sale):!!attr(button,'data-sale-display')))throw Error('FoilCity visible/source amount or stock conflict')
 
@@ -114,7 +123,11 @@ function createProvider(options={}){
    const job=canonicalHTML(r.sourceURL).then(response=>{
     const observedAt=clock(),rows=parseProduct(r,response.bytes.toString('utf8'),observedAt),snapshot={rows,observedAt,until:observedAt+ttl}
     cache.set(r.catalogKey,snapshot);return snapshot
-   }).catch(error=>{cache.delete(r.catalogKey);throw error}).finally(()=>flights.delete(r.catalogKey))
+   }).catch(error=>{
+    cache.delete(r.catalogKey)
+    if(!error.code)throw Object.assign(new Error(error.message,{cause:error}),{code:'FOILCITY_PRODUCT_'+r.productId})
+    throw error
+   }).finally(()=>flights.delete(r.catalogKey))
    flights.set(r.catalogKey,job)
   }
   return flights.get(r.catalogKey)

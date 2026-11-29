@@ -101,3 +101,36 @@ test('individually reviewed printed typography does not become a generic name no
  a.equal(m.validRef({...q,catalogKey:'tcgdex:en:bw4-95'}),false)
  a.equal(m.validRef({...q,languageProof:{...q.languageProof,printedName:'Charizard EX'}}),false)
 })
+
+const realOut=fs.readFileSync(__dirname+'/fixtures/foilcity-13204-out-of-stock.html','utf8'),outRef=map.references.find(r=>r.productId===13204)
+test('actual Altaria disabled out-of-stock layout is a verified withdrawal, not an unknown price',()=>{
+ a.deepEqual(m.parseProduct(outRef,realOut,Date.now()),[])
+ const condition=JSON.parse(realOut.match(/const conditionsData\s*=\s*(\[[^\r\n]+\]);/)[1])[0]
+ const facts=m.publishedConditionPrice(realOut,condition);a.equal(facts.stock,0);a.equal(facts.priceMinor,null)
+ const data=JSON.parse(realOut.match(/const conditionsData\s*=\s*(\[[^\r\n]+\]);/)[1]);for(const key of ['price','sale_price','price_display','sale_display'])delete data[0][key]
+ const noHistoricalPrices=realOut.replace(/const conditionsData\s*=\s*(\[[^\r\n]+\]);/,'const conditionsData = '+JSON.stringify(data)+';')
+ a.deepEqual(m.parseProduct(outRef,noHistoricalPrices,Date.now()),[])
+})
+test('real unavailable layout never treats contradictory or unknown NM state as zero',()=>{
+ const changeButton=fn=>realOut.replace(/<button\b[^>]*class=["'][^"']*\bfcc-cond-btn\b[^"']*["'][^>]*>[\s\S]*?<\/button>/gi,fn)
+ const invalid=[
+  realOut.replace('"stock":0','"stock":1'),
+  changeButton(s=>s.replace('data-stock="0"','data-stock="1"')),
+  changeButton(s=>s.replace(/\sdisabled(?=\s|>)/,'')),
+  changeButton(s=>s.replace(' fcc-cond-unavailable','')),
+  changeButton(s=>s.replace('Out of stock','Availability unknown')),
+  changeButton(s=>s.replace('data-condition-id="1054"','data-condition-id="1055"')),
+  realOut.replace('"stock":0','"unknownStock":0'),
+  realOut.replace('const productId      = 13204','const productId      = 999999')
+ ]
+ for(const bad of invalid){a.equal(bad!==realOut,true);a.throws(()=>m.parseProduct(outRef,bad,Date.now()))}
+})
+
+test('daily source failure identifies its trusted product without masking typed upstream or DB errors',async()=>{
+ let writes=0
+ const p=m.createProvider({manifest:{...map,references:[outRef]},getPool:()=>{writes++;throw Error('unexpected DB call')},fetchBounded:async()=>({bytes:Buffer.from(realOut.replace('"ref_value":"nm"','"ref_value":"unknown"'))})})
+ await a.rejects(p.refreshOffers(),e=>e.code==='FOILCITY_PRODUCT_13204'&&e.cause instanceof Error&&e.message===e.cause.message);a.equal(writes,0)
+ const upstream=Object.assign(Error('typed upstream failure'),{code:'UPSTREAM_TIMEOUT'})
+ const typed=m.createProvider({manifest:{...map,references:[outRef]},fetchBounded:async()=>{throw upstream}})
+ await a.rejects(typed.refreshOffers(),e=>e===upstream)
+})
