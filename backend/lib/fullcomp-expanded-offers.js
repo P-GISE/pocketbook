@@ -2,6 +2,7 @@ const {createHash}=require('node:crypto')
 const {setTimeout:sleep}=require('node:timers/promises')
 const manifest=require('./fullcomp-expanded-map.json')
 const origin='https://shopping.fullcomp.jp',policyUrl=origin+'/pages/info'
+const pinnedCoverageIds={p_m1l:287567773790,p_m2a:288418463838,p_m5:293530763358}
 const ttl=300000,maxAge=48*3600000,source='fullcomp-expanded'
 function validatePolicy(html){
  if(!/Shopify[.]locale\s*=\s*"ja"/.test(html)||!/Shopify[.]country\s*=\s*"JP"/.test(html)||
@@ -48,6 +49,7 @@ function createProvider(options={}){
  const byKey=new Map(),collections=new Map(Object.entries(pinned.collections))
  for(const [handle,c] of collections){
   if(handle!==c.handle||!/^p_[a-z0-9_-]+$/.test(handle)||!Number.isSafeInteger(c.id)||!Array.isArray(c.products))throw Error('Invalid Fullcomp collection map')
+  if(c.completenessMode!==undefined&&(c.completenessMode!=='pinned-product-coverage'||pinnedCoverageIds[handle]!==c.id||c.countModeProof?.review!=='20261130-pinned-product-evidence-v1'||c.countModeProof?.declaredCountMeaning!=='unresolved'||!/^[a-f0-9]{64}$/.test(c.countModeProof?.sourceSha256)))throw Error('Unreviewed count mode scope')
   for(const r of c.products){
    if(typeof r.key!=='string'||!r.key.startsWith('tcgdex:ja:')||byKey.has(r.key)||
       !Number.isSafeInteger(r.id)||!/^[-a-z0-9]+$/.test(r.handle)||!['n','h'].includes(r.finish)||
@@ -55,6 +57,8 @@ function createProvider(options={}){
    byKey.set(r.key,handle)
   }
  }
+ const lookupBudgetMs=options.lookupBudgetMs??9000
+ if(!Number.isSafeInteger(lookupBudgetMs)||lookupBudgetMs<1||lookupBudgetMs>9000)throw Error('Invalid Fullcomp lookup budget')
  const cache=new Map(),flights=new Map()
  let policy,policyFlight,lastStart=0,queue=Promise.resolve(),refreshFlight
  function bounded(url,contentType,maxBytes){
@@ -79,8 +83,74 @@ function createProvider(options={}){
   })().catch(error=>{policy=undefined;throw error}).finally(()=>{policyFlight=undefined})
   return policyFlight
  }
+ async function directPinned(collection,reference){
+  const url=origin+'/products/'+reference.handle
+  const results=await Promise.allSettled([
+   json(url+'.json'),
+   bounded(url,/^text\/html\b/i,2097152).then(b=>b.toString('utf8'))
+  ])
+  if(results.every(r=>r.status==='rejected'&&r.reason?.upstreamStatus===404))return []
+  if(results.some(r=>r.status==='rejected'))throw Error('Unverified missing Fullcomp product')
+  const product=results[0].value?.product,html=results[1].value
+  if(product?.id!==reference.id||product.title!==reference.title||product.handle!==reference.handle||!Array.isArray(product.variants))throw Error('Changed direct Fullcomp identity')
+  const groups=[]
+  for(const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
+   const object=JSON.parse(match[1])
+   if(object?.['@type']==='ProductGroup')groups.push(object)
+  }
+  if(groups.length!==1||groups[0].name!==reference.title||!Array.isArray(groups[0].hasVariant))throw Error('Missing direct Fullcomp stock evidence')
+  const checked=[]
+  for(const pinned of reference.variantIds){
+   const variants=product.variants.filter(v=>v.id===pinned.id&&v.title===pinned.condition&&v.product_id===reference.id)
+   const offers=groups[0].hasVariant.filter(v=>v.name===reference.title+' - '+pinned.condition&&v.offers?.url===url+'?variant='+pinned.id)
+   if(variants.length!==1||offers.length!==1)throw Error('Missing direct Fullcomp variant identity')
+   const variant=variants[0],quote=offers[0].offers
+   if(variant.price_currency!=='JPY'||quote.priceCurrency!=='JPY'||!/^[0-9]{1,8}$/.test(variant.price)||
+      typeof quote.price!=='string'||!/^[0-9]{1,8}$/.test(quote.price)||Number(variant.price)!==Number(quote.price))throw Error('Conflicting direct Fullcomp JPY price')
+   if(!/^https?:\/\/schema[.]org\/(?:InStock|OutOfStock)$/.test(quote.availability))throw Error('Unknown direct Fullcomp stock')
+   const available=quote.availability.endsWith('/InStock')
+   if(available&&Number(variant.price)<=0)throw Error('Invalid positive Fullcomp offer')
+   checked.push({...variant,available})
+  }
+  return collectionOffers(collection,[{...product,variants:checked}],clock())
+ }
+ async function loadPinnedCollection(c){
+  const start=clock(),timeBound=()=>{if(clock()-start>45000)throw Error('Fullcomp pinned collection time limit')}
+  const detail=(await json(origin+'/collections/'+c.handle+'.json')).collection
+  if(!detail||detail.id!==c.id||detail.handle!==c.handle||detail.title!==c.title||!Number.isSafeInteger(detail.products_count)||detail.products_count<0||detail.products_count>5000)throw Error('Changed Fullcomp pinned collection identity')
+  const wanted=new Map(c.products.map(r=>[r.id,r])),covered=new Set(),seen=new Set(),rows=[]
+  let exhausted=false
+  for(let page=1;page<=20;page++){
+   timeBound()
+   const products=(await json(origin+'/collections/'+c.handle+'/products.json?limit=250&page='+page)).products
+   if(!Array.isArray(products)||products.length>250)throw Error('Invalid Fullcomp public page')
+   for(const product of products){
+    if(!Number.isSafeInteger(product?.id)||seen.has(product.id))throw Error('Duplicate Fullcomp paginated product')
+    seen.add(product.id)
+    if(seen.size>5000)throw Error('Fullcomp public product limit')
+    const reference=wanted.get(product.id)
+    if(!reference)continue
+    if(product.handle!==reference.handle||product.title!==reference.title||!Array.isArray(product.variants))throw Error('Changed pinned Fullcomp identity')
+    const variants=new Map()
+    for(const variant of product.variants){if(!Number.isSafeInteger(variant?.id)||variants.has(variant.id))throw Error('Duplicate Fullcomp variant');variants.set(variant.id,variant)}
+    if(reference.variantIds.some(v=>!variants.has(v.id)))continue
+    for(const pinned of reference.variantIds){
+     const variant=variants.get(pinned.id)
+     if(variant.product_id!==reference.id||variant.title!==pinned.condition||typeof variant.available!=='boolean'||!/^[0-9]{1,8}$/.test(variant.price)||variant.available&&Number(variant.price)<=0)throw Error('Unknown pinned Fullcomp variant or stock')
+    }
+    rows.push(...collectionOffers(c,[product],clock()));covered.add(reference.id)
+   }
+   if(products.length<250){exhausted=true;break}
+  }
+  if(!exhausted)throw Error('Fullcomp public pagination limit')
+  const missing=c.products.filter(r=>!covered.has(r.id))
+  if(missing.length>12)throw Error('Too many missing Fullcomp pinned products')
+  for(const reference of missing){timeBound();rows.push(...await directPinned(c,reference))}
+  return {rows,observedAt:clock()}
+ }
  async function loadCollection(handle){
   const c=collections.get(handle)
+  if(c.completenessMode==='pinned-product-coverage')return loadPinnedCollection(c)
   const detail=(await json(origin+'/collections/'+handle+'.json')).collection
   if(!detail||detail.id!==c.id||detail.handle!==handle||detail.title!==c.title||
      !Number.isSafeInteger(detail.products_count)||detail.products_count<0||detail.products_count>5000)throw Error('Changed Fullcomp collection identity or count')
@@ -110,9 +180,16 @@ function createProvider(options={}){
   }
   return flights.get(handle)
  }
+ async function lookupSnapshot(handle){
+  const request=current(handle)
+  if(collections.get(handle).completenessMode!=='pinned-product-coverage')return request
+  let timer
+  try{return await Promise.race([request,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),lookupBudgetMs)})])}
+  finally{clearTimeout(timer)}
+ }
  async function offers({key,country,grade}){
   if(country!=='JP'||grade!=='raw'||!byKey.has(key))return []
-  try{return (await current(byKey.get(key))).rows.filter(r=>r.key===key&&r.expiresAt>clock())}catch{return []}
+  try{const snapshot=await lookupSnapshot(byKey.get(key));return snapshot?snapshot.rows.filter(r=>r.key===key&&r.expiresAt>clock()):[]}catch{return []}
  }
  async function replace(rows,observedAt){
   const connection=await getPool().getConnection()
