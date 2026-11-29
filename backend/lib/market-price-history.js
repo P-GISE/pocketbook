@@ -42,6 +42,11 @@ async function withHistory(params,offers,now=Date.now()){
 }
 
 async function refresh(now=Date.now()){
+    try{
+        await require('./market-reference').refreshReferences(now)
+    }catch(error){
+        console.error('Daily market reference refresh failed',error.code||'UNKNOWN')
+    }
     const {purchaseOffers,snapshotMarkets,isFoilCityMarket,isClutchMarket,isGames401Market}=require('./purchase-offers')
     const markets=await snapshotMarkets()
     const observedDay=day(now)

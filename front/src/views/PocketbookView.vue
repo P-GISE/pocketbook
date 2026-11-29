@@ -391,6 +391,18 @@
                         <small>구매가와 배송 가능 여부는 상품 페이지에서 확인해주세요.</small>
                     </template>
                 </div>
+                <section v-if="offers.referenceQuotes?.length" class="pricebox" aria-label="Cardmarket 시장 참고가">
+                    <h3 class="price-heading">Cardmarket 시장 참고가</h3>
+                    <p>거래 언어 혼합 · 배송비·등급 미포함</p>
+                    <ul>
+                        <li v-for="quote in offers.referenceQuotes" :key="quote.productId + quote.finish">
+                            <strong>{{ quote.finish }} · {{ formatOffer(quote) }}</strong>
+                            <small>{{ formatPriceTime(quote.observedAt) }} 가격 기준</small>
+                            <a :href="quote.url" target="_blank" rel="noopener noreferrer">Cardmarket 상품 확인 ↗</a>
+                        </li>
+                    </ul>
+                    <small>상품별 시장 참고가이며 구매 가능한 매물 가격은 판매처에서 확인해주세요.</small>
+                </section>
                 <div v-if="offers.buyback" class="pricebox">
                     <div class="price-heading">판매가 · 매입처 공시 가격</div>
                     <strong>{{ formatOffer(offers.buyback) }}</strong>

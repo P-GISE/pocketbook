@@ -520,13 +520,15 @@ function lowestOffers(rows,{key,country,grade,now=Date.now()}){
 }
 
 async function purchaseOffers(params){
-    const [offers,buyback]=await Promise.all([
+    const [offers,buyback,referenceQuotes]=await Promise.all([
         readPurchaseOffers(params),
         params.grade!=='raw' ? null :
             params.key==='tcgdex:ja:M6a-160' ? readHare2Buyback() :
             params.key==='pokemon-korea:ko:BS2026002061' ? readTrainersBuyback() :
-            games401Products.has(params.key) ? readGames401Buyback(params.key) : null
+            games401Products.has(params.key) ? readGames401Buyback(params.key) : null,
+        require('./market-reference').referenceQuotes(params)
     ])
+    offers.referenceQuotes=referenceQuotes
     if(buyback)return {...offers,buyback}
     if(params.grade==='raw'&&params.key==='tcgdex:en:swsh9-174')
         return {...offers,buybackLink:{seller:'Card Cavern',url:cardCavernProduct}}
