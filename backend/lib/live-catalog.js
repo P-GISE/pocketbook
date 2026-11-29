@@ -17,6 +17,8 @@ function conflictingKorean(provider,language,id) {
 function fail(status, message) { return Object.assign(new Error(message), {status}) }
 
 function parseKey(key) {
+    if (key === 'tcgdex:en:exu-!' || key === 'tcgdex:en:exu-%3F')
+        return {provider:'tcgdex',language:'en',externalId:key.slice('tcgdex:en:'.length)}
     const parts = typeof key === 'string' && /^(tcgdex|pokemon-korea):(en|ja|ko):([\p{L}\p{N}][\p{L}\p{N}_.-]{0,119})$/u.exec(key)
     if (!parts || (parts[1] === 'pokemon-korea' && (parts[2] !== 'ko' || !/^[A-Z]{1,5}\d{9,12}[a-zA-Z]?$/.test(parts[3]))))
         throw fail(400, '지원하지 않는 카드 식별자입니다.')

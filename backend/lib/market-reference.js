@@ -47,7 +47,7 @@ function priceRows(products,prices,now=Date.now()){
 
 async function referenceQuotes({key,grade}){
     if(dialect!=='postgres'||process.env.POCKETBOOK_MARKET_PRICE_HISTORY!=='1'||grade!=='raw'||
-        !/^tcgdex:(en|ja):[-.\w]+$/.test(key))return []
+        !(key==='tcgdex:en:exu-!'||/^tcgdex:(en|ja):[-.\w]+$/.test(key)))return []
     try{
         const [rows]=await getPool().execute("SELECT product_id,finish,field,amount_minor,source_updated_at FROM market_reference_quotes WHERE catalog_key=? AND source='cardmarket' AND source_updated_at>=CURRENT_TIMESTAMP-INTERVAL '7 days' AND source_updated_at<=CURRENT_TIMESTAMP+INTERVAL '5 minutes' ORDER BY finish,product_id",[key])
         return rows.filter(r=>Number.isSafeInteger(r.amount_minor)&&r.amount_minor>0&&

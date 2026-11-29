@@ -15398,5 +15398,15 @@
     "total": 63,
     "rarity": "AR",
     "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2024004074",
+    "sourceId": "sv5k-74",
+    "name": "동미러",
+    "setCode": "sv5K",
+    "number": "74",
+    "total": 71,
+    "rarity": "AR",
+    "finish": "standard"
   }
 ]

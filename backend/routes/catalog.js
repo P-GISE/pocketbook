@@ -29,7 +29,7 @@ const handle=fn=>async(req,res,next)=>{try{await fn(req,res)}catch(error){if(res
 function sendImage(req,res,bytes,mime,hash){hash=hash||crypto.createHash('sha256').update(bytes).digest('hex');res.set({'Content-Type':mime,'X-Content-Type-Options':'nosniff','Cache-Control':'private, max-age=3600','ETag':`"${hash}"`});if(req.headers['if-none-match']===`"${hash}"`)return res.status(304).end();res.send(bytes)}
 async function keyForId(id,signal){return legacyKeys[id]||await resolveCachedKey(id,{signal})}
 async function priceResponse(key,signal,refresh=false){
- if(parseKey(key).provider==='pokemon-korea'&&require('../lib/compact-photo-index').getCompactImage(key))return {
+ if(typeof key==='string'&&(key.startsWith('pokemon-korea:ko:')||key.startsWith('official-printing:ko:'))&&require('../lib/compact-photo-index').getCompactImage(key))return {
   prices:[],checkedAt:null,lastSuccessAt:null,cached:false,stale:false,preferredVariant:'unspecified',
   status:'unsupported_source',source:'https://pokemoncard.co.kr/cards'
  }

@@ -1,6 +1,7 @@
 const {readFile,stat}=require('node:fs/promises')
 const {fetchBounded}=require('./upstream')
 const shiny=require('./shiny-offers')
+const mir=require('./mir-purchase-offers')
 const kreamProducts=new Map([
     ['pokemon-korea:ko:BS2023001092','805318'],
     ['pokemon-korea:ko:BS2023001092m','805317'],
@@ -488,7 +489,7 @@ async function purchaseOffers(params){
         params.grade!=='raw' ? null :
             games401Products.has(params.key) ? readGames401Buyback(params.key) : null,
         require('./market-reference').referenceQuotes(params),
-        Promise.allSettled(['./cash-reference','./capefear-cash-reference','./hare2-cash-reference']
+        Promise.allSettled(['./cash-reference','./capefear-cash-reference','./hare2-cash-reference','./f2f-cash-reference']
             .map(source=>Promise.resolve().then(()=>require(source).cashReferences(params))))
             .then(results=>results.flatMap(result=>result.status==='fulfilled'&&Array.isArray(result.value)?result.value:[]))
     ])
@@ -524,10 +525,12 @@ async function readPurchaseOffers(params){
     const primaryPromise=usesFullcomp?readFullcompMarket(params.key):usesSweets?readSweets():
         usesFoilCity?readFoilCity(params.key):usesBunjang?readBunjang():usesClutch?readClutchBuyOffer(params.key):usesPokemonCanada?readPokemonCanadaOffer(params.key):usesJapan2uk?readJapan2ukOffer(params.key):usesTcgBox?readTcgBoxOffer(params.key):usesWrighty?readWrightyOffer(params.key):null
     const usesShiny=params.country==='GB'&&params.grade==='raw'&&shiny.has(params.key)
-    const [primaryRows,shinyRows]=await Promise.all([primaryPromise,shiny.offers(params)])
-    const shopRows=primaryRows||shinyRows.length?[...(primaryRows||[]),...shinyRows]:null
+    const usesMir=params.country==='KR'&&params.grade==='raw'&&mir.has(params.key)
+    const [primaryRows,shinyRows,mirRows]=await Promise.all([primaryPromise,shiny.offers(params),
+        usesMir?Promise.resolve().then(()=>mir.offers(params)).catch(()=>[]):[]])
+    const shopRows=primaryRows||shinyRows.length||mirRows.length?[...(primaryRows||[]),...shinyRows,...mirRows]:null
     if(shopRows?.length&&usesBunjang)productLinks.pop()
-    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada||usesJapan2uk||usesTcgBox||usesWrighty||usesShiny?'unavailable':'not_configured',
+    if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada||usesJapan2uk||usesTcgBox||usesWrighty||usesShiny||usesMir?'unavailable':'not_configured',
         ...lowestOffers(shopRows||[],params),productLinks}
     try{
         const rows=(await verifiedOfferIndex(path)).get(params.key)||[]
