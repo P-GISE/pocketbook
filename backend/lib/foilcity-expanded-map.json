@@ -29423,6 +29423,839 @@
         "printedNumber": "159/131",
         "imageSha256": "e55bb27689f2a41078304b2ee8762fdb0da65c978df2a553716db7d90c076ec8"
       }
+    },
+    {
+      "catalogKey": "tcgdex:en:sv08-249",
+      "language": "en",
+      "name": "Counter Gain",
+      "setCode": "sv08",
+      "setName": "Surging Sparks",
+      "printedNumber": "249",
+      "printedTotal": "191",
+      "finish": "h",
+      "productId": 6731,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/counter-gain-249-191/",
+      "sourceTitle": "Counter Gain - 249/191 (Surging Sparks)",
+      "languageProof": {
+        "status": "verified_match",
+        "reviewMethod": "Direct visual inspection of original merchant image with view_image",
+        "language": "English",
+        "printedName": "Counter Gain",
+        "printedCollectorNumber": "249/191",
+        "printedLanguageMark": "SSP EN",
+        "visibleEnglishText": "If you have more Prize cards remaining than your opponent",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/6731/593856_in_1000x1000.600x0.jpg",
+        "imageSha256": "bfa14f318a09db894f2780b7a15de613eb0b314b1ce1cd9bbe88a47d540d9037",
+        "productId": 6731,
+        "productUrl": "https://foilcitycards.com/products/counter-gain-249-191/",
+        "merchantTitle": "Counter Gain - 249/191 (Surging Sparks)",
+        "productTitleMatchedToImageAlt": true,
+        "imageAlt": "Counter Gain - 249/191 (Surging Sparks)",
+        "observedAt": "2026-11-30T12:19:04.967970+00:00",
+        "imageFile": "/home/ubuntu/pb-market-c-special-foil-20261130/images/sv08-249.jpg",
+        "visualEnglishEvidence": "If you have more Prize cards remaining than your opponent",
+        "expectedCollectorNumber": "249/191",
+        "productIdSource": "Canonical productId and public #fcc-add-to-cart-btn data-product-id, read only"
+      },
+      "primary": {
+        "id": "sv08-249",
+        "setId": "sv08",
+        "localId": "249",
+        "sourcePath": "data/Scarlet & Violet/Surging Sparks/249.ts",
+        "sourceSha256": "af52e807707e23d70f3206a9fc644b3d0c932d8b91fca454ebc32c712e3936d9",
+        "nativeLiteralNameEn": "Counter Gain",
+        "nativeLiteralRarity": "Hyper rare",
+        "category": "Trainer",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tfoil: \"gold\",\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 794622,\n\t\t\t\ttcgplayer: 593856\n\t\t\t}\n\t\t},\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": "\"gold\"",
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "foil",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Scarlet & Violet/Surging Sparks.ts",
+          "sha256": "f56b6bdc59d21898ad2d44325c424564c4496cecb7c2e1270afc8768167b5a32",
+          "nameEn": "Surging Sparks",
+          "officialCountLiteral": "191"
+        },
+        "mapNameForComparisonOnly": "Counter Gain",
+        "mapRarityForComparisonOnly": "Hyper rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            794622
+          ],
+          [
+            "h:gold",
+            794622
+          ]
+        ]
+      },
+      "specialFoilReview": {
+        "review": "foilcity-special-foil-20261130",
+        "foil": "gold",
+        "declaredFoil": "gold",
+        "imageSha256": "bfa14f318a09db894f2780b7a15de613eb0b314b1ce1cd9bbe88a47d540d9037",
+        "sourceCardSha256": "af52e807707e23d70f3206a9fc644b3d0c932d8b91fca454ebc32c712e3936d9",
+        "sourceSetSha256": "f56b6bdc59d21898ad2d44325c424564c4496cecb7c2e1270afc8768167b5a32",
+        "sourceHTMLSha256": "c5c580384282a59c684ee625b242e302926ec855322a458354205cc432a53bca",
+        "printedName": "Counter Gain",
+        "printedNumber": "249/191"
+      },
+      "priceSource": {
+        "sourceURL": "https://foilcitycards.com/products/counter-gain-249-191/",
+        "observedAt": "2026-11-30T12:18:58.458874+00:00",
+        "sourceHTMLSha256": "c5c580384282a59c684ee625b242e302926ec855322a458354205cc432a53bca",
+        "rawHTMLFile": "/home/ubuntu/pb-market-c-special-foil-20261130/details/sv08-249.html",
+        "rawNMCondition": {
+          "id": 1054,
+          "label": "NM - Near Mint",
+          "ref_value": "nm",
+          "price": 500,
+          "stock": 1,
+          "sku": "",
+          "price_display": "$5.00 CDN",
+          "sale_price": 425,
+          "sale_display": "$4.25 CDN"
+        },
+        "publishedFacts": {
+          "priceMinor": 425,
+          "basePriceMinor": 500,
+          "salePriceMinor": 425,
+          "stock": 1,
+          "shippingMinor": 1200,
+          "shippingBasis": "published_canada_shipping",
+          "policySha256": "73434f31eb6d73d028b7ea17fd686e06e3f3fac850829fe507639f59a86ff24d"
+        }
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sv08-250",
+      "language": "en",
+      "name": "Gravity Mountain",
+      "setCode": "sv08",
+      "setName": "Surging Sparks",
+      "printedNumber": "250",
+      "printedTotal": "191",
+      "finish": "h",
+      "productId": 13764,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/gravity-mountain-250-191-surging-sparks/",
+      "sourceTitle": "Gravity Mountain - 250/191 (Surging Sparks)",
+      "languageProof": {
+        "status": "verified_match",
+        "reviewMethod": "Direct visual inspection of original merchant image with view_image",
+        "language": "English",
+        "printedName": "Gravity Mountain",
+        "printedCollectorNumber": "250/191",
+        "printedLanguageMark": "SSP EN",
+        "visibleEnglishText": "Each Stage 2 Pokémon in play",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/13764/593857_in_1000x1000.600x0.jpg",
+        "imageSha256": "8b5fe78b0d64121851af2ee639f067a296afa5b8b85d1743708b50fe63edd2f9",
+        "productId": 13764,
+        "productUrl": "https://foilcitycards.com/products/gravity-mountain-250-191-surging-sparks/",
+        "merchantTitle": "Gravity Mountain - 250/191 (Surging Sparks)",
+        "productTitleMatchedToImageAlt": true,
+        "imageAlt": "Gravity Mountain - 250/191 (Surging Sparks)",
+        "observedAt": "2026-11-30T12:19:17.727059+00:00",
+        "imageFile": "/home/ubuntu/pb-market-c-special-foil-20261130/images/sv08-250.jpg",
+        "visualEnglishEvidence": "Each Stage 2 Pokémon in play",
+        "expectedCollectorNumber": "250/191",
+        "productIdSource": "Canonical productId and public #fcc-add-to-cart-btn data-product-id, read only"
+      },
+      "primary": {
+        "id": "sv08-250",
+        "setId": "sv08",
+        "localId": "250",
+        "sourcePath": "data/Scarlet & Violet/Surging Sparks/250.ts",
+        "sourceSha256": "62e343671fe7d9d522257654086ef455a95f8abf4a04c822242b86de3e7e0044",
+        "nativeLiteralNameEn": "Gravity Mountain",
+        "nativeLiteralRarity": "Hyper rare",
+        "category": "Trainer",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tfoil: \"gold\",\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 794623,\n\t\t\t\ttcgplayer: 593857\n\t\t\t}\n\t\t},\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": "\"gold\"",
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "foil",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Scarlet & Violet/Surging Sparks.ts",
+          "sha256": "f56b6bdc59d21898ad2d44325c424564c4496cecb7c2e1270afc8768167b5a32",
+          "nameEn": "Surging Sparks",
+          "officialCountLiteral": "191"
+        },
+        "mapNameForComparisonOnly": "Gravity Mountain",
+        "mapRarityForComparisonOnly": "Hyper rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            794623
+          ],
+          [
+            "h:gold",
+            794623
+          ]
+        ]
+      },
+      "specialFoilReview": {
+        "review": "foilcity-special-foil-20261130",
+        "foil": "gold",
+        "declaredFoil": "gold",
+        "imageSha256": "8b5fe78b0d64121851af2ee639f067a296afa5b8b85d1743708b50fe63edd2f9",
+        "sourceCardSha256": "62e343671fe7d9d522257654086ef455a95f8abf4a04c822242b86de3e7e0044",
+        "sourceSetSha256": "f56b6bdc59d21898ad2d44325c424564c4496cecb7c2e1270afc8768167b5a32",
+        "sourceHTMLSha256": "4d7c3ef2501d93d6b0f903d27042602138bf859fe9a5264e231fd8412c146a35",
+        "printedName": "Gravity Mountain",
+        "printedNumber": "250/191"
+      },
+      "priceSource": {
+        "sourceURL": "https://foilcitycards.com/products/gravity-mountain-250-191-surging-sparks/",
+        "observedAt": "2026-11-30T12:19:11.164333+00:00",
+        "sourceHTMLSha256": "4d7c3ef2501d93d6b0f903d27042602138bf859fe9a5264e231fd8412c146a35",
+        "rawHTMLFile": "/home/ubuntu/pb-market-c-special-foil-20261130/details/sv08-250.html",
+        "rawNMCondition": {
+          "id": 1054,
+          "label": "NM - Near Mint",
+          "ref_value": "nm",
+          "price": 1800,
+          "stock": 1,
+          "sku": "",
+          "price_display": "$18.00 CDN",
+          "sale_price": 1530,
+          "sale_display": "$15.30 CDN"
+        },
+        "publishedFacts": {
+          "priceMinor": 1530,
+          "basePriceMinor": 1800,
+          "salePriceMinor": 1530,
+          "stock": 1,
+          "shippingMinor": 1200,
+          "shippingBasis": "published_canada_shipping",
+          "policySha256": "73434f31eb6d73d028b7ea17fd686e06e3f3fac850829fe507639f59a86ff24d"
+        }
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sv08.5-178",
+      "language": "en",
+      "name": "Walking Wake ex",
+      "setCode": "sv08.5",
+      "setName": "Prismatic Evolutions",
+      "printedNumber": "178",
+      "printedTotal": "131",
+      "finish": "h",
+      "productId": 8161,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/walking-wake-ex-178-131-prismatic-evolutions/",
+      "sourceTitle": "Walking Wake EX - 178/131 (Prismatic Evolutions)",
+      "languageProof": {
+        "status": "verified_match",
+        "reviewMethod": "Direct visual inspection of original merchant image with view_image",
+        "language": "English",
+        "printedName": "Walking Wake ex",
+        "printedCollectorNumber": "178/131",
+        "printedLanguageMark": "PRE EN",
+        "visibleEnglishText": "Azure Seas; Catharsis Roar",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/8161/1600_-_2026-09-23t122316_660.600x0.jpg",
+        "imageSha256": "f545a503b235ab4c89ee56e603b5e61bd486591f19f2740fd60373359ce9cd3d",
+        "productId": 8161,
+        "productUrl": "https://foilcitycards.com/products/walking-wake-ex-178-131-prismatic-evolutions/",
+        "merchantTitle": "Walking Wake EX - 178/131 (Prismatic Evolutions)",
+        "productTitleMatchedToImageAlt": true,
+        "imageAlt": "Walking Wake EX - 178/131 (Prismatic Evolutions)",
+        "observedAt": "2026-11-30T12:19:30.490796+00:00",
+        "imageFile": "/home/ubuntu/pb-market-c-special-foil-20261130/images/sv08.5-178.jpg",
+        "visualEnglishEvidence": "Azure Seas; Catharsis Roar",
+        "expectedCollectorNumber": "178/131",
+        "productIdSource": "Canonical productId and public #fcc-add-to-cart-btn data-product-id, read only"
+      },
+      "primary": {
+        "id": "sv08.5-178",
+        "setId": "sv08.5",
+        "localId": "178",
+        "sourcePath": "data/Scarlet & Violet/Prismatic Evolutions/178.ts",
+        "sourceSha256": "a6ae71cfb29d3e955dcac074784073784005f4f0bc1da1efd879aabcda9bc5f3",
+        "nativeLiteralNameEn": "Walking Wake ex",
+        "nativeLiteralRarity": "Hyper rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tfoil: \"gold\",\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 805572,\n\t\t\t\ttcgplayer: 610533\n\t\t\t}\n\t\t},\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": "\"gold\"",
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "foil",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Scarlet & Violet/Prismatic Evolutions.ts",
+          "sha256": "3b8b43caf30872f188b5d8bd01c9ea520141f281de5f7fe044c4ec66419f2931",
+          "nameEn": "Prismatic Evolutions",
+          "officialCountLiteral": "131"
+        },
+        "mapNameForComparisonOnly": "Walking Wake ex",
+        "mapRarityForComparisonOnly": "Hyper rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            805572
+          ],
+          [
+            "h:gold",
+            805572
+          ]
+        ]
+      },
+      "specialFoilReview": {
+        "review": "foilcity-special-foil-20261130",
+        "foil": "gold",
+        "declaredFoil": "gold",
+        "imageSha256": "f545a503b235ab4c89ee56e603b5e61bd486591f19f2740fd60373359ce9cd3d",
+        "sourceCardSha256": "a6ae71cfb29d3e955dcac074784073784005f4f0bc1da1efd879aabcda9bc5f3",
+        "sourceSetSha256": "3b8b43caf30872f188b5d8bd01c9ea520141f281de5f7fe044c4ec66419f2931",
+        "sourceHTMLSha256": "7938eea5c00313b2ef9f763b3612207876628cca9f2be34685d78a69d5b10a68",
+        "printedName": "Walking Wake ex",
+        "printedNumber": "178/131"
+      },
+      "priceSource": {
+        "sourceURL": "https://foilcitycards.com/products/walking-wake-ex-178-131-prismatic-evolutions/",
+        "observedAt": "2026-11-30T12:19:23.942534+00:00",
+        "sourceHTMLSha256": "7938eea5c00313b2ef9f763b3612207876628cca9f2be34685d78a69d5b10a68",
+        "rawHTMLFile": "/home/ubuntu/pb-market-c-special-foil-20261130/details/sv08.5-178.html",
+        "rawNMCondition": {
+          "id": 1054,
+          "label": "NM - Near Mint",
+          "ref_value": "nm",
+          "price": 900,
+          "stock": 2,
+          "sku": "",
+          "price_display": "$9.00 CDN",
+          "sale_price": 765,
+          "sale_display": "$7.65 CDN"
+        },
+        "publishedFacts": {
+          "priceMinor": 765,
+          "basePriceMinor": 900,
+          "salePriceMinor": 765,
+          "stock": 2,
+          "shippingMinor": 1200,
+          "shippingBasis": "published_canada_shipping",
+          "policySha256": "73434f31eb6d73d028b7ea17fd686e06e3f3fac850829fe507639f59a86ff24d"
+        }
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:swsh12-207",
+      "language": "en",
+      "name": "Serena",
+      "setCode": "swsh12",
+      "setName": "Silver Tempest",
+      "printedNumber": "207",
+      "printedTotal": "195",
+      "finish": "h",
+      "productId": 6682,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/serena-207-195/",
+      "sourceTitle": "Serena - 207/195 (Silver Tempest)",
+      "languageProof": {
+        "status": "verified_match",
+        "reviewMethod": "Direct visual inspection of original merchant image with view_image",
+        "language": "English",
+        "printedName": "Serena",
+        "printedCollectorNumber": "207/195",
+        "printedLanguageMark": null,
+        "visibleEnglishText": "Choose 1; Draw cards until you have 5 cards in your hand",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/6682/1600_-_2026-09-11t143519_234.600x0.jpg",
+        "imageSha256": "3c0e1826f123c08b8331e6068e411e4f59ef8bd62a66ff4e26c6a43c49602365",
+        "productId": 6682,
+        "productUrl": "https://foilcitycards.com/products/serena-207-195/",
+        "merchantTitle": "Serena - 207/195 (Silver Tempest)",
+        "productTitleMatchedToImageAlt": true,
+        "imageAlt": "Serena - 207/195 (Silver Tempest)",
+        "observedAt": "2026-11-30T12:19:43.025055+00:00",
+        "imageFile": "/home/ubuntu/pb-market-c-special-foil-20261130/images/swsh12-207.jpg",
+        "visualEnglishEvidence": "Choose 1; Draw cards until you have 5 cards in your hand",
+        "expectedCollectorNumber": "207/195",
+        "productIdSource": "Canonical productId and public #fcc-add-to-cart-btn data-product-id, read only"
+      },
+      "primary": {
+        "id": "swsh12-207",
+        "setId": "swsh12",
+        "localId": "207",
+        "sourcePath": "data/Sword & Shield/Silver Tempest/207.ts",
+        "sourceSha256": "00b6465186ef113e52a9200a6dd861daa29ac9df2e207678f7479afdea7e5b01",
+        "nativeLiteralNameEn": "Serena",
+        "nativeLiteralRarity": "Secret Rare",
+        "category": "Trainer",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: 'holo',\n\t\t\tfoil: 'rainbow',\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 682256,\n\t\t\t\ttcgplayer: 452004\n\t\t\t}\n\t\t},\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": "'rainbow'",
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "foil",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Sword & Shield/Silver Tempest.ts",
+          "sha256": "5006fe1dc425069add3821c0954f2f60ea137e011d43ce76d64a0fcaac1bb410",
+          "nameEn": "Silver Tempest",
+          "officialCountLiteral": "195"
+        },
+        "mapNameForComparisonOnly": "Serena",
+        "mapRarityForComparisonOnly": "Secret Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            682256
+          ],
+          [
+            "h:rainbow",
+            682256
+          ]
+        ]
+      },
+      "specialFoilReview": {
+        "review": "foilcity-special-foil-20261130",
+        "foil": "rainbow",
+        "declaredFoil": "rainbow",
+        "imageSha256": "3c0e1826f123c08b8331e6068e411e4f59ef8bd62a66ff4e26c6a43c49602365",
+        "sourceCardSha256": "00b6465186ef113e52a9200a6dd861daa29ac9df2e207678f7479afdea7e5b01",
+        "sourceSetSha256": "5006fe1dc425069add3821c0954f2f60ea137e011d43ce76d64a0fcaac1bb410",
+        "sourceHTMLSha256": "6706b4bd178240ed729347668783cf2e81c9fce3e9539d6793ff10b9274feaf2",
+        "printedName": "Serena",
+        "printedNumber": "207/195"
+      },
+      "priceSource": {
+        "sourceURL": "https://foilcitycards.com/products/serena-207-195/",
+        "observedAt": "2026-11-30T12:19:36.668795+00:00",
+        "sourceHTMLSha256": "6706b4bd178240ed729347668783cf2e81c9fce3e9539d6793ff10b9274feaf2",
+        "rawHTMLFile": "/home/ubuntu/pb-market-c-special-foil-20261130/details/swsh12-207.html",
+        "rawNMCondition": {
+          "id": 1054,
+          "label": "NM - Near Mint",
+          "ref_value": "nm",
+          "price": 2300,
+          "stock": 1,
+          "sku": "",
+          "price_display": "$23.00 CDN",
+          "sale_price": 1955,
+          "sale_display": "$19.55 CDN"
+        },
+        "publishedFacts": {
+          "priceMinor": 1955,
+          "basePriceMinor": 2300,
+          "salePriceMinor": 1955,
+          "stock": 1,
+          "shippingMinor": 1200,
+          "shippingBasis": "published_canada_shipping",
+          "policySha256": "73434f31eb6d73d028b7ea17fd686e06e3f3fac850829fe507639f59a86ff24d"
+        }
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:swsh2-195",
+      "language": "en",
+      "name": "Inteleon VMAX",
+      "setCode": "swsh2",
+      "setName": "Rebel Clash",
+      "printedNumber": "195",
+      "printedTotal": "192",
+      "finish": "h",
+      "productId": 13541,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/inteleon-vmax-secret-195-192-rebel-clash/",
+      "sourceTitle": "Inteleon VMAX - 195/192 (Rebel Clash)",
+      "languageProof": {
+        "status": "verified_match",
+        "reviewMethod": "Direct visual inspection of original merchant image with view_image",
+        "language": "English",
+        "printedName": "Inteleon VMAX",
+        "printedCollectorNumber": "195/192",
+        "printedLanguageMark": null,
+        "visibleEnglishText": "Hydro Snipe; Max Bullet",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/13541/1600_53.600x0.jpg",
+        "imageSha256": "e080262c2b1091928f5ccc91e5c381ea70c125b396316bac69ebdae50b727b3a",
+        "productId": 13541,
+        "productUrl": "https://foilcitycards.com/products/inteleon-vmax-secret-195-192-rebel-clash/",
+        "merchantTitle": "Inteleon VMAX - 195/192 (Rebel Clash)",
+        "productTitleMatchedToImageAlt": true,
+        "imageAlt": "Inteleon VMAX - 195/192 (Rebel Clash)",
+        "observedAt": "2026-11-30T12:19:55.584531+00:00",
+        "imageFile": "/home/ubuntu/pb-market-c-special-foil-20261130/images/swsh2-195.jpg",
+        "visualEnglishEvidence": "Hydro Snipe; Max Bullet",
+        "expectedCollectorNumber": "195/192",
+        "productIdSource": "Canonical productId and public #fcc-add-to-cart-btn data-product-id, read only"
+      },
+      "primary": {
+        "id": "swsh2-195",
+        "setId": "swsh2",
+        "localId": "195",
+        "sourcePath": "data/Sword & Shield/Rebel Clash/195.ts",
+        "sourceSha256": "f67cbc8ce8e04f75c3158420cd6c7a44db472b4ac0f789f29bdabcd4b7a86888",
+        "nativeLiteralNameEn": "Inteleon VMAX",
+        "nativeLiteralRarity": "Secret Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: 'holo',\n\t\t\tfoil: 'rainbow',\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 457358,\n\t\t\t\ttcgplayer: 213131\n\t\t\t}\n\t\t},\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": "'rainbow'",
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "foil",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Sword & Shield/Rebel Clash.ts",
+          "sha256": "ba70618ebe73201abd02861728e87b10a3d64b377502af9d7992332afc21fb45",
+          "nameEn": "Rebel Clash",
+          "officialCountLiteral": "192"
+        },
+        "mapNameForComparisonOnly": "Inteleon VMAX",
+        "mapRarityForComparisonOnly": "Secret Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            457358
+          ],
+          [
+            "h:rainbow",
+            457358
+          ]
+        ]
+      },
+      "specialFoilReview": {
+        "review": "foilcity-special-foil-20261130",
+        "foil": "rainbow",
+        "declaredFoil": "rainbow",
+        "imageSha256": "e080262c2b1091928f5ccc91e5c381ea70c125b396316bac69ebdae50b727b3a",
+        "sourceCardSha256": "f67cbc8ce8e04f75c3158420cd6c7a44db472b4ac0f789f29bdabcd4b7a86888",
+        "sourceSetSha256": "ba70618ebe73201abd02861728e87b10a3d64b377502af9d7992332afc21fb45",
+        "sourceHTMLSha256": "de5daa89de8163c177cccb443c9f228153c9528cdbb48481bbdac7a54299b75f",
+        "printedName": "Inteleon VMAX",
+        "printedNumber": "195/192"
+      },
+      "priceSource": {
+        "sourceURL": "https://foilcitycards.com/products/inteleon-vmax-secret-195-192-rebel-clash/",
+        "observedAt": "2026-11-30T12:19:49.228307+00:00",
+        "sourceHTMLSha256": "de5daa89de8163c177cccb443c9f228153c9528cdbb48481bbdac7a54299b75f",
+        "rawHTMLFile": "/home/ubuntu/pb-market-c-special-foil-20261130/details/swsh2-195.html",
+        "rawNMCondition": {
+          "id": 1054,
+          "label": "NM - Near Mint",
+          "ref_value": "nm",
+          "price": 2000,
+          "stock": 1,
+          "sku": "",
+          "price_display": "$20.00 CDN",
+          "sale_price": 1700,
+          "sale_display": "$17.00 CDN"
+        },
+        "publishedFacts": {
+          "priceMinor": 1700,
+          "basePriceMinor": 2000,
+          "salePriceMinor": 1700,
+          "stock": 1,
+          "shippingMinor": 1200,
+          "shippingBasis": "published_canada_shipping",
+          "policySha256": "73434f31eb6d73d028b7ea17fd686e06e3f3fac850829fe507639f59a86ff24d"
+        }
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:swsh9-174",
+      "language": "en",
+      "name": "Charizard VSTAR",
+      "setCode": "swsh9",
+      "setName": "Brilliant Stars",
+      "printedNumber": "174",
+      "printedTotal": "172",
+      "finish": "h",
+      "productId": 13260,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/charizard-vstar-174-172-brilliant-stars/",
+      "sourceTitle": "Charizard VSTAR - 174/172 (Brilliant Stars)",
+      "languageProof": {
+        "status": "verified_match",
+        "reviewMethod": "Direct visual inspection of original merchant image with view_image",
+        "language": "English",
+        "printedName": "Charizard VSTAR",
+        "printedCollectorNumber": "174/172",
+        "printedLanguageMark": null,
+        "visibleEnglishText": "Explosive Fire; Star Blaze",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/13260/263893_in_1000x1000.600x0.jpg",
+        "imageSha256": "7c7eca31147f4bc4649180e178dc4b3dc2c90134b9a2ff3cbb275e43622a6133",
+        "productId": 13260,
+        "productUrl": "https://foilcitycards.com/products/charizard-vstar-174-172-brilliant-stars/",
+        "merchantTitle": "Charizard VSTAR - 174/172 (Brilliant Stars)",
+        "productTitleMatchedToImageAlt": true,
+        "imageAlt": "Charizard VSTAR - 174/172 (Brilliant Stars)",
+        "observedAt": "2026-11-30T12:20:08.343708+00:00",
+        "imageFile": "/home/ubuntu/pb-market-c-special-foil-20261130/images/swsh9-174.jpg",
+        "visualEnglishEvidence": "Explosive Fire; Star Blaze",
+        "expectedCollectorNumber": "174/172",
+        "productIdSource": "Canonical productId and public #fcc-add-to-cart-btn data-product-id, read only"
+      },
+      "primary": {
+        "id": "swsh9-174",
+        "setId": "swsh9",
+        "localId": "174",
+        "sourcePath": "data/Sword & Shield/Brilliant Stars/174.ts",
+        "sourceSha256": "24d384c84768f6f3df2cb6815cb64eeb5fc0adc8663b0138f7b8a7385fe174ef",
+        "nativeLiteralNameEn": "Charizard VSTAR",
+        "nativeLiteralRarity": "Secret Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: 'holo',\n\t\t\tfoil: 'rainbow',\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 608720,\n\t\t\t\ttcgplayer: 263893\n\t\t\t}\n\t\t},\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": "'rainbow'",
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "foil",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Sword & Shield/Brilliant Stars.ts",
+          "sha256": "98afa18dd5e197023b6ab8854ebf887d487afe1f3e571c050bc7eb1d0d527dc0",
+          "nameEn": "Brilliant Stars",
+          "officialCountLiteral": "172"
+        },
+        "mapNameForComparisonOnly": "Charizard VSTAR",
+        "mapRarityForComparisonOnly": "Secret Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            608720
+          ],
+          [
+            "h:rainbow",
+            608720
+          ]
+        ]
+      },
+      "specialFoilReview": {
+        "review": "foilcity-special-foil-20261130",
+        "foil": "rainbow",
+        "declaredFoil": "rainbow",
+        "imageSha256": "7c7eca31147f4bc4649180e178dc4b3dc2c90134b9a2ff3cbb275e43622a6133",
+        "sourceCardSha256": "24d384c84768f6f3df2cb6815cb64eeb5fc0adc8663b0138f7b8a7385fe174ef",
+        "sourceSetSha256": "98afa18dd5e197023b6ab8854ebf887d487afe1f3e571c050bc7eb1d0d527dc0",
+        "sourceHTMLSha256": "215c4f90ac333fbd294c5bc8d02670409422cf7d2d6e0952fb28b6e38a0fd660",
+        "printedName": "Charizard VSTAR",
+        "printedNumber": "174/172"
+      },
+      "priceSource": {
+        "sourceURL": "https://foilcitycards.com/products/charizard-vstar-174-172-brilliant-stars/",
+        "observedAt": "2026-11-30T12:20:01.829882+00:00",
+        "sourceHTMLSha256": "215c4f90ac333fbd294c5bc8d02670409422cf7d2d6e0952fb28b6e38a0fd660",
+        "rawHTMLFile": "/home/ubuntu/pb-market-c-special-foil-20261130/details/swsh9-174.html",
+        "rawNMCondition": {
+          "id": 1054,
+          "label": "NM - Near Mint",
+          "ref_value": "nm",
+          "price": 7800,
+          "stock": 1,
+          "sku": "",
+          "price_display": "$78.00 CDN",
+          "sale_price": 6630,
+          "sale_display": "$66.30 CDN"
+        },
+        "publishedFacts": {
+          "priceMinor": 6630,
+          "basePriceMinor": 7800,
+          "salePriceMinor": 6630,
+          "stock": 1,
+          "shippingMinor": 1200,
+          "shippingBasis": "published_canada_shipping",
+          "policySha256": "73434f31eb6d73d028b7ea17fd686e06e3f3fac850829fe507639f59a86ff24d"
+        }
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:swsh9-175",
+      "language": "en",
+      "name": "Whimsicott VSTAR",
+      "setCode": "swsh9",
+      "setName": "Brilliant Stars",
+      "printedNumber": "175",
+      "printedTotal": "172",
+      "finish": "h",
+      "productId": 13987,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/whimsicott-vstar-175-172-brilliant-stars/",
+      "sourceTitle": "Whimsicott VSTAR - 175/172 (Brilliant Stars)",
+      "languageProof": {
+        "status": "verified_match",
+        "reviewMethod": "Direct visual inspection of original merchant image with view_image",
+        "language": "English",
+        "printedName": "Whimsicott VSTAR",
+        "printedCollectorNumber": "175/172",
+        "printedLanguageMark": null,
+        "visibleEnglishText": "Trick Wind; Fluffball Star",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/13987/1600_70.600x0.jpg",
+        "imageSha256": "8fd8090790a39ff26d52a06b4e841fe286a70d2ef341ff97e79d56cf1b75720f",
+        "productId": 13987,
+        "productUrl": "https://foilcitycards.com/products/whimsicott-vstar-175-172-brilliant-stars/",
+        "merchantTitle": "Whimsicott VSTAR - 175/172 (Brilliant Stars)",
+        "productTitleMatchedToImageAlt": true,
+        "imageAlt": "Whimsicott VSTAR - 175/172 (Brilliant Stars)",
+        "observedAt": "2026-11-30T12:20:20.900756+00:00",
+        "imageFile": "/home/ubuntu/pb-market-c-special-foil-20261130/images/swsh9-175.jpg",
+        "visualEnglishEvidence": "Trick Wind; Fluffball Star",
+        "expectedCollectorNumber": "175/172",
+        "productIdSource": "Canonical productId and public #fcc-add-to-cart-btn data-product-id, read only"
+      },
+      "primary": {
+        "id": "swsh9-175",
+        "setId": "swsh9",
+        "localId": "175",
+        "sourcePath": "data/Sword & Shield/Brilliant Stars/175.ts",
+        "sourceSha256": "4aa62d00e7a982a9764ed89d6b661064d5835e9bf9df2966e177f890a0ab0f7e",
+        "nativeLiteralNameEn": "Whimsicott VSTAR",
+        "nativeLiteralRarity": "Secret Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: 'holo',\n\t\t\tfoil: 'rainbow',\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 608721,\n\t\t\t\ttcgplayer: 263895\n\t\t\t}\n\t\t},\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": "'rainbow'",
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "foil",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Sword & Shield/Brilliant Stars.ts",
+          "sha256": "98afa18dd5e197023b6ab8854ebf887d487afe1f3e571c050bc7eb1d0d527dc0",
+          "nameEn": "Brilliant Stars",
+          "officialCountLiteral": "172"
+        },
+        "mapNameForComparisonOnly": "Whimsicott VSTAR",
+        "mapRarityForComparisonOnly": "Secret Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            608721
+          ],
+          [
+            "h:rainbow",
+            608721
+          ]
+        ]
+      },
+      "specialFoilReview": {
+        "review": "foilcity-special-foil-20261130",
+        "foil": "rainbow",
+        "declaredFoil": "rainbow",
+        "imageSha256": "8fd8090790a39ff26d52a06b4e841fe286a70d2ef341ff97e79d56cf1b75720f",
+        "sourceCardSha256": "4aa62d00e7a982a9764ed89d6b661064d5835e9bf9df2966e177f890a0ab0f7e",
+        "sourceSetSha256": "98afa18dd5e197023b6ab8854ebf887d487afe1f3e571c050bc7eb1d0d527dc0",
+        "sourceHTMLSha256": "ce311b4cac87f48637400893f14c2ce7b6620bc19507fb9d92bbd4724bbe813d",
+        "printedName": "Whimsicott VSTAR",
+        "printedNumber": "175/172"
+      },
+      "priceSource": {
+        "sourceURL": "https://foilcitycards.com/products/whimsicott-vstar-175-172-brilliant-stars/",
+        "observedAt": "2026-11-30T12:20:14.555298+00:00",
+        "sourceHTMLSha256": "ce311b4cac87f48637400893f14c2ce7b6620bc19507fb9d92bbd4724bbe813d",
+        "rawHTMLFile": "/home/ubuntu/pb-market-c-special-foil-20261130/details/swsh9-175.html",
+        "rawNMCondition": {
+          "id": 1054,
+          "label": "NM - Near Mint",
+          "ref_value": "nm",
+          "price": 900,
+          "stock": 1,
+          "sku": "",
+          "price_display": "$9.00 CDN",
+          "sale_price": 765,
+          "sale_display": "$7.65 CDN"
+        },
+        "publishedFacts": {
+          "priceMinor": 765,
+          "basePriceMinor": 900,
+          "salePriceMinor": 765,
+          "stock": 1,
+          "shippingMinor": 1200,
+          "shippingBasis": "published_canada_shipping",
+          "policySha256": "73434f31eb6d73d028b7ea17fd686e06e3f3fac850829fe507639f59a86ff24d"
+        }
+      }
     }
   ]
 }

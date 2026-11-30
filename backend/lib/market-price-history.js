@@ -64,11 +64,14 @@ async function refresh(now=Date.now()){
     }catch(error){
         console.error('Daily Total Cards purchase offer refresh failed',error.code||'UNKNOWN')
     }
+    let foilCityHistory=[]
     try{
-        await require('./foilcity-expanded-offers').refreshOffers(now)
+        const refreshed=await require('./foilcity-expanded-offers').refreshOffers(now)
+        if(refreshed?.replaced)foilCityHistory=refreshed.historyObservations||[]
     }catch(error){
         console.error('Daily Foil City purchase offer refresh failed',error.code||'UNKNOWN')
     }
+    if(foilCityHistory.length)await saveSnapshots(foilCityHistory,day(now))
     try{
         await require('./market-reference').refreshReferences(now)
     }catch(error){

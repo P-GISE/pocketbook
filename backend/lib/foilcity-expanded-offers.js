@@ -49,12 +49,32 @@ function reviewedSourceTitle(r){
  r.printedNumber+'/'+r.printedTotal===expected.printed&&r.productId===expected.productId&&r.sourceURL===expected.url&&r.languageProof.imageSha256===expected.imageSha256&&
  t.sourceTitle===expected.title&&t.canonicalName===expected.name&&t.printedNumber===expected.printed&&t.imageSha256===expected.imageSha256
 }
+const specialFoilReviews={
+ 'tcgdex:en:sv08-249':{"name":"Counter Gain","setCode":"sv08","setName":"Surging Sparks","printed":"249/191","foil":"gold","foilLiteral":"\"gold\"","productId":6731,"url":"https://foilcitycards.com/products/counter-gain-249-191/","title":"Counter Gain - 249/191 (Surging Sparks)","imageUrl":"https://foilcitycards.com/site/assets/files/6731/593856_in_1000x1000.600x0.jpg","imageSha256":"bfa14f318a09db894f2780b7a15de613eb0b314b1ce1cd9bbe88a47d540d9037","cardSha256":"af52e807707e23d70f3206a9fc644b3d0c932d8b91fca454ebc32c712e3936d9","setSha256":"f56b6bdc59d21898ad2d44325c424564c4496cecb7c2e1270afc8768167b5a32","htmlSha256":"c5c580384282a59c684ee625b242e302926ec855322a458354205cc432a53bca"},
+ 'tcgdex:en:sv08-250':{"name":"Gravity Mountain","setCode":"sv08","setName":"Surging Sparks","printed":"250/191","foil":"gold","foilLiteral":"\"gold\"","productId":13764,"url":"https://foilcitycards.com/products/gravity-mountain-250-191-surging-sparks/","title":"Gravity Mountain - 250/191 (Surging Sparks)","imageUrl":"https://foilcitycards.com/site/assets/files/13764/593857_in_1000x1000.600x0.jpg","imageSha256":"8b5fe78b0d64121851af2ee639f067a296afa5b8b85d1743708b50fe63edd2f9","cardSha256":"62e343671fe7d9d522257654086ef455a95f8abf4a04c822242b86de3e7e0044","setSha256":"f56b6bdc59d21898ad2d44325c424564c4496cecb7c2e1270afc8768167b5a32","htmlSha256":"4d7c3ef2501d93d6b0f903d27042602138bf859fe9a5264e231fd8412c146a35"},
+ 'tcgdex:en:sv08.5-178':{"name":"Walking Wake ex","setCode":"sv08.5","setName":"Prismatic Evolutions","printed":"178/131","foil":"gold","foilLiteral":"\"gold\"","productId":8161,"url":"https://foilcitycards.com/products/walking-wake-ex-178-131-prismatic-evolutions/","title":"Walking Wake EX - 178/131 (Prismatic Evolutions)","imageUrl":"https://foilcitycards.com/site/assets/files/8161/1600_-_2026-09-23t122316_660.600x0.jpg","imageSha256":"f545a503b235ab4c89ee56e603b5e61bd486591f19f2740fd60373359ce9cd3d","cardSha256":"a6ae71cfb29d3e955dcac074784073784005f4f0bc1da1efd879aabcda9bc5f3","setSha256":"3b8b43caf30872f188b5d8bd01c9ea520141f281de5f7fe044c4ec66419f2931","htmlSha256":"7938eea5c00313b2ef9f763b3612207876628cca9f2be34685d78a69d5b10a68"},
+ 'tcgdex:en:swsh12-207':{"name":"Serena","setCode":"swsh12","setName":"Silver Tempest","printed":"207/195","foil":"rainbow","foilLiteral":"'rainbow'","productId":6682,"url":"https://foilcitycards.com/products/serena-207-195/","title":"Serena - 207/195 (Silver Tempest)","imageUrl":"https://foilcitycards.com/site/assets/files/6682/1600_-_2026-09-11t143519_234.600x0.jpg","imageSha256":"3c0e1826f123c08b8331e6068e411e4f59ef8bd62a66ff4e26c6a43c49602365","cardSha256":"00b6465186ef113e52a9200a6dd861daa29ac9df2e207678f7479afdea7e5b01","setSha256":"5006fe1dc425069add3821c0954f2f60ea137e011d43ce76d64a0fcaac1bb410","htmlSha256":"6706b4bd178240ed729347668783cf2e81c9fce3e9539d6793ff10b9274feaf2"},
+ 'tcgdex:en:swsh2-195':{"name":"Inteleon VMAX","setCode":"swsh2","setName":"Rebel Clash","printed":"195/192","foil":"rainbow","foilLiteral":"'rainbow'","productId":13541,"url":"https://foilcitycards.com/products/inteleon-vmax-secret-195-192-rebel-clash/","title":"Inteleon VMAX - 195/192 (Rebel Clash)","imageUrl":"https://foilcitycards.com/site/assets/files/13541/1600_53.600x0.jpg","imageSha256":"e080262c2b1091928f5ccc91e5c381ea70c125b396316bac69ebdae50b727b3a","cardSha256":"f67cbc8ce8e04f75c3158420cd6c7a44db472b4ac0f789f29bdabcd4b7a86888","setSha256":"ba70618ebe73201abd02861728e87b10a3d64b377502af9d7992332afc21fb45","htmlSha256":"de5daa89de8163c177cccb443c9f228153c9528cdbb48481bbdac7a54299b75f"},
+ 'tcgdex:en:swsh9-174':{"name":"Charizard VSTAR","setCode":"swsh9","setName":"Brilliant Stars","printed":"174/172","foil":"rainbow","foilLiteral":"'rainbow'","productId":13260,"url":"https://foilcitycards.com/products/charizard-vstar-174-172-brilliant-stars/","title":"Charizard VSTAR - 174/172 (Brilliant Stars)","imageUrl":"https://foilcitycards.com/site/assets/files/13260/263893_in_1000x1000.600x0.jpg","imageSha256":"7c7eca31147f4bc4649180e178dc4b3dc2c90134b9a2ff3cbb275e43622a6133","cardSha256":"24d384c84768f6f3df2cb6815cb64eeb5fc0adc8663b0138f7b8a7385fe174ef","setSha256":"98afa18dd5e197023b6ab8854ebf887d487afe1f3e571c050bc7eb1d0d527dc0","htmlSha256":"215c4f90ac333fbd294c5bc8d02670409422cf7d2d6e0952fb28b6e38a0fd660"},
+ 'tcgdex:en:swsh9-175':{"name":"Whimsicott VSTAR","setCode":"swsh9","setName":"Brilliant Stars","printed":"175/172","foil":"rainbow","foilLiteral":"'rainbow'","productId":13987,"url":"https://foilcitycards.com/products/whimsicott-vstar-175-172-brilliant-stars/","title":"Whimsicott VSTAR - 175/172 (Brilliant Stars)","imageUrl":"https://foilcitycards.com/site/assets/files/13987/1600_70.600x0.jpg","imageSha256":"8fd8090790a39ff26d52a06b4e841fe286a70d2ef341ff97e79d56cf1b75720f","cardSha256":"4aa62d00e7a982a9764ed89d6b661064d5835e9bf9df2966e177f890a0ab0f7e","setSha256":"98afa18dd5e197023b6ab8854ebf887d487afe1f3e571c050bc7eb1d0d527dc0","htmlSha256":"ce311b4cac87f48637400893f14c2ce7b6620bc19507fb9d92bbd4724bbe813d"},
+}
+function reviewedSpecialFoil(r){
+ const e=specialFoilReviews[r.catalogKey],t=r.specialFoilReview,p=r.primary,l=r.languageProof,v=p?.variantEntries?.[0]
+ return !!e&&!!t&&t.review==='foilcity-special-foil-20261130'&&t.foil===e.foil&&t.declaredFoil===e.foil&&
+ r.name===e.name&&r.setCode===e.setCode&&r.setName===e.setName&&r.printedNumber+'/'+r.printedTotal===e.printed&&
+ r.productId===e.productId&&r.sourceURL===e.url&&r.sourceTitle===e.title&&l?.imageAlt===e.title&&l?.imageUrl===e.imageUrl&&
+ l.imageSha256===e.imageSha256&&t.imageSha256===e.imageSha256&&p?.sourceSha256===e.cardSha256&&t.sourceCardSha256===e.cardSha256&&
+ p?.set?.sha256===e.setSha256&&t.sourceSetSha256===e.setSha256&&t.sourceHTMLSha256===e.htmlSha256&&t.printedName===e.name&&t.printedNumber===e.printed&&
+ p.variantModel==='typed-array'&&Array.isArray(p.variantEntries)&&p.variantEntries.length===1&&v.type==='holo'&&v.foilLiteral===e.foilLiteral&&
+ v.size===null&&v.stampLiteral===null&&v.subtypeLiteral===null&&Object.keys(v).every(k=>['type','size','stampLiteral','foilLiteral','subtypeLiteral','propertyKeys'].includes(k))&&
+ Array.isArray(v.propertyKeys)&&v.propertyKeys.length===3&&['type','foil','thirdParty'].every(k=>v.propertyKeys.includes(k))
+}
 function validRef(r){
  const p=r?.primary,l=r?.languageProof
  return r?.language==='en'&&/^tcgdex:en:[\w.-]+$/.test(r.catalogKey)&&r.catalogKey==='tcgdex:en:'+p?.id&&p?.setId===r.setCode&&p?.nativeLiteralNameEn===r.name&&p?.set?.nameEn===r.setName&&
  Number(r.printedNumber)===Number(p?.localId)&&Number(r.printedTotal)===Number(p?.set?.officialCountLiteral)&&
- r.finish==='h'&&Array.isArray(p?.variantEntries)&&p.variantEntries.filter(v=>v.type==='holo').length===1&&
- (p.variantEntries.length===1||/\(Holofoil\)/i.test(r.sourceTitle))&&p.variantEntries.every(v=>Array.isArray(v.propertyKeys)&&v.propertyKeys.every(k=>['type','thirdParty','size'].includes(k))&&!v.stampLiteral&&!v.foilLiteral&&!v.subtypeLiteral&&[null,'standard'].includes(v.size))&&
+ r.finish==='h'&&((specialFoilReviews[r.catalogKey]||r.specialFoilReview)?reviewedSpecialFoil(r):Array.isArray(p?.variantEntries)&&p.variantEntries.filter(v=>v.type==='holo').length===1&&
+ (p.variantEntries.length===1||/\(Holofoil\)/i.test(r.sourceTitle))&&p.variantEntries.every(v=>Array.isArray(v.propertyKeys)&&v.propertyKeys.every(k=>['type','thirdParty','size'].includes(k))&&!v.stampLiteral&&!v.foilLiteral&&!v.subtypeLiteral&&[null,'standard'].includes(v.size)))&&
  Number.isSafeInteger(r.productId)&&r.productId>0&&Number.isSafeInteger(r.conditionId)&&r.conditionId>0&&r.condition==='NM - Near Mint'&&
  /^https:\/\/foilcitycards[.]com\/products\/[-a-z0-9]+\/$/.test(r.sourceURL)&&
  l?.status==='verified_match'&&l.language==='English'&&Number(l.productId)===r.productId&&l.productUrl===r.sourceURL&&l.merchantTitle===r.sourceTitle&&l.productTitleMatchedToImageAlt===true&&
@@ -111,7 +131,8 @@ function parseProduct(r,html,observedAt){
  const facts=publishedConditionPrice(html,{id:r.conditionId,label:r.condition,ref_value:'nm'})
  const {priceMinor:price,basePriceMinor:base,salePriceMinor:sale,stock,shippingMinor,shippingBasis}=facts
  if(stock===0)return []
- return [{key:r.catalogKey,country:'CA',grade:'raw',seller:'Foil City Cards · NM',url:r.sourceURL,currency:'CAD',priceMinor:price,shippingMinor,shippingBasis,available:true,
+ const foil=r.specialFoilReview?.foil,seller='Foil City Cards · NM'+(foil==='gold'?' · 골드 홀로':foil==='rainbow'?' · 레인보우 홀로':'')
+ return [{key:r.catalogKey,country:'CA',grade:'raw',seller,...(foil?{foil}:{}),url:r.sourceURL,currency:'CAD',priceMinor:price,shippingMinor,shippingBasis,available:true,
   source,productId:r.productId,conditionId:r.conditionId,condition:r.condition,finish:r.finish,stock,basePriceMinor:base,salePriceMinor:sale,
   observedAt:new Date(observedAt).toISOString(),expiresAt:observedAt+ttl,sourceHtmlSha256:digest(html),imageSha256:r.languageProof.imageSha256,
   policyUrl:r.sourceURL,policySha256:facts.policySha256,taxInclusion:'unknown',taxInclusiveTotalVerified:false,
@@ -161,16 +182,24 @@ function createProvider(options={}){
   try{
    await c.beginTransaction();await c.execute('SELECT pg_advisory_xact_lock(183562708, 30)')
    const [[latest]]=await c.execute("SELECT GREATEST((SELECT MAX(observed_at) FROM market_foilcity_purchase_offers),(SELECT observed_at FROM market_foilcity_refresh_state WHERE source='foilcity-expanded')) AS observed")
-   if(latest?.observed&&Date.parse(latest.observed)>observedAt){await c.rollback();return false}
+   if(latest?.observed&&new Date(latest.observed).getTime()>observedAt){await c.rollback();return false}
    await c.execute("DELETE FROM market_foilcity_purchase_offers WHERE source='foilcity-expanded'")
-   for(const r of rows)await c.execute('INSERT INTO market_foilcity_purchase_offers (source,market_key,product_id,condition_id,product_url,country,grade,condition_label,seller,currency,price_minor,base_price_minor,sale_price_minor,shipping_minor,shipping_basis,stock,observed_at,expires_at,html_sha256,image_sha256,policy_sha256,tax_inclusion) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',[source,r.key,r.productId,r.conditionId,r.url,'CA','raw',r.condition,r.seller,'CAD',r.priceMinor,r.basePriceMinor,r.salePriceMinor,r.shippingMinor,r.shippingBasis,r.stock,r.observedAt,new Date(Date.parse(r.observedAt)+maxAge).toISOString(),r.sourceHtmlSha256,r.imageSha256,r.policySha256,'unknown'])
+   for(const r of rows)await c.execute('INSERT INTO market_foilcity_purchase_offers (source,market_key,product_id,condition_id,product_url,country,grade,condition_label,seller,currency,price_minor,base_price_minor,sale_price_minor,shipping_minor,shipping_basis,stock,observed_at,expires_at,html_sha256,image_sha256,policy_sha256,tax_inclusion) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',[source,r.key,r.productId,r.conditionId,r.url,'CA','raw',r.condition,'Foil City Cards · NM','CAD',r.priceMinor,r.basePriceMinor,r.salePriceMinor,r.shippingMinor,r.shippingBasis,r.stock,r.observedAt,new Date(Date.parse(r.observedAt)+maxAge).toISOString(),r.sourceHtmlSha256,r.imageSha256,r.policySha256,'unknown'])
    await c.execute("INSERT INTO market_foilcity_refresh_state(source,observed_at) VALUES('foilcity-expanded',?) ON CONFLICT(source) DO UPDATE SET observed_at=EXCLUDED.observed_at",[new Date(observedAt).toISOString()])
    await c.commit();return true
   }catch(error){await c.rollback();throw error}finally{c.release()}
  }
  function refreshOffers(now=clock()){
   if(!Number.isFinite(now)||now>clock()+300000||clock()-now>maxAge)return Promise.reject(Error('Invalid FoilCity refresh time'))
-  if(!refreshFlight)refreshFlight=(async()=>{const rows=[];for(const r of byKey.values())rows.push(...(await load(r,true)).rows);const replaced=await replace(rows,clock());return {source,rows:rows.length,keyCount:new Set(rows.map(r=>r.key)).size,products:byKey.size,replaced}})().finally(()=>{refreshFlight=undefined})
+  if(!refreshFlight)refreshFlight=(async()=>{
+   const rows=[];for(const r of byKey.values())rows.push(...(await load(r,true)).rows)
+   const replaced=await replace(rows,clock())
+   // The completed daily batch outlives the interactive cache; reuse its validated delivery totals.
+   const historyObservations=replaced?rows.filter(r=>Number.isSafeInteger(r.priceMinor)&&r.priceMinor>0&&Number.isSafeInteger(r.shippingMinor)&&r.shippingMinor>=0).map(r=>({
+    params:{key:r.key,country:r.country,grade:r.grade},kind:'purchase',offer:{currency:r.currency,seller:r.seller,url:r.url,amountMinor:r.priceMinor+r.shippingMinor}
+   })):[]
+   return {source,rows:rows.length,keyCount:new Set(rows.map(r=>r.key)).size,products:byKey.size,replaced,historyObservations}
+  })().finally(()=>{refreshFlight=undefined})
   return refreshFlight
  }
  return {offers,refreshOffers,canonicalHTML,has:key=>byKey.has(key),keys:()=>[...byKey.keys()]}

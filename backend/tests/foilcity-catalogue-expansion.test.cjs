@@ -16,7 +16,7 @@ test('complete catalogue expansion preserves all67 approved identities and adds 
  }
 })
 test('all219 additional purchase references retain independent source and canonical artwork approval',()=>{
- const added=map.references.slice(69)
+ const added=map.references.slice(69,288)
  assert.equal(added.length,219);assert.equal(new Set(added.map(r=>r.catalogKey)).size,219)
  for(const r of added){
   assert.equal(r.finish,'h');assert.equal(r.language,'en')
