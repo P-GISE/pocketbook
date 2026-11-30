@@ -393,6 +393,2218 @@
         "shippingMinor": null,
         "lowestTotalEligible": false
       }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2024007060",
+      "product": {
+        "id": "prod_01M8NVQ2Y9VWHAAP7A7VEPXWEK",
+        "title": "서바이브 깁스 · SV5a 060/066 · 한국어판 · A",
+        "handle": "single-mir-2026-00006332",
+        "variantId": "variant_01M8NVQ36BAB2W5ETPB76CJ8EM",
+        "sku": "202600006332",
+        "barcode": "202600006332",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1000
+        },
+        "metadata": {
+          "name_ko": "서바이브 깁스",
+          "serie": "SV5a",
+          "number_raw": "060/066",
+          "rarity": "ACE",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2024007060",
+          "card_id": "card_01M1A54R9T651MC35NH1MG98PW",
+          "serial": "MIR-2026-00006332"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796030040766-56d05ebe-01-front-l1.webp",
+          "https://api.mirtcg.com/static/1796030040770-56d05ebe-01-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2024007060",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2024007060",
+        "sha256": "b11f70ed02eeefe685b93803dd341f9a69a853af2b280d0ab4494ed2e6be0358",
+        "name": "서바이브 깁스",
+        "number": "060",
+        "total": "066",
+        "rarity": "ACE",
+        "officialSetLogoCode": "SV5a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "0b8724b371973b75b9770815c8ca67650b1749c3b9fcabecf3ef4d7622d241cf",
+        "officialOriginalImageSha256": "b80da5d32d97503fb731834a245ccfda1c323c0923aecd095e86492ee7973b9b",
+        "officialThumbnailSha256": "51b6f6004f7ef43641818b88944949976d2ecf65a15b07930e16c5c5190a8b17"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796030040766-56d05ebe-01-front-l1.webp",
+        "sourcePhotoSha256": "0b8724b371973b75b9770815c8ca67650b1749c3b9fcabecf3ef4d7622d241cf",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796030040766-56d05ebe-01-front-l1.webp",
+          "https://api.mirtcg.com/static/1796030040770-56d05ebe-01-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:35.135448+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/SV5a/SV5a_060.webp?w=512",
+        "officialOriginalImageSha256": "b80da5d32d97503fb731834a245ccfda1c323c0923aecd095e86492ee7973b9b",
+        "officialImageObservedAt": "2026-11-30T16:05:13.357037+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "SV5a",
+        "printedNumber": "060",
+        "printedDenominator": "066",
+        "printedRarity": "ACE",
+        "physicalFinish": "standard ACE foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-0.jpg",
+          "sheetPosition": 0,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2024012101",
+      "product": {
+        "id": "prod_01M8NVQ5KJ4ETNG3PWCMX8628Q",
+        "title": "위대한 거목 · SV7 101/102 · 한국어판 · A",
+        "handle": "single-mir-2026-00006334",
+        "variantId": "variant_01M8NVQ5S1QQ9FRBRHGKBFYZPG",
+        "sku": "202600006334",
+        "barcode": "202600006334",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1000
+        },
+        "metadata": {
+          "name_ko": "위대한 거목",
+          "serie": "SV7",
+          "number_raw": "101/102",
+          "rarity": "ACE",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2024012101",
+          "card_id": "card_01M1A54TMWZA8XDWNZ6K10YX12",
+          "serial": "MIR-2026-00006334"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796030043510-56d05ebe-03-front-l1.webp",
+          "https://api.mirtcg.com/static/1796030043519-56d05ebe-03-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2024012101",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2024012101",
+        "sha256": "a6789aaf9be4cd071075d0f2a7b4cf540e0eb035948fa886fdc8d31eaa9fd56a",
+        "name": "위대한 거목",
+        "number": "101",
+        "total": "102",
+        "rarity": "ACE",
+        "officialSetLogoCode": "SV7",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "552174182a06e02520d6cd5ad86c9eef8cb77a19d6fa87212b6995c56d6e4165",
+        "officialOriginalImageSha256": "4c278a974a38bef5473554687ac25098d1f60a3c064c358844f454c975476a8d",
+        "officialThumbnailSha256": "1db2f7510e89496b95174f9943af173eb6866618468a2beb2a4b70f04947de23"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796030043510-56d05ebe-03-front-l1.webp",
+        "sourcePhotoSha256": "552174182a06e02520d6cd5ad86c9eef8cb77a19d6fa87212b6995c56d6e4165",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796030043510-56d05ebe-03-front-l1.webp",
+          "https://api.mirtcg.com/static/1796030043519-56d05ebe-03-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:36.844104+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/SV7/SV7_101.webp?w=512",
+        "officialOriginalImageSha256": "4c278a974a38bef5473554687ac25098d1f60a3c064c358844f454c975476a8d",
+        "officialImageObservedAt": "2026-11-30T16:05:15.542146+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "SV7",
+        "printedNumber": "101",
+        "printedDenominator": "102",
+        "printedRarity": "ACE",
+        "physicalFinish": "standard ACE foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-0.jpg",
+          "sheetPosition": 1,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015134",
+      "product": {
+        "id": "prod_01M8NWTCPE7A3VQQA50KS3GNVW",
+        "title": "드래펄트 ex · M2a 134/193 · 한국어판 · B",
+        "handle": "single-mir-2026-00006348",
+        "variantId": "variant_01M8NWTCW5E3TYQPS5K3R4F1KW",
+        "sku": "202600006348",
+        "barcode": "202600006348",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 600
+        },
+        "metadata": {
+          "name_ko": "드래펄트 ex",
+          "serie": "M2a",
+          "number_raw": "134/193",
+          "rarity": "RR",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015134",
+          "card_id": "card_01M1A55462YFYZV0EFSGQ8J36Y",
+          "serial": "MIR-2026-00006348"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796031197638-3db750fa-00-front-l1.webp",
+          "https://api.mirtcg.com/static/1796031197641-3db750fa-00-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015134",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015134",
+        "sha256": "e814a5474768edea287d575dcdeba0dd52b81b3a3dcd3ac968f13c7cb2083169",
+        "name": "드래펄트 ex",
+        "number": "134",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "acb1abadd0a5ccc983173b943cfad95ea950f35b55a0c3bedfa87faa9f7bc158",
+        "officialOriginalImageSha256": "021b9221008fcca2abde4258b41894b4412346894cd45d52191d1922383944c6",
+        "officialThumbnailSha256": "35b25bbd753ae950c3d74597d6df76642205c479cca5925451abea62093f51de"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796031197638-3db750fa-00-front-l1.webp",
+        "sourcePhotoSha256": "acb1abadd0a5ccc983173b943cfad95ea950f35b55a0c3bedfa87faa9f7bc158",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796031197638-3db750fa-00-front-l1.webp",
+          "https://api.mirtcg.com/static/1796031197641-3db750fa-00-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:38.521829+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_134.webp?w=512",
+        "officialOriginalImageSha256": "021b9221008fcca2abde4258b41894b4412346894cd45d52191d1922383944c6",
+        "officialImageObservedAt": "2026-11-30T16:05:16.995574+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "134",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-0.jpg",
+          "sheetPosition": 2,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015017",
+      "product": {
+        "id": "prod_01M8NWTF3EB60PV53F8FGK16FV",
+        "title": "오거폰 벽록의 가면 ex · M2a 017/193 · 한국어판 · A",
+        "handle": "single-mir-2026-00006349",
+        "variantId": "variant_01M8NWTF8DPYDZDETK360908R9",
+        "sku": "202600006349",
+        "barcode": "202600006349",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 800
+        },
+        "metadata": {
+          "name_ko": "오거폰 벽록의 가면 ex",
+          "serie": "M2a",
+          "number_raw": "017/193",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015017",
+          "card_id": "card_01M1A5545Y8V5P2N987AFVTG7R",
+          "serial": "MIR-2026-00006349"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796031200072-3db750fa-01-front-l1.webp",
+          "https://api.mirtcg.com/static/1796031200074-3db750fa-01-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015017",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015017",
+        "sha256": "5c5ff59006894441b2240b3d5ac9f346288c1c7679dcbaf8301807c2aa346c5d",
+        "name": "오거폰 벽록의 가면 ex",
+        "number": "017",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "0bba47f33ba7256245c7c6010d29c422d491b2c56455bd1f4f1214eed9fe4d15",
+        "officialOriginalImageSha256": "de853695cfd3c8749411d4a9c97a885ebe83042422c22073009bac87deab5626",
+        "officialThumbnailSha256": "7e8e0359dfd8bed04d5a5d2262e7fc441a51f16f3148c919df9d9de33480c0d9"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796031200072-3db750fa-01-front-l1.webp",
+        "sourcePhotoSha256": "0bba47f33ba7256245c7c6010d29c422d491b2c56455bd1f4f1214eed9fe4d15",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796031200072-3db750fa-01-front-l1.webp",
+          "https://api.mirtcg.com/static/1796031200074-3db750fa-01-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:40.215147+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_017.webp?w=512",
+        "officialOriginalImageSha256": "de853695cfd3c8749411d4a9c97a885ebe83042422c22073009bac87deab5626",
+        "officialImageObservedAt": "2026-11-30T16:05:19.193466+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "017",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-0.jpg",
+          "sheetPosition": 3,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015134",
+      "product": {
+        "id": "prod_01M8NWTGG1DNDZ76937PEBEQQT",
+        "title": "드래펄트 ex · M2a 134/193 · 한국어판 · A",
+        "handle": "single-mir-2026-00006350",
+        "variantId": "variant_01M8NWTGNHNVM2DCFMFQF3A4WP",
+        "sku": "202600006350",
+        "barcode": "202600006350",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1000
+        },
+        "metadata": {
+          "name_ko": "드래펄트 ex",
+          "serie": "M2a",
+          "number_raw": "134/193",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015134",
+          "card_id": "card_01M1A55462YFYZV0EFSGQ8J36Y",
+          "serial": "MIR-2026-00006350"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796031201386-3db750fa-02-front-l1.webp",
+          "https://api.mirtcg.com/static/1796031201389-3db750fa-02-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015134",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015134",
+        "sha256": "e814a5474768edea287d575dcdeba0dd52b81b3a3dcd3ac968f13c7cb2083169",
+        "name": "드래펄트 ex",
+        "number": "134",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "5d96c94f075c6403d922a299828fd77cc4e7b3eaa4d2d411d349df279d983d35",
+        "officialOriginalImageSha256": "021b9221008fcca2abde4258b41894b4412346894cd45d52191d1922383944c6",
+        "officialThumbnailSha256": "35b25bbd753ae950c3d74597d6df76642205c479cca5925451abea62093f51de"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796031201386-3db750fa-02-front-l1.webp",
+        "sourcePhotoSha256": "5d96c94f075c6403d922a299828fd77cc4e7b3eaa4d2d411d349df279d983d35",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796031201386-3db750fa-02-front-l1.webp",
+          "https://api.mirtcg.com/static/1796031201389-3db750fa-02-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:41.900217+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_134.webp?w=512",
+        "officialOriginalImageSha256": "021b9221008fcca2abde4258b41894b4412346894cd45d52191d1922383944c6",
+        "officialImageObservedAt": "2026-11-30T16:05:16.995574+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "134",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-0.jpg",
+          "sheetPosition": 4,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015114",
+      "product": {
+        "id": "prod_01M8NWTHSK3Y8EV0NH673K48AA",
+        "title": "기로치 ex · M2a 114/193 · 한국어판 · A",
+        "handle": "single-mir-2026-00006351",
+        "variantId": "variant_01M8NWTHYK5DKG81FHPER0QNJ0",
+        "sku": "202600006351",
+        "barcode": "202600006351",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1000
+        },
+        "metadata": {
+          "name_ko": "기로치 ex",
+          "serie": "M2a",
+          "number_raw": "114/193",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015114",
+          "card_id": "card_01M1A55462Q8PX94PHYV00ZF84",
+          "serial": "MIR-2026-00006351"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796031202869-3db750fa-03-front-l1.webp",
+          "https://api.mirtcg.com/static/1796031202875-3db750fa-03-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015114",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015114",
+        "sha256": "eb120b841584d6cbb1cfa5712749c4098c45ad06cc36a7d0855dcb2f82257fff",
+        "name": "기로치 ex",
+        "number": "114",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "890cb7651f350976a8dae1c1ef7e54693482e234376652c1ada84abc52924dd6",
+        "officialOriginalImageSha256": "a938fafb3e4f2fe8bfcb0d7c2d5b41c0367d433036282fb5608f8930262b1fac",
+        "officialThumbnailSha256": "1a385e7a138b6d80c7a00ba9928f1d03883fd56f1e19eedad8c037debd1587e6"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796031202869-3db750fa-03-front-l1.webp",
+        "sourcePhotoSha256": "890cb7651f350976a8dae1c1ef7e54693482e234376652c1ada84abc52924dd6",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796031202869-3db750fa-03-front-l1.webp",
+          "https://api.mirtcg.com/static/1796031202875-3db750fa-03-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:43.582195+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_114.webp?w=512",
+        "officialOriginalImageSha256": "a938fafb3e4f2fe8bfcb0d7c2d5b41c0367d433036282fb5608f8930262b1fac",
+        "officialImageObservedAt": "2026-11-30T16:05:21.183925+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "114",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-0.jpg",
+          "sheetPosition": 5,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025010018",
+      "product": {
+        "id": "prod_01M8NWTW4YNSDAPTRJRZKGN8YC",
+        "title": "메가눈설왕 ex · M1S 018/063 · 한국어판 · A",
+        "handle": "single-mir-2026-00006359",
+        "variantId": "variant_01M8NWTW9HSQFCB2K2SD9HFA3X",
+        "sku": "202600006359",
+        "barcode": "202600006359",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 600
+        },
+        "metadata": {
+          "name_ko": "메가눈설왕 ex",
+          "serie": "M1S",
+          "number_raw": "018/063",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025010018",
+          "card_id": "card_01M1A5545KE3XFDVHSJC5ZQ6N6",
+          "serial": "MIR-2026-00006359"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796031213509-3db750fa-11-front-l1.webp",
+          "https://api.mirtcg.com/static/1796031213509-3db750fa-11-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025010018",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025010018",
+        "sha256": "1f1af0e66c5256ef9187294e7d095c7852a7d56ac1afe87057f4625ef587f17c",
+        "name": "메가눈설왕 ex",
+        "number": "018",
+        "total": "063",
+        "rarity": "RR",
+        "officialSetLogoCode": "M1S",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "e7c62da0b51ee467a322c238931b68cceeec7a05444d4dd09874f74173f41e9e",
+        "officialOriginalImageSha256": "0fe7177c9b18d8b2fa027835d47ae5b1c5798b751264dda28afa69952251a271",
+        "officialThumbnailSha256": "d3d207694e2887afa8230c752b82fa4f8935f84ca2ef2f53a00552693c7a9d44"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796031213509-3db750fa-11-front-l1.webp",
+        "sourcePhotoSha256": "e7c62da0b51ee467a322c238931b68cceeec7a05444d4dd09874f74173f41e9e",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796031213509-3db750fa-11-front-l1.webp",
+          "https://api.mirtcg.com/static/1796031213509-3db750fa-11-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:45.273016+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M1S/M1S_018.webp?w=512",
+        "officialOriginalImageSha256": "0fe7177c9b18d8b2fa027835d47ae5b1c5798b751264dda28afa69952251a271",
+        "officialImageObservedAt": "2026-11-30T16:05:23.388878+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M1S",
+        "printedNumber": "018",
+        "printedDenominator": "063",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-0.jpg",
+          "sheetPosition": 6,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025009081",
+      "product": {
+        "id": "prod_01M8NWV2J9NZH2CFEJBY5M5T23",
+        "title": "밤의 들것 · M1L 081/063 · 한국어판 · A",
+        "handle": "single-mir-2026-00006364",
+        "variantId": "variant_01M8NWV2QD9GT9GQQ2KEY4DQJM",
+        "sku": "202600006364",
+        "barcode": "202600006364",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1700
+        },
+        "metadata": {
+          "name_ko": "밤의 들것",
+          "serie": "M1L",
+          "number_raw": "081/063",
+          "rarity": "SR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025009081",
+          "card_id": "card_01M1A5545JEB7WYH30A4TTYRBQ",
+          "serial": "MIR-2026-00006364"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796031220085-3db750fa-16-front-l1.webp",
+          "https://api.mirtcg.com/static/1796031220085-3db750fa-16-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025009081",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025009081",
+        "sha256": "ca849583ea842d0708e0d9d6394487bd0c76bc11fc07e3d93667b92c4ff0d036",
+        "name": "밤의 들것",
+        "number": "081",
+        "total": "063",
+        "rarity": "SR",
+        "officialSetLogoCode": "M1L",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "5daa7cf2b012a790566978a7156d50bf8033e49753aa7c343252aca823e08555",
+        "officialOriginalImageSha256": "861ee76a600367dc3ba9aa73b2592e5b3ce3c0740ecc5283dbc9fc495d082213",
+        "officialThumbnailSha256": "132d4804bd0061c41f5f1c8ee8003c2b613cb3e8fa9264ff951299312f421cf7"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796031220085-3db750fa-16-front-l1.webp",
+        "sourcePhotoSha256": "5daa7cf2b012a790566978a7156d50bf8033e49753aa7c343252aca823e08555",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796031220085-3db750fa-16-front-l1.webp",
+          "https://api.mirtcg.com/static/1796031220085-3db750fa-16-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:46.943734+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M1L/M1L_081.webp?w=512",
+        "officialOriginalImageSha256": "861ee76a600367dc3ba9aa73b2592e5b3ce3c0740ecc5283dbc9fc495d082213",
+        "officialImageObservedAt": "2026-11-30T16:05:25.594160+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M1L",
+        "printedNumber": "081",
+        "printedDenominator": "063",
+        "printedRarity": "SR",
+        "physicalFinish": "standard SR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-0.jpg",
+          "sheetPosition": 7,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2024012101",
+      "product": {
+        "id": "prod_01M8NYB8Y51Y4NVKHE6J8HC4QW",
+        "title": "위대한 거목 · SV7 101/102 · 한국어판 · A",
+        "handle": "single-mir-2026-00006368",
+        "variantId": "variant_01M8NYB936GCSNP21793K8F78Y",
+        "sku": "202600006368",
+        "barcode": "202600006368",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1100
+        },
+        "metadata": {
+          "name_ko": "위대한 거목",
+          "serie": "SV7",
+          "number_raw": "101/102",
+          "rarity": "ACE",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2024012101",
+          "card_id": "card_01M1A54TMWZA8XDWNZ6K10YX12",
+          "serial": "MIR-2026-00006368"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796032799448-2117fc8f-03-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032799450-2117fc8f-03-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2024012101",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2024012101",
+        "sha256": "a6789aaf9be4cd071075d0f2a7b4cf540e0eb035948fa886fdc8d31eaa9fd56a",
+        "name": "위대한 거목",
+        "number": "101",
+        "total": "102",
+        "rarity": "ACE",
+        "officialSetLogoCode": "SV7",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "2140d56ea90b91d1e0a453646979b1a53df5a81ee19c8afd342b5cd557af235f",
+        "officialOriginalImageSha256": "4c278a974a38bef5473554687ac25098d1f60a3c064c358844f454c975476a8d",
+        "officialThumbnailSha256": "1db2f7510e89496b95174f9943af173eb6866618468a2beb2a4b70f04947de23"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796032799448-2117fc8f-03-front-l1.webp",
+        "sourcePhotoSha256": "2140d56ea90b91d1e0a453646979b1a53df5a81ee19c8afd342b5cd557af235f",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796032799448-2117fc8f-03-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032799450-2117fc8f-03-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:48.646439+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/SV7/SV7_101.webp?w=512",
+        "officialOriginalImageSha256": "4c278a974a38bef5473554687ac25098d1f60a3c064c358844f454c975476a8d",
+        "officialImageObservedAt": "2026-11-30T16:05:15.542146+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "SV7",
+        "printedNumber": "101",
+        "printedDenominator": "102",
+        "printedRarity": "ACE",
+        "physicalFinish": "standard ACE foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-0.jpg",
+          "sheetPosition": 8,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015017",
+      "product": {
+        "id": "prod_01M8NYBA9WB0V8DPE8KFPQWC1F",
+        "title": "오거폰 벽록의 가면 ex · M2a 017/193 · 한국어판 · A",
+        "handle": "single-mir-2026-00006369",
+        "variantId": "variant_01M8NYBAGZ7HVAWA6G8CHTZ5W3",
+        "sku": "202600006369",
+        "barcode": "202600006369",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 800
+        },
+        "metadata": {
+          "name_ko": "오거폰 벽록의 가면 ex",
+          "serie": "M2a",
+          "number_raw": "017/193",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015017",
+          "card_id": "card_01M1A5545Y8V5P2N987AFVTG7R",
+          "serial": "MIR-2026-00006369"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796032800781-2117fc8f-04-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032800784-2117fc8f-04-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015017",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015017",
+        "sha256": "5c5ff59006894441b2240b3d5ac9f346288c1c7679dcbaf8301807c2aa346c5d",
+        "name": "오거폰 벽록의 가면 ex",
+        "number": "017",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "47d02a8d739db238e03ccf52afc1912f8ebf89fb845af4b847f8e0435b17ebd4",
+        "officialOriginalImageSha256": "de853695cfd3c8749411d4a9c97a885ebe83042422c22073009bac87deab5626",
+        "officialThumbnailSha256": "7e8e0359dfd8bed04d5a5d2262e7fc441a51f16f3148c919df9d9de33480c0d9"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796032800781-2117fc8f-04-front-l1.webp",
+        "sourcePhotoSha256": "47d02a8d739db238e03ccf52afc1912f8ebf89fb845af4b847f8e0435b17ebd4",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796032800781-2117fc8f-04-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032800784-2117fc8f-04-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:50.345457+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_017.webp?w=512",
+        "officialOriginalImageSha256": "de853695cfd3c8749411d4a9c97a885ebe83042422c22073009bac87deab5626",
+        "officialImageObservedAt": "2026-11-30T16:05:19.193466+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "017",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-0.jpg",
+          "sheetPosition": 9,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015017",
+      "product": {
+        "id": "prod_01M8NYBBTYR1KJT7NSXB2WG0XJ",
+        "title": "오거폰 벽록의 가면 ex · M2a 017/193 · 한국어판 · A",
+        "handle": "single-mir-2026-00006370",
+        "variantId": "variant_01M8NYBC0PBV2GKYEE5KJ5TP16",
+        "sku": "202600006370",
+        "barcode": "202600006370",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 800
+        },
+        "metadata": {
+          "name_ko": "오거폰 벽록의 가면 ex",
+          "serie": "M2a",
+          "number_raw": "017/193",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015017",
+          "card_id": "card_01M1A5545Y8V5P2N987AFVTG7R",
+          "serial": "MIR-2026-00006370"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796032802364-2117fc8f-06-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032802374-2117fc8f-06-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015017",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015017",
+        "sha256": "5c5ff59006894441b2240b3d5ac9f346288c1c7679dcbaf8301807c2aa346c5d",
+        "name": "오거폰 벽록의 가면 ex",
+        "number": "017",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "26a79dd12ef12988f1868643498d244bcce47a54ea73f7825207a4b785b4aa73",
+        "officialOriginalImageSha256": "de853695cfd3c8749411d4a9c97a885ebe83042422c22073009bac87deab5626",
+        "officialThumbnailSha256": "7e8e0359dfd8bed04d5a5d2262e7fc441a51f16f3148c919df9d9de33480c0d9"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796032802364-2117fc8f-06-front-l1.webp",
+        "sourcePhotoSha256": "26a79dd12ef12988f1868643498d244bcce47a54ea73f7825207a4b785b4aa73",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796032802364-2117fc8f-06-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032802374-2117fc8f-06-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:52.044062+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_017.webp?w=512",
+        "officialOriginalImageSha256": "de853695cfd3c8749411d4a9c97a885ebe83042422c22073009bac87deab5626",
+        "officialImageObservedAt": "2026-11-30T16:05:19.193466+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "017",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-0.jpg",
+          "sheetPosition": 10,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015075",
+      "product": {
+        "id": "prod_01M8NYBD8Y4W5HC6XRD5RC8WHK",
+        "title": "라티아스 ex · M2a 075/193 · 한국어판 · A",
+        "handle": "single-mir-2026-00006371",
+        "variantId": "variant_01M8NYBDEREVECH2DY2GFJ7TYM",
+        "sku": "202600006371",
+        "barcode": "202600006371",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1100
+        },
+        "metadata": {
+          "name_ko": "라티아스 ex",
+          "serie": "M2a",
+          "number_raw": "075/193",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015075",
+          "card_id": "card_01M1A55460ZVBX97VCSQSF2XCB",
+          "serial": "MIR-2026-00006371"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796032803867-2117fc8f-07-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032803868-2117fc8f-07-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015075",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015075",
+        "sha256": "9fbd04016d2cf793ea0c463421fd7c8661dd3004978886c76cc0c426b72e60f4",
+        "name": "라티아스 ex",
+        "number": "075",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "4632f7c9a78391fee9793c33145a6a577a647eb51558becff6cb0fb1a6278478",
+        "officialOriginalImageSha256": "94ff2d1405ec9e8a1e94e99634f7343ab42e3d38d7cbb3479208188aaee54e1f",
+        "officialThumbnailSha256": "104694830860e7ccbecca080576bf1c9078b5b871dd45b5f105b463b2c48f129"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796032803867-2117fc8f-07-front-l1.webp",
+        "sourcePhotoSha256": "4632f7c9a78391fee9793c33145a6a577a647eb51558becff6cb0fb1a6278478",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796032803867-2117fc8f-07-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032803868-2117fc8f-07-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:53.718023+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_075.webp?w=512",
+        "officialOriginalImageSha256": "94ff2d1405ec9e8a1e94e99634f7343ab42e3d38d7cbb3479208188aaee54e1f",
+        "officialImageObservedAt": "2026-11-30T16:05:27.623921+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "075",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-0.jpg",
+          "sheetPosition": 11,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015075",
+      "product": {
+        "id": "prod_01M8NYBF6MJSPHQF2GBP5VHAEC",
+        "title": "라티아스 ex · M2a 075/193 · 한국어판 · A",
+        "handle": "single-mir-2026-00006372",
+        "variantId": "variant_01M8NYBFCN7MCJ8Q6M5MR1FCZE",
+        "sku": "202600006372",
+        "barcode": "202600006372",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1100
+        },
+        "metadata": {
+          "name_ko": "라티아스 ex",
+          "serie": "M2a",
+          "number_raw": "075/193",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015075",
+          "card_id": "card_01M1A55460ZVBX97VCSQSF2XCB",
+          "serial": "MIR-2026-00006372"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796032805844-2117fc8f-08-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032805845-2117fc8f-08-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015075",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015075",
+        "sha256": "9fbd04016d2cf793ea0c463421fd7c8661dd3004978886c76cc0c426b72e60f4",
+        "name": "라티아스 ex",
+        "number": "075",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "e825979a047c84fa3869ffb29cc52bc862d13f25c9b9611a4b4689d8aaea64fd",
+        "officialOriginalImageSha256": "94ff2d1405ec9e8a1e94e99634f7343ab42e3d38d7cbb3479208188aaee54e1f",
+        "officialThumbnailSha256": "104694830860e7ccbecca080576bf1c9078b5b871dd45b5f105b463b2c48f129"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796032805844-2117fc8f-08-front-l1.webp",
+        "sourcePhotoSha256": "e825979a047c84fa3869ffb29cc52bc862d13f25c9b9611a4b4689d8aaea64fd",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796032805844-2117fc8f-08-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032805845-2117fc8f-08-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:55.389789+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_075.webp?w=512",
+        "officialOriginalImageSha256": "94ff2d1405ec9e8a1e94e99634f7343ab42e3d38d7cbb3479208188aaee54e1f",
+        "officialImageObservedAt": "2026-11-30T16:05:27.623921+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "075",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-1.jpg",
+          "sheetPosition": 0,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015134",
+      "product": {
+        "id": "prod_01M8NYBGEF9W4YFWBARH4SX7Y8",
+        "title": "드래펄트 ex · M2a 134/193 · 한국어판 · A",
+        "handle": "single-mir-2026-00006373",
+        "variantId": "variant_01M8NYBGKSC1TJBFNFMJN7BJW9",
+        "sku": "202600006373",
+        "barcode": "202600006373",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1000
+        },
+        "metadata": {
+          "name_ko": "드래펄트 ex",
+          "serie": "M2a",
+          "number_raw": "134/193",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015134",
+          "card_id": "card_01M1A55462YFYZV0EFSGQ8J36Y",
+          "serial": "MIR-2026-00006373"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796032807109-2117fc8f-09-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032807112-2117fc8f-09-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015134",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015134",
+        "sha256": "e814a5474768edea287d575dcdeba0dd52b81b3a3dcd3ac968f13c7cb2083169",
+        "name": "드래펄트 ex",
+        "number": "134",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "cbc06cc7bab81b794e9c4caf5c2300c89428eda318356205fd66f2d4aee9e7d8",
+        "officialOriginalImageSha256": "021b9221008fcca2abde4258b41894b4412346894cd45d52191d1922383944c6",
+        "officialThumbnailSha256": "35b25bbd753ae950c3d74597d6df76642205c479cca5925451abea62093f51de"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796032807109-2117fc8f-09-front-l1.webp",
+        "sourcePhotoSha256": "cbc06cc7bab81b794e9c4caf5c2300c89428eda318356205fd66f2d4aee9e7d8",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796032807109-2117fc8f-09-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032807112-2117fc8f-09-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:57.070126+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_134.webp?w=512",
+        "officialOriginalImageSha256": "021b9221008fcca2abde4258b41894b4412346894cd45d52191d1922383944c6",
+        "officialImageObservedAt": "2026-11-30T16:05:16.995574+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "134",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-1.jpg",
+          "sheetPosition": 1,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015134",
+      "product": {
+        "id": "prod_01M8NYBHSEPX18TFW0QR3NQ20P",
+        "title": "드래펄트 ex · M2a 134/193 · 한국어판 · A",
+        "handle": "single-mir-2026-00006374",
+        "variantId": "variant_01M8NYBHYJXR5XQ4F3373H5JSN",
+        "sku": "202600006374",
+        "barcode": "202600006374",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1000
+        },
+        "metadata": {
+          "name_ko": "드래펄트 ex",
+          "serie": "M2a",
+          "number_raw": "134/193",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015134",
+          "card_id": "card_01M1A55462YFYZV0EFSGQ8J36Y",
+          "serial": "MIR-2026-00006374"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796032808492-2117fc8f-10-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032808494-2117fc8f-10-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015134",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015134",
+        "sha256": "e814a5474768edea287d575dcdeba0dd52b81b3a3dcd3ac968f13c7cb2083169",
+        "name": "드래펄트 ex",
+        "number": "134",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "c5b667bffec573fe13f71a7b943a14fd4684b303ac686ba7b8f53ddfc7278858",
+        "officialOriginalImageSha256": "021b9221008fcca2abde4258b41894b4412346894cd45d52191d1922383944c6",
+        "officialThumbnailSha256": "35b25bbd753ae950c3d74597d6df76642205c479cca5925451abea62093f51de"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796032808492-2117fc8f-10-front-l1.webp",
+        "sourcePhotoSha256": "c5b667bffec573fe13f71a7b943a14fd4684b303ac686ba7b8f53ddfc7278858",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796032808492-2117fc8f-10-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032808494-2117fc8f-10-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:02:58.753341+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_134.webp?w=512",
+        "officialOriginalImageSha256": "021b9221008fcca2abde4258b41894b4412346894cd45d52191d1922383944c6",
+        "officialImageObservedAt": "2026-11-30T16:05:16.995574+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "134",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-1.jpg",
+          "sheetPosition": 2,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025010018",
+      "product": {
+        "id": "prod_01M8NYBPSEEK84Q3RWWSY7HZQW",
+        "title": "메가눈설왕 ex · M1S 018/063 · 한국어판 · A",
+        "handle": "single-mir-2026-00006378",
+        "variantId": "variant_01M8NYBPYPJN11MNZEE7VQWZNM",
+        "sku": "202600006378",
+        "barcode": "202600006378",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 600
+        },
+        "metadata": {
+          "name_ko": "메가눈설왕 ex",
+          "serie": "M1S",
+          "number_raw": "018/063",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025010018",
+          "card_id": "card_01M1A5545KE3XFDVHSJC5ZQ6N6",
+          "serial": "MIR-2026-00006378"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796032813621-2117fc8f-14-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032813623-2117fc8f-14-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025010018",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025010018",
+        "sha256": "1f1af0e66c5256ef9187294e7d095c7852a7d56ac1afe87057f4625ef587f17c",
+        "name": "메가눈설왕 ex",
+        "number": "018",
+        "total": "063",
+        "rarity": "RR",
+        "officialSetLogoCode": "M1S",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "c766dc76ee6b25d52ad98b2767fdb3a1f5cbc60073c1d009200ee5c1458d0b7d",
+        "officialOriginalImageSha256": "0fe7177c9b18d8b2fa027835d47ae5b1c5798b751264dda28afa69952251a271",
+        "officialThumbnailSha256": "d3d207694e2887afa8230c752b82fa4f8935f84ca2ef2f53a00552693c7a9d44"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796032813621-2117fc8f-14-front-l1.webp",
+        "sourcePhotoSha256": "c766dc76ee6b25d52ad98b2767fdb3a1f5cbc60073c1d009200ee5c1458d0b7d",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796032813621-2117fc8f-14-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032813623-2117fc8f-14-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:00.433663+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M1S/M1S_018.webp?w=512",
+        "officialOriginalImageSha256": "0fe7177c9b18d8b2fa027835d47ae5b1c5798b751264dda28afa69952251a271",
+        "officialImageObservedAt": "2026-11-30T16:05:23.388878+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M1S",
+        "printedNumber": "018",
+        "printedDenominator": "063",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-1.jpg",
+          "sheetPosition": 3,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025010018",
+      "product": {
+        "id": "prod_01M8NYBR7WZWW5ESGYZNRRWT4M",
+        "title": "메가눈설왕 ex · M1S 018/063 · 한국어판 · A",
+        "handle": "single-mir-2026-00006379",
+        "variantId": "variant_01M8NYBRDZ5EXTM1ZS05QV3KXN",
+        "sku": "202600006379",
+        "barcode": "202600006379",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 600
+        },
+        "metadata": {
+          "name_ko": "메가눈설왕 ex",
+          "serie": "M1S",
+          "number_raw": "018/063",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025010018",
+          "card_id": "card_01M1A5545KE3XFDVHSJC5ZQ6N6",
+          "serial": "MIR-2026-00006379"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796032815045-2117fc8f-15-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032815046-2117fc8f-15-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025010018",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025010018",
+        "sha256": "1f1af0e66c5256ef9187294e7d095c7852a7d56ac1afe87057f4625ef587f17c",
+        "name": "메가눈설왕 ex",
+        "number": "018",
+        "total": "063",
+        "rarity": "RR",
+        "officialSetLogoCode": "M1S",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "abc85718476124a63d687c5142f3ca8a7bcd7817662ff33b297e26a28578840d",
+        "officialOriginalImageSha256": "0fe7177c9b18d8b2fa027835d47ae5b1c5798b751264dda28afa69952251a271",
+        "officialThumbnailSha256": "d3d207694e2887afa8230c752b82fa4f8935f84ca2ef2f53a00552693c7a9d44"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796032815045-2117fc8f-15-front-l1.webp",
+        "sourcePhotoSha256": "abc85718476124a63d687c5142f3ca8a7bcd7817662ff33b297e26a28578840d",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796032815045-2117fc8f-15-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032815046-2117fc8f-15-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:02.117896+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M1S/M1S_018.webp?w=512",
+        "officialOriginalImageSha256": "0fe7177c9b18d8b2fa027835d47ae5b1c5798b751264dda28afa69952251a271",
+        "officialImageObservedAt": "2026-11-30T16:05:23.388878+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M1S",
+        "printedNumber": "018",
+        "printedDenominator": "063",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-1.jpg",
+          "sheetPosition": 4,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025010018",
+      "product": {
+        "id": "prod_01M8NYBSEC3WM0Z4XS4P6ZW1KW",
+        "title": "메가눈설왕 ex · M1S 018/063 · 한국어판 · A",
+        "handle": "single-mir-2026-00006380",
+        "variantId": "variant_01M8NYBSM2P31G27TY3EQFGT0G",
+        "sku": "202600006380",
+        "barcode": "202600006380",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 600
+        },
+        "metadata": {
+          "name_ko": "메가눈설왕 ex",
+          "serie": "M1S",
+          "number_raw": "018/063",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025010018",
+          "card_id": "card_01M1A5545KE3XFDVHSJC5ZQ6N6",
+          "serial": "MIR-2026-00006380"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796032816341-2117fc8f-16-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032816344-2117fc8f-16-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025010018",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025010018",
+        "sha256": "1f1af0e66c5256ef9187294e7d095c7852a7d56ac1afe87057f4625ef587f17c",
+        "name": "메가눈설왕 ex",
+        "number": "018",
+        "total": "063",
+        "rarity": "RR",
+        "officialSetLogoCode": "M1S",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "d59c08a88d43ad6ffacee92ab52cf5c9a8a03e914462f041925b9f5df546bd5b",
+        "officialOriginalImageSha256": "0fe7177c9b18d8b2fa027835d47ae5b1c5798b751264dda28afa69952251a271",
+        "officialThumbnailSha256": "d3d207694e2887afa8230c752b82fa4f8935f84ca2ef2f53a00552693c7a9d44"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796032816341-2117fc8f-16-front-l1.webp",
+        "sourcePhotoSha256": "d59c08a88d43ad6ffacee92ab52cf5c9a8a03e914462f041925b9f5df546bd5b",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796032816341-2117fc8f-16-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032816344-2117fc8f-16-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:03.791263+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M1S/M1S_018.webp?w=512",
+        "officialOriginalImageSha256": "0fe7177c9b18d8b2fa027835d47ae5b1c5798b751264dda28afa69952251a271",
+        "officialImageObservedAt": "2026-11-30T16:05:23.388878+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M1S",
+        "printedNumber": "018",
+        "printedDenominator": "063",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-1.jpg",
+          "sheetPosition": 5,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2024019091",
+      "product": {
+        "id": "prod_01M8NYBTQM52NX71G9RYJ5P6HK",
+        "title": "오거폰 주춧돌의 가면 ex · SV8a 091/187 · 한국어판 · A",
+        "handle": "single-mir-2026-00006381",
+        "variantId": "variant_01M8NYBTXQZ3A6GAHQBJ6E7VE7",
+        "sku": "202600006381",
+        "barcode": "202600006381",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 600
+        },
+        "metadata": {
+          "name_ko": "오거폰 주춧돌의 가면 ex",
+          "serie": "SV8a",
+          "number_raw": "091/187",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2024019091",
+          "card_id": "card_01M1A54X0R3RGQQ3ZTJNGRSVMB",
+          "serial": "MIR-2026-00006381"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796032817680-2117fc8f-17-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032817684-2117fc8f-17-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2024019091",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2024019091",
+        "sha256": "126b9e503718dc84136440b5341a39bf027dc6b45b731951c3bfea00e28c6557",
+        "name": "오거폰 주춧돌의 가면 ex",
+        "number": "091",
+        "total": "187",
+        "rarity": "RR",
+        "officialSetLogoCode": "SV8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "a4a842463508b7a3f7e0982543d552ecc1e70b740ce95b85ee6991194f038123",
+        "officialOriginalImageSha256": "935368523bf8068a4556ab5ab4611ff817431132ca4956bf6c5bbc1f21020e14",
+        "officialThumbnailSha256": "14c674730ec8ff7aaf5a05a0153fdd1cc181e706a0c419b426f0c7633d5f26e7"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796032817680-2117fc8f-17-front-l1.webp",
+        "sourcePhotoSha256": "a4a842463508b7a3f7e0982543d552ecc1e70b740ce95b85ee6991194f038123",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796032817680-2117fc8f-17-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032817684-2117fc8f-17-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:05.501447+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/SV8a/SV8a_091.webp?w=512",
+        "officialOriginalImageSha256": "935368523bf8068a4556ab5ab4611ff817431132ca4956bf6c5bbc1f21020e14",
+        "officialImageObservedAt": "2026-11-30T16:05:29.763702+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "SV8a",
+        "printedNumber": "091",
+        "printedDenominator": "187",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-1.jpg",
+          "sheetPosition": 6,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2024019020",
+      "product": {
+        "id": "prod_01M8NYBW11XVQ9K8M0WMRYWRZ2",
+        "title": "오거폰 벽록의 가면 ex · SV8a 020/187 · 한국어판 · B",
+        "handle": "single-mir-2026-00006382",
+        "variantId": "variant_01M8NYBW5VX6PJQZTNTPNYZJA0",
+        "sku": "202600006382",
+        "barcode": "202600006382",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 500
+        },
+        "metadata": {
+          "name_ko": "오거폰 벽록의 가면 ex",
+          "serie": "SV8a",
+          "number_raw": "020/187",
+          "rarity": "RR",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2024019020",
+          "card_id": "card_01M1A54X0MVEK8TKA0S5A0A8G7",
+          "serial": "MIR-2026-00006382"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796032819018-2117fc8f-19-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032819021-2117fc8f-19-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2024019020",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2024019020",
+        "sha256": "da04b0156977403fd2d898bc2f4e0eff5974632d2910cee14bd96d76c01c00c4",
+        "name": "오거폰 벽록의 가면 ex",
+        "number": "020",
+        "total": "187",
+        "rarity": "RR",
+        "officialSetLogoCode": "SV8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "110aa886f013ad0a3484b2dd9200159dae3538cd1e78fd799eccf5bae8de009a",
+        "officialOriginalImageSha256": "1285636e3b1ec82bd3c3258fbc16c91efde354133a849069b28dd8cfc0e56c8d",
+        "officialThumbnailSha256": "efdaf78f1495b8996844f54bc37b46654941491557ae8e87197e2daeb81c0b2e"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796032819018-2117fc8f-19-front-l1.webp",
+        "sourcePhotoSha256": "110aa886f013ad0a3484b2dd9200159dae3538cd1e78fd799eccf5bae8de009a",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796032819018-2117fc8f-19-front-l1.webp",
+          "https://api.mirtcg.com/static/1796032819021-2117fc8f-19-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:07.201739+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/SV8a/SV8a_020.webp?w=512",
+        "officialOriginalImageSha256": "1285636e3b1ec82bd3c3258fbc16c91efde354133a849069b28dd8cfc0e56c8d",
+        "officialImageObservedAt": "2026-11-30T16:05:31.898835+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "SV8a",
+        "printedNumber": "020",
+        "printedDenominator": "187",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-1.jpg",
+          "sheetPosition": 7,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025010083",
+      "product": {
+        "id": "prod_01M8NZ2CP43ATYFMP9AN1NB2PE",
+        "title": "절친 포핀 · M1S 083/063 · 한국어판 · A",
+        "handle": "single-mir-2026-00006388",
+        "variantId": "variant_01M8NZ2CVEE40G6W51832DVYG8",
+        "sku": "202600006388",
+        "barcode": "202600006388",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1700
+        },
+        "metadata": {
+          "name_ko": "절친 포핀",
+          "serie": "M1S",
+          "number_raw": "083/063",
+          "rarity": "SR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025010083",
+          "card_id": "card_01M1A5545N96KWNTH6J9JZG9VE",
+          "serial": "MIR-2026-00006388"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796033556950-28f8c211-00-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033556953-28f8c211-00-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025010083",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025010083",
+        "sha256": "b944ec419c1ed9f7628654d130875d45afd262709e31a7d181efcaa7df3dfdc9",
+        "name": "절친 포핀",
+        "number": "083",
+        "total": "063",
+        "rarity": "SR",
+        "officialSetLogoCode": "M1S",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "ce5fb68fa1865e2abd81e8e322840ea81a5c6621ef5ac968019609331a311fc8",
+        "officialOriginalImageSha256": "357d51faad4233c9f3cea6fd482d0f10b0ea76ec0a33434326415930b525a5b0",
+        "officialThumbnailSha256": "45eab63ba603abc2f193d92797c5a46b273fa711ae03a31c1b2c3764765d8317"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796033556950-28f8c211-00-front-l1.webp",
+        "sourcePhotoSha256": "ce5fb68fa1865e2abd81e8e322840ea81a5c6621ef5ac968019609331a311fc8",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796033556950-28f8c211-00-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033556953-28f8c211-00-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:08.872622+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M1S/M1S_083.webp?w=512",
+        "officialOriginalImageSha256": "357d51faad4233c9f3cea6fd482d0f10b0ea76ec0a33434326415930b525a5b0",
+        "officialImageObservedAt": "2026-11-30T16:05:34.053522+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M1S",
+        "printedNumber": "083",
+        "printedDenominator": "063",
+        "printedRarity": "SR",
+        "physicalFinish": "standard SR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-1.jpg",
+          "sheetPosition": 8,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025010083",
+      "product": {
+        "id": "prod_01M8NZ2EDBD8QZBDJEWPW7N8V4",
+        "title": "절친 포핀 · M1S 083/063 · 한국어판 · A",
+        "handle": "single-mir-2026-00006389",
+        "variantId": "variant_01M8NZ2EKJ83FDYTESWJ0EFDEF",
+        "sku": "202600006389",
+        "barcode": "202600006389",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1700
+        },
+        "metadata": {
+          "name_ko": "절친 포핀",
+          "serie": "M1S",
+          "number_raw": "083/063",
+          "rarity": "SR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025010083",
+          "card_id": "card_01M1A5545N96KWNTH6J9JZG9VE",
+          "serial": "MIR-2026-00006389"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796033558720-28f8c211-01-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033558725-28f8c211-01-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025010083",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025010083",
+        "sha256": "b944ec419c1ed9f7628654d130875d45afd262709e31a7d181efcaa7df3dfdc9",
+        "name": "절친 포핀",
+        "number": "083",
+        "total": "063",
+        "rarity": "SR",
+        "officialSetLogoCode": "M1S",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "d6be1263a62e8881d91107de885484268f4c4ebccd8bea1e05347dc9ae9ea0cf",
+        "officialOriginalImageSha256": "357d51faad4233c9f3cea6fd482d0f10b0ea76ec0a33434326415930b525a5b0",
+        "officialThumbnailSha256": "45eab63ba603abc2f193d92797c5a46b273fa711ae03a31c1b2c3764765d8317"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796033558720-28f8c211-01-front-l1.webp",
+        "sourcePhotoSha256": "d6be1263a62e8881d91107de885484268f4c4ebccd8bea1e05347dc9ae9ea0cf",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796033558720-28f8c211-01-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033558725-28f8c211-01-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:10.544748+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M1S/M1S_083.webp?w=512",
+        "officialOriginalImageSha256": "357d51faad4233c9f3cea6fd482d0f10b0ea76ec0a33434326415930b525a5b0",
+        "officialImageObservedAt": "2026-11-30T16:05:34.053522+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M1S",
+        "printedNumber": "083",
+        "printedDenominator": "063",
+        "printedRarity": "SR",
+        "physicalFinish": "standard SR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-1.jpg",
+          "sheetPosition": 9,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025010018",
+      "product": {
+        "id": "prod_01M8NZ2FVKE0CZ9QQYYQN4T7CA",
+        "title": "메가눈설왕 ex · M1S 018/063 · 한국어판 · A",
+        "handle": "single-mir-2026-00006390",
+        "variantId": "variant_01M8NZ2G0T8GCJ9W3ZNSAY9RKZ",
+        "sku": "202600006390",
+        "barcode": "202600006390",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 600
+        },
+        "metadata": {
+          "name_ko": "메가눈설왕 ex",
+          "serie": "M1S",
+          "number_raw": "018/063",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025010018",
+          "card_id": "card_01M1A5545KE3XFDVHSJC5ZQ6N6",
+          "serial": "MIR-2026-00006390"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796033560164-28f8c211-02-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033560168-28f8c211-02-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025010018",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025010018",
+        "sha256": "1f1af0e66c5256ef9187294e7d095c7852a7d56ac1afe87057f4625ef587f17c",
+        "name": "메가눈설왕 ex",
+        "number": "018",
+        "total": "063",
+        "rarity": "RR",
+        "officialSetLogoCode": "M1S",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "decd4e25745d7341dad95f368c3bd819d6de5285d40ca0667742154d477aa782",
+        "officialOriginalImageSha256": "0fe7177c9b18d8b2fa027835d47ae5b1c5798b751264dda28afa69952251a271",
+        "officialThumbnailSha256": "d3d207694e2887afa8230c752b82fa4f8935f84ca2ef2f53a00552693c7a9d44"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796033560164-28f8c211-02-front-l1.webp",
+        "sourcePhotoSha256": "decd4e25745d7341dad95f368c3bd819d6de5285d40ca0667742154d477aa782",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796033560164-28f8c211-02-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033560168-28f8c211-02-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:12.217948+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M1S/M1S_018.webp?w=512",
+        "officialOriginalImageSha256": "0fe7177c9b18d8b2fa027835d47ae5b1c5798b751264dda28afa69952251a271",
+        "officialImageObservedAt": "2026-11-30T16:05:23.388878+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M1S",
+        "printedNumber": "018",
+        "printedDenominator": "063",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-1.jpg",
+          "sheetPosition": 10,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025010018",
+      "product": {
+        "id": "prod_01M8NZ2JA01RVPSN306H3B97F8",
+        "title": "메가눈설왕 ex · M1S 018/063 · 한국어판 · A",
+        "handle": "single-mir-2026-00006392",
+        "variantId": "variant_01M8NZ2JF6N4PDWMVZH352D0GS",
+        "sku": "202600006392",
+        "barcode": "202600006392",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 600
+        },
+        "metadata": {
+          "name_ko": "메가눈설왕 ex",
+          "serie": "M1S",
+          "number_raw": "018/063",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025010018",
+          "card_id": "card_01M1A5545KE3XFDVHSJC5ZQ6N6",
+          "serial": "MIR-2026-00006392"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796033562665-28f8c211-04-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033562668-28f8c211-04-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025010018",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025010018",
+        "sha256": "1f1af0e66c5256ef9187294e7d095c7852a7d56ac1afe87057f4625ef587f17c",
+        "name": "메가눈설왕 ex",
+        "number": "018",
+        "total": "063",
+        "rarity": "RR",
+        "officialSetLogoCode": "M1S",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "710d3bfe37162f17b216e074d6428ffc433d8287bb592c3e5e781a3fae32d484",
+        "officialOriginalImageSha256": "0fe7177c9b18d8b2fa027835d47ae5b1c5798b751264dda28afa69952251a271",
+        "officialThumbnailSha256": "d3d207694e2887afa8230c752b82fa4f8935f84ca2ef2f53a00552693c7a9d44"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796033562665-28f8c211-04-front-l1.webp",
+        "sourcePhotoSha256": "710d3bfe37162f17b216e074d6428ffc433d8287bb592c3e5e781a3fae32d484",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796033562665-28f8c211-04-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033562668-28f8c211-04-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:13.890314+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M1S/M1S_018.webp?w=512",
+        "officialOriginalImageSha256": "0fe7177c9b18d8b2fa027835d47ae5b1c5798b751264dda28afa69952251a271",
+        "officialImageObservedAt": "2026-11-30T16:05:23.388878+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M1S",
+        "printedNumber": "018",
+        "printedDenominator": "063",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-1.jpg",
+          "sheetPosition": 11,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015017",
+      "product": {
+        "id": "prod_01M8NZ2KFCKAY00MPT0V9PPH0X",
+        "title": "오거폰 벽록의 가면 ex · M2a 017/193 · 한국어판 · A",
+        "handle": "single-mir-2026-00006393",
+        "variantId": "variant_01M8NZ2KM66S2A7N981NT9TZB3",
+        "sku": "202600006393",
+        "barcode": "202600006393",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 800
+        },
+        "metadata": {
+          "name_ko": "오거폰 벽록의 가면 ex",
+          "serie": "M2a",
+          "number_raw": "017/193",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015017",
+          "card_id": "card_01M1A5545Y8V5P2N987AFVTG7R",
+          "serial": "MIR-2026-00006393"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796033563897-28f8c211-05-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033563900-28f8c211-05-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015017",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015017",
+        "sha256": "5c5ff59006894441b2240b3d5ac9f346288c1c7679dcbaf8301807c2aa346c5d",
+        "name": "오거폰 벽록의 가면 ex",
+        "number": "017",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "e87b8b9e9914a16a2cd2a472081bc9fa0c0186e931a03b290caf16a2571bf950",
+        "officialOriginalImageSha256": "de853695cfd3c8749411d4a9c97a885ebe83042422c22073009bac87deab5626",
+        "officialThumbnailSha256": "7e8e0359dfd8bed04d5a5d2262e7fc441a51f16f3148c919df9d9de33480c0d9"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796033563897-28f8c211-05-front-l1.webp",
+        "sourcePhotoSha256": "e87b8b9e9914a16a2cd2a472081bc9fa0c0186e931a03b290caf16a2571bf950",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796033563897-28f8c211-05-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033563900-28f8c211-05-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:15.583132+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_017.webp?w=512",
+        "officialOriginalImageSha256": "de853695cfd3c8749411d4a9c97a885ebe83042422c22073009bac87deab5626",
+        "officialImageObservedAt": "2026-11-30T16:05:19.193466+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "017",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-2.jpg",
+          "sheetPosition": 0,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015114",
+      "product": {
+        "id": "prod_01M8NZ2N65S5SNB6E7C943EJV2",
+        "title": "기로치 ex · M2a 114/193 · 한국어판 · A",
+        "handle": "single-mir-2026-00006394",
+        "variantId": "variant_01M8NZ2NAYD7X7Q32575X4XXTC",
+        "sku": "202600006394",
+        "barcode": "202600006394",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1000
+        },
+        "metadata": {
+          "name_ko": "기로치 ex",
+          "serie": "M2a",
+          "number_raw": "114/193",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015114",
+          "card_id": "card_01M1A55462Q8PX94PHYV00ZF84",
+          "serial": "MIR-2026-00006394"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796033565652-28f8c211-06-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033565655-28f8c211-06-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015114",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015114",
+        "sha256": "eb120b841584d6cbb1cfa5712749c4098c45ad06cc36a7d0855dcb2f82257fff",
+        "name": "기로치 ex",
+        "number": "114",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "2b18c244cae355cc369fb365c3e1534785f8bda39410a032022eaff77108021c",
+        "officialOriginalImageSha256": "a938fafb3e4f2fe8bfcb0d7c2d5b41c0367d433036282fb5608f8930262b1fac",
+        "officialThumbnailSha256": "1a385e7a138b6d80c7a00ba9928f1d03883fd56f1e19eedad8c037debd1587e6"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796033565652-28f8c211-06-front-l1.webp",
+        "sourcePhotoSha256": "2b18c244cae355cc369fb365c3e1534785f8bda39410a032022eaff77108021c",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796033565652-28f8c211-06-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033565655-28f8c211-06-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:17.252797+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_114.webp?w=512",
+        "officialOriginalImageSha256": "a938fafb3e4f2fe8bfcb0d7c2d5b41c0367d433036282fb5608f8930262b1fac",
+        "officialImageObservedAt": "2026-11-30T16:05:21.183925+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "114",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-2.jpg",
+          "sheetPosition": 1,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2025015075",
+      "product": {
+        "id": "prod_01M8NZ2PDPCFZ7A3VPT8R3KQMA",
+        "title": "라티아스 ex · M2a 075/193 · 한국어판 · A",
+        "handle": "single-mir-2026-00006395",
+        "variantId": "variant_01M8NZ2PJEJMJ501RCC8JM16GN",
+        "sku": "202600006395",
+        "barcode": "202600006395",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1100
+        },
+        "metadata": {
+          "name_ko": "라티아스 ex",
+          "serie": "M2a",
+          "number_raw": "075/193",
+          "rarity": "RR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2025015075",
+          "card_id": "card_01M1A55460ZVBX97VCSQSF2XCB",
+          "serial": "MIR-2026-00006395"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796033566889-28f8c211-07-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033566891-28f8c211-07-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2025015075",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2025015075",
+        "sha256": "9fbd04016d2cf793ea0c463421fd7c8661dd3004978886c76cc0c426b72e60f4",
+        "name": "라티아스 ex",
+        "number": "075",
+        "total": "193",
+        "rarity": "RR",
+        "officialSetLogoCode": "M2a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "f338e6304f019190161845234987ec66cdcf35aa0a7842670df8e3fcaf32308b",
+        "officialOriginalImageSha256": "94ff2d1405ec9e8a1e94e99634f7343ab42e3d38d7cbb3479208188aaee54e1f",
+        "officialThumbnailSha256": "104694830860e7ccbecca080576bf1c9078b5b871dd45b5f105b463b2c48f129"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796033566889-28f8c211-07-front-l1.webp",
+        "sourcePhotoSha256": "f338e6304f019190161845234987ec66cdcf35aa0a7842670df8e3fcaf32308b",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796033566889-28f8c211-07-front-l1.webp",
+          "https://api.mirtcg.com/static/1796033566891-28f8c211-07-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:18.925379+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M2a/M2a_075.webp?w=512",
+        "officialOriginalImageSha256": "94ff2d1405ec9e8a1e94e99634f7343ab42e3d38d7cbb3479208188aaee54e1f",
+        "officialImageObservedAt": "2026-11-30T16:05:27.623921+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "M2a",
+        "printedNumber": "075",
+        "printedDenominator": "193",
+        "printedRarity": "RR",
+        "physicalFinish": "standard RR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-2.jpg",
+          "sheetPosition": 2,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2024012124",
+      "product": {
+        "id": "prod_01M8P4E9B135D0VTBGAMM096WN",
+        "title": "브라이어 · SV7 124/102 · 한국어판 · A",
+        "handle": "single-mir-2026-00006421",
+        "variantId": "variant_01M8P4E9GEAV7Z6TVDF301TJ5K",
+        "sku": "202600006421",
+        "barcode": "202600006421",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 4000
+        },
+        "metadata": {
+          "name_ko": "브라이어",
+          "serie": "SV7",
+          "number_raw": "124/102",
+          "rarity": "SR",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2024012124",
+          "card_id": "card_01M1A54TMYFDDQMADB73397QE1",
+          "serial": "MIR-2026-00006421"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1796039189626-f18443de-08-front-l1.webp",
+          "https://api.mirtcg.com/static/1796039189630-f18443de-08-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2024012124",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2024012124",
+        "sha256": "86c056a523468ff3adfe2f02ae700e185afbae5c96a8e59703dc810e99ad7c83",
+        "name": "브라이어",
+        "number": "124",
+        "total": "102",
+        "rarity": "SR",
+        "officialSetLogoCode": "SV7",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "78ff2c715a5fe2d5f8c136e76933065659e219e00a4ddc81c91f4e8432101fa1",
+        "officialOriginalImageSha256": "bdaaf78f8885c37446b4f964ca4d7725281e99baa9f86cfa44f24598b60f5dc6",
+        "officialThumbnailSha256": "69cebb8fedb221521c82a8d68039936692e36d673ff5981028e1ea54e99e6ccd"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1796039189626-f18443de-08-front-l1.webp",
+        "sourcePhotoSha256": "78ff2c715a5fe2d5f8c136e76933065659e219e00a4ddc81c91f4e8432101fa1",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1796039189626-f18443de-08-front-l1.webp",
+          "https://api.mirtcg.com/static/1796039189630-f18443de-08-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T16:03:20.609149+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/SV7/SV7_124.webp?w=512",
+        "officialOriginalImageSha256": "bdaaf78f8885c37446b4f964ca4d7725281e99baa9f86cfa44f24598b60f5dc6",
+        "officialImageObservedAt": "2026-11-30T16:05:36.181278+00:00",
+        "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "SV7",
+        "printedNumber": "124",
+        "printedDenominator": "102",
+        "printedRarity": "SR",
+        "physicalFinish": "standard SR foil printing; source front photo and official artwork/number reviewed",
+        "manualReview": {
+          "contactSheet": "contact-2.jpg",
+          "sheetPosition": 3,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
     }
   ],
   "excluded": [
@@ -415,5 +2627,27 @@
       "imageSha256": "8c440bf16d046f9fed2f72452c776f0d922c660fbc71eaf54e268c3bb278bc39"
     }
   ],
-  "version": 1
+  "version": 2,
+  "recordCount": 33,
+  "keyCount": 17,
+  "incrementalManifestKeyCount": 16,
+  "existingManifestKeyOverlap": ["pokemon-korea:ko:BS2025015017"],
+  "previousProductsCount": 1678,
+  "previousProductsSha256": "f970669acedb366b2a0337f94fb510bc1f9fa9e2b5bc7744784f2caa9e00414a",
+  "previousPhysicalRecordsSha256": "6939ffa356a496591faaac41162a2e783d6e338f3a9f300ea1c72a78c31a4c11",
+  "cohorts": [
+    {
+      "id": "mc-physical-20261201",
+      "recordCount": 5,
+      "keyCount": 5,
+      "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00"
+    },
+    {
+      "id": "new-catalog-physical-20261201",
+      "recordCount": 28,
+      "keyCount": 12,
+      "incrementalManifestKeyCount": 11,
+      "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00"
+    }
+  ]
 }

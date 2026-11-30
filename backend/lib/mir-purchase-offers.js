@@ -1,7 +1,8 @@
 const manifest=require('./mir-purchase-map.json')
 const physicalApproval=require('./mir-physical-approval-20261201.json')
 const physicalPhotos=new Map()
-if(physicalApproval.version!==1||physicalApproval.records.length!==5)throw Error('Invalid MIR physical approval')
+if(physicalApproval.version!==2||physicalApproval.recordCount!==33||physicalApproval.keyCount!==17||
+    physicalApproval.records.length!==33||new Set(physicalApproval.records.map(r=>r.key)).size!==17)throw Error('Invalid MIR physical approval')
 for(const row of physicalApproval.records){
     const ref=manifest.products.find(x=>x.product.id===row.product.id),proof=row.physicalEvidence,urls=proof?.sourceImageUrls
     if(!ref||ref.key!==row.key||physicalPhotos.has(row.product.id)||!Array.isArray(urls)||urls.length!==2||
