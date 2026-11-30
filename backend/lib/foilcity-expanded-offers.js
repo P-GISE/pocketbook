@@ -126,25 +126,25 @@ function createProvider(options={}){
  if(!Number.isSafeInteger(budget)||budget<1||budget>9000)throw Error('Invalid FoilCity lookup budget')
  const cache=new Map(),flights=new Map()
  let queue=Promise.resolve(),lastStart=null,refreshFlight
- function canonicalHTML(url){
+ function canonicalHTML(url,background=false){
   if(!/^https:\/\/foilcitycards[.]com\/products\/[-a-z0-9]+\/$/.test(url))return Promise.reject(Error('Invalid FoilCity canonical product URL'))
   const request=queue.then(async()=>{
    const wait=lastStart===null?0:lastStart+5100-clock();if(wait>0)await pause(wait);lastStart=clock()
-   const response=await fetcher(url,{timeoutMs:4500,maxBytes:1048576,contentType:/^text\/html\b/i,headers:{'User-Agent':'Pocketbook/1.0 (bounded public price refresh)'}})
+   const response=await fetcher(url,{timeoutMs:background?15000:4500,maxBytes:1048576,contentType:/^text\/html\b/i,headers:{'User-Agent':'Pocketbook/1.0 (bounded public price refresh)'}})
    if(!Buffer.isBuffer(response.bytes)||response.bytes.length>1048576)throw Error('Invalid FoilCity HTML size')
    return response
   })
   queue=request.then(()=>{},()=>{});return request
  }
- function load(r){
+ function load(r,background=false){
   const cached=cache.get(r.catalogKey);if(cached&&cached.until>clock()+budget)return Promise.resolve(cached)
   if(!flights.has(r.catalogKey)){
-   const job=canonicalHTML(r.sourceURL).then(response=>{
+   const job=canonicalHTML(r.sourceURL,background).then(response=>{
     const observedAt=clock(),rows=parseProduct(r,response.bytes.toString('utf8'),observedAt),snapshot={rows,observedAt,until:observedAt+ttl}
     cache.set(r.catalogKey,snapshot);return snapshot
    }).catch(error=>{
     cache.delete(r.catalogKey)
-    if(!error.code)throw Object.assign(new Error(error.message,{cause:error}),{code:'FOILCITY_PRODUCT_'+r.productId})
+    if(!error.code||typeof error.code==='number')throw Object.assign(new Error(error.message,{cause:error}),{code:'FOILCITY_PRODUCT_'+r.productId})
     throw error
    }).finally(()=>flights.delete(r.catalogKey))
    flights.set(r.catalogKey,job)
@@ -170,7 +170,7 @@ function createProvider(options={}){
  }
  function refreshOffers(now=clock()){
   if(!Number.isFinite(now)||now>clock()+300000||clock()-now>maxAge)return Promise.reject(Error('Invalid FoilCity refresh time'))
-  if(!refreshFlight)refreshFlight=(async()=>{const rows=[];for(const r of byKey.values())rows.push(...(await load(r)).rows);const replaced=await replace(rows,clock());return {source,rows:rows.length,keyCount:new Set(rows.map(r=>r.key)).size,products:byKey.size,replaced}})().finally(()=>{refreshFlight=undefined})
+  if(!refreshFlight)refreshFlight=(async()=>{const rows=[];for(const r of byKey.values())rows.push(...(await load(r,true)).rows);const replaced=await replace(rows,clock());return {source,rows:rows.length,keyCount:new Set(rows.map(r=>r.key)).size,products:byKey.size,replaced}})().finally(()=>{refreshFlight=undefined})
   return refreshFlight
  }
  return {offers,refreshOffers,canonicalHTML,has:key=>byKey.has(key),keys:()=>[...byKey.keys()]}
