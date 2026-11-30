@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Pocketbook public-source candidate discovery on QA
+
+[Timer]
+OnCalendar=*-*-* 04:15:00 UTC
+RandomizedDelaySec=300
+Persistent=true
+Unit=pocketbook-market-discovery.service
+
+[Install]
+WantedBy=timers.target

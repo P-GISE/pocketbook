@@ -17,10 +17,18 @@ const typographyPairs={
  'tcgdex:en:bw6-85':['Rayquaza EX','Rayquaza-EX'],
  'tcgdex:en:swsh9-169':['Cynthia’s Ambition',"Cynthia's Ambition"]
 }
+const additionalTypographyPairs={
+ 'tcgdex:en:me02.5-237':['Hop’s Trevenant',"Hop's Trevenant",'237/217','35cd210a9bb065aadde3ddb256f359c6315c59b31f36a646ce37fd1f44807a1d'],
+ 'tcgdex:en:me02.5-239':['Team Rocket’s Dugtrio',"Team Rocket's Dugtrio",'239/217','40532272ce925a82aeb1fb4dc0efe98f0f1ef0ea98591c04a593b8c1a89d0789'],
+ 'tcgdex:en:me02.5-249':['Larry’s Staraptor',"Larry's Staraptor",'249/217','1b2ca7d17c4da4a6cfb27a38f53539806b1415ad7d330ff78374efac9e3e03d2'],
+ 'tcgdex:en:me02.5-286':['N’s Zoroark ex',"N's Zoroark ex",'286/217','fa9163a9d5c385dcd1e08f474e8266d6d8dd56e57dad7b5ea26329e72325dd58'],
+ 'tcgdex:en:me04-120':['AZ’s Tranquility',"AZ's Tranquility",'120/086','dda62f4cb7fc6e5d8e61663104d967c54ad24f36a92288354dc60298bb04ff87']
+}
 function reviewedTypography(r){
- const l=r.languageProof,t=r.literalTypographyReview
- if(!t)return l.printedName===r.name&&l.printedCollectorNumber===r.printedNumber+'/'+r.printedTotal
- const pair=typographyPairs[r.catalogKey],printed=r.catalogKey==='tcgdex:en:bw4-94'?'094/99':r.printedNumber+'/'+r.printedTotal
+ const l=r.languageProof,t=r.literalTypographyReview,additional=additionalTypographyPairs[r.catalogKey]
+ if(!t)return !additional&&l.printedName===r.name&&l.printedCollectorNumber===r.printedNumber+'/'+r.printedTotal
+ const pair=typographyPairs[r.catalogKey]||additional,printed=r.catalogKey==='tcgdex:en:bw4-94'?'094/99':r.printedNumber+'/'+r.printedTotal
+ if(additional&&(printed!==additional[2]||l.imageSha256!==additional[3]))return false
  return !!pair&&pair[0]===l.printedName&&pair[1]===r.name&&l.printedCollectorNumber===printed&&t.review==='foilcity-physical-literal-20261130'&&
  t.printedName===l.printedName&&t.canonicalName===r.name&&t.printedNumber===printed&&t.catalogNumber===r.printedNumber+'/'+r.printedTotal&&t.imageSha256===l.imageSha256
 }
@@ -29,6 +37,17 @@ function reviewedSetTitle(r){
  const t=r.literalSetAliasReview
  return ['tcgdex:en:sv03.5-181','tcgdex:en:sv03.5-199'].includes(r.catalogKey)&&r.setCode==='sv03.5'&&r.setName==='151'&&r.printedTotal==='165'&&
  t?.review==='foilcity-sv03.5-151-20261130'&&t.sourceTitleSet==='Pokémon 151'&&t.sourceDetailSet==='151'&&t.primarySet==='151'&&t.printedTotal==='165'&&/^[a-f0-9]{64}$/.test(t.sourceHTMLSha256)
+}
+const sourceTitleReviews={
+ 'tcgdex:en:swsh7-169':{title:'Flareon V (Full Art) - 169/203 (Evolving Skies)',name:'Flareon V',setCode:'swsh7',setName:'Evolving Skies',printed:'169/203',productId:8334,url:'https://foilcitycards.com/products/flareon-v-full-art-169-203-evolving-skies/',imageSha256:'41d3362de3a41f047a06743776784b165a9220a4036daaf69baf2d6c39f22eee'},
+ 'tcgdex:en:sv08.5-159':{title:'Sandy Shock EX - 159/131 (Prismatic Evolutions)',name:'Sandy Shocks ex',setCode:'sv08.5',setName:'Prismatic Evolutions',printed:'159/131',productId:9690,url:'https://foilcitycards.com/products/sandy-shock-ex-159-131-prismatic-evolutions/',imageSha256:'e55bb27689f2a41078304b2ee8762fdb0da65c978df2a553716db7d90c076ec8'}
+}
+function reviewedSourceTitle(r){
+ const expected=sourceTitleReviews[r.catalogKey],t=r.literalSourceTitleReview
+ if(!expected)return !t
+ return !!t&&t.review==='foilcity-source-title-finite-20261130'&&r.sourceTitle===expected.title&&r.name===expected.name&&r.setCode===expected.setCode&&r.setName===expected.setName&&
+ r.printedNumber+'/'+r.printedTotal===expected.printed&&r.productId===expected.productId&&r.sourceURL===expected.url&&r.languageProof.imageSha256===expected.imageSha256&&
+ t.sourceTitle===expected.title&&t.canonicalName===expected.name&&t.printedNumber===expected.printed&&t.imageSha256===expected.imageSha256
 }
 function validRef(r){
  const p=r?.primary,l=r?.languageProof
@@ -39,7 +58,7 @@ function validRef(r){
  Number.isSafeInteger(r.productId)&&r.productId>0&&Number.isSafeInteger(r.conditionId)&&r.conditionId>0&&r.condition==='NM - Near Mint'&&
  /^https:\/\/foilcitycards[.]com\/products\/[-a-z0-9]+\/$/.test(r.sourceURL)&&
  l?.status==='verified_match'&&l.language==='English'&&Number(l.productId)===r.productId&&l.productUrl===r.sourceURL&&l.merchantTitle===r.sourceTitle&&l.productTitleMatchedToImageAlt===true&&
- reviewedTypography(r)&&reviewedSetTitle(r)&&/^https:\/\/foilcitycards[.]com\/site\/assets\/files\/[0-9]+\/[-\w.]+$/.test(l.imageUrl)&&/^[a-f0-9]{64}$/.test(l.imageSha256)&&/^[a-f0-9]{64}$/.test(p.sourceSha256)
+ reviewedTypography(r)&&reviewedSetTitle(r)&&reviewedSourceTitle(r)&&/^https:\/\/foilcitycards[.]com\/site\/assets\/files\/[0-9]+\/[-\w.]+$/.test(l.imageUrl)&&/^[a-f0-9]{64}$/.test(l.imageSha256)&&/^[a-f0-9]{64}$/.test(p.sourceSha256)
 }
 function publishedConditionPrice(html,condition){
  const shipping=/\$12[.]00 shipping anywhere in Canada &mdash; free on orders of \$300 or more/.exec(html)

@@ -6,7 +6,8 @@ const express=require('express')
 test('verified indexed Korean cards report unsupported prices without an upstream request',async t=>{
     const key='pokemon-korea:ko:BS2023002004'
     t.mock.method(require('../lib/compact-photo-index'),'getCompactImage',id=>id===key?{hash:'a'.repeat(64)}:null)
-    const remote=t.mock.method(require('../lib/live-catalog'),'getRemoteCard',async()=>{throw Object.assign(Error('Unknown card'),{status:404})})
+    const catalog=require('../lib/live-catalog')
+    const remote=t.mock.method(catalog,'getRemoteCard',async key=>{catalog.parseKey(key);throw Object.assign(Error('Unknown card'),{status:404})})
     delete require.cache[require.resolve('../routes/catalog')]
     const app=express();app.use('/catalog',require('../routes/catalog'))
     const server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve))
@@ -17,7 +18,7 @@ test('verified indexed Korean cards report unsupported prices without an upstrea
     assert.deepEqual(found.body.prices,[]);assert.equal(found.body.checkedAt,null);assert.equal(remote.mock.callCount(),0)
     assert.equal((await get('pokemon-korea:ko:BS9999999999')).status,404)
     assert.equal((await get('pokemon-korea:ko:not-a-valid-id')).status,400)
-    assert.equal(remote.mock.callCount(),1)
+    assert.equal(remote.mock.callCount(),2)
 })
 
 test('live price routes preserve quote provenance, report cache truthfully, refresh and distinguish absent/unsupported prices without DB writes',async t=>{

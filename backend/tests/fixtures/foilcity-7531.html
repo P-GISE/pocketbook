@@ -1,0 +1,1811 @@
+<!doctype html>
+<html class="no-js" lang="en">
+    <head>
+        <title>Foil City Cards</title>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="author" content="Caffeine Group">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+        <meta name="description" content="Canada's Card Shop">
+        <!-- favicon icon -->
+        <link rel="shortcut icon" href="/site/templates/images/favicon.png">
+        <link rel="apple-touch-icon" href="/site/templates/images/apple-touch-icon-57x57.png">
+        <link rel="apple-touch-icon" sizes="72x72" href="/site/templates/images/apple-touch-icon-72x72.png">
+        <link rel="apple-touch-icon" sizes="114x114" href="/site/templates/images/apple-touch-icon-114x114.png">
+        <!-- google fonts preconnect -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <!-- style sheets and font icons  -->
+        <link rel="stylesheet" href="/site/templates/css/vendors.min.css">
+        <link rel="stylesheet" href="/site/templates/css/icon.min.css">
+        <link rel="stylesheet" href="/site/templates/css/style.css">
+        <link rel="stylesheet" href="/site/templates/css/responsive.css">
+        <link rel="stylesheet" href="/site/templates/demos/decor-store/decor-store.css">
+        <link rel="stylesheet" href="/site/templates/css/custom.css?=1.06">
+    </head>
+<body data-mobile-nav-style="classic">
+
+	        <div class="alt-font fw-600 fs-14 lh-22 text-center" role="status"
+             style="background:#DF542B;color:#fff;padding:9px 16px;position:relative;z-index:1031;">Black Friday: 15% off online orders, applied automatically in your cart. Ends Monday 11:59 PM. Excludes graded cards.</div>
+        <!-- start header (ADMIN — full in-progress nav) -->
+        <header class="header-with-topbar">
+            <!-- start header top bar -->
+                        <div class="header-top-bar top-bar-light bg-white disable-fixed border-bottom border-color-transparent-dark-very-light">
+                <div class="container-fluid">
+                    <div class="row h-45px align-items-center m-0">
+                        <!-- col-md takes ALL remaining space; col-md-auto sizes
+                             the IG link to its content, which pushes it flush
+                             against the right edge of the container. -->
+                        <div class="col-12 col-md text-center text-md-start">
+                            <div class="fs-13 text-dark-gray alt-font fw-600">Our Edmonton store and online shop now open for online pick-up and Canada-wide shipping!</div>
+                        </div>
+                        <div class="col-12 col-md-auto text-center text-md-end">
+                            <a href="https://www.instagram.com/foilcitycards"
+                               target="_blank" rel="noopener"
+                               class="fcc-topbar-instagram fs-13 alt-font fw-600"
+                               title="Find Us on Instagram">
+                                <i class="fa-brands fa-instagram me-5px"></i><span>Find Us on Instagram</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- end header top bar -->
+
+            <!-- Brand-blue navigation styles -->
+            <style>
+                /* Prevent navbar from overlapping the top bar AND keep the
+                   entire header above page content (product card badges
+                   have z-index:2 — without a z-index on the header
+                   itself, they could paint over the nav and dropdowns). */
+                .header-with-topbar { position: relative; z-index: 1030; }
+                .header-with-topbar .header-top-bar { position: relative; z-index: 2; }
+
+                /* Instagram link on the right side of the top bar. Brand-blue
+                   default, brand-orange on hover — matches the rest of the
+                   public header's color rhythm. */
+                .fcc-topbar-instagram {
+                    color: #394B8D;
+                    text-decoration: none !important;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 4px;
+                    transition: color 0.15s;
+                }
+                .fcc-topbar-instagram:hover,
+                .fcc-topbar-instagram:focus { color: #DF542B; }
+                .fcc-topbar-instagram i { font-size: 14px; }
+                .header-with-topbar > nav.navbar {
+                    position: relative !important;
+                    top: auto !important;
+                    margin-top: 0 !important;
+                    z-index: 1;
+                }
+
+                /* Brand-blue navbar */
+                .navbar.fcc-nav-blue { background-color: #394B8D !important; }
+                .navbar.fcc-nav-blue .navbar-nav .nav-link,
+                .navbar.fcc-nav-blue .dropdown-toggle,
+                .navbar.fcc-nav-blue .header-icon a,
+                .navbar.fcc-nav-blue .header-search-icon i,
+                .navbar.fcc-nav-blue .header-cart-icon i,
+                .navbar.fcc-nav-blue .widget-text a { color: #ffffff !important; }
+                .navbar.fcc-nav-blue .navbar-nav .nav-link:hover,
+                .navbar.fcc-nav-blue .dropdown-toggle:hover,
+                .navbar.fcc-nav-blue .header-icon a:hover,
+                .navbar.fcc-nav-blue .widget-text a:hover { color: #DF542B !important; }
+                .navbar.fcc-nav-blue .navbar-toggler-line { background-color: #ffffff !important; }
+                /* Keep dropdown menu panels readable on white */
+                .navbar.fcc-nav-blue .dropdown-menu .nav-link,
+                .navbar.fcc-nav-blue .dropdown-menu a,
+                .navbar.fcc-nav-blue .dropdown-menu .sub-title { color: #232323 !important; }
+                .navbar.fcc-nav-blue .dropdown-menu a:hover { color: #DF542B !important; }
+
+                /* ── Mobile collapsed nav ────────────────────────────────
+                   Below 992px Bootstrap collapses the navbar into a panel
+                   that Crafto styles with a white background. The
+                   desktop "white text on blue navbar" rule above would
+                   leave the links invisible (white-on-white). Force the
+                   nav links + dropdown toggles to dark text inside the
+                   collapsed panel. */
+                @media (max-width: 991.98px) {
+                    .navbar.fcc-nav-blue .navbar-collapse .navbar-nav .nav-link,
+                    .navbar.fcc-nav-blue .navbar-collapse .dropdown-toggle,
+                    .navbar.fcc-nav-blue .navbar-collapse .widget-text a {
+                        color: #1a1a2e !important;
+                    }
+                    .navbar.fcc-nav-blue .navbar-collapse .navbar-nav .nav-link:hover,
+                    .navbar.fcc-nav-blue .navbar-collapse .dropdown-toggle:hover,
+                    .navbar.fcc-nav-blue .navbar-collapse .widget-text a:hover {
+                        color: #DF542B !important;
+                    }
+                }
+
+                /* ─── Create Account CTA ──────────────────────────────────────
+                   Owner asked for this to stand out vs Sign In. Brand-orange
+                   pill button. Selector is chained through .navbar.fcc-nav-blue
+                   so it beats the inherited "widget-text a:hover { color:
+                   #DF542B }" rule from the brand-blue nav styles above —
+                   without that chain, hover text would inherit the same
+                   orange as the pill background and disappear. */
+                .navbar.fcc-nav-blue .widget-text.fcc-create-account a,
+                .navbar.fcc-nav-blue .widget-text.fcc-create-account a:link,
+                .navbar.fcc-nav-blue .widget-text.fcc-create-account a:visited {
+                    background: #DF542B !important;
+                    color: #ffffff !important;
+                    padding: 7px 16px !important;
+                    border-radius: 22px !important;
+                    font-weight: 700 !important;
+                    font-size: 13px !important;
+                    letter-spacing: 0.2px;
+                    line-height: 1.2 !important;
+                    text-decoration: none !important;
+                    display: inline-flex !important;
+                    align-items: center;
+                    transition: background-color 0.15s, transform 0.12s;
+                }
+                .navbar.fcc-nav-blue .widget-text.fcc-create-account a:hover,
+                .navbar.fcc-nav-blue .widget-text.fcc-create-account a:focus {
+                    background: #c8471f !important;
+                    color: #ffffff !important;
+                    transform: translateY(-1px);
+                }
+                /* On mobile the rest of the nav goes dark-on-white. The
+                   create-account button stays orange-on-white-text. */
+                @media (max-width: 991.98px) {
+                    .navbar.fcc-nav-blue .navbar-collapse .fcc-create-account a,
+                    .navbar.fcc-nav-blue .navbar-collapse .fcc-create-account a:hover {
+                        background: #DF542B !important;
+                        color: #ffffff !important;
+                    }
+                    .fcc-create-account { margin-top: 6px; }
+                }
+
+                /* ─── Header right-side: search + account + cart ────────────── */
+                .header-icon {
+                    display: flex;
+                    align-items: center;
+                    gap: 18px;
+                }
+                .header-icon > div {
+                    display: inline-flex;
+                    align-items: center;
+                }
+                .header-icon a {
+                    text-decoration: none !important;
+                    line-height: 1;
+                    display: inline-flex;
+                    align-items: center;
+                    transition: color 0.15s;
+                }
+                .header-icon i {
+                    font-size: 18px;
+                }
+                .header-icon .widget-text a span,
+                .header-icon .header-cart-icon a span:not(.cart-count):not(.fcc-pts-pill) {
+                    font-size: 14px;
+                }
+
+                /* Points pill */
+                .fcc-pts-pill {
+                    display: inline-block;
+                    margin-left: 6px;
+                    padding: 2px 7px;
+                    background: #DF542B;
+                    color: #fff !important;
+                    border-radius: 10px;
+                    font-size: 10px;
+                    font-weight: 700;
+                    letter-spacing: 0.2px;
+                    line-height: 1.4;
+                }
+
+                /* Cart count bubble */
+                .header-cart-icon {
+                    position: relative;
+                }
+                .header-cart-icon .cart-count {
+                    display: none;
+                    position: absolute;
+                    top: -8px;
+                    right: -10px;
+                    min-width: 18px;
+                    height: 18px;
+                    padding: 0 5px;
+                    border-radius: 9px;
+                    background: #DF542B !important;
+                    color: #fff !important;
+                    font-size: 10px;
+                    font-weight: 700;
+                    align-items: center;
+                    justify-content: center;
+                    line-height: 1;
+                }
+
+                /* ─── Cart dropdown (desktop) ─────────────────────────────── */
+                .header-cart {
+                    position: relative;
+                }
+                .header-cart .cart-item-list {
+                    position: absolute;
+                    top: calc(100% + 12px);
+                    right: 0;
+                    min-width: 320px;
+                    max-width: 360px;
+                    background: #fff;
+                    border-radius: 8px;
+                    box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                    opacity: 0;
+                    visibility: hidden;
+                    transform: translateY(4px);
+                    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+                    z-index: 1050;
+                    max-height: 70vh;
+                    overflow-y: auto;
+                }
+                .header-cart:hover .cart-item-list,
+                .header-cart.show .cart-item-list {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                }
+                .header-cart .cart-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    padding: 14px 16px;
+                    border-bottom: 1px solid #f0f0f0;
+                    position: relative;
+                }
+                .header-cart .cart-item .close {
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    width: 22px;
+                    height: 22px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 16px;
+                    color: #999 !important;
+                    background: transparent;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    text-decoration: none;
+                    line-height: 1;
+                }
+                .header-cart .cart-item .close:hover { background: #f5f5f5; color: #333 !important; }
+                .header-cart .product-image .cart-thumb {
+                    width: 56px;
+                    height: 56px;
+                    object-fit: cover;
+                    border-radius: 4px;
+                    display: block;
+                }
+                .header-cart .product-detail {
+                    flex: 1;
+                    font-size: 13px;
+                    color: #1a1a2e !important;
+                    line-height: 1.3;
+                    padding-right: 24px;
+                }
+                .header-cart .product-detail a {
+                    color: #1a1a2e !important;
+                    text-decoration: none;
+                    display: block;
+                    margin-bottom: 4px;
+                }
+                .header-cart .product-detail a:hover { color: #DF542B !important; }
+                .header-cart .product-detail .item-ammount {
+                    font-size: 12px;
+                    color: #666 !important;
+                    display: block;
+                    margin-top: 4px;
+                }
+                .header-cart .cart-total {
+                    display: block;
+                    padding: 16px;
+                    border-bottom: none;
+                }
+                .header-cart .cart-total > div {
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 14px;
+                    margin-bottom: 12px;
+                }
+                .header-cart .cart-total .btn {
+                    display: block;
+                    width: 100%;
+                    padding: 10px 14px;
+                    border-radius: 6px;
+                    font-size: 13px;
+                    font-weight: 600;
+                    text-align: center;
+                    text-decoration: none;
+                    margin-bottom: 8px;
+                }
+                .header-cart .cart-total .btn:last-child { margin-bottom: 0; }
+                /* Crafto's main CSS sets these classes with high enough
+                   specificity to win over an unscoped !important — pinning
+                   them down with selectors that match the actual <a> in the
+                   dropdown (including :link / :visited so visited links
+                   don't inherit the wrong color). */
+                .header-cart .cart-total a.btn-transparent-base-color,
+                .header-cart .cart-total a.btn-transparent-base-color:link,
+                .header-cart .cart-total a.btn-transparent-base-color:visited,
+                .header-cart .cart-total a.btn-transparent-base-color:hover {
+                    background: transparent !important;
+                    color: #1a1a2e !important;
+                    border: 1px solid #ddd !important;
+                }
+                .header-cart .cart-total a.btn-base-color,
+                .header-cart .cart-total a.btn-base-color:link,
+                .header-cart .cart-total a.btn-base-color:visited,
+                .header-cart .cart-total a.btn-base-color:hover {
+                    background: #1a1a2e !important;
+                    color: #fff !important;
+                    border: 1px solid #1a1a2e !important;
+                }
+                .header-cart .fcc-condition-badge {
+                    display: inline-block;
+                    font-size: 9px;
+                    font-weight: 700;
+                    letter-spacing: 0.5px;
+                    text-transform: uppercase;
+                    background: #f0f0f0;
+                    color: #555 !important;
+                    border-radius: 3px;
+                    padding: 2px 5px;
+                    margin-top: 2px;
+                }
+
+                @media (max-width: 991px) {
+                    .header-cart .cart-item-list { display: none !important; }
+                }
+
+                /* ─── Mega-menu logo grid (TCG + Sports) ─────────────────── */
+                /* Consistent sizing on desktop so logos don't blow up the layout */
+                .tcg-brand-item img {
+                    max-height: 70px;
+                    width: auto;
+                    object-fit: contain;
+                    margin: 0 auto;
+                    display: block;
+                }
+                /* On desktop the TCG logos are brand wordmarks (Pokémon,
+                   Lorcana, etc.) — they identify the game on their own, so
+                   the h6 text below them is redundant and gets hidden.
+                   For Sports the icons are generic (hockey/football/etc.)
+                   and need the h6 label to disambiguate, so we DON'T hide
+                   it there. Targeting via the dropdown's aria-labelledby
+                   keeps both menus' HTML identical.
+                   On mobile (<992px) the logos are hidden by the media
+                   query below, so the h6 is the only identifier — show it. */
+                @media (min-width: 992px) {
+                    .dropdown-menu[aria-labelledby="navbarDropdownMenuLink-TCG"] .tcg-brand-item h6 {
+                        display: none !important;
+                    }
+                }
+                .tcg-brand-item h6 { line-height: 1.2; }
+                .tcg-brand-item h6 a {
+                    color: #232323;
+                    text-decoration: none;
+                }
+                .tcg-brand-item h6 a:hover { color: #DF542B; }
+
+                /* Mobile: drop the logos, keep just the text labels so the
+                   dropdown stays compact and tappable. */
+                @media (max-width: 991.98px) {
+                    .tcg-brand-item img { display: none !important; }
+                    .tcg-brand-item h6 { margin-bottom: 8px !important; }
+                    .navbar.fcc-nav-blue .dropdown-menu .submenu-content {
+                        max-height: 70vh;
+                        overflow-y: auto;
+                    }
+                }
+            </style>
+    <nav class="navbar navbar-expand-lg fcc-nav-blue disable-fixed" data-header-hover="light">
+        <div class="container-fluid">
+            <div class="col-auto">
+                <a class="navbar-brand" href="/">
+                    <img src="/site/assets/files/1015/634932858_17864762631584376_2664085996967716336_n.jpg" data-at2x="/site/assets/files/1015/634932858_17864762631584376_2664085996967716336_n.jpg" alt="" class="default-logo">
+                    <img src="/site/assets/files/1015/634932858_17864762631584376_2664085996967716336_n.jpg" data-at2x="/site/assets/files/1015/634932858_17864762631584376_2664085996967716336_n.jpg" alt="" class="alt-logo">
+                    <img src="/site/assets/files/1015/634932858_17864762631584376_2664085996967716336_n.jpg" data-at2x="/site/assets/files/1015/634932858_17864762631584376_2664085996967716336_n.jpg" alt="" class="mobile-logo">
+                </a>
+            </div>
+            <div class="col-auto menu-order position-static xs-ps-0">
+                <button class="navbar-toggler float-start" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-line"></span>
+                    <span class="navbar-toggler-line"></span>
+                    <span class="navbar-toggler-line"></span>
+                    <span class="navbar-toggler-line"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                    <ul class="navbar-nav alt-font">
+                        <li class="nav-item">
+                            <a href="/" class="nav-link">Home</a>
+                        </li>
+
+                        <!-- ─── TCG mega-menu ─────────────────────────────────────────
+                             Mirrors header-admin.inc's TCG dropdown but with
+                             the Pokémon "Singles" link gated on
+                             $config->singlesSellableOnline (WebStore::singlesSellableOnline()).
+                             Other games' singles links are still "#" in header-admin,
+                             so nothing to mirror there yet. -->
+                                                <li class="nav-item dropdown submenu">
+                            <a href="/products/tcg/" class="nav-link">TCG</a>
+                            <i class="fa-solid fa-angle-down dropdown-toggle" id="navbarDropdownMenuLink-TCG" role="button" data-bs-toggle="dropdown" aria-expanded="false"></i>
+                            <div class="dropdown-menu submenu-content" aria-labelledby="navbarDropdownMenuLink-TCG">
+                                <div class="d-lg-flex mega-menu m-auto flex-column">
+                                    <div class="row row-cols-2 row-cols-lg-5 g-4">
+                                        <div class="col text-center">
+                                            <div class="tcg-brand-item">
+                                                <a href="/products/pokemon/"><img src="/site/assets/files/1015/pokemon.png" alt="Pokémon" class="img-fluid mb-3 rounded"></a>
+                                                <h6 class="alt-font fw-600 mb-2"><a href="/products/pokemon/" class="text-decoration-none">Pokémon</a></h6>
+                                                <div class="d-flex flex-column gap-1 fs-14">
+                                                                                                        <a href="/products/pokemon/singles/" class="text-decoration-none">Singles</a>
+                                                                                                        <a href="/products/pokemon/sealed/" class="text-decoration-none">Sealed</a>
+                                                    <a href="/products/pokemon/booster-box/" class="text-decoration-none">Booster Boxes</a>
+                                                    <a href="/products/pokemon/booster-bundle/" class="text-decoration-none">Booster Box Bundles</a>
+                                                    <a href="/products/pokemon/elite-trainer-box/" class="text-decoration-none">Elite Trainer Boxes</a>
+													 <a href="/products/pokemon/collections/" class="text-decoration-none">Collections</a>
+                                                                                                                                                                <a href="/products/pokemon/japanese/" class="text-decoration-none">Japanese</a>
+                                                                                                                                                                <a href="/products/pokemon/toys/" class="text-decoration-none">Toys</a>
+                                                                                                    </div>
+                                            </div>
+                                        </div>
+                                        <div class="col text-center">
+                                            <div class="tcg-brand-item">
+                                                <a href="/products/lorcana/"><img src="/site/assets/files/1015/lorcana.png" alt="Disney Lorcana" class="img-fluid mb-3 rounded"></a>
+                                                <h6 class="alt-font fw-600 mb-2"><a href="/products/lorcana/" class="text-decoration-none">Disney Lorcana</a></h6>
+                                                <div class="d-flex flex-column gap-1 fs-14">
+                                                                                                        <a href="/products/lorcana/singles/" class="text-decoration-none">Singles</a>
+                                                                                                        <a href="/products/lorcana/sealed/" class="text-decoration-none">Sealed</a>
+                                                                                                            <a href="/products/lorcana/japanese/" class="text-decoration-none">Japanese</a>
+                                                                                                    </div>
+                                            </div>
+                                        </div>
+                                        <div class="col text-center">
+                                            <div class="tcg-brand-item">
+                                                <a href="/products/one-piece/"><img src="/site/assets/files/1015/onepiece.png" alt="One Piece" class="img-fluid mb-3 rounded"></a>
+                                                <h6 class="alt-font fw-600 mb-2"><a href="/products/one-piece/" class="text-decoration-none">One Piece</a></h6>
+                                                <div class="d-flex flex-column gap-1 fs-14">
+                                                    <a href="/products/one-piece/sealed/" class="text-decoration-none">Sealed</a>
+                                                                                                            <a href="/products/one-piece/japanese/" class="text-decoration-none">Japanese</a>
+                                                                                                    </div>
+                                            </div>
+                                        </div>
+                                        <div class="col text-center">
+                                            <div class="tcg-brand-item">
+                                                <a href="/products/yu-gi-oh/"><img src="/site/assets/files/1015/yu-gi-oh.png" alt="Yu-Gi-Oh!" class="img-fluid mb-3 rounded"></a>
+                                                <h6 class="alt-font fw-600 mb-2"><a href="/products/yu-gi-oh/" class="text-decoration-none">Yu-Gi-Oh!</a></h6>
+                                                <div class="d-flex flex-column gap-1 fs-14">
+                                                    <a href="/products/yu-gi-oh/sealed/" class="text-decoration-none">Sealed</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col text-center">
+                                            <div class="tcg-brand-item">
+                                                <a href="/products/marvel/"><img src="/site/assets/files/1015/marvel.png" alt="Marvel" class="img-fluid mb-3 rounded"></a>
+                                                <h6 class="alt-font fw-600 mb-2"><a href="/products/marvel/" class="text-decoration-none">Marvel</a></h6>
+                                                <div class="d-flex flex-column gap-1 fs-14">
+                                                    <a href="/products/marvel/sealed/" class="text-decoration-none">Sealed</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- ─── Sports mega-menu ──────────────────────────────────── -->
+                        <li class="nav-item dropdown submenu">
+                            <a href="/products/sports/" class="nav-link">Sports</a>
+                            <i class="fa-solid fa-angle-down dropdown-toggle" id="navbarDropdownMenuLink-Sports" role="button" data-bs-toggle="dropdown" aria-expanded="false"></i>
+                            <div class="dropdown-menu submenu-content" aria-labelledby="navbarDropdownMenuLink-Sports">
+                                <div class="d-lg-flex mega-menu m-auto flex-column">
+                                    <div class="row row-cols-2 row-cols-lg-5 g-4">
+                                        <div class="col text-center">
+                                            <div class="tcg-brand-item">
+                                                <a href="/products/hockey/">
+                                                    <img src="/site/assets/files/1015/fcc-hockey.png" alt="Hockey" class="img-fluid mb-3 rounded fcc-nav-logo">                                                </a>
+                                                <h6 class="alt-font fw-600 mb-2"><a href="/products/hockey/" class="text-decoration-none">Hockey</a></h6>
+                                                <div class="d-flex flex-column gap-1 fs-14">
+                                                                                                        <a href="/products/hockey/singles/" class="text-decoration-none">Singles</a>
+                                                                                                        <a href="/products/hockey/sealed/" class="text-decoration-none">Sealed</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                                                                                                        <div class="col text-center">
+                                            <div class="tcg-brand-item">
+                                                <a href="/products/basketball/">
+                                                    <img src="/site/assets/files/1015/fcc-basketball.png" alt="Basketball" class="img-fluid mb-3 rounded fcc-nav-logo">                                                </a>
+                                                <h6 class="alt-font fw-600 mb-2"><a href="/products/basketball/" class="text-decoration-none">Basketball</a></h6>
+                                                <div class="d-flex flex-column gap-1 fs-14">
+                                                                                                        <a href="/products/basketball/singles/" class="text-decoration-none">Singles</a>
+                                                                                                        <a href="/products/basketball/sealed/" class="text-decoration-none">Sealed</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col text-center">
+                                            <div class="tcg-brand-item">
+                                                <a href="/products/football/">
+                                                    <img src="/site/assets/files/1015/fcc-football.png" alt="Football" class="img-fluid mb-3 rounded fcc-nav-logo">                                                </a>
+                                                <h6 class="alt-font fw-600 mb-2"><a href="/products/football/" class="text-decoration-none">Football</a></h6>
+                                                <div class="d-flex flex-column gap-1 fs-14">
+                                                                                                        <a href="/products/football/singles/" class="text-decoration-none">Singles</a>
+                                                                                                        <a href="/products/football/sealed/" class="text-decoration-none">Sealed</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col text-center">
+                                            <div class="tcg-brand-item">
+                                                <a href="/products/sports/">
+                                                    <img src="/site/assets/files/1015/other-sports.png" alt="Other sports" class="img-fluid mb-3 rounded fcc-nav-logo">                                                </a>
+                                                <h6 class="alt-font fw-600 mb-2"><a href="/products/sports/" class="text-decoration-none">Other</a></h6>
+                                                <div class="d-flex flex-column gap-1 fs-14">
+                                                                                                        <a href="/products/sports/singles/" class="text-decoration-none">Singles</a>
+                                                                                                        <a href="/products/sports/sealed/" class="text-decoration-none">Sealed</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                                                <li class="nav-item dropdown simple-dropdown">
+                            <a href="/products/supplies/" class="nav-link">Supplies</a>
+                                                            <i class="fa-solid fa-angle-down dropdown-toggle" id="navbarDropdownMenuLink-Supplies" role="button" data-bs-toggle="dropdown" aria-expanded="false"></i>
+                                <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink-Supplies">
+                                                                            <li><a href="/products/supplies/card-sleeves/">Sleeves</a></li>
+                                                                            <li><a href="/products/supplies/toploaders/">Toploaders</a></li>
+                                                                            <li><a href="/products/supplies/binders-portfolios/">Binders</a></li>
+                                                                            <li><a href="/products/supplies/playmats/">Playmats</a></li>
+                                                                            <li><a href="/products/supplies/deck-boxes/">Deck Boxes</a></li>
+                                                                            <li><a href="/products/supplies/cases/">Cases</a></li>
+                                                                    </ul>
+                                                    </li>
+
+                        <li class="nav-item">
+                            <a href="/products/other/" class="nav-link">Collectibles</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="/contact-us" class="nav-link">Contact Us</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-auto ms-auto">
+                        <div class="header-icon">
+
+                            <!-- ── Search ── -->
+                                                            <style>
+    /* ── Header search (Phase 1) ─────────────────────────────────────── */
+    .fcc-search { position: relative; }
+    .fcc-search-trigger { cursor: pointer; }
+
+    .fcc-search-overlay[hidden] { display: none; }
+    .fcc-search-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1080;
+    }
+    .fcc-search-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(20, 22, 40, 0.55);
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+    }
+    .fcc-search-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+        padding: 12px 16px;
+        animation: fccSearchDrop 0.18s ease-out;
+    }
+    @keyframes fccSearchDrop {
+        from { transform: translateY(-100%); }
+        to   { transform: translateY(0); }
+    }
+    .fcc-search-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        max-width: 720px;
+        margin: 0 auto;
+    }
+    .fcc-search-form-icon {
+        flex: 0 0 auto;
+        color: #394B8D;
+        font-size: 18px;
+    }
+    .fcc-search-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #232323;
+        /* 16px keeps iOS Safari from zooming the viewport on focus */
+        font-size: 16px;
+        padding: 10px 4px;
+    }
+    .fcc-search-input::placeholder { color: #9098a8; }
+    .fcc-search-submit {
+        flex: 0 0 auto;
+        border: 0;
+        border-radius: 8px;
+        background: #394B8D;
+        color: #ffffff !important;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 9px 16px;
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+    .fcc-search-submit:hover { background: #2f3f78; }
+    .fcc-search-close {
+        flex: 0 0 auto;
+        border: 0;
+        background: transparent;
+        color: #6c757d;
+        font-size: 26px;
+        line-height: 1;
+        padding: 4px 8px;
+        cursor: pointer;
+        transition: color 0.15s;
+    }
+    .fcc-search-close:hover { color: #DF542B; }
+    body.fcc-search-open { overflow: hidden; }
+
+    @media (max-width: 575.98px) {
+        .fcc-search-bar { padding: 10px 12px; }
+        .fcc-search-submit { padding: 9px 12px; }
+    }
+</style>
+
+<div class="header-search-icon icon fcc-search">
+    <a href="javascript:void(0)" class="fcc-search-trigger" role="button"
+       aria-label="Search" aria-expanded="false" aria-controls="fcc-search-panel">
+        <i class="feather icon-feather-search"></i>
+    </a>
+
+    <div class="fcc-search-overlay" id="fcc-search-panel" hidden>
+        <div class="fcc-search-backdrop" data-fcc-search-close></div>
+        <div class="fcc-search-bar">
+            <form method="get" action="/products/" role="search" class="fcc-search-form">
+                <i class="feather icon-feather-search fcc-search-form-icon" aria-hidden="true"></i>
+                <input type="search" name="q" class="fcc-search-input"
+                       placeholder="Search cards, sets, boxes&hellip;"
+                       autocomplete="off" aria-label="Search products">
+                <button type="submit" class="fcc-search-submit">Search</button>
+                <button type="button" class="fcc-search-close" aria-label="Close search"
+                        data-fcc-search-close>&times;</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    if (window.__fccSearchInit) return;
+    window.__fccSearchInit = true;
+
+    function ready(fn) {
+        if (document.readyState !== 'loading') fn();
+        else document.addEventListener('DOMContentLoaded', fn);
+    }
+
+    ready(function () {
+        var root = document.querySelector('.fcc-search');
+        if (!root) return;
+        var trigger = root.querySelector('.fcc-search-trigger');
+        var overlay = root.querySelector('#fcc-search-panel');
+        var input   = overlay.querySelector('.fcc-search-input');
+        var form    = overlay.querySelector('.fcc-search-form');
+
+        // The overlay is position:fixed, but the header has a transformed
+        // ancestor (Crafto sticky header), which re-anchors fixed positioning
+        // to the header box instead of the viewport — so on desktop the bar
+        // gets clipped under the top bar. Re-parent it to <body> so top:0 is
+        // the real viewport top on every screen size.
+        document.body.appendChild(overlay);
+
+        function open(e) {
+            if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
+            overlay.hidden = false;
+            document.body.classList.add('fcc-search-open');
+            trigger.setAttribute('aria-expanded', 'true');
+            // Focus after paint so the caret lands reliably on mobile.
+            setTimeout(function () { input.focus(); }, 50);
+        }
+        function close(e) {
+            if (e) { e.preventDefault(); }
+            overlay.hidden = true;
+            document.body.classList.remove('fcc-search-open');
+            trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        // Capture phase + stopImmediatePropagation so Crafto's main.js can't
+        // also grab the click (see CLAUDE.md: Crafto JS conflicts).
+        trigger.addEventListener('click', open, true);
+
+        overlay.querySelectorAll('[data-fcc-search-close]').forEach(function (el) {
+            el.addEventListener('click', close, true);
+        });
+
+        document.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape' && !overlay.hidden) close(ev);
+        });
+
+        // Don't submit an empty query — just keep focus in the box.
+        form.addEventListener('submit', function (ev) {
+            if (!input.value.trim()) { ev.preventDefault(); input.focus(); }
+        });
+    });
+})();
+</script>
+                            
+                            <!-- ── Account ── -->
+                            <div class="widget-text icon alt-font">
+                                                                    <a href="/account/login/" title="Sign in">
+                                        <i class="feather icon-feather-user d-inline-block me-5px"></i>
+                                        <span class="d-none d-xxl-inline-block">Sign in</span>
+                                    </a>
+                                                            </div>
+
+                            <!-- ── Create account ── (only when logged out;
+                                 replaces the popup banner that used to live
+                                 below the nav on the home page) -->
+                                                        <div class="widget-text alt-font fcc-create-account">
+                                <a href="/account/signup/" title="Create account">
+                                    <span>Create account</span>
+                                </a>
+                            </div>
+                            
+                            <!-- ── Cart ── -->
+                            <div class="header-cart-icon icon">
+                                <div class="header-cart dropdown">
+                                    <a href="/shop/cart/" aria-label="Cart">
+                                        <i class="feather icon-feather-shopping-bag"></i>
+                                        <span class="cart-count">0</span>
+                                    </a>
+                                    <ul class="cart-item-list">
+                                        <li class="cart-item" style="justify-content:center;padding:20px;">
+                                            <span class="alt-font" style="color:#888;font-size:13px;">Your cart is empty</span>
+                                        </li>
+                                        <li class="cart-total">
+                                            <div><span class="fw-500">Subtotal:</span><span class="fw-700">$0.00</span></div>
+                                            <a href="/shop/cart/" class="btn btn-transparent-base-color">View cart</a>
+                                            <a href="/shop/checkout/" class="btn btn-base-color">Checkout</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+        </div>
+    </nav>
+    <!-- end navigation -->
+</header>
+<!-- end header -->
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MOBILE CART DRAWER (Bootstrap 5 Offcanvas - right side)
+════════════════════════════════════════════════════════════════ -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel" style="width: 380px; max-width: 100vw;">
+    <div class="offcanvas-header border-bottom" style="padding: 20px 24px;">
+        <h5 class="offcanvas-title alt-font fw-700 text-dark-gray mb-0" id="cartDrawerLabel">
+            <i class="feather icon-feather-shopping-bag me-2"></i>Your Cart
+            <span class="cart-badge-drawer ms-2 bg-dark-gray text-white alt-font fw-600 rounded-pill px-2" style="font-size:12px; display:none;"></span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <div class="offcanvas-body p-0 d-flex flex-column" style="overflow:hidden;">
+        <div id="cart-drawer-empty" class="text-center p-5" style="display:none;">
+            <i class="feather icon-feather-shopping-bag text-extra-medium-gray" style="font-size: 48px;"></i>
+            <p class="alt-font fw-600 text-dark-gray mt-3 mb-1">Your cart is empty</p>
+            <p class="text-extra-medium-gray fs-14">Add some cards to get started</p>
+            <a href="/products/" class="btn btn-small btn-dark-gray btn-round-edge mt-3" data-bs-dismiss="offcanvas">Browse Products</a>
+        </div>
+
+        <div id="cart-drawer-loading" class="text-center p-5">
+            <div class="spinner-border text-dark-gray" role="status" style="width:2rem;height:2rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <div id="cart-drawer-items" class="flex-grow-1 overflow-auto" style="display:none;"></div>
+
+        <div id="cart-drawer-footer" class="border-top p-4" style="display:none; background:#fff;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="alt-font fw-600 text-dark-gray fs-16">Subtotal</span>
+                <span class="alt-font fw-700 text-dark-gray fs-18" id="cart-drawer-subtotal">$0.00</span>
+            </div>
+            <div class="justify-content-between align-items-center mb-3 fw-600 fs-14" id="cart-drawer-discount-row" style="display:none;color:#DF542B;">
+                <span id="cart-drawer-discount-label"></span>
+                <span id="cart-drawer-discount"></span>
+            </div>
+            <p class="text-extra-medium-gray fs-12 mb-3">Pickup at store</p>
+            <a href="/shop/cart/" class="btn btn-large btn-transparent-dark-gray border-color-extra-medium-gray btn-round-edge w-100 mb-2">View Cart</a>
+            <a href="/shop/checkout/" class="btn btn-large btn-dark-gray btn-round-edge w-100">Checkout</a>
+        </div>
+    </div>
+</div>
+
+<style>
+.fcc-condition-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; background: #f0f0f0; color: #555; border-radius: 3px; padding: 2px 6px; margin-top: 3px; }
+.fcc-qty-control { background: #f5f5f5; border-radius: 20px; padding: 2px 4px; }
+.fcc-qty-btn { background: none; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 16px; line-height: 1; color: #333; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+.fcc-qty-btn:hover { background: #ddd; }
+.fcc-drawer-item { transition: background 0.15s; }
+.fcc-drawer-item:hover { background: #fafafa; }
+#fcc-toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; }
+.fcc-toast { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 8px; margin-top: 8px; font-size: 14px; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.15); animation: fccSlideIn 0.2s ease; min-width: 260px; max-width: 340px; }
+.fcc-toast-success { background: #1a1a2e; color: #fff; }
+.fcc-toast-error   { background: #c0392b; color: #fff; }
+@keyframes fccSlideIn { from { transform: translateX(20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+#cart-drawer-items::-webkit-scrollbar { width: 4px; }
+#cart-drawer-items::-webkit-scrollbar-track { background: #f1f1f1; }
+#cart-drawer-items::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+</style>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FoilCart - Cart State Manager
+     Loads AFTER jQuery, Bootstrap, and main.js in footer.inc
+     Place at: /site/templates/partials/cart-scripts.inc
+════════════════════════════════════════════════════════════════ -->
+<script>
+const FoilCart = (() => {
+
+    // ── API endpoints ─────────────────────────────────────────
+    const API = {
+        get:    '/api/cart-get/',
+        add:    '/api/cart-add/',
+        update: '/api/cart-update/',
+        remove: '/api/cart-remove/',
+    };
+
+    let state = { items: [], count: 0, subtotal: 0, subtotal_display: '$0.00' };
+
+    // ── Fetch wrapper ─────────────────────────────────────────
+    async function request(url, method = 'GET', body = null) {
+        const opts = {
+            method,
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        };
+        if(body) opts.body = JSON.stringify(body);
+        const res = await fetch(url, opts);
+        // Always parse JSON - even 4xx responses have a body with {success, message}
+        const data = await res.json();
+        return data;
+    }
+
+    // ── Load cart ─────────────────────────────────────────────
+    async function load() {
+        try {
+            const res = await request(API.get);
+            if(res.success) {
+                state = res.data;
+                render();
+            }
+        } catch(e) {
+            console.error('FoilCart: load error', e);
+        }
+    }
+
+    // ── Add item ──────────────────────────────────────────────
+    async function addItem(productId, conditionId, quantity) {
+        quantity = quantity || 1;
+        try {
+            const res = await request(API.add, 'POST', {
+                product_id:   productId,
+                condition_id: conditionId || null,
+                quantity:     quantity,
+            });
+            if(res.success) {
+                state = res.data;
+                render();
+                openDrawer();
+                return { success: true };
+            }
+            return { success: false, message: res.message };
+        } catch(e) {
+            return { success: false, message: 'Network error. Please try again.' };
+        }
+    }
+
+    // ── Update quantity ───────────────────────────────────────
+    async function updateItem(itemId, quantity) {
+		try {
+			const res = await request(API.update, 'POST', { item_id: itemId, quantity });
+			if(res.success) {
+				state = res.data;
+				render();
+			}
+			return res;
+		} catch(e) {
+			console.error('FoilCart: update error', e);
+			load();
+			return { success: false, message: 'Network error. Please try again.' };
+		}
+	}
+
+    // ── Remove item ───────────────────────────────────────────
+    async function removeItem(itemId) {
+        // Optimistic update
+        state.items = state.items.filter(i => i.id !== itemId);
+        state.count = state.items.reduce((t, i) => t + i.quantity, 0);
+        render();
+
+        try {
+            const res = await request(API.remove, 'POST', { item_id: itemId });
+            if(res.success) {
+                state = res.data;
+                render();
+            }
+        } catch(e) {
+            load(); // Re-sync on error
+        }
+    }
+
+    // ── Render all cart UI ────────────────────────────────────
+    function render() {
+        renderBadges();
+        renderHeaderDropdown();
+        renderDrawer();
+    }
+
+    function renderBadges() {
+        const count = state.count || 0;
+        // Crafto header badge
+        document.querySelectorAll('.cart-count').forEach(el => {
+            el.textContent = count;
+            el.style.display = count > 0 ? 'inline-flex' : 'none';
+        });
+        // Offcanvas badge
+        document.querySelectorAll('.cart-badge-drawer').forEach(el => {
+            el.textContent = count;
+            el.style.display = count > 0 ? 'inline-block' : 'none';
+        });
+    }
+
+    function renderHeaderDropdown() {
+        const list = document.querySelector('.header-cart .cart-item-list');
+        if(!list) return;
+
+        if(!state.items || !state.items.length) {
+            list.innerHTML = `
+                <li class="cart-item" style="justify-content:center;padding:20px;">
+                    <span class="alt-font text-extra-medium-gray fs-14">Your cart is empty</span>
+                </li>
+                <li class="cart-total">
+                    <div class="alt-font mb-15px">
+                        <span class="w-50 fw-500">Subtotal:</span>
+                        <span class="w-50 text-end fw-700">$0.00</span>
+                    </div>
+                    <a href="/shop/cart/" class="btn btn-large btn-transparent-base-color border-color-extra-medium-gray btn-round-edge">View cart</a>
+                    <a href="/shop/checkout/" class="btn btn-large btn-base-color btn-box-shadow btn-round-edge">Checkout</a>
+                </li>`;
+            return;
+        }
+
+        const itemsHtml = state.items.map(item => `
+            <li class="cart-item align-items-center" data-item-id="${item.id}">
+                <a href="javascript:void(0);" class="alt-font close fcc-cart-remove" data-item-id="${item.id}">×</a>
+                <div class="product-image">
+                    <a href="${item.product_url}">
+                        <img src="${item.product_image || 'https://placehold.co/120x120'}"
+                             class="cart-thumb"
+                             alt="${esc(item.product_title)}">
+                    </a>
+                </div>
+                <div class="product-detail alt-font fw-600">
+                    <a href="${item.product_url}">${esc(item.product_title)}</a>
+                    ${item.condition ? `<span class="fcc-condition-badge d-block">${esc(item.condition)}</span>` : ''}
+                    <span class="item-ammount fw-500">${item.quantity} × ${item.price_display}</span>
+                </div>
+            </li>`).join('');
+
+        list.innerHTML = itemsHtml + `
+            <li class="cart-total">
+                <div class="alt-font mb-15px">
+                    <span class="w-50 fw-500">Subtotal:</span>
+                    <span class="w-50 text-end fw-700">${state.subtotal_display}</span>
+                </div>
+                ${state.discount_cents > 0 ? `<div class="alt-font mb-15px" style="color:#DF542B;">
+                    <span class="w-50 fw-500">${esc(state.discount_label)}:</span>
+                    <span class="w-50 text-end fw-700">−${state.discount_display}</span>
+                </div>` : ''}
+                <a href="/shop/cart/" class="btn btn-large btn-transparent-base-color border-color-extra-medium-gray btn-round-edge">View cart</a>
+                <a href="/shop/checkout/" class="btn btn-large btn-base-color btn-box-shadow btn-round-edge">Checkout</a>
+            </li>`;
+    }
+
+    function renderDrawer() {
+        const elLoading  = document.getElementById('cart-drawer-loading');
+        const elEmpty    = document.getElementById('cart-drawer-empty');
+        const elItems    = document.getElementById('cart-drawer-items');
+        const elFooter   = document.getElementById('cart-drawer-footer');
+        const elSubtotal = document.getElementById('cart-drawer-subtotal');
+        if(!elLoading) return;
+
+        elLoading.style.display = 'none';
+
+        if(!state.items || !state.items.length) {
+            elEmpty.style.display  = 'block';
+            elItems.style.display  = 'none';
+            elFooter.style.display = 'none';
+            return;
+        }
+
+        elEmpty.style.display  = 'none';
+        elItems.style.display  = 'block';
+        elFooter.style.display = 'block';
+        if(elSubtotal) elSubtotal.textContent = state.subtotal_display;
+
+        const elDiscRow = document.getElementById('cart-drawer-discount-row');
+        if(elDiscRow) {
+            const on = state.discount_cents > 0;
+            elDiscRow.style.display = on ? 'flex' : 'none';
+            document.getElementById('cart-drawer-discount-label').textContent = on ? state.discount_label : '';
+            document.getElementById('cart-drawer-discount').textContent       = on ? '−' + state.discount_display : '';
+        }
+
+        elItems.innerHTML = state.items.map(item => {
+            const lineTotal = item.line_total_display || ('$' + ((item.price * item.quantity) / 100).toFixed(2));
+            return `
+            <div class="fcc-drawer-item d-flex align-items-start p-3 border-bottom" data-item-id="${item.id}">
+                <a href="${item.product_url}" class="flex-shrink-0">
+                    <img src="${item.product_image || 'https://placehold.co/120x120'}"
+                         alt="${esc(item.product_title)}"
+                         style="width:72px;height:72px;object-fit:cover;border-radius:6px;">
+                </a>
+                <div class="flex-grow-1 ms-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="me-2">
+                            <a href="${item.product_url}" class="alt-font fw-600 text-dark-gray fs-14 d-block lh-sm">${esc(item.product_title)}</a>
+                            ${item.condition ? `<span class="fcc-condition-badge mt-1">${esc(item.condition)}</span>` : ''}
+                        </div>
+                        <button class="fcc-cart-remove btn p-0 text-extra-medium-gray flex-shrink-0"
+                                data-item-id="${item.id}"
+                                aria-label="Remove"
+                                style="font-size:20px;line-height:1;">&times;</button>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <div class="fcc-qty-control d-flex align-items-center">
+                            <button class="fcc-qty-btn fcc-qty-minus"
+                                    data-item-id="${item.id}"
+                                    data-qty="${item.quantity}">−</button>
+                            <span class="fcc-qty-display alt-font fw-600 mx-2 fs-14">${item.quantity}</span>
+                            <button class="fcc-qty-btn fcc-qty-plus"
+                                    data-item-id="${item.id}"
+                                    data-qty="${item.quantity}">+</button>
+                        </div>
+                        <span class="alt-font fw-700 text-dark-gray fs-14">${lineTotal}</span>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    // ── Open drawer (mobile) ──────────────────────────────────
+    function openDrawer() {
+        if(window.innerWidth < 992) {
+            const el = document.getElementById('cartDrawer');
+            if(el) bootstrap.Offcanvas.getOrCreateInstance(el).show();
+        }
+    }
+
+    // ── Toast ─────────────────────────────────────────────────
+    function showToast(message, type) {
+        type = type || 'success';
+        let container = document.getElementById('fcc-toast-container');
+        if(!container) {
+            container = document.createElement('div');
+            container.id = 'fcc-toast-container';
+            document.body.appendChild(container);
+        }
+        const toast = document.createElement('div');
+        toast.className = 'fcc-toast fcc-toast-' + type;
+        toast.innerHTML = `<span>${esc(message)}</span>
+            <button onclick="this.parentElement.remove()"
+                    style="background:none;border:none;cursor:pointer;margin-left:8px;opacity:.7;color:inherit;">&times;</button>`;
+        container.appendChild(toast);
+        setTimeout(() => { if(toast.parentElement) toast.remove(); }, 4000);
+    }
+
+    // ── HTML escape helper ────────────────────────────────────
+    function esc(str) {
+        const d = document.createElement('div');
+        d.appendChild(document.createTextNode(str || ''));
+        return d.innerHTML;
+    }
+
+    // ── Event delegation ──────────────────────────────────────
+    document.addEventListener('click', async function(e) {
+
+        // Remove button (drawer + header dropdown)
+        const removeBtn = e.target.closest('.fcc-cart-remove');
+        if(removeBtn) {
+            e.preventDefault();
+            const id = parseInt(removeBtn.dataset.itemId);
+            if(id) removeItem(id);
+            return;
+        }
+
+        // Quantity minus
+        const minusBtn = e.target.closest('.fcc-qty-minus');
+        if(minusBtn) {
+            e.preventDefault();
+            const id  = parseInt(minusBtn.dataset.itemId);
+            const qty = parseInt(minusBtn.dataset.qty) - 1;
+            if(id) updateItem(id, qty);
+            return;
+        }
+
+        // Quantity plus
+        const plusBtn = e.target.closest('.fcc-qty-plus');
+        if(plusBtn) {
+            e.preventDefault();
+            const id  = parseInt(plusBtn.dataset.itemId);
+            const qty = parseInt(plusBtn.dataset.qty) + 1;
+            if(id) updateItem(id, qty);
+            return;
+        }
+
+        // Cart icon on mobile - open drawer instead of dropdown
+        const cartIcon = e.target.closest('.header-cart-icon .header-cart > a');
+        if(cartIcon && window.innerWidth < 992) {
+            e.preventDefault();
+            const el = document.getElementById('cartDrawer');
+            if(el) bootstrap.Offcanvas.getOrCreateInstance(el).show();
+            return;
+        }
+
+        // Generic .fcc-add-to-cart buttons (product grids, etc.)
+        const atcBtn = e.target.closest('.fcc-add-to-cart');
+        if(atcBtn) {
+            e.preventDefault();
+            const productId   = atcBtn.dataset.productId;
+            const conditionId = atcBtn.dataset.conditionId || null;
+            const qty         = parseInt(atcBtn.dataset.qty || 1);
+            const orig        = atcBtn.innerHTML;
+
+            atcBtn.disabled  = true;
+            atcBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+
+            const result = await addItem(productId, conditionId, qty);
+
+            if(result.success) {
+                atcBtn.innerHTML = '<i class="feather icon-feather-check"></i>';
+                setTimeout(() => { atcBtn.innerHTML = orig; atcBtn.disabled = false; }, 2000);
+            } else {
+                atcBtn.innerHTML = orig;
+                atcBtn.disabled  = false;
+                showToast(result.message || 'Could not add to cart.', 'error');
+            }
+            return;
+        }
+    });
+
+    // ── Init ──────────────────────────────────────────────────
+    return { load, addItem, updateItem, removeItem, openDrawer, showToast, getState: () => state };
+
+})();
+
+// Load cart on DOM ready
+document.addEventListener('DOMContentLoaded', function() {
+    FoilCart.load();
+});
+</script>
+
+<!-- ═══════ Breadcrumb ═══════ -->
+<section class="top-space-margin border-top border-color-extra-medium-gray pt-20px pb-20px ps-45px pe-45px lg-ps-35px lg-pe-35px md-ps-15px md-pe-15px sm-ps-0 sm-pe-0">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-12 breadcrumb breadcrumb-style-01 fs-14 alt-font">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/products/">Products</a></li>
+                    <li>Rabsca - 215/193 (Paldea Evolved)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ Main product section ═══════ -->
+<section class="pt-40px pb-0">
+    <div class="container">
+        <div class="row">
+
+            <!-- LEFT: Images -->
+            <div class="col-lg-6 md-mb-40px">
+                <div class="row overflow-hidden position-relative">
+                    <div class="col-12 position-relative product-image">
+
+                                                                                <a href="/site/assets/files/7531/1600_-_2026-09-16t171905_517.600x0.jpg" data-group="lightbox-gallery" title="Rabsca - 215/193 (Paldea Evolved)">
+                                <img class="w-100" src="/site/assets/files/7531/1600_-_2026-09-16t171905_517.600x0.jpg" alt="Rabsca - 215/193 (Paldea Evolved)">
+                            </a>
+
+                                            </div>
+
+                                    </div>
+            </div>
+
+            <!-- RIGHT: Product info -->
+            <div class="col-lg-5 offset-lg-1 product-info">
+
+                <span class="fw-500 text-dark-gray d-block">
+                    Singles                                    </span>
+
+                <h5 class="alt-font text-dark-gray fw-700 mb-10px">Rabsca - 215/193 (Paldea Evolved)</h5>
+
+                <!-- Price display -->
+                <div class="product-price mb-20px">
+                                            <!-- Buyable single — JS swaps in the price when a condition is picked -->
+                        <span class="text-dark-gray fs-28 xs-fs-24 fw-700 ls-minus-1px" id="fcc-price-display">Select a condition</span>
+                        <span class="text-extra-medium-gray fs-14 ms-2 d-none" id="fcc-stock-display"></span>
+                        <span class='fcc-sale-tag'>15% off</span>                                    </div>
+
+                
+                                    <!-- ═══════ CONDITION SELECTOR (singles only) ═══════ -->
+                                        <div class="fcc-condition-selector mb-25px">
+                        <div class="d-flex align-items-center justify-content-between mb-12px">
+                            <label class="text-dark-gray alt-font fw-600 fs-15 mb-0">Condition</label>
+                            <a href="#" class="fs-13 text-extra-medium-gray text-decoration-underline">What do these mean?</a>
+                        </div>
+                        <div class="fcc-condition-grid" id="fcc-condition-grid">
+                                                                                            <button
+                                    class="fcc-cond-btn"
+                                    data-condition-id="1054"
+                                    data-price="1000"
+                                    data-price-display="$10.00 CDN"
+                                    data-sale-display="$8.50 CDN"
+                                    data-stock="1"
+                                    data-label="NM - Near Mint"
+                                                                        type="button">
+                                    <span class="fcc-cond-label">NM</span>
+                                    <span class="fcc-cond-price"><del>$10.00 CDN</del> $8.50 CDN</span>
+                                                                            <span class="fcc-cond-low-stock">Only 1 left</span>
+                                                                    </button>
+                                                    </div>
+                        <input type="hidden" id="fcc-selected-condition-id" value="">
+                        <input type="hidden" id="fcc-selected-price" value="">
+                    </div>
+                    
+                    <!-- ═══════ ADD TO CART ROW ═══════ -->
+                    <div class="d-flex align-items-center flex-column flex-sm-row mb-10px position-relative">
+                        <div class="quantity me-15px xs-mb-15px order-1">
+                            <button type="button" class="qty-minus">-</button>
+                            <input class="qty-text" type="text" id="fcc-qty" value="1" min="1" max="99" aria-label="Quantity">
+                            <button type="button" class="qty-plus">+</button>
+                        </div>
+
+                                                <button
+                            type="button"
+                            id="fcc-add-to-cart-btn"
+                            class="btn btn-cart btn-extra-large btn-switch-text btn-box-shadow btn-none-transform btn-dark-gray left-icon border-radius-5px me-15px xs-me-0 order-3 order-sm-2"
+                            data-product-id="7531"
+                            >
+                            <span>
+                                <span><i class="feather icon-feather-shopping-bag"></i></span>
+                                <span class="btn-double-text" data-text="Add to cart">
+                                    Add to cart                                </span>
+                            </span>
+                        </button>
+
+                        <a href="#" class="wishlist d-flex align-items-center justify-content-center border border-radius-5px border-color-extra-medium-gray order-2 order-sm-3"
+                           data-product-id="7531">
+                            <i class="feather icon-feather-heart icon-small text-base-color"></i>
+                        </a>
+                    </div>
+
+                    <!-- Fulfillment caption + customer-limit notice. With shipping
+                         on, pickup vs. ship is covered by the card further down. -->
+                    <div class="fs-13 text-extra-medium-gray mb-15px">
+                                                                    </div>
+
+                    <div id="fcc-atc-message" class="mb-15px" style="display:none;"></div>
+                
+                <!-- ═══════ Meta links ═══════ -->
+                <div class="row mb-20px">
+                    <div class="col-auto icon-with-text-style-08">
+                        <div class="feature-box feature-box-left-icon-middle d-inline-flex align-middle">
+                            <div class="feature-box-icon me-10px">
+                                <i class="feather icon-feather-mail align-middle text-dark-gray"></i>
+                            </div>
+                            <div class="feature-box-content">
+                                <a href="/contact-us" class="alt-font fw-500 text-dark-gray d-block">Ask a question</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-auto icon-with-text-style-08">
+                        <div class="feature-box feature-box-left-icon-middle d-inline-flex align-middle">
+                            <div class="feature-box-icon me-10px">
+                                <i class="feather icon-feather-share-2 align-middle text-dark-gray"></i>
+                            </div>
+                            <div class="feature-box-content">
+                                <a href="#" class="alt-font fw-500 text-dark-gray d-block">Share</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-20px h-1px w-100 bg-extra-medium-gray d-block"></div>
+
+                <!-- ═══════ Fulfillment card: pickup (+ shipping when enabled) ═══════ -->
+                                <div class="row mb-15px">
+                    <div class="col-12 icon-with-text-style-08">
+                        <div class="feature-box feature-box-left-icon d-inline-flex align-middle mb-10px">
+                            <div class="feature-box-icon me-10px">
+                                <i class="feather icon-feather-map-pin top-8px position-relative align-middle text-dark-gray"></i>
+                            </div>
+                            <div class="feature-box-content">
+                                <span><span class="alt-font text-dark-gray fw-500">Free pickup:</span> 7810 Gateway Blvd NW, Edmonton</span>
+                            </div>
+                        </div>
+                                                <div class="feature-box feature-box-left-icon d-inline-flex align-middle">
+                            <div class="feature-box-icon me-10px">
+                                <i class="feather icon-feather-truck top-8px position-relative align-middle text-dark-gray"></i>
+                            </div>
+                            <div class="feature-box-content">
+                                <span><span class="alt-font text-dark-gray fw-500">Or we ship:</span> $12.00 shipping anywhere in Canada &mdash; free on orders of $300 or more</span>
+                            </div>
+                        </div>
+                                            </div>
+                </div>
+
+                                <!-- Payment badges (only on buyable products) -->
+                <div class="bg-very-light-gray ps-30px pe-30px pt-25px pb-25px mb-20px xs-p-25px border-radius-4px">
+                    <span class="alt-font fs-15 fw-500 text-dark-gray mb-15px d-block lh-initial">Guaranteed safe and secure checkout</span>
+                    <div>
+                        <a href="#"><img src="/site/templates/images/visa.svg" class="h-30px me-5px mb-5px" alt="Visa"></a>
+                        <a href="#"><img src="/site/templates/images/mastercard.svg" class="h-30px me-5px mb-5px" alt="Mastercard"></a>
+                        <a href="#"><img src="/site/templates/images/american-express.svg" class="h-30px me-5px mb-5px" alt="Amex"></a>
+                        <a href="#"><img src="/site/templates/images/discover.svg" class="h-30px me-5px mb-5px" alt="Discover"></a>
+                    </div>
+                </div>
+                
+                <div class="mb-20px h-1px w-100 bg-extra-medium-gray d-block"></div>
+
+                <!-- ═══════ Category / SKU ═══════ -->
+                <div>
+                                                        </div>
+
+            </div><!-- end col right -->
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ CARD DETAILS SECTIONS (conditional, render only if data exists) ═══════ -->
+<section class="pt-40px pb-20px">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h4 class="alt-font fw-700 text-dark-gray mb-25px">Details</h4>
+
+                <div class="row">
+                                        <div class="col-md-6 col-lg-4 mb-30px">
+                        <div class="fcc-detail-card">
+                            <h6 class="alt-font fw-600 text-dark-gray mb-15px">TCG Details</h6>
+                            <dl class="fcc-detail-list mb-0">
+                                                                    <dt>Game</dt>
+                                    <dd>Pok&eacute;mon</dd>
+                                                                    <dt>Set</dt>
+                                    <dd>Paldea Evolved</dd>
+                                                            </dl>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ Product page JS (only loads when buyable, since condition selector + ATC live there) ═══════ -->
+<script>
+(function() {
+    const isSingle       = true;
+    const productId      = 7531;
+    const conditionsData = [{"id":1054,"label":"NM - Near Mint","ref_value":"nm","price":1000,"stock":1,"sku":"","price_display":"$10.00 CDN","sale_price":850,"sale_display":"$8.50 CDN"}];
+    const customerLimit  = 0;
+
+    let selectedConditionId = null;
+    let selectedPrice       = null;
+
+    const condGrid     = document.getElementById('fcc-condition-grid');
+    const priceDisplay = document.getElementById('fcc-price-display');
+    const stockDisplay = document.getElementById('fcc-stock-display');
+    const condInput    = document.getElementById('fcc-selected-condition-id');
+    const atcBtn       = document.getElementById('fcc-add-to-cart-btn');
+    const atcMsg       = document.getElementById('fcc-atc-message');
+    const qtyInput     = document.getElementById('fcc-qty');
+
+    // Effective max for the qty input — minimum of stock and customerLimit
+    function effectiveMax(stock) {
+        if(customerLimit > 0 && customerLimit < stock) return customerLimit;
+        return stock;
+    }
+
+    // ── Condition selector ──────────────────────────────────────
+    if(condGrid) {
+        condGrid.addEventListener('click', e => {
+            const btn = e.target.closest('.fcc-cond-btn');
+            if(!btn || btn.disabled) return;
+
+            condGrid.querySelectorAll('.fcc-cond-btn').forEach(b => b.classList.remove('fcc-cond-selected'));
+            btn.classList.add('fcc-cond-selected');
+
+            selectedConditionId = parseInt(btn.dataset.conditionId);
+            selectedPrice       = parseInt(btn.dataset.price);
+            const stock         = parseInt(btn.dataset.stock);
+            const max           = effectiveMax(stock);
+
+            if(priceDisplay) {
+                // Online sale: struck-through regular price + sale price.
+                if(btn.dataset.saleDisplay) {
+                    priceDisplay.innerHTML = '';
+                    const del = document.createElement('del');
+                    del.className = 'text-medium-gray me-10px fw-500';
+                    del.textContent = btn.dataset.priceDisplay;
+                    const sp = document.createElement('span');
+                    sp.className = 'fcc-sale-price';
+                    sp.textContent = btn.dataset.saleDisplay;
+                    priceDisplay.append(del, sp);
+                } else {
+                    priceDisplay.textContent = btn.dataset.priceDisplay;
+                }
+            }
+
+            if(stockDisplay) {
+                stockDisplay.classList.remove('d-none');
+                if(stock <= 3) {
+                    stockDisplay.innerHTML = `<span class="fcc-badge-lowstock">Only ${stock} left</span>`;
+                } else {
+                    stockDisplay.textContent = `${stock} in stock`;
+                }
+            }
+
+            if(qtyInput) {
+                qtyInput.setAttribute('max', max);
+                if(parseInt(qtyInput.value) > max) qtyInput.value = max;
+                const _plus  = document.querySelector('.qty-plus');
+                const _minus = document.querySelector('.qty-minus');
+                const _val   = parseInt(qtyInput.value);
+                if(_plus)  _plus.style.opacity  = _val >= max ? '0.35' : '';
+                if(_minus) _minus.style.opacity = _val <= 1   ? '0.35' : '';
+            }
+
+            if(atcBtn) {
+                atcBtn.disabled = false;
+                const textEl = atcBtn.querySelector('.btn-double-text');
+                if(textEl) {
+                    textEl.textContent = 'Add to cart';
+                    textEl.dataset.text = 'Add to cart';
+                }
+            }
+
+            showMessage('', '');
+            if(condInput) condInput.value = selectedConditionId;
+        });
+    }
+
+    // ── Add to cart ─────────────────────────────────────────────
+    if(atcBtn) {
+        atcBtn.addEventListener('click', async () => {
+            if(isSingle && !selectedConditionId) {
+                showMessage('Please select a condition first.', 'error');
+                if(condGrid) condGrid.classList.add('fcc-shake');
+                setTimeout(() => condGrid && condGrid.classList.remove('fcc-shake'), 500);
+                return;
+            }
+
+            const qty = parseInt(qtyInput ? qtyInput.value : 1) || 1;
+
+            const originalHtml = atcBtn.innerHTML;
+            atcBtn.disabled = true;
+            atcBtn.innerHTML = `<span><span><i class="feather icon-feather-shopping-bag"></i></span><span class="btn-double-text" data-text="Adding..."><span class="spinner-border spinner-border-sm me-1"></span>Adding...</span></span>`;
+
+            try {
+                const result = await FoilCart.addItem(
+                    productId,
+                    isSingle ? selectedConditionId : null,
+                    qty
+                );
+
+                if(result.success) {
+                    atcBtn.innerHTML = `<span><span><i class="feather icon-feather-check"></i></span><span class="btn-double-text" data-text="Added!">Added!</span></span>`;
+                    showMessage('', '');
+                    setTimeout(() => {
+                        atcBtn.innerHTML = originalHtml;
+                        atcBtn.disabled  = false;
+                    }, 2000);
+                } else {
+                    atcBtn.innerHTML = originalHtml;
+                    atcBtn.disabled  = false;
+                    showMessage(result.message || 'Could not add to cart.', 'error');
+                }
+            } catch(e) {
+                atcBtn.innerHTML = originalHtml;
+                atcBtn.disabled  = false;
+                showMessage('Network error. Please try again.', 'error');
+            }
+        });
+    }
+
+    // ── Quantity controls (capture phase to override Crafto) ────
+    const qtyPlusBtn  = document.querySelector('.qty-plus');
+    const qtyMinusBtn = document.querySelector('.qty-minus');
+
+    function getQtyMax() {
+        return parseInt(qtyInput ? qtyInput.getAttribute('max') : 99) || 99;
+    }
+
+    if(qtyPlusBtn && qtyInput) {
+        qtyPlusBtn.addEventListener('click', function(e) {
+            e.stopImmediatePropagation();
+            let val = parseInt(qtyInput.value) || 1;
+            const max = getQtyMax();
+            val = Math.min(val + 1, max);
+            qtyInput.value = val;
+            qtyPlusBtn.style.opacity = val >= max ? '0.35' : '';
+            if(qtyMinusBtn) qtyMinusBtn.style.opacity = val <= 1 ? '0.35' : '';
+        }, true);
+    }
+
+    if(qtyMinusBtn && qtyInput) {
+        qtyMinusBtn.addEventListener('click', function(e) {
+            e.stopImmediatePropagation();
+            let val = parseInt(qtyInput.value) || 1;
+            const max = getQtyMax();
+            val = Math.max(val - 1, 1);
+            qtyInput.value = val;
+            qtyMinusBtn.style.opacity = val <= 1 ? '0.35' : '';
+            if(qtyPlusBtn) qtyPlusBtn.style.opacity = val >= max ? '0.35' : '';
+        }, true);
+    }
+
+    
+    function showMessage(msg, type) {
+        if(!atcMsg) return;
+        if(!msg) { atcMsg.style.display = 'none'; atcMsg.innerHTML = ''; return; }
+        atcMsg.style.display = 'block';
+        const cls = type === 'error' ? 'fcc-msg-error' : 'fcc-msg-success';
+        atcMsg.innerHTML = `<div class="${cls}">${msg}</div>`;
+    }
+
+})();
+</script>
+
+<style>
+/* ── Condition grid (unchanged from before) ──────────── */
+.fcc-condition-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.fcc-cond-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 8px; border: 1.5px solid #ddd; border-radius: 6px; background: #fff; cursor: pointer; transition: all 0.15s ease; text-align: center; min-height: 64px; position: relative; }
+.fcc-cond-btn:hover:not(:disabled) { border-color: #333; background: #fafafa; }
+.fcc-cond-btn.fcc-cond-selected { border-color: #1a1a2e; background: #1a1a2e; color: #fff; }
+.fcc-cond-btn.fcc-cond-selected .fcc-cond-price { color: rgba(255,255,255,0.8); }
+.fcc-cond-btn.fcc-cond-unavailable { opacity: 0.4; cursor: not-allowed; background: #f5f5f5; }
+.fcc-cond-label { font-weight: 700; font-size: 13px; letter-spacing: 0.5px; display: block; }
+.fcc-cond-price { font-size: 12px; color: #666; display: block; margin-top: 3px; }
+.fcc-cond-low-stock { font-size: 10px; color: #e67e22; display: block; margin-top: 2px; font-weight: 600; }
+.fcc-cond-btn.fcc-cond-selected .fcc-cond-low-stock { color: #f39c12; }
+
+/* ── Reservation hint shown on buyable products with raw > online ──── */
+.fcc-reserve-note {
+    background: #fff8ed;
+    border-left: 3px solid #DF542B;
+    padding: 8px 12px;
+    border-radius: 3px;
+    font-size: 13px;
+    color: #6c4a2b;
+    line-height: 1.4;
+}
+.fcc-reserve-note i { color: #DF542B; }
+
+/* ── Stock badges ───────────────────────────────────── */
+.fcc-badge-outofstock { display: inline-block; background: #f5f5f5; color: #999; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+.fcc-badge-lowstock { display: inline-block; background: #fff3e0; color: #e67e22; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 3px; }
+
+/* ── ATC messages ───────────────────────────────────── */
+.fcc-msg-error { background: #fdf0f0; border: 1px solid #f5c6c6; color: #c0392b; padding: 10px 14px; border-radius: 5px; font-size: 14px; font-weight: 500; }
+.fcc-msg-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 10px 14px; border-radius: 5px; font-size: 14px; font-weight: 500; }
+
+/* ── Shake animation ────────────────────────────────── */
+@keyframes fccShake { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-6px);} 40%{transform:translateX(6px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(4px);} }
+.fcc-shake { animation: fccShake 0.4s ease; }
+
+/* ── In-store-only panel ────────────────────────────── */
+.fcc-instore-panel {
+    background: #fff8ed;
+    border: 1px solid #f5d4a0;
+    border-radius: 8px;
+    padding: 20px;
+}
+.fcc-instore-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #DF542B;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.fcc-instore-icon i { font-size: 18px; }
+
+/* Read-only conditions table inside in-store panel (singles only) */
+.fcc-instore-cond-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 6px;
+    overflow: hidden;
+}
+.fcc-instore-cond-table tr { border-bottom: 1px solid rgba(245, 212, 160, 0.5); }
+.fcc-instore-cond-table tr:last-child { border-bottom: 0; }
+.fcc-instore-cond-table td { padding: 6px 10px; }
+.fcc-instore-cond-table .cond-label { font-weight: 700; width: 50px; }
+.fcc-instore-cond-table .cond-price { font-weight: 500; }
+.fcc-instore-cond-table .cond-stock { text-align: right; font-size: 12px; color: #888; }
+.fcc-instore-cond-table tr.is-out { opacity: 0.5; }
+
+/* ── Detail card sections ───────────────────────────── */
+.fcc-detail-card {
+    background: #fafafa;
+    border-radius: 6px;
+    padding: 20px 22px;
+    height: 100%;
+}
+.fcc-detail-list { font-size: 14px; }
+.fcc-detail-list dt {
+    font-weight: 500;
+    color: #888;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+.fcc-detail-list dd {
+    margin: 0 0 10px 0;
+    color: #1a1a2e;
+    font-weight: 500;
+}
+.fcc-detail-list dd:last-child { margin-bottom: 0; }
+
+/* ── Card-partial badges (used in related products too) ───── */
+.fcc-card-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 8px;
+    border-radius: 3px;
+}
+.fcc-card-badge-instore { background: #DF542B; color: #fff; }
+.fcc-card-badge-oos { background: rgba(0,0,0,0.65); color: #fff; }
+.fcc-card-badge-sale { background: #27ae60; color: #fff; }
+.fcc-sale-price { color: #c0392b; }
+.fcc-sale-tag { display: inline-block; margin-left: 10px; padding: 3px 8px; border-radius: 3px; background: #c0392b; color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; vertical-align: middle; }
+.fcc-cond-btn.fcc-cond-selected .fcc-cond-price del { color: rgba(255,255,255,0.6); }
+</style>
+
+
+
+<!-- start footer -->
+<footer class="footer-dark pb-0 pt-0" style="background-color: #394B8D;">
+    <div class="container pt-5 pb-4 md-pt-45px md-pb-30px">
+        <div class="row justify-content-center">
+
+            <!-- start footer column - logo & social -->
+			<div class="col-12 col-lg-3 col-md-6 last-paragraph-no-margin md-mb-40px xs-mb-30px text-center text-md-start">
+								<a href="/" class="footer-logo mb-20px d-inline-block">
+					<img src="/site/assets/files/1015/634932858_17864762631584376_2664085996967716336_n.jpg" data-at2x="/site/assets/files/1015/634932858_17864762631584376_2664085996967716336_n.jpg" alt="Foil City Cards" style="max-width: 130px; height: auto;">
+				</a>
+								<div class="elements-social social-icon-style-02 mt-10px">
+					<ul class="large-icon light">
+						<li>
+							<a class="instagram" href="https://www.instagram.com/foilcitycards" target="_blank" rel="noopener" aria-label="Instagram">
+								<i class="fa-brands fa-instagram"></i>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<!-- end footer column -->
+
+            <!-- start footer column - visit -->
+            <div class="col-12 col-lg-3 col-md-6 md-mb-40px xs-mb-30px text-center text-md-start">
+                <span class="fs-16 alt-font fw-500 d-block text-white mb-15px">Visit Us</span>
+                <p class="mb-5px">7810 Gateway Blvd NW</p>
+                                <p class="mb-0">Edmonton, AB T6E 6C3</p>
+            </div>
+            <!-- end footer column -->
+
+            <!-- start footer column - contact -->
+            <div class="col-12 col-lg-3 col-md-6 md-mb-40px xs-mb-30px text-center text-md-start">
+                <span class="fs-16 alt-font fw-500 d-block text-white mb-15px">Contact</span>
+                <p class="mb-5px"><a href="tel:+18254026528" class="text-white-hover">825-402-6528</a></p>
+                <p class="mb-0"><a href="mailto:info@foilcitycards.com" class="text-white-hover">info@foilcitycards.com</a></p>
+            </div>
+            <!-- end footer column -->
+
+            <!-- start footer column - hours -->
+			<div class="col-12 col-lg-3 col-md-6 text-center text-md-start">
+				<span class="fs-16 alt-font fw-500 d-block text-white mb-15px">Hours</span>
+															<p class="mb-5px">
+							Monday &ndash; Saturday:
+															11AM &ndash; 7PM													</p>
+											<p class="mb-0">
+							Sunday:
+															11AM &ndash; 5PM													</p>
+												</div>
+			<!-- end footer column -->
+
+        </div>
+    </div>
+    <div class="border-top border-color-transparent-white-light pt-20px pb-20px">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-12 text-center last-paragraph-no-margin">
+                    <p class="fs-14 mb-0">&copy; 2026 Foil City Cards. Powered by <a href="https://www.caffeinegroup.com/" target="_blank" rel="noopener" class="text-white text-decoration-line-bottom">Caffeine</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- end footer -->
+<!-- start cookie message -->
+<!--<div id="cookies-model" class="cookie-message bg-dark-gray border-radius-8px"> 
+    <div class="cookie-description fs-14 text-white mb-20px lh-22">We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking "Allow cookies" you consent to our use of cookies. </div>   
+    <div class="cookie-btn">
+        <a href="#" class="btn btn-transparent-white border-1 border-color-transparent-white-light btn-very-small btn-switch-text btn-rounded w-100 mb-15px" aria-label="btn">
+            <span>
+                <span class="btn-double-text" data-text="Cookie policy">Cookie policy</span> 
+            </span>
+        </a> 
+        <a href="#" class="btn btn-white btn-very-small btn-switch-text btn-box-shadow accept_cookies_btn btn-rounded w-100" data-accept-btn aria-label="text">
+            <span>
+                <span class="btn-double-text" data-text="Allow cookies">Allow cookies</span> 
+            </span>
+        </a>
+    </div> 
+</div>-->
+<!-- end cookie message -->
+<!-- start scroll progress -->
+<div class="scroll-progress d-none d-xxl-block">
+    <a href="#" class="scroll-top" aria-label="scroll">
+        <span class="scroll-text">Scroll</span><span class="scroll-line"><span class="scroll-point"></span></span>
+    </a>
+</div>
+<!-- end scroll progress -->
+<!-- javascript libraries -->
+<script type="text/javascript" src="/site/templates/js/jquery.js"></script>
+<script type="text/javascript" src="/site/templates/js/vendors.min.js"></script>
+<script type="text/javascript" src="/site/templates/js/main.js"></script>
+
+
+    </body>
+</html>

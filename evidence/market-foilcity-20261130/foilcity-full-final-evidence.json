@@ -1,0 +1,66 @@
+{
+  "source": "foilcity",
+  "status": "complete",
+  "observedAt": "2026-11-30T04:09:35.398094+00:00",
+  "allEnglishPhysicalCompared": 21431,
+  "missingAnyEvidencePhysicalCompared": 5661,
+  "wholeUngradedCatalogue": {
+    "products": 796,
+    "pages": 34,
+    "terminalProducts": 4
+  },
+  "sourceQueueInput": 261,
+  "sourceQueueCompleted": 261,
+  "additionalDetailRequests": 261,
+  "additionalImageRequests": 223,
+  "additionalRequestCount": 484,
+  "minimumObservedRequestStartIntervalSeconds": 6.174472,
+  "sourceHttpBlocked": 0,
+  "positiveNM": 223,
+  "verifiedZeroStock": 30,
+  "unknownNMCondition": 8,
+  "independentSourceAndCanonicalImages": 223,
+  "newHoloPurchaseKeysApproved": 219,
+  "newHoloPurchaseKeysAfterOriginal67": 221,
+  "original67RefsPreserved": true,
+  "intermediate69RefsPreserved": true,
+  "finalMappedRefs": 288,
+  "newAnyEvidenceKeys": 2,
+  "purchaseAndFirstAnyEvidenceGainsSeparated": true,
+  "held": {
+    "sourceNumberUnreadable": [
+      "tcgdex:en:sv04-194"
+    ],
+    "nonHoloFinishUnverified": [
+      "tcgdex:en:pop2-12",
+      "tcgdex:en:pop2-16",
+      "tcgdex:en:pop2-7"
+    ],
+    "jpCollisionProductRows": 4,
+    "jpCollisionRowsUsedForEnglishMappings": 0,
+    "runtimeUnsupportedDotSlug": 1,
+    "normalReverseAmbiguous": 1
+  },
+  "existingAndNewRuntimeFinishContract": "holo only; no normal/reverse expansion",
+  "newFiniteReviews": {
+    "curlyNames": 5,
+    "sourceTitles": 2
+  },
+  "thirdPartyReview": {
+    "frozenCommit": "f4c5c759a18d154fba6de71d96c49a56eac73602",
+    "schemaSha256": "982d17707e0230548dda20171549d85f8b7506addd0da44581a22c082b92d441",
+    "all261RawPrimaryHashesMatched": true,
+    "unknownThirdPartyValues": 0,
+    "interpretation": "external numeric market identifiers; never a physical-finish or seller-SKU proof"
+  },
+  "productionMutation": false,
+  "tests": {
+    "awsNodeFinalPassed": 23,
+    "awsPythonDiscoveryPassed": 3,
+    "awsPythonCollectorPassed": 2,
+    "awsNodeStagingPassed": 3
+  },
+  "allSnapshotReplayTestsCountedAsFreshSourceData": false,
+  "finalManifestSha256": "b6a690d2efcc723055f3cff62bdcc381229c2b6337bc476b5fda25789e118d23",
+  "finalProviderSha256": "fbc72891c15c1da50a28911d8cf59f27f64ad71a3d57797c3579a4cd30473b41"
+}

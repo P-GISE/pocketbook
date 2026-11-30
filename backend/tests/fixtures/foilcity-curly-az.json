@@ -1,0 +1,119 @@
+{
+  "catalogKey": "tcgdex:en:me04-120",
+  "language": "en",
+  "name": "AZ's Tranquility",
+  "setCode": "me04",
+  "setName": "Chaos Rising",
+  "printedNumber": "120",
+  "printedTotal": "086",
+  "finish": "h",
+  "productId": 6538,
+  "conditionId": 1054,
+  "condition": "NM - Near Mint",
+  "sourceURL": "https://foilcitycards.com/products/azs-tranquility-120-086/",
+  "sourceTitle": "Az's Tranquility - 120/086 (Chaos Rising)",
+  "languageProof": {
+    "productUrl": "https://foilcitycards.com/products/azs-tranquility-120-086/",
+    "merchantTitle": "Az's Tranquility - 120/086 (Chaos Rising)",
+    "imageUrl": "https://foilcitycards.com/site/assets/files/6538/693451_in_1000x1000.600x0.jpg",
+    "imageAlt": "Az's Tranquility - 120/086 (Chaos Rising)",
+    "observedAt": "2026-11-30T03:35:22.550539+00:00",
+    "productId": "6538",
+    "imageFile": "me04-120.jpg",
+    "language": "English",
+    "printedName": "AZ’s Tranquility",
+    "printedCollectorNumber": "120/086",
+    "printedLanguageMark": "CRI EN",
+    "visualEnglishEvidence": "Supporter; Switch your Active Pokemon with 1 of your Benched Pokemon",
+    "status": "verified_match",
+    "productIdSource": "Public product-page button and const productId; not inferred from image path",
+    "expectedCollectorNumber": "120/086",
+    "productTitleMatchedToImageAlt": true,
+    "imageSha256": "dda62f4cb7fc6e5d8e61663104d967c54ad24f36a92288354dc60298bb04ff87"
+  },
+  "primary": {
+    "id": "me04-120",
+    "setId": "me04",
+    "localId": "120",
+    "sourcePath": "data/Mega Evolution/Chaos Rising/120.ts",
+    "sourceSha256": "2678d0b56cb4e1549791f77f4854650fdbd80ee2197b063bbe93c5be6b56c8a8",
+    "nativeLiteralNameEn": "AZ's Tranquility",
+    "nativeLiteralRarity": "Special illustration rare",
+    "category": "Trainer",
+    "energyType": null,
+    "variantsLiteral": "[\n\t\t{\n\t\t\ttype: 'holo',\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 886513,\n\t\t\t\ttcgplayer: 693451\n\t\t\t}\n\t\t},\n\t]",
+    "variantEntries": [
+      {
+        "type": "holo",
+        "size": null,
+        "stampLiteral": null,
+        "foilLiteral": null,
+        "subtypeLiteral": null,
+        "propertyKeys": [
+          "type",
+          "thirdParty"
+        ]
+      }
+    ],
+    "legacyVariantFlags": null,
+    "variantModel": "typed-array",
+    "set": {
+      "path": "data/Mega Evolution/Chaos Rising.ts",
+      "sha256": "ec802c37863bb9815e4a1546874959bcf03a04c6acd385569132b9996af15b1f",
+      "nameEn": "Chaos Rising",
+      "officialCountLiteral": "86"
+    },
+    "mapNameForComparisonOnly": "AZ's Tranquility",
+    "mapRarityForComparisonOnly": "Special illustration rare",
+    "mapVariantCodesForComparisonOnly": [
+      [
+        "h",
+        886513
+      ]
+    ]
+  },
+  "sourceObservation": {
+    "url": "https://foilcitycards.com/products/azs-tranquility-120-086/",
+    "httpStatus": 200,
+    "requestedAt": "2026-11-30T03:35:14.922180+00:00",
+    "observedAt": "2026-11-30T03:35:16.035387+00:00",
+    "sha256": "5b12a1a870bc25a80f244a124fff7265915b95fb110224fc0b619e03fa4e0763",
+    "file": "/home/ubuntu/pb-market-expand-c-en-20261130/foilcity-additional/details/me04-120.html"
+  },
+  "independentVisualReview": {
+    "reviewer": "foil_image_qa_c",
+    "scenarioId": "VIS-me04-120",
+    "reviewedAt": "2026-11-30T03:42:24.7718998Z",
+    "verdict": "PASS_IDENTITY",
+    "imageSha256": "dda62f4cb7fc6e5d8e61663104d967c54ad24f36a92288354dc60298bb04ff87",
+    "caveats": [
+      "Image identity only; no authentication of physical item, condition, scale or measured foil response",
+      "Typed primary holo variant supplies finish evidence; photo appearance is not sufficient alone"
+    ]
+  },
+  "canonicalArtworkReview": {
+    "catalogKey": "tcgdex:en:me04-120",
+    "sourceReviewVerdict": "PASS_IDENTITY",
+    "sourceIdentityVerdict": "PASS_IDENTITY",
+    "verdict": "PASS_ARTWORK",
+    "reviewedAt": "2026-11-30T03:47:50.4658224Z",
+    "sourceImageSha256": "dda62f4cb7fc6e5d8e61663104d967c54ad24f36a92288354dc60298bb04ff87",
+    "canonicalThumbnailSha256": "6be90032b0cfb181cd17fadd27524377b507616e712959e547fdd8248d9eab53",
+    "canonicalOriginalSourceSha256": "c604e04a5f6451e3a6492288a755dc05325bcf765e5e0d4f6553f9df46c46a24",
+    "canonicalOriginalSourceURL": "https://assets.tcgdex.net/en/me/me04/120/high.webp",
+    "canonicalProvenance": "Existing readonly verified reference index; no fresh official GET",
+    "artifact": "contacts/contact-019.jpg",
+    "artifactSha256": "04415e1372f078c291974113266ee1d9062d68e03b8df5e40f17f1d17253966f",
+    "exactInvocation": "view_image(path='C:\\Users\\HP\\.codex\\worktrees\\pocketbook-market-bulk-review\\pocketbook\\.omo\\evidence\\market-expansion-20261130c\\foil-visual/contacts/contact-019.jpg')",
+    "observedMatch": "Matching subject pose, composition, background artwork, border, English name and rules layout; no artwork or language mismatch seen",
+    "caveats": "Canonical thumbnail is lower resolution; fine collector-number proof comes from separately inspected source original and primary metadata. Not physical authenticity, size, finish-response or condition certification."
+  },
+  "literalTypographyReview": {
+    "review": "foilcity-physical-literal-20261130",
+    "printedName": "AZ’s Tranquility",
+    "canonicalName": "AZ's Tranquility",
+    "printedNumber": "120/086",
+    "catalogNumber": "120/086",
+    "imageSha256": "dda62f4cb7fc6e5d8e61663104d967c54ad24f36a92288354dc60298bb04ff87"
+  }
+}

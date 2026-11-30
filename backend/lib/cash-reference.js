@@ -1,8 +1,39 @@
 const {setTimeout:sleep}=require('node:timers/promises')
-const mapping=require('./trainers-cash-reference-map.json')
+const {createHash}=require('node:crypto')
+const baseMapping=require('./trainers-cash-reference-map.json')
+const mirrorApproval=require('./trainers-mirror-approval.json')
+const extraMirrorApproval=require('./trainers-mirror-extra-approval.json')
 const SOURCE='trainers',URL='https://buy.trainers.kr/series/M3',MAX_AGE=48*3600000
 const normalize=value=>String(value??'').replace(/\s+/gu,'').toLocaleLowerCase('ko')
 const number=value=>/^\d+$/.test(String(value))?String(Number(value)):''
+const mirrorByKey=new Map(),mirrorSourceIds=new Set()
+function reviewedFinish(r){
+ if(r.setCode==='sv2a')return /^pokemon-korea:ko:BS2023014\d{3}m$/.test(r.key)&&/^sv2a-\d{1,3}-m$/.test(r.sourceId)&&r.total===165&&['C','U','R'].includes(r.rarity)&&r.finish==='monster_ball_mirror'&&r.review==='trainers-sv2a-monster-ball-physical-20261130'&&r.pattern==='repeated_ball_without_M'
+ if(r.setCode==='sv8a')return /^pokemon-korea:ko:BS2024019\d{3}m$/.test(r.key)&&/^sv8a-\d{1,3}-m$/.test(r.sourceId)&&r.total===187&&r.rarity==='-'&&r.officialRarityLiteral===''&&r.canonicalName===r.name&&r.finish==='monster_ball_mirror'&&r.review==='trainers-sv8a-monster-ball-physical-20261130'&&r.pattern==='single_ball_without_M_over_hexagons'
+ return r.setCode==='sv4a'&&r.key==='pokemon-korea:ko:BS2024001055m'&&r.sourceId==='sv4a-55-h'&&r.number==='55'&&r.printedNumber==='055'&&r.total===190&&r.rarity==='-'&&r.officialRarityLiteral===''&&r.name==='피카츄 (홀로)'&&r.canonicalName==='피카츄'&&r.finish==='grid_holo_mirror'&&r.review==='trainers-sv4a-pikachu-grid-physical-20261130'&&r.pattern==='geometric_square_holo'
+}
+function primaryMirrorImage(r){
+ const p=r.primaryEvidence,feature=r.officialFeatureImageURL
+ const file=r.setCode==='sv2a'?'SV2a/SV2a_'+r.printedNumber+'_m.webp':r.setCode==='sv8a'?'SV8a/SV8a_'+r.printedNumber+'_m.webp':'SV4a/SV4a_055m.webp'
+ if(feature!=='https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/SV/'+file+'?w=512')return false
+ if(p?.kind==='current_fetch')return r.officialImageURL===feature
+ return r.key==='pokemon-korea:ko:BS2023014150m'&&p?.kind==='previously_verified_readonly_index'&&p.currentFeatureImageHTTPStatus===403&&p.networkRequests===0&&
+  p.originalSourceURL==='https://cards.image.pokemonkorea.co.kr/data/wmimages/SV/SV2a/SV2a_150_m.png?w=512'&&r.officialImageURL===p.originalSourceURL&&p.originalSourceSha256===r.officialImageSha256&&/^[a-f0-9]{64}$/.test(p.thumbnailSha256)
+}
+if(mirrorApproval.version!=='trainers-sv2a-monster-ball-20261130'||!Array.isArray(mirrorApproval.records))throw Error('Invalid Trainers mirror approval')
+if(extraMirrorApproval.version!=='trainers-physical-finish-extra-20261130'||!Array.isArray(extraMirrorApproval.records))throw Error('Invalid Trainers extra mirror approval')
+const reviewedRecords=mirrorApproval.records.concat(extraMirrorApproval.records)
+for(const r of reviewedRecords){
+ if(!reviewedFinish(r)||r.sourceIdentity?.id!==r.sourceId||r.sourceIdentity.game!=='pokemon'||r.sourceIdentity.series!==r.setCode||r.sourceIdentity.name!==r.name||number(r.sourceIdentity.card_number)!==r.number||r.sourceIdentity.rarity!==r.rarity||r.sourceIdentity.image_url!==r.sourceImageURL||r.sourceIdentity.image_text!==null||r.sourceIdentity.min_grade_required!==null||
+ !/^https:\/\/zivkpftiydmknujgkzif[.]supabase[.]co\/storage\/v1\/object\/public\/card-images\/buysite\/[\w.-]+[.](?:jpg|png)$/.test(r.sourceImageURL)||
+ r.officialURL!=='https://pokemoncard.co.kr/cards/detail/'+r.key.split(':').at(-1)||!primaryMirrorImage(r)||number(r.printedNumber)!==r.number||
+ ![r.sourceImageSha256,r.officialImageSha256,r.officialHTMLSha256].every(x=>/^[a-f0-9]{64}$/.test(x))||mirrorByKey.has(r.key)||mirrorSourceIds.has(r.sourceId)||baseMapping.some(p=>p.key===r.key||p.sourceId===r.sourceId))throw Error('Invalid Trainers mirror approval: '+r.key)
+ mirrorByKey.set(r.key,r);mirrorSourceIds.add(r.sourceId)
+}
+const mapping=baseMapping.concat(reviewedRecords.map(r=>Object.fromEntries(['key','sourceId','name','setCode','number','total','rarity','finish'].map(k=>[k,r[k]]))))
+function approvedMirror(item){const p=mirrorByKey.get(item.key);return !!p&&['key','sourceId','name','setCode','number','total','rarity','finish'].every(k=>item[k]===p[k])}
+const mirrorLabel=item=>item.finish==='grid_holo_mirror'?'격자 홀로 미러판':'몬스터볼 미러판'
+const mirrorIdentityError=item=>Object.assign(Error('Changed Trainers mirror identity'),{code:'TRAINERS_MIRROR_IDENTITY_'+item.sourceId})
 function parseCatalog(html){
  const values=[]
  for(const match of html.matchAll(/self\.__next_f\.push\((.*?)\)<\/script>/gs)){
@@ -37,7 +68,20 @@ function uniqueRows(rows){
 function identity(item,row,total){
  return row?.game==='pokemon'&&normalize(row.series)===normalize(item.setCode)&&normalize(row.name)===normalize(item.name)&&
   number(row.card_number)===item.number&&row.rarity===item.rarity&&total===item.total&&
-  row.id===item.sourceId&&/^[a-z0-9]+-\d+$/.test(row.id)&&item.finish==='standard'&&row.min_grade_required===null
+  row.id===item.sourceId&&row.min_grade_required===null&&
+  (item.finish==='standard'?/^[a-z0-9]+-\d+$/.test(row.id):approvedMirror(item)&&Object.entries(mirrorByKey.get(item.key).sourceIdentity).every(([k,v])=>row[k]===v))
+}
+async function verifyMirrorImages(catalog,items,fetcher,pause=sleep){
+ const originals=uniqueRows(catalog.cards),reviewed=items.filter(approvedMirror)
+ for(let i=0;i<reviewed.length;i++){
+  const item=reviewed[i],p=mirrorByKey.get(item.key),original=originals.get(item.sourceId)
+  if(!identity(item,original,catalog.totals[item.setCode]))throw mirrorIdentityError(item)
+  let response
+  try{response=await fetcher(p.sourceImageURL,{timeoutMs:8000,maxBytes:2097152,contentType:/^image\/(?:jpeg|webp|png)\b/i})}
+  catch(error){throw Object.assign(new Error('Trainers reviewed mirror image unavailable',{cause:error}),{code:'TRAINERS_MIRROR_IMAGE_'+item.sourceId})}
+  if(!Buffer.isBuffer(response.bytes)||response.bytes.length>2097152||createHash('sha256').update(response.bytes).digest('hex')!==p.sourceImageSha256)throw Object.assign(Error('Changed Trainers mirror image hash'),{code:'TRAINERS_MIRROR_IMAGE_'+item.sourceId})
+  if(i+1<reviewed.length)await pause(1000)
+ }
 }
 function available(row){
  if(row.suspended!==false||!Number.isSafeInteger(row.base_price)||row.base_price<=0)return false
@@ -54,13 +98,16 @@ function buildCashRows(catalog,current,items=mapping,now=Date.now()){
   if(seen.has(item.key))throw Error('Duplicate Trainers catalog mapping')
   seen.add(item.key)
   const original=originals.get(item.sourceId),price=prices.get(item.sourceId)
-  if(!/^pokemon-korea:ko:[A-Z0-9-]+$/.test(item.key)||!identity(item,original,catalog.totals[item.setCode])||
+  if(approvedMirror(item)&&(original||price)&&(!identity(item,original,catalog.totals[item.setCode])||!identity(item,price,catalog.totals[item.setCode])))throw mirrorIdentityError(item)
+  if((!/^pokemon-korea:ko:[A-Z0-9-]+$/.test(item.key)&&!approvedMirror(item))||!identity(item,original,catalog.totals[item.setCode])||
    !identity(item,price,catalog.totals[item.setCode])||!available(original)||!available(price))continue
   result.push({key:item.key,sourceId:item.sourceId,currency:'KRW',amountMinor:price.base_price,
    kind:'cash_reference',condition:'inspection_pending',url:'https://buy.trainers.kr/series/'+encodeURIComponent(item.setCode),
    observedAt:new Date(now).toISOString(),metadata:{condition:'inspection_pending',language:'ko',setCode:item.setCode,
     number:item.number,total:item.total,name:item.name,rarity:item.rarity,finish:item.finish,capacity:'not_confirmed',
-    priceBasis:'base_cash_before_inspection',cashOrPoints:'cash',boostedPriceExcluded:true}})
+    priceBasis:'base_cash_before_inspection',cashOrPoints:'cash',boostedPriceExcluded:true,
+    ...(approvedMirror(item)?{variantLabel:mirrorLabel(item),sourceImageSha256:mirrorByKey.get(item.key).sourceImageSha256,officialImageSha256:mirrorByKey.get(item.key).officialImageSha256,officialURL:mirrorByKey.get(item.key).officialURL,
+     ...(item.setCode!=='sv2a'?{canonicalName:mirrorByKey.get(item.key).canonicalName,primaryRarityLiteral:mirrorByKey.get(item.key).officialRarityLiteral}:{})}:{})}})
  }
  return result
 }
@@ -83,7 +130,7 @@ async function replaceCashRows(rows,pool){
 async function cashReferences({key,grade,country},options={}){
  const db=options.pool?null:require('./db')
  const enabled=options.enabled??(db.dialect==='postgres'&&process.env.POCKETBOOK_MARKET_PRICE_HISTORY==='1')
- if(!enabled||country!=='KR'||grade!=='raw'||!/^pokemon-korea:ko:[A-Z0-9-]+$/.test(key))return []
+ if(!enabled||country!=='KR'||grade!=='raw'||(!/^pokemon-korea:ko:[A-Z0-9-]+$/.test(key)&&!mirrorByKey.has(key)))return []
  const item=mapping.find(row=>row.key===key)
  if(!item)return []
  const now=options.now??Date.now()
@@ -91,7 +138,7 @@ async function cashReferences({key,grade,country},options={}){
   const [rows]=await (options.pool??db.getPool()).execute("SELECT source_card_id,currency,amount_minor,source_url,observed_at,metadata FROM market_cash_references WHERE catalog_key=? AND source='trainers' AND observed_at>=CURRENT_TIMESTAMP-INTERVAL '48 hours' AND observed_at<=CURRENT_TIMESTAMP",[key])
   return rows.filter(r=>r.source_card_id===item.sourceId&&r.currency==='KRW'&&Number.isSafeInteger(r.amount_minor)&&r.amount_minor>0&&
    Number.isFinite(Date.parse(r.observed_at))&&Date.parse(r.observed_at)<=now&&now-Date.parse(r.observed_at)<=MAX_AGE&&r.metadata?.condition==='inspection_pending'&&r.metadata?.priceBasis==='base_cash_before_inspection'&&r.metadata?.finish===item.finish&&normalize(r.metadata?.name)===normalize(item.name)&&r.metadata?.setCode===item.setCode&&r.metadata?.number===item.number&&r.metadata?.total===item.total&&
-   r.source_url==='https://buy.trainers.kr/series/'+encodeURIComponent(item.setCode)).map(r=>({source:'trainers',sourceCountry:'KR',inspectionRequired:true,conditionNote:'국내 매입처 기준 · 검수 전 현금 기준가 · 상태 검수 후 감액될 수 있습니다',seller:'트레이너스',kind:'cash_reference',
+   r.source_url==='https://buy.trainers.kr/series/'+encodeURIComponent(item.setCode)&&(!approvedMirror(item)||(r.metadata?.variantLabel===mirrorLabel(item)&&r.metadata?.sourceImageSha256===mirrorByKey.get(item.key).sourceImageSha256))).map(r=>({source:'trainers',sourceCountry:'KR',inspectionRequired:true,conditionNote:'국내 매입처 기준 · '+(approvedMirror(item)?mirrorLabel(item)+' · ':'')+'검수 전 현금 기준가 · 상태 검수 후 감액될 수 있습니다',seller:'트레이너스',kind:'cash_reference',
     label:'검수 전 현금 매입 기준가',currency:r.currency,amountMinor:r.amount_minor,url:r.source_url,observedAt:r.observed_at,
     condition:'inspection_pending',notice:'실물 검수 후 상태에 따라 감액되거나 매입이 거절될 수 있습니다. 확정 매입가가 아닙니다.'}))
  }catch(error){console.error('Cash reference lookup failed',error.code||'UNKNOWN');return []}
@@ -105,6 +152,7 @@ async function refreshCashReferences(now=Date.now(),options={}){
  if(catalog.cards.length<1000)throw Error('Incomplete Trainers catalog')
  const ids=new Set(catalog.cards.map(x=>x.id))
  if(mapping.some(x=>!ids.has(x.sourceId)))throw Error('Incomplete Trainers catalog: missing mapped card')
+ await verifyMirrorImages(catalog,mapping,fetcher,options.sleep??sleep)
  const expected=mapping.map(x=>x.sourceId)
  const current=[]
  for(let i=0;i<expected.length;i+=100){
@@ -121,4 +169,4 @@ async function refreshCashReferences(now=Date.now(),options={}){
  console.log('Trainers cash references refreshed',rows.length)
  return rows.length
 }
-module.exports={parseCatalog,buildCashRows,replaceCashRows,cashReferences,refreshCashReferences}
+module.exports={parseCatalog,buildCashRows,replaceCashRows,cashReferences,refreshCashReferences,verifyMirrorImages}

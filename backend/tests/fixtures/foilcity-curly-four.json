@@ -1,0 +1,410 @@
+[
+  {
+    "catalogKey": "tcgdex:en:me02.5-237",
+    "language": "en",
+    "name": "Hop's Trevenant",
+    "setCode": "me02.5",
+    "setName": "Ascended Heroes",
+    "printedNumber": "237",
+    "printedTotal": "217",
+    "finish": "h",
+    "productId": 5469,
+    "conditionId": 1054,
+    "condition": "NM - Near Mint",
+    "sourceURL": "https://foilcitycards.com/products/hops-trevenant-237-217/",
+    "sourceTitle": "Hop's Trevenant - 237/217 (Ascended Heroes)",
+    "languageProof": {
+      "productUrl": "https://foilcitycards.com/products/hops-trevenant-237-217/",
+      "merchantTitle": "Hop's Trevenant - 237/217 (Ascended Heroes)",
+      "imageUrl": "https://foilcitycards.com/site/assets/files/5469/676049_in_1000x1000.600x0.jpg",
+      "imageAlt": "Hop's Trevenant - 237/217 (Ascended Heroes)",
+      "observedAt": "2026-11-30T03:27:20.509860+00:00",
+      "productId": "5469",
+      "imageFile": "me02.5-237.jpg",
+      "language": "English",
+      "printedName": "Hop’s Trevenant",
+      "printedCollectorNumber": "237/217",
+      "printedLanguageMark": "ASC EN",
+      "visualEnglishEvidence": "Horrifying Revenge; Corner",
+      "status": "verified_match",
+      "productIdSource": "Public product-page button and const productId; not inferred from image path",
+      "expectedCollectorNumber": "237/217",
+      "productTitleMatchedToImageAlt": true,
+      "imageSha256": "35cd210a9bb065aadde3ddb256f359c6315c59b31f36a646ce37fd1f44807a1d"
+    },
+    "primary": {
+      "id": "me02.5-237",
+      "setId": "me02.5",
+      "localId": "237",
+      "sourcePath": "data/Mega Evolution/Ascended Heroes/237.ts",
+      "sourceSha256": "649c9dceea8d935430b12670b8971929174b5981b96adbe5a6d880125829b2a5",
+      "nativeLiteralNameEn": "Hop's Trevenant",
+      "nativeLiteralRarity": "Illustration rare",
+      "category": "Pokemon",
+      "energyType": null,
+      "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 869848,\n\t\t\t\ttcgplayer: 676049\n\t\t\t}\n\t\t}\n\t]",
+      "variantEntries": [
+        {
+          "type": "holo",
+          "size": null,
+          "stampLiteral": null,
+          "foilLiteral": null,
+          "subtypeLiteral": null,
+          "propertyKeys": [
+            "type",
+            "thirdParty"
+          ]
+        }
+      ],
+      "legacyVariantFlags": null,
+      "variantModel": "typed-array",
+      "set": {
+        "path": "data/Mega Evolution/Ascended Heroes.ts",
+        "sha256": "f04558c2cf5f81b985d7a09c6f7b0380fc4bade1b562e7d3511766631ee717ad",
+        "nameEn": "Ascended Heroes",
+        "officialCountLiteral": "217"
+      },
+      "mapNameForComparisonOnly": "Hop's Trevenant",
+      "mapRarityForComparisonOnly": "Illustration rare",
+      "mapVariantCodesForComparisonOnly": [
+        [
+          "h",
+          869848
+        ]
+      ]
+    },
+    "sourceObservation": {
+      "url": "https://foilcitycards.com/products/hops-trevenant-237-217/",
+      "httpStatus": 200,
+      "requestedAt": "2026-11-30T03:27:12.640484+00:00",
+      "observedAt": "2026-11-30T03:27:13.799264+00:00",
+      "sha256": "7bbfdc91612f448baa9a8cc38db9c883bfd1a22b797e040b44add83aea681d62",
+      "file": "/home/ubuntu/pb-market-expand-c-en-20261130/foilcity-additional/details/me02.5-237.html"
+    },
+    "independentVisualReview": {
+      "reviewer": "foil_image_qa_c",
+      "scenarioId": "VIS-me02.5-237",
+      "reviewedAt": "2026-11-30T03:29:04.6543538Z",
+      "verdict": "PASS_IDENTITY",
+      "imageSha256": "35cd210a9bb065aadde3ddb256f359c6315c59b31f36a646ce37fd1f44807a1d",
+      "caveats": [
+        "Image identity only; no authentication of physical item, condition, scale or measured foil response",
+        "Typed primary holo variant supplies finish evidence; photo appearance is not sufficient alone"
+      ]
+    },
+    "literalTypographyReview": {
+      "review": "foilcity-physical-literal-20261130",
+      "printedName": "Hop’s Trevenant",
+      "canonicalName": "Hop's Trevenant",
+      "printedNumber": "237/217",
+      "catalogNumber": "237/217",
+      "imageSha256": "35cd210a9bb065aadde3ddb256f359c6315c59b31f36a646ce37fd1f44807a1d"
+    }
+  },
+  {
+    "catalogKey": "tcgdex:en:me02.5-239",
+    "language": "en",
+    "name": "Team Rocket's Dugtrio",
+    "setCode": "me02.5",
+    "setName": "Ascended Heroes",
+    "printedNumber": "239",
+    "printedTotal": "217",
+    "finish": "h",
+    "productId": 5325,
+    "conditionId": 1054,
+    "condition": "NM - Near Mint",
+    "sourceURL": "https://foilcitycards.com/products/team-rockets-dugtrio-239-217/",
+    "sourceTitle": "Team Rocket's Dugtrio - 239/217 (Ascended Heroes)",
+    "languageProof": {
+      "productUrl": "https://foilcitycards.com/products/team-rockets-dugtrio-239-217/",
+      "merchantTitle": "Team Rocket's Dugtrio - 239/217 (Ascended Heroes)",
+      "imageUrl": "https://foilcitycards.com/site/assets/files/5325/676051_800x.600x0.jpg",
+      "imageAlt": "Team Rocket's Dugtrio - 239/217 (Ascended Heroes)",
+      "observedAt": "2026-11-30T03:27:33.629852+00:00",
+      "productId": "5325",
+      "imageFile": "me02.5-239.jpg",
+      "language": "English",
+      "printedName": "Team Rocket’s Dugtrio",
+      "printedCollectorNumber": "239/217",
+      "printedLanguageMark": "ASC EN",
+      "visualEnglishEvidence": "Holes; Mud Shot",
+      "status": "verified_match",
+      "productIdSource": "Public product-page button and const productId; not inferred from image path",
+      "expectedCollectorNumber": "239/217",
+      "productTitleMatchedToImageAlt": true,
+      "imageSha256": "40532272ce925a82aeb1fb4dc0efe98f0f1ef0ea98591c04a593b8c1a89d0789"
+    },
+    "primary": {
+      "id": "me02.5-239",
+      "setId": "me02.5",
+      "localId": "239",
+      "sourcePath": "data/Mega Evolution/Ascended Heroes/239.ts",
+      "sourceSha256": "830658f88c43bbd2bf151c5d3165e6bb90fd3538b4724d0b41d83f65e6164841",
+      "nativeLiteralNameEn": "Team Rocket's Dugtrio",
+      "nativeLiteralRarity": "Illustration rare",
+      "category": "Pokemon",
+      "energyType": null,
+      "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 869850,\n\t\t\t\ttcgplayer: 676051\n\t\t\t}\n\t\t}\n\t]",
+      "variantEntries": [
+        {
+          "type": "holo",
+          "size": null,
+          "stampLiteral": null,
+          "foilLiteral": null,
+          "subtypeLiteral": null,
+          "propertyKeys": [
+            "type",
+            "thirdParty"
+          ]
+        }
+      ],
+      "legacyVariantFlags": null,
+      "variantModel": "typed-array",
+      "set": {
+        "path": "data/Mega Evolution/Ascended Heroes.ts",
+        "sha256": "f04558c2cf5f81b985d7a09c6f7b0380fc4bade1b562e7d3511766631ee717ad",
+        "nameEn": "Ascended Heroes",
+        "officialCountLiteral": "217"
+      },
+      "mapNameForComparisonOnly": "Team Rocket's Dugtrio",
+      "mapRarityForComparisonOnly": "Illustration rare",
+      "mapVariantCodesForComparisonOnly": [
+        [
+          "h",
+          869850
+        ]
+      ]
+    },
+    "sourceObservation": {
+      "url": "https://foilcitycards.com/products/team-rockets-dugtrio-239-217/",
+      "httpStatus": 200,
+      "requestedAt": "2026-11-30T03:27:25.609666+00:00",
+      "observedAt": "2026-11-30T03:27:26.858053+00:00",
+      "sha256": "7b934c2bf5de6882894adfeab72f21fa592adf3723f7723eb4547ab80c315bd3",
+      "file": "/home/ubuntu/pb-market-expand-c-en-20261130/foilcity-additional/details/me02.5-239.html"
+    },
+    "independentVisualReview": {
+      "reviewer": "foil_image_qa_c",
+      "scenarioId": "VIS-me02.5-239",
+      "reviewedAt": "2026-11-30T03:29:04.6553374Z",
+      "verdict": "PASS_IDENTITY",
+      "imageSha256": "40532272ce925a82aeb1fb4dc0efe98f0f1ef0ea98591c04a593b8c1a89d0789",
+      "caveats": [
+        "Image identity only; no authentication of physical item, condition, scale or measured foil response",
+        "Typed primary holo variant supplies finish evidence; photo appearance is not sufficient alone"
+      ]
+    },
+    "literalTypographyReview": {
+      "review": "foilcity-physical-literal-20261130",
+      "printedName": "Team Rocket’s Dugtrio",
+      "canonicalName": "Team Rocket's Dugtrio",
+      "printedNumber": "239/217",
+      "catalogNumber": "239/217",
+      "imageSha256": "40532272ce925a82aeb1fb4dc0efe98f0f1ef0ea98591c04a593b8c1a89d0789"
+    }
+  },
+  {
+    "catalogKey": "tcgdex:en:me02.5-249",
+    "language": "en",
+    "name": "Larry's Staraptor",
+    "setCode": "me02.5",
+    "setName": "Ascended Heroes",
+    "printedNumber": "249",
+    "printedTotal": "217",
+    "finish": "h",
+    "productId": 7901,
+    "conditionId": 1054,
+    "condition": "NM - Near Mint",
+    "sourceURL": "https://foilcitycards.com/products/larrys-staraptor-249-217-ascended-heroes/",
+    "sourceTitle": "Larry's Staraptor - 249/217 (Ascended Heroes)",
+    "languageProof": {
+      "productUrl": "https://foilcitycards.com/products/larrys-staraptor-249-217-ascended-heroes/",
+      "merchantTitle": "Larry's Staraptor - 249/217 (Ascended Heroes)",
+      "imageUrl": "https://foilcitycards.com/site/assets/files/7901/1600_-_2026-09-20t155946_986.600x0.jpg",
+      "imageAlt": "Larry's Staraptor - 249/217 (Ascended Heroes)",
+      "observedAt": "2026-11-30T03:29:03.626979+00:00",
+      "productId": "7901",
+      "imageFile": "me02.5-249.jpg",
+      "language": "English",
+      "printedName": "Larry’s Staraptor",
+      "printedCollectorNumber": "249/217",
+      "printedLanguageMark": "ASC EN",
+      "visualEnglishEvidence": "Facade; Feathery Strike",
+      "status": "verified_match",
+      "productIdSource": "Public product-page button and const productId; not inferred from image path",
+      "expectedCollectorNumber": "249/217",
+      "productTitleMatchedToImageAlt": true,
+      "imageSha256": "1b2ca7d17c4da4a6cfb27a38f53539806b1415ad7d330ff78374efac9e3e03d2"
+    },
+    "primary": {
+      "id": "me02.5-249",
+      "setId": "me02.5",
+      "localId": "249",
+      "sourcePath": "data/Mega Evolution/Ascended Heroes/249.ts",
+      "sourceSha256": "ed34b4b8ef193581df2fb5f9df4f6e6d6033f5e3bd633d823091844bbf67306f",
+      "nativeLiteralNameEn": "Larry's Staraptor",
+      "nativeLiteralRarity": "Illustration rare",
+      "category": "Pokemon",
+      "energyType": null,
+      "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 869860,\n\t\t\t\ttcgplayer: 676061\n\t\t\t}\n\t\t}\n\t]",
+      "variantEntries": [
+        {
+          "type": "holo",
+          "size": null,
+          "stampLiteral": null,
+          "foilLiteral": null,
+          "subtypeLiteral": null,
+          "propertyKeys": [
+            "type",
+            "thirdParty"
+          ]
+        }
+      ],
+      "legacyVariantFlags": null,
+      "variantModel": "typed-array",
+      "set": {
+        "path": "data/Mega Evolution/Ascended Heroes.ts",
+        "sha256": "f04558c2cf5f81b985d7a09c6f7b0380fc4bade1b562e7d3511766631ee717ad",
+        "nameEn": "Ascended Heroes",
+        "officialCountLiteral": "217"
+      },
+      "mapNameForComparisonOnly": "Larry's Staraptor",
+      "mapRarityForComparisonOnly": "Illustration rare",
+      "mapVariantCodesForComparisonOnly": [
+        [
+          "h",
+          869860
+        ]
+      ]
+    },
+    "sourceObservation": {
+      "url": "https://foilcitycards.com/products/larrys-staraptor-249-217-ascended-heroes/",
+      "httpStatus": 200,
+      "requestedAt": "2026-11-30T03:28:56.008595+00:00",
+      "observedAt": "2026-11-30T03:28:57.103935+00:00",
+      "sha256": "d938fcf4aca8aa4bdf3efbfda7126e44b3ea55bcb328d12497d589c1d53ba8a8",
+      "file": "/home/ubuntu/pb-market-expand-c-en-20261130/foilcity-additional/details/me02.5-249.html"
+    },
+    "independentVisualReview": {
+      "reviewer": "foil_image_qa_c",
+      "scenarioId": "VIS-me02.5-249",
+      "reviewedAt": "2026-11-30T03:29:47.8272973Z",
+      "verdict": "PASS_IDENTITY",
+      "imageSha256": "1b2ca7d17c4da4a6cfb27a38f53539806b1415ad7d330ff78374efac9e3e03d2",
+      "caveats": [
+        "Image identity only; no authentication of physical item, condition, scale or measured foil response",
+        "Typed primary holo variant supplies finish evidence; photo appearance is not sufficient alone"
+      ]
+    },
+    "literalTypographyReview": {
+      "review": "foilcity-physical-literal-20261130",
+      "printedName": "Larry’s Staraptor",
+      "canonicalName": "Larry's Staraptor",
+      "printedNumber": "249/217",
+      "catalogNumber": "249/217",
+      "imageSha256": "1b2ca7d17c4da4a6cfb27a38f53539806b1415ad7d330ff78374efac9e3e03d2"
+    }
+  },
+  {
+    "catalogKey": "tcgdex:en:me02.5-286",
+    "language": "en",
+    "name": "N's Zoroark ex",
+    "setCode": "me02.5",
+    "setName": "Ascended Heroes",
+    "printedNumber": "286",
+    "printedTotal": "217",
+    "finish": "h",
+    "productId": 8481,
+    "conditionId": 1054,
+    "condition": "NM - Near Mint",
+    "sourceURL": "https://foilcitycards.com/products/ns-zoroark-ex-286-217-ascended-heroes/",
+    "sourceTitle": "N's Zoroark EX - 286/217 (Ascended Heroes)",
+    "languageProof": {
+      "productUrl": "https://foilcitycards.com/products/ns-zoroark-ex-286-217-ascended-heroes/",
+      "merchantTitle": "N's Zoroark EX - 286/217 (Ascended Heroes)",
+      "imageUrl": "https://foilcitycards.com/site/assets/files/8481/1600_9.600x0.jpg",
+      "imageAlt": "N's Zoroark EX - 286/217 (Ascended Heroes)",
+      "observedAt": "2026-11-30T03:30:33.512315+00:00",
+      "productId": "8481",
+      "imageFile": "me02.5-286.jpg",
+      "language": "English",
+      "printedName": "N’s Zoroark ex",
+      "printedCollectorNumber": "286/217",
+      "printedLanguageMark": "ASC EN",
+      "visualEnglishEvidence": "Trade; Night Joker",
+      "status": "verified_match",
+      "productIdSource": "Public product-page button and const productId; not inferred from image path",
+      "expectedCollectorNumber": "286/217",
+      "productTitleMatchedToImageAlt": true,
+      "imageSha256": "fa9163a9d5c385dcd1e08f474e8266d6d8dd56e57dad7b5ea26329e72325dd58"
+    },
+    "primary": {
+      "id": "me02.5-286",
+      "setId": "me02.5",
+      "localId": "286",
+      "sourcePath": "data/Mega Evolution/Ascended Heroes/286.ts",
+      "sourceSha256": "6515273436d546e1789ec24f7fd0a12e96e4026ea0efa0dd234a8fe0fc442d6b",
+      "nativeLiteralNameEn": "N's Zoroark ex",
+      "nativeLiteralRarity": "Special illustration rare",
+      "category": "Pokemon",
+      "energyType": null,
+      "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 869897,\n\t\t\t\ttcgplayer: 676098\n\t\t\t}\n\t\t}\n\t]",
+      "variantEntries": [
+        {
+          "type": "holo",
+          "size": null,
+          "stampLiteral": null,
+          "foilLiteral": null,
+          "subtypeLiteral": null,
+          "propertyKeys": [
+            "type",
+            "thirdParty"
+          ]
+        }
+      ],
+      "legacyVariantFlags": null,
+      "variantModel": "typed-array",
+      "set": {
+        "path": "data/Mega Evolution/Ascended Heroes.ts",
+        "sha256": "f04558c2cf5f81b985d7a09c6f7b0380fc4bade1b562e7d3511766631ee717ad",
+        "nameEn": "Ascended Heroes",
+        "officialCountLiteral": "217"
+      },
+      "mapNameForComparisonOnly": "N's Zoroark ex",
+      "mapRarityForComparisonOnly": "Special illustration rare",
+      "mapVariantCodesForComparisonOnly": [
+        [
+          "h",
+          869897
+        ]
+      ]
+    },
+    "sourceObservation": {
+      "url": "https://foilcitycards.com/products/ns-zoroark-ex-286-217-ascended-heroes/",
+      "httpStatus": 200,
+      "requestedAt": "2026-11-30T03:30:25.684074+00:00",
+      "observedAt": "2026-11-30T03:30:26.782218+00:00",
+      "sha256": "b902d9cebf636a5800295610554d2beea9726ed92979aad35a4035d92f072c73",
+      "file": "/home/ubuntu/pb-market-expand-c-en-20261130/foilcity-additional/details/me02.5-286.html"
+    },
+    "independentVisualReview": {
+      "reviewer": "foil_image_qa_c",
+      "scenarioId": "VIS-me02.5-286",
+      "reviewedAt": "2026-11-30T03:31:46.8432493Z",
+      "verdict": "PASS_IDENTITY",
+      "imageSha256": "fa9163a9d5c385dcd1e08f474e8266d6d8dd56e57dad7b5ea26329e72325dd58",
+      "caveats": [
+        "Image identity only; no authentication of physical item, condition, scale or measured foil response",
+        "Typed primary holo variant supplies finish evidence; photo appearance is not sufficient alone"
+      ]
+    },
+    "literalTypographyReview": {
+      "review": "foilcity-physical-literal-20261130",
+      "printedName": "N’s Zoroark ex",
+      "canonicalName": "N's Zoroark ex",
+      "printedNumber": "286/217",
+      "catalogNumber": "286/217",
+      "imageSha256": "fa9163a9d5c385dcd1e08f474e8266d6d8dd56e57dad7b5ea26329e72325dd58"
+    }
+  }
+]
