@@ -1,6 +1,7 @@
 const crypto=require('node:crypto'),{setTimeout:sleep}=require('node:timers/promises')
 const literalApproved=require('./f2f-literal-plain-approved.json')
-const references=[...require('./f2f-cash-reference-map.json'),...literalApproved]
+const nativeApproved=require('./f2f-native-literal-approved.json')
+const references=[...require('./f2f-cash-reference-map.json'),...literalApproved,...nativeApproved]
 const VERSION='f0a6f1372a10a947a0a8439d0c33393289f1bdb80dc5342bdddd70d6d58e10ec',AGE=48*3600000
 const APOSTROPHE_VERSION='1bb021087dc1db0b41e073e6a8f40b4a1a76dcd0b1bba389f8d1cb7af174e68b',APOSTROPHE_REVIEW='apostrophe-primary-20261129'
 const apostropheApprovals=new Map(require('./f2f-apostrophe-approved.json').map(r=>[r.sourceVariantId,r]))
@@ -9,6 +10,8 @@ const printedApprovals=new Map(require('./f2f-printed-alias-approved.json').map(
 const GX_VERSION='5e4a9d4860599ce4674bab2dad1983dd3246764860d319a926e096654e4757c7',GX_REVIEW='manufacturer-sm3-gx-primary-20261130'
 const LITERAL_VERSION='184ec89d2d7065cf3419e1f2dd2f68e6005bbc2825bd8ba69a27c728d073e0e9',LITERAL_REVIEW='literal-plain-cache-20261130T053631Z'
 const literalApprovals=new Map(literalApproved.map(r=>[r.sourceVariantId,r]))
+const NATIVE_VERSION='e8c50f0cafe4ac01a5a87dcd3f78962f83e99b4ed932a970056c089487d0c3cb',NATIVE_REVIEW='native-literal-catalog-gap-20261130'
+const nativeApprovals=new Map(nativeApproved.map(r=>[r.sourceVariantId,r]))
 const gxApprovalBytes=require('node:fs').readFileSync(require.resolve('./f2f-manufacturer-gx-approved.json'))
 if(crypto.createHash('sha256').update(gxApprovalBytes).digest('hex')!=='def232a20835c9b3b53d176ac00ce42acf9d02b5f46afa26b356a673f615e55c')throw Error('Changed frozen F2F manufacturer approval')
 const gxApprovals=new Map(JSON.parse(gxApprovalBytes).map(r=>[r.sourceVariantId,r]))
@@ -22,6 +25,7 @@ const stamp=s=>s instanceof Date?s.getTime():Date.parse(s)
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex')
 const stable=x=>x&&typeof x==='object'?Array.isArray(x)?x.map(stable):Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x
 if(literalApprovals.size!==211||new Set(literalApproved.map(r=>r.catalogKey)).size!==174||sha(JSON.stringify(stable(literalApproved)))!=='9d829096cf068a92fd6a00f55c62f173fdcce7ca9a3f75612c3dbccca6e85526')throw Error('Changed frozen F2F literal plain approval')
+if(nativeApprovals.size!==596||new Set(nativeApproved.map(r=>r.catalogKey)).size!==437||sha(JSON.stringify(stable(nativeApproved)))!=='47f9093dc6ab74d0eae9b358139e3aac9994f698f16ef12cac1029b7c15c6539')throw Error('Changed frozen F2F native literal approval')
 const columns=['catalog_key','source','source_product_id','source_variant_id','language','currency','amount_minor','condition_label','finish','edition','source_country','condition_note','inspection_required','payout_basis','language_proof','identity_proof','source_url','buying_quantity','observed_at','expires_at']
 const jsonFields=new Set(['payout_basis','language_proof','identity_proof'])
 let inFlight
@@ -125,19 +129,41 @@ function validLiteralPlainProof(r){
 function literalPhysicalFields(p){
  return Object.fromEntries(Object.entries(p).filter(([k,v])=>/stamp|edition|size|foil|subtype|finish|print|promo|qualifier/i.test(k)&&v!==null&&v!==undefined&&v!==''&&(!Array.isArray(v)||v.length)&&(!(v&&typeof v==='object'&&!Array.isArray(v))||Object.keys(v).length)))
 }
+const nativeHash=r=>sha(JSON.stringify(stable(r.nativeLiteralProof)))
+function plainNativeTitle(r){
+ const rarity=typeof r.rarity==='string'?r.rarity:Array.isArray(r.rarity)&&r.rarity.length===0?'':null
+ if(rarity===null)return false
+ const prefix=r.cardName+' - '+r.printedNumber+'/'+r.printedTotal+' - '+rarity+' ',suffix=r.title.slice(prefix.length)
+ return r.title.startsWith(prefix)&&/^\[[A-Za-z0-9.-]+\] \[(?:Non-Holo|Holo|Reverse Holo)\]$/.test(suffix)&&suffix.endsWith('['+r.finish+']')
+}
+function validNativeLiteralProof(r){
+ const expected=nativeApprovals.get(r.sourceVariantId),p=r.nativeLiteralProof
+ if(!expected||!p||r.candidateVersion!==NATIVE_VERSION||r.editionAmbiguityReview!==NATIVE_REVIEW||p.reviewId!==NATIVE_REVIEW||
+  r.literalPlainProof||r.gxManufacturerProof||r.printedAliasProof||r.nameNormalizationProof||sha(JSON.stringify(stable(r)))!==sha(JSON.stringify(stable(expected)))||!plainNativeTitle(r))return false
+ const prior=p.priorCatalogProjection,entries=p.nativeVariantEntries
+ return p.primaryCommit==='f4c5c759a18d154fba6de71d96c49a56eac73602'&&p.nativeVariantModel==='typed-array'&&!p.nativeLegacyVariantFlags&&
+  Array.isArray(prior.variantCodes)&&prior.variantCodes.every(v=>['n','h','r'].includes(v))&&
+  (!prior.printedNumber||number(prior.printedNumber)===number(r.printedNumber))&&(!prior.printedTotal||number(prior.printedTotal)===number(r.printedTotal))&&
+  Array.isArray(entries)&&entries.length>0&&entries.every(e=>['normal','holo','reverse'].includes(e.type)&&[null,'standard'].includes(e.size)&&!e.stampLiteral&&!e.foilLiteral&&!e.subtypeLiteral&&Array.isArray(e.propertyKeys)&&e.propertyKeys.every(k=>['type','size','thirdParty'].includes(k)))&&
+  entries.filter(e=>e.type===({n:'normal',h:'holo',r:'reverse'}[r.finishCode])).length===1&&r.canonicalVariantCodeProof.every(v=>['n','h','r'].includes(v))&&
+  p.sourceLanguage==='English'&&p.sourceProductType==='Singles'&&p.sourceAvailability==='Available'&&Array.isArray(p.sourceEdition)&&p.sourceEdition.length===0&&p.vendorFoilOption===r.finish&&
+  [p.primaryCardSha256,p.primarySetSha256,p.sourcePageSha256,p.nativeSourceSha256,p.catalogSourceSha256,p.nativeArchiveSha256].every(s=>/^[a-f0-9]{64}$/.test(s))
+}
 function validLiteralSource(r,p){
- const proof=r.literalPlainProof,variant=p.variants?.find(v=>v.id===r.sourceVariantId),forbidden=/promo|first.edition|1st.edition|shadowless|stamp|prerelease|staff|winner|oversiz|jumbo|world.championship|championship.deck/i
- return p.PKM_Foil_Option===r.finish&&JSON.stringify(stable(literalPhysicalFields(p)))===JSON.stringify(stable(proof.sourcePhysicalFields))&&
+ const proof=r.literalPlainProof??r.nativeLiteralProof,variant=p.variants?.find(v=>v.id===r.sourceVariantId),forbidden=/promo|first.edition|1st.edition|shadowless|stamp|prerelease|staff|winner|oversiz|jumbo|world.championship|championship.deck/i
+ const physicalCaption=/\b(?:cosmo|cosmos|cracked[ -]?ice|galaxy|sequin|crosshatch|target|walmart|costco|gamestop|best[ -]?buy|exclusive|theme[ -]?deck|battle[ -]?deck)\b/i
+ return (!r.nativeLiteralProof||p.General_Card_Language===proof.sourceGeneralCardLanguage)&&p.PKM_Foil_Option===r.finish&&JSON.stringify(stable(literalPhysicalFields(p)))===JSON.stringify(stable(proof.sourcePhysicalFields))&&
   JSON.stringify({id:variant?.id,selectedOptions:variant?.selectedOptions,sku:variant?.sku??null})===JSON.stringify(proof.sourceVariant)&&
+  (!r.nativeLiteralProof||(!physicalCaption.test(p.title+' '+p.handle)&&!p.variants.some(v=>physicalCaption.test((v.sku??'')+' '+(v.image?.altText??'')))))&&
   !forbidden.test(p.title+' '+p.Set+' '+p.handle)&&!p.variants.some(v=>forbidden.test((v.sku??'')+' '+(v.image?.altText??'')))
 }
 function validLiteralPersistedProof(r,p){
- return p.literalPlainApprovalHash===literalHash(r)&&p.name===r.canonicalName&&p.setCode===r.canonicalSetCode&&p.setName===r.canonicalSetName&&
+ return (r.nativeLiteralProof?p.nativeLiteralApprovalHash===nativeHash(r):p.literalPlainApprovalHash===literalHash(r))&&p.name===r.canonicalName&&p.setCode===r.canonicalSetCode&&p.setName===r.canonicalSetName&&
   p.nativeSnapshotSha===r.nativeSnapshotSha&&p.catalogSnapshotSha===r.catalogSnapshotSha&&p.editionSpecific===false&&JSON.stringify(p.canonicalVariantCodeProof)===JSON.stringify(r.canonicalVariantCodeProof)
 }
 function validReference(r){
  return /^tcgdex:en:[\w.-]+$/.test(r.catalogKey)&&/^gid:\/\/shopify\/Product\/\d+$/.test(r.sourceProductId)&&/^gid:\/\/shopify\/ProductVariant\/\d+$/.test(r.sourceVariantId)&&
-  ((((r.candidateVersion===VERSION&&r.editionAmbiguityReview==='final-20261129T1100Z'&&!r.nameNormalizationProof)||validApostropheProof(r))&&!r.printedAliasProof)||validPrintedProof(r)||validGXProof(r)||validLiteralPlainProof(r))&&(!r.gxManufacturerProof||validGXProof(r))&&(!r.literalPlainProof||validLiteralPlainProof(r))&&r.notEditionSpecificOffer===true&&r.language==='English'&&r.currency==='CAD'&&r.condition==='NM'&&
+  ((((r.candidateVersion===VERSION&&r.editionAmbiguityReview==='final-20261129T1100Z'&&!r.nameNormalizationProof)||validApostropheProof(r))&&!r.printedAliasProof)||validPrintedProof(r)||validGXProof(r)||validLiteralPlainProof(r)||validNativeLiteralProof(r))&&(!r.gxManufacturerProof||validGXProof(r))&&(!r.literalPlainProof||validLiteralPlainProof(r))&&(!r.nativeLiteralProof||validNativeLiteralProof(r))&&r.notEditionSpecificOffer===true&&r.language==='English'&&r.currency==='CAD'&&r.condition==='NM'&&
   (FINISH[r.finish]===r.finishCode||validGXProof(r)&&r.finish==='Ultra'&&r.finishCode==='h')&&r.canonicalVariantCodeProof?.includes(r.finishCode)&&!r.canonicalVariantCodeProof.some(v=>/first.edition|shadowless|prerelease|stamp/i.test(v))&&
   samePrintedName(r,r.cardName,r.canonicalName)&&samePrintedSet(r,r.setName,r.canonicalSetName)&&
   number(r.printedNumber)!==null&&number(r.printedTotal)!==null&&number(r.printedNumber)===number(r.canonicalNativeCollectorNumber)&&number(r.listingNumber)===number(r.canonicalNativeCollectorNumber)&&
@@ -185,7 +211,7 @@ async function collectReferences(items=references,dependencies={}){
    const digest=sha(JSON.stringify(stable(h._source)))
    if(hashes.has(h._id)&&hashes.get(h._id)!==digest)throw Error('F2F conflicting product payload')
    hashes.set(h._id,digest)
-   if(expected.has(h._id))found.set(h._id,{product:projected(h._source,!!expected.get(h._id).literalPlainProof),pageSha256:sha(result.bytes),url,payloadSha256:digest})
+   if(expected.has(h._id))found.set(h._id,{product:projected(h._source,!!(expected.get(h._id).literalPlainProof||expected.get(h._id).nativeLiteralProof)),pageSha256:sha(result.bytes),url,payloadSha256:digest})
   }
   return parsed
  }
@@ -218,10 +244,10 @@ function buildCashRows(documents,items=references,now=Date.now()){
   const observation=documents.get(r.sourceProductId),p=observation?.product
   if(!p)throw Error('F2F mapped source missing')
   if(p.Language!=='English'||(p.General_Card_Language&&p.General_Card_Language!=='English')||p.product_type!=='Singles'||!Array.isArray(p['Game Type'])||!p['Game Type'].some(x=>['Pokémon','Pokemon'].includes(x))||
-   !samePrintedTitle(r,p.title,r.title)||p.handle!==r.handle||!samePrintedSet(r,p.Set,r.setName)||!samePrintedName(r,p['Card Name'],r.cardName)||p['Collector Number']!==r.collectorNumber||p.Finish!==r.finish||p.Rarity!==r.rarity||
+   !samePrintedTitle(r,p.title,r.title)||p.handle!==r.handle||!samePrintedSet(r,p.Set,r.setName)||!samePrintedName(r,p['Card Name'],r.cardName)||p['Collector Number']!==r.collectorNumber||p.Finish!==r.finish||(r.nativeLiteralProof?JSON.stringify(stable(p.Rarity))!==JSON.stringify(stable(r.rarity)):p.Rarity!==r.rarity)||
    !Array.isArray(p.Edition)||p.Edition.length!==0||![0,1].includes(p.publishedF2FSell))throw Error('F2F printing identity or language conflict')
   if((r.nameNormalizationProof||r.printedAliasProof||r.gxManufacturerProof)&&p.PKM_Foil_Option!==r.finish)throw Error('F2F physical finish label changed')
-  if(r.literalPlainProof&&!validLiteralSource(r,p))throw Error('F2F approved literal plain source changed')
+  if((r.literalPlainProof||r.nativeLiteralProof)&&!validLiteralSource(r,p))throw Error('F2F approved literal plain source changed')
   if(p.publishedF2FSell===0){withdrawn++;continue}
   if(p.General_PreOrder_Availability!=='Available')throw Error('F2F availability is not explicit current stock')
   if(!Array.isArray(p.variants))throw Error('Missing F2F variants')
@@ -230,7 +256,7 @@ function buildCashRows(documents,items=references,now=Date.now()){
   const amount=cents(variants[0].sellPrice)
   if(amount===0){withdrawn++;continue}
   const variantNumber=r.sourceVariantId.split('/').at(-1),url='https://facetofacegames.com/en-intl/products/'+r.handle+'?variant='+variantNumber+'&site=sell'
-  const identity={candidateVersion:r.candidateVersion,...(r.literalPlainProof?{literalPlainApprovalHash:literalHash(r)}:{}),...(r.gxManufacturerProof?{gxManufacturerProofHash:gxHash(r),actualGXSourceName:p['Card Name'],actualGXVendorFinish:p.Finish,actualGXRarity:p.Rarity}:{}),...(r.printedAliasProof?{printedAliasProofHash:printedHash(r),actualSourceSet:p.Set,actualPrintedSourceName:p['Card Name']}:{}),...(r.nameNormalizationProof?{nameNormalizationProofHash:proofHash(r),actualSourceName:p['Card Name']}:{}),canonicalKey:r.catalogKey,name:r.canonicalName,setCode:r.canonicalSetCode,setName:r.canonicalSetName,printedNumber:r.printedNumber,printedTotal:r.printedTotal,nativeLocalId:r.canonicalNativeCollectorNumber,listingNumber:r.listingNumber,numberProof:r.numberProof,canonicalPrintedNumber:r.canonicalPrintedNumber,plainFinish:r.finishCode,canonicalVariantCodeProof:r.canonicalVariantCodeProof,editionSpecific:false,nativeSnapshotSha:r.nativeSnapshotSha,catalogSnapshotSha:r.catalogSnapshotSha,sourcePageSha256:observation.pageSha256,sourcePageURL:observation.url,payloadSha256:observation.payloadSha256,sourceIndexedAt:p.indexedAt??null}
+  const identity={candidateVersion:r.candidateVersion,...(r.nativeLiteralProof?{nativeLiteralApprovalHash:nativeHash(r)}:{}),...(r.literalPlainProof?{literalPlainApprovalHash:literalHash(r)}:{}),...(r.gxManufacturerProof?{gxManufacturerProofHash:gxHash(r),actualGXSourceName:p['Card Name'],actualGXVendorFinish:p.Finish,actualGXRarity:p.Rarity}:{}),...(r.printedAliasProof?{printedAliasProofHash:printedHash(r),actualSourceSet:p.Set,actualPrintedSourceName:p['Card Name']}:{}),...(r.nameNormalizationProof?{nameNormalizationProofHash:proofHash(r),actualSourceName:p['Card Name']}:{}),canonicalKey:r.catalogKey,name:r.canonicalName,setCode:r.canonicalSetCode,setName:r.canonicalSetName,printedNumber:r.printedNumber,printedTotal:r.printedTotal,nativeLocalId:r.canonicalNativeCollectorNumber,listingNumber:r.listingNumber,numberProof:r.numberProof,canonicalPrintedNumber:r.canonicalPrintedNumber,plainFinish:r.finishCode,canonicalVariantCodeProof:r.canonicalVariantCodeProof,editionSpecific:false,nativeSnapshotSha:r.nativeSnapshotSha,catalogSnapshotSha:r.catalogSnapshotSha,sourcePageSha256:observation.pageSha256,sourcePageURL:observation.url,payloadSha256:observation.payloadSha256,sourceIndexedAt:p.indexedAt??null}
   rows.push({catalog_key:r.catalogKey,source:'f2f',source_product_id:r.sourceProductId,source_variant_id:r.sourceVariantId,language:'en',currency:'CAD',amount_minor:amount,condition_label:'NM',finish:r.finishCode,edition:'not_specified',source_country:'CA',
    condition_note:LABEL[r.finishCode]+' · NM 공개 현금 기준가 · 매입 수량·접수·지급 국가 미확인 · 검수·수수료 적용 가능',inspection_required:true,
    payout_basis:{publicReferenceOnly:true,notFirmBid:true,currentPurchasingAcceptance:'unverified',wantedQuantity:'unknown',sellerCountryEligibility:'unverified',countryFilterMeans:'display_market_context_only',inspectionMayReduce:true,feesMayApply:true,notGlobalNetPayout:true,currency:'CAD',creditMultiplierExcluded:1.3,sourceField:'variants.sellPrice',notGrade10:true,notCompletedSale:true,policyUrl:'https://facetofacegames.com/en-intl/pages/sell-your-cards',termsUrl:'https://facetofacegames.com/en-intl/pages/terms-conditions'},
@@ -261,7 +287,7 @@ async function cashReferences({key,country,grade},options={}){
    const ref=byKey.get(key).find(r=>r.sourceProductId===row.source_product_id&&r.sourceVariantId===row.source_variant_id),start=stamp(row.observed_at),end=stamp(row.expires_at),proof=row.identity_proof,pay=row.payout_basis
    return ref&&row.catalog_key===key&&row.source==='f2f'&&row.language==='en'&&row.currency==='CAD'&&row.source_country==='CA'&&row.condition_label==='NM'&&row.finish===ref.finishCode&&row.edition==='not_specified'&&row.buying_quantity===null&&row.inspection_required===true&&
     row.source_url==='https://facetofacegames.com/en-intl/products/'+ref.handle+'?variant='+ref.sourceVariantId.split('/').at(-1)+'&site=sell'&&
-    proof?.candidateVersion===ref.candidateVersion&&(!ref.literalPlainProof||validLiteralPersistedProof(ref,proof))&&(!ref.gxManufacturerProof||(proof.gxManufacturerProofHash===gxHash(ref)&&samePrintedName(ref,proof.actualGXSourceName,ref.cardName)&&proof.actualGXVendorFinish===ref.finish&&proof.actualGXRarity===ref.rarity))&&(!ref.printedAliasProof||(proof.printedAliasProofHash===printedHash(ref)&&samePrintedSet(ref,proof.actualSourceSet,ref.setName)&&samePrintedName(ref,proof.actualPrintedSourceName,ref.cardName)))&&(!ref.nameNormalizationProof||(proof.nameNormalizationProofHash===proofHash(ref)&&sameObservedText(ref,proof.actualSourceName,ref.cardName)))&&proof?.canonicalKey===key&&proof?.plainFinish===ref.finishCode&&proof?.nativeLocalId===ref.canonicalNativeCollectorNumber&&proof?.printedNumber===ref.printedNumber&&proof?.printedTotal===ref.printedTotal&&
+    proof?.candidateVersion===ref.candidateVersion&&(!(ref.literalPlainProof||ref.nativeLiteralProof)||validLiteralPersistedProof(ref,proof))&&(!ref.gxManufacturerProof||(proof.gxManufacturerProofHash===gxHash(ref)&&samePrintedName(ref,proof.actualGXSourceName,ref.cardName)&&proof.actualGXVendorFinish===ref.finish&&proof.actualGXRarity===ref.rarity))&&(!ref.printedAliasProof||(proof.printedAliasProofHash===printedHash(ref)&&samePrintedSet(ref,proof.actualSourceSet,ref.setName)&&samePrintedName(ref,proof.actualPrintedSourceName,ref.cardName)))&&(!ref.nameNormalizationProof||(proof.nameNormalizationProofHash===proofHash(ref)&&sameObservedText(ref,proof.actualSourceName,ref.cardName)))&&proof?.canonicalKey===key&&proof?.plainFinish===ref.finishCode&&proof?.nativeLocalId===ref.canonicalNativeCollectorNumber&&proof?.printedNumber===ref.printedNumber&&proof?.printedTotal===ref.printedTotal&&
     row.language_proof?.explicitSourceLanguage===true&&row.language_proof?.sourceLanguage==='English'&&pay?.publicReferenceOnly===true&&pay?.notFirmBid===true&&pay?.currentPurchasingAcceptance==='unverified'&&pay?.wantedQuantity==='unknown'&&pay?.sellerCountryEligibility==='unverified'&&
     Number.isSafeInteger(row.amount_minor)&&row.amount_minor>0&&Number.isFinite(start)&&Number.isFinite(end)&&start<=now&&now-start<=AGE&&end>now&&end<=start+AGE
   }).map(r=>({source:'f2f',seller:'Face to Face Games',sourceCountry:'CA',currency:'CAD',amountMinor:r.amount_minor,url:r.source_url,observedAt:r.observed_at,expiresAt:r.expires_at,kind:'published_cash_reference',inspectionRequired:true,condition:'NM 공개 기준',conditionNote:r.condition_note,finish:LABEL[r.finish],edition:'별도 표기 없음',buyingQuantity:null,payoutBasis:r.payout_basis}))
