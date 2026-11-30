@@ -137,7 +137,7 @@ function createProvider(options={}){
   queue=request.then(()=>{},()=>{});return request
  }
  function load(r){
-  const cached=cache.get(r.catalogKey);if(cached&&cached.until>clock())return Promise.resolve(cached)
+  const cached=cache.get(r.catalogKey);if(cached&&cached.until>clock()+budget)return Promise.resolve(cached)
   if(!flights.has(r.catalogKey)){
    const job=canonicalHTML(r.sourceURL).then(response=>{
     const observedAt=clock(),rows=parseProduct(r,response.bytes.toString('utf8'),observedAt),snapshot={rows,observedAt,until:observedAt+ttl}
