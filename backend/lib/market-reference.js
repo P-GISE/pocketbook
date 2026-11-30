@@ -1,6 +1,7 @@
 const {getPool,dialect}=require('./db')
 const {fetchBounded}=require('./upstream')
 const mapping=require('./cardmarket-reference-map.json')
+const {isExpectedCardmarketProduct}=require('./cardmarket-price-holds')
 const priceUrl='https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_6.json'
 const productsUrl='https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_6.json'
 const maxAge=7*24*60*60*1000
@@ -31,6 +32,7 @@ function priceRows(products,prices,now=Date.now()){
     }
     const rows=[]
     for(const item of mapping){
+        if(!isExpectedCardmarketProduct(item.key,item.productId))continue
         const product=productIdentities.get(item.productId)
         if(product?.idCategory!==51||product.name!==item.expectedProductName||
             product.idExpansion!==item.expectedExpansionId)continue
@@ -51,6 +53,7 @@ async function referenceQuotes({key,grade}){
     try{
         const [rows]=await getPool().execute("SELECT product_id,finish,field,amount_minor,source_updated_at FROM market_reference_quotes WHERE catalog_key=? AND source='cardmarket' AND source_updated_at>=CURRENT_TIMESTAMP-INTERVAL '7 days' AND source_updated_at<=CURRENT_TIMESTAMP+INTERVAL '5 minutes' ORDER BY finish,product_id",[key])
         return rows.filter(r=>Number.isSafeInteger(r.amount_minor)&&r.amount_minor>0&&
+            isExpectedCardmarketProduct(key,r.product_id)&&
             allowedQuotes.has(JSON.stringify([key,r.product_id,r.finish,r.field]))).map(r=>({
             source:'Cardmarket',currency:'EUR',amountMinor:r.amount_minor,
             finish:{n:'일반',h:'홀로',r:'리버스 홀로'}[r.finish],

@@ -33,7 +33,15 @@ async function priceResponse(key,signal,refresh=false){
   prices:[],checkedAt:null,lastSuccessAt:null,cached:false,stale:false,preferredVariant:'unspecified',
   status:'unsupported_source',source:'https://pokemoncard.co.kr/cards'
  }
- const {value:remoteCard,cached,checkedAt}=await getRemoteCard(key,{signal,refresh,withCacheInfo:true}),card=sanitizeCardmarketCard(key,remoteCard),prices=card.prices||[]
+ let remote
+ try{remote=await getRemoteCard(key,{signal,refresh,withCacheInfo:true})}catch(error){
+  if(signal)checkAbort(signal)
+  if((error.status===404||(error.status>=500&&error.status<=599))&&require('../lib/compact-photo-index').getCompactImage(key))return {
+   prices:[],checkedAt:null,lastSuccessAt:null,cached:false,stale:false,preferredVariant:'unspecified',status:'temporarily_unavailable'
+  }
+  throw error
+ }
+ const {value:remoteCard,cached,checkedAt}=remote,card=sanitizeCardmarketCard(key,remoteCard),prices=card.prices||[]
  return {prices,checkedAt,lastSuccessAt:prices.length?checkedAt:null,cached,stale:false,preferredVariant:'unspecified',status:key.startsWith('pokemon-korea:')?'unsupported_source':prices.length?'live':'no_data',source:card.source}
 }
 router.get('/status',handle(async(req,res)=>{const [[count]]=await getPool().query('SELECT COUNT(*) AS cards FROM card_images');res.set('Cache-Control','no-store').json({cards:Number(count.cards),mode:'live-api',cacheOnly:true,source:'TCGdex / Pokémon Korea',fullImport:null})}))

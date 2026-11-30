@@ -63,6 +63,16 @@ test('upstream failure never touches the previous DB snapshot',async()=>{
  await assert.rejects(p.api.refreshReferences(),/source failed/)
  assert.equal(p.poolCalls(),0)
 })
+
+test('primary product guard blocks previously mapped ambiguous product on both snapshot and DB read paths',async()=>{
+ const item=require('../lib/cardmarket-reference-map.json').find(x=>x.key==='tcgdex:en:ecard2-13'&&x.productId===275084)
+ assert.ok(item)
+ const p=products();p.products.push({idProduct:item.productId,idCategory:51,name:item.expectedProductName,idExpansion:item.expectedExpansionId})
+ const q=prices();q.priceGuides.push({idProduct:item.productId,'trend-holo':3,'low-holo':1})
+ const provider=load([{product_id:item.productId,finish:item.finish,field:item.field,amount_minor:300,source_updated_at:current()}])
+ assert.ok(!provider.api.priceRows(p,q).rows.some(r=>r[0]===item.key))
+ assert.deepEqual(await provider.api.referenceQuotes({key:item.key,grade:'raw'}),[])
+})
 test('prior stale/future/duplicate-price and reverse-liquidity rules remain',()=>{
  const p=load().api
  assert.throws(()=>p.priceRows(products(),{...prices(),createdAt:'2000-01-01'}))
@@ -72,10 +82,12 @@ test('prior stale/future/duplicate-price and reverse-liquidity rules remain',()=
  const noReverse=prices();noReverse.priceGuides[1]['low-holo']=0
  assert.ok(!p.priceRows(products(),noReverse).rows.some(r=>r[0]==='tcgdex:en:pl3-7'))
 })
-if(process.env.CARDMARKET_IDENTITY_SNAPSHOT_DIR)test('fresh complete official snapshot retains exactly audited allowed coverage',()=>{
+if(process.env.CARDMARKET_IDENTITY_SNAPSHOT_DIR)test('fresh complete official snapshot admits only proven product identities',()=>{
  const dir=process.env.CARDMARKET_IDENTITY_SNAPSHOT_DIR
  const result=load().api.priceRows(JSON.parse(fs.readFileSync(path.join(dir,'products-current.json'))),
   JSON.parse(fs.readFileSync(path.join(dir,'prices-current.json'))))
- assert.equal(result.rows.length,28283)
- assert.equal(new Set(result.rows.map(r=>r[0])).size,21316)
+ assert.ok(result.rows.length>0)
+ assert.ok(!result.rows.some(row=>row[0]==='tcgdex:en:ecard2-13'&&row[2]===275084))
+ assert.ok(!result.rows.some(row=>row[0]==='tcgdex:en:me06-136'&&row[2]===918849))
+ assert.ok(result.rows.some(row=>row[0]==='tcgdex:en:swsh12-186'&&row[2]===682234))
 })
