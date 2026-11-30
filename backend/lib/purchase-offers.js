@@ -543,7 +543,7 @@ async function readPurchaseOffers(params){
         usesMir?Promise.resolve().then(()=>mir.offers(params)).catch(()=>[]):[],
         usesExpandedFullcomp?Promise.resolve().then(()=>fullcompExpanded.offers(params)).catch(()=>[]):[],
         usesTotalcards?Promise.resolve().then(()=>totalcardsExpanded.offers(params)).catch(()=>[]):[],
-        usesExpandedFoilCity?Promise.resolve().then(()=>foilcityExpanded.offers(params)).catch(()=>[]):[]])
+        usesExpandedFoilCity?Promise.resolve(primaryPromise).then(()=>foilcityExpanded.offers(params)).catch(()=>[]):[]])
     const shopRows=primaryRows||shinyRows.length||mirRows.length||expandedRows.length||totalcardsRows.length||foilcityRows.length?[...(primaryRows||[]),...shinyRows,...mirRows,...expandedRows,...totalcardsRows,...foilcityRows]:null
     if(shopRows?.length&&usesBunjang)productLinks.pop()
     if(!path)return {status:shopRows?'available':usesFullcomp||usesSweets||usesFoilCity||usesBunjang||usesClutch||usesPokemonCanada||usesJapan2uk||usesTcgBox||usesWrighty||usesShiny||usesMir||usesExpandedFullcomp||usesTotalcards||usesExpandedFoilCity?'unavailable':'not_configured',
