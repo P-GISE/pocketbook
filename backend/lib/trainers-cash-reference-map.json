@@ -15408,5 +15408,185 @@
     "total": 71,
     "rarity": "AR",
     "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2025015128",
+    "sourceId": "m2a-128",
+    "name": "N의 레시라무",
+    "setCode": "M2a",
+    "number": "128",
+    "total": 193,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2025015129",
+    "sourceId": "m2a-129",
+    "name": "N의 제크로무",
+    "setCode": "M2a",
+    "number": "129",
+    "total": 193,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2025015032",
+    "sourceId": "m2a-32",
+    "name": "고라파덕",
+    "setCode": "M2a",
+    "number": "32",
+    "total": 193,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2025015035",
+    "sourceId": "m2a-35",
+    "name": "눈꼬마",
+    "setCode": "M2a",
+    "number": "35",
+    "total": 193,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2025015127",
+    "sourceId": "m2a-127",
+    "name": "레쿠쟈",
+    "setCode": "M2a",
+    "number": "127",
+    "total": 193,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2025015079",
+    "sourceId": "m2a-79",
+    "name": "로켓단의 따라큐",
+    "setCode": "M2a",
+    "number": "79",
+    "total": 193,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2025015124",
+    "sourceId": "m2a-124",
+    "name": "미뇽",
+    "setCode": "M2a",
+    "number": "124",
+    "total": 193,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2025015087",
+    "sourceId": "m2a-87",
+    "name": "솔록",
+    "setCode": "M2a",
+    "number": "87",
+    "total": 193,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2025015125",
+    "sourceId": "m2a-125",
+    "name": "신뇽",
+    "setCode": "M2a",
+    "number": "125",
+    "total": 193,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2025015048",
+    "sourceId": "m2a-48",
+    "name": "저리릴",
+    "setCode": "M2a",
+    "number": "48",
+    "total": 193,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2023014025",
+    "sourceId": "sv2a-25",
+    "name": "피카츄",
+    "setCode": "sv2a",
+    "number": "25",
+    "total": 165,
+    "rarity": "C",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2024001161",
+    "sourceId": "sv4a-161",
+    "name": "이상한사탕",
+    "setCode": "sv4a",
+    "number": "161",
+    "total": 190,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2024019138",
+    "sourceId": "sv8a-138",
+    "name": "곤충채집세트",
+    "setCode": "sv8a",
+    "number": "138",
+    "total": 187,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2024019130",
+    "sourceId": "sv8a-130",
+    "name": "노고고치",
+    "setCode": "sv8a",
+    "number": "130",
+    "total": 187,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2024019142",
+    "sourceId": "sv8a-142",
+    "name": "밤의 들것",
+    "setCode": "sv8a",
+    "number": "142",
+    "total": 187,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2024019168",
+    "sourceId": "sv8a-168",
+    "name": "시유",
+    "setCode": "sv8a",
+    "number": "168",
+    "total": 187,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2024019145",
+    "sourceId": "sv8a-145",
+    "name": "절친 포핀",
+    "setCode": "sv8a",
+    "number": "145",
+    "total": 187,
+    "rarity": "-",
+    "finish": "standard"
+  },
+  {
+    "key": "pokemon-korea:ko:BS2024019179",
+    "sourceId": "sv8a-179",
+    "name": "하솔",
+    "setCode": "sv8a",
+    "number": "179",
+    "total": 187,
+    "rarity": "-",
+    "finish": "standard"
   }
 ]

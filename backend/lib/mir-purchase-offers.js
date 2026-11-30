@@ -1,4 +1,16 @@
 const manifest=require('./mir-purchase-map.json')
+const physicalApproval=require('./mir-physical-approval-20261201.json')
+const physicalPhotos=new Map()
+if(physicalApproval.version!==1||physicalApproval.records.length!==5)throw Error('Invalid MIR physical approval')
+for(const row of physicalApproval.records){
+    const ref=manifest.products.find(x=>x.product.id===row.product.id),proof=row.physicalEvidence,urls=proof?.sourceImageUrls
+    if(!ref||ref.key!==row.key||physicalPhotos.has(row.product.id)||!Array.isArray(urls)||urls.length!==2||
+        urls.some(u=>typeof u!=='string'||!u.startsWith('https://api.mirtcg.com/static/'))||
+        JSON.stringify(ref.product.images)!==JSON.stringify(urls)||JSON.stringify(row.product.images)!==JSON.stringify(urls)||
+        proof.sourcePhotoUrl!==urls[0]||!/^[a-f0-9]{64}$/.test(proof.sourcePhotoSha256)||
+        ref.official.physicalPhotoSha256!==proof.sourcePhotoSha256)throw Error('Unbound MIR physical photo approval')
+    physicalPhotos.set(row.product.id,{key:row.key,urls})
+}
 const source='mir-tcg'
 const catalogURL='https://mirtcg.com/ko/cards/pokemon-card-korean'
 const ttl=300000
@@ -36,6 +48,8 @@ function parseCatalog(html){
 }
 function matches(p,reference){
     const q=reference.product,a=p?.metadata,b=q.metadata
+    const photo=physicalPhotos.get(p?.id)
+    if(photo&&(reference.key!==photo.key||JSON.stringify(p.images)!==JSON.stringify(photo.urls)))return false
     if(!a||p.id!==q.id||p.handle!==q.handle||p.title!==q.title||p.variantId!==q.variantId||p.sku!==q.sku||p.barcode!==q.barcode||p.categoryHandle!==q.categoryHandle)return false
     for(const field of ['name_ko','serie','number_raw','rarity','grade','finish','langue','graded','single','card_source_id','card_id','serial'])if(a[field]!==b[field])return false
     return a.langue==='KR'&&a.single===true&&a.graded!==true&&['S','A','B','C','D'].includes(a.grade)&&reference.official.canonicalIdentityMatch===true

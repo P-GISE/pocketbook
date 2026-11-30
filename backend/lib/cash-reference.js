@@ -1,11 +1,31 @@
 const {setTimeout:sleep}=require('node:timers/promises')
 const {createHash}=require('node:crypto')
 const baseMapping=require('./trainers-cash-reference-map.json')
+const standardApproval=require('./trainers-standard-approval-20261201.json')
 const mirrorApproval=require('./trainers-mirror-approval.json')
 const extraMirrorApproval=require('./trainers-mirror-extra-approval.json')
 const SOURCE='trainers',URL='https://buy.trainers.kr/series/M3',MAX_AGE=48*3600000
 const normalize=value=>String(value??'').replace(/\s+/gu,'').toLocaleLowerCase('ko')
 const number=value=>/^\d+$/.test(String(value))?String(Number(value)):''
+const standardByKey=new Map(),standardBySourceId=new Map()
+const standardFields=['key','sourceId','name','setCode','number','total','rarity','finish']
+if(standardApproval.version!=='trainers-standard-physical-20261201'||!Array.isArray(standardApproval.records)||standardApproval.records.length!==18)throw Error('Invalid Trainers standard approval')
+for(const r of standardApproval.records){
+ if(!r||typeof r!=='object')throw Error('Invalid Trainers standard approval')
+ const item=baseMapping.find(x=>x.key===r.key),s=r.sourceIdentity
+ if(!/^pokemon-korea:ko:[A-Z0-9-]+$/.test(r.key)||!/^[a-z0-9]+-\d+$/.test(r.sourceId)||r.finish!=='standard'||!item||!standardFields.every(k=>item[k]===r[k])||
+  baseMapping.some(x=>x!==item&&(x.key===r.key||x.sourceId===r.sourceId))||
+  s?.id!==r.sourceId||s.game!=='pokemon'||s.series!==r.setCode||s.name!==r.name||number(s.card_number)!==r.number||s.rarity!==r.rarity||s.image_url!==r.sourceImageURL||s.image_text!==null||s.min_grade_required!==null||
+  !/^https:\/\/zivkpftiydmknujgkzif[.]supabase[.]co\/storage\/v1\/object\/public\/card-images\/buysite\/[\w.-]+[.](?:jpg|png)$/.test(r.sourceImageURL)||
+  r.officialURL!=='https://pokemoncard.co.kr/cards/detail/'+r.key.split(':').at(-1)||!/^https:\/\/pokemoncard[.]co[.]kr\/public-assets\/home\/data\/cards[.]image_www\/data\/wmimages\//.test(r.officialImageURL)||
+  !normalize(r.officialImageURL).endsWith('/'+normalize(r.setCode)+'_'+r.printedNumber+'.webp?w=512')||number(r.printedNumber)!==r.number||number(r.printedDenominatorLiteral)!==String(r.total)||normalize(r.officialSetLogoCode)!==normalize(r.setCode)||
+  (r.rarity==='-'?r.officialRarityLiteral!=='':r.officialRarityLiteral!==r.rarity)||![r.sourceImageSha256,r.officialImageSha256,r.officialHTMLSha256].every(x=>/^[a-f0-9]{64}$/.test(x))||standardByKey.has(r.key)||standardBySourceId.has(r.sourceId))throw Error('Invalid Trainers standard approval: '+r.key)
+ standardByKey.set(r.key,r);standardBySourceId.set(r.sourceId,r)
+}
+function standardIdentity(item,row){
+ const approved=standardByKey.get(item.key)||standardBySourceId.get(item.sourceId)
+ return !approved||(standardFields.every(k=>item[k]===approved[k])&&row?.image_url===approved.sourceImageURL&&row.image_text===approved.sourceIdentity.image_text)
+}
 const mirrorByKey=new Map(),mirrorSourceIds=new Set()
 function reviewedFinish(r){
  if(r.setCode==='sv2a')return /^pokemon-korea:ko:BS2023014\d{3}m$/.test(r.key)&&/^sv2a-\d{1,3}-m$/.test(r.sourceId)&&r.total===165&&['C','U','R'].includes(r.rarity)&&r.finish==='monster_ball_mirror'&&r.review==='trainers-sv2a-monster-ball-physical-20261130'&&r.pattern==='repeated_ball_without_M'
@@ -66,7 +86,7 @@ function uniqueRows(rows){
  return index
 }
 function identity(item,row,total){
- return row?.game==='pokemon'&&normalize(row.series)===normalize(item.setCode)&&normalize(row.name)===normalize(item.name)&&
+ return standardIdentity(item,row)&&row?.game==='pokemon'&&normalize(row.series)===normalize(item.setCode)&&normalize(row.name)===normalize(item.name)&&
   number(row.card_number)===item.number&&row.rarity===item.rarity&&total===item.total&&
   row.id===item.sourceId&&row.min_grade_required===null&&
   (item.finish==='standard'?/^[a-z0-9]+-\d+$/.test(row.id):approvedMirror(item)&&Object.entries(mirrorByKey.get(item.key).sourceIdentity).every(([k,v])=>row[k]===v))

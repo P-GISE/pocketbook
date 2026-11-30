@@ -1,0 +1,419 @@
+{
+  "source": "mir-tcg",
+  "runtimeImageGuard": "Approved source image URLs must remain identical. Bytes replaced at the same URL are not downloaded or rehashed on each price lookup.",
+  "observedAt": "2026-11-30T15:49:43.264520+00:00",
+  "catalogUrl": "https://mirtcg.com/ko/cards/pokemon-card-korean",
+  "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+  "catalogCount": 1981,
+  "originalProductsCount": 1673,
+  "originalProductsSha256": "fa6ee594a3b4f79faa94521aab4fda4da22f3fcb397b2ed4e9ecee311156d8bc",
+  "originalKeyCount": 771,
+  "records": [
+    {
+      "key": "pokemon-korea:ko:BS2026001205",
+      "product": {
+        "id": "prod_01M7KJTM51FJ45HRC7JEXWWV8B",
+        "title": "케르디오 ex · MC 205/742 · 한국어판 · A",
+        "handle": "single-mir-2026-00002920",
+        "variantId": "variant_01M7KJTM9N0BGB7E4K8NV7XJM9",
+        "sku": "202600002920",
+        "barcode": "202600002920",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 500
+        },
+        "metadata": {
+          "name_ko": "케르디오 ex",
+          "serie": "MC",
+          "number_raw": "205/742",
+          "rarity": "",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2026001205",
+          "card_id": "card_01M1A556HGQBK8H0M16N3XRR3D",
+          "serial": "MIR-2026-00002920"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1794879868885-33611758-02-front-l1.webp",
+          "https://api.mirtcg.com/static/1794879868886-33611758-02-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2026001205",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2026001205",
+        "cachedImmutablePage": false,
+        "observedAt": "2026-11-29T11:22:26.429358+00:00",
+        "sha256": "edf15c8d05ada6fe8d76a8a8e57a0e01c85f61f3d2f87a88c8332eaf6f398f84",
+        "name": "케르디오 ex",
+        "number": "205",
+        "total": "742",
+        "rarity": "",
+        "image": "/public-assets/home/data/cards.image_www/data/wmimages/MEGA/MC/MC_205.webp?w=512",
+        "canonicalIdentityMatch": true,
+        "officialSetLogoCode": "MC",
+        "identityProofKind": "physical_source_photo_and_cached_official_printing",
+        "physicalPhotoSha256": "f3899ae0123c896a3f8006ff3b62f33853ce506f7e5344464901a7f4cc386ad1",
+        "officialOriginalImageSha256": "ec811df3a199e9a97739e221ad2360dd73a8eed4013149e8366d245ca9de4fd8",
+        "officialThumbnailSha256": "09d8efa0eae2e0422253297691e83ad9fc472ee4384ea0fb08c32b35bf40de38"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1794879868885-33611758-02-front-l1.webp",
+        "sourcePhotoSha256": "f3899ae0123c896a3f8006ff3b62f33853ce506f7e5344464901a7f4cc386ad1",
+        "sourcePhotoObservedAt": "2026-11-30T15:46:33.452327+00:00",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1794879868885-33611758-02-front-l1.webp",
+          "https://api.mirtcg.com/static/1794879868886-33611758-02-back-l1.webp"
+        ],
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2026001205",
+        "officialPageSha256": "edf15c8d05ada6fe8d76a8a8e57a0e01c85f61f3d2f87a88c8332eaf6f398f84",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/MC/MC_205.webp?w=512",
+        "officialOriginalImageSha256": "ec811df3a199e9a97739e221ad2360dd73a8eed4013149e8366d245ca9de4fd8",
+        "officialThumbnailSha256": "09d8efa0eae2e0422253297691e83ad9fc472ee4384ea0fb08c32b35bf40de38",
+        "officialImageProvenance": "read-only QA main-ko.sqlite verified_photo; thumbnail SHA verified; no production index writes",
+        "printedLanguage": "ko",
+        "printedSetCode": "MC",
+        "printedNumber": "205",
+        "printedDenominator": "742",
+        "physicalFinish": "standard ex foil; same artwork and layout as official printing; not assigned to mirror/masterball",
+        "visualReview": "source full image and official index thumbnail reviewed side-by-side",
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2026001284",
+      "product": {
+        "id": "prod_01M7KJTPEH3V8WNQ7D373J98TE",
+        "title": "미라이돈 ex · MC 284/742 · 한국어판 · A",
+        "handle": "single-mir-2026-00002922",
+        "variantId": "variant_01M7KJTPJPZH5SWM45TF7979FV",
+        "sku": "202600002922",
+        "barcode": "202600002922",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 4500
+        },
+        "metadata": {
+          "name_ko": "미라이돈 ex",
+          "serie": "MC",
+          "number_raw": "284/742",
+          "rarity": "",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2026001284",
+          "card_id": "card_01M1A556HKJT7NK7494HCH1J0C",
+          "serial": "MIR-2026-00002922"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1794879871255-33611758-04-front-l1.webp",
+          "https://api.mirtcg.com/static/1794879871260-33611758-04-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2026001284",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2026001284",
+        "cachedImmutablePage": false,
+        "observedAt": "2026-11-29T11:22:28.453930+00:00",
+        "sha256": "fdf7c3b9a7245a47bb7052cd10ede9c570aff827fd45ce09ab4e0922470d7cca",
+        "name": "미라이돈 ex",
+        "number": "284",
+        "total": "742",
+        "rarity": "",
+        "image": "/public-assets/home/data/cards.image_www/data/wmimages/MEGA/MC/MC_284.webp?w=512",
+        "canonicalIdentityMatch": true,
+        "officialSetLogoCode": "MC",
+        "identityProofKind": "physical_source_photo_and_cached_official_printing",
+        "physicalPhotoSha256": "dc101de98263659a00634345f774e7a2305ea47d5e64506792dcd4e7e2627f8a",
+        "officialOriginalImageSha256": "350d9e4c631cdc7f7c7161cb3bfb39a7363e3da28796f7230ddb9fa7f30c8dad",
+        "officialThumbnailSha256": "c5f1a637f0ae74132e149ab5d2f74c48569723361413cf0193c77262cc5beaa5"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1794879871255-33611758-04-front-l1.webp",
+        "sourcePhotoSha256": "dc101de98263659a00634345f774e7a2305ea47d5e64506792dcd4e7e2627f8a",
+        "sourcePhotoObservedAt": "2026-11-30T15:46:35.131709+00:00",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1794879871255-33611758-04-front-l1.webp",
+          "https://api.mirtcg.com/static/1794879871260-33611758-04-back-l1.webp"
+        ],
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2026001284",
+        "officialPageSha256": "fdf7c3b9a7245a47bb7052cd10ede9c570aff827fd45ce09ab4e0922470d7cca",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/MC/MC_284.webp?w=512",
+        "officialOriginalImageSha256": "350d9e4c631cdc7f7c7161cb3bfb39a7363e3da28796f7230ddb9fa7f30c8dad",
+        "officialThumbnailSha256": "c5f1a637f0ae74132e149ab5d2f74c48569723361413cf0193c77262cc5beaa5",
+        "officialImageProvenance": "read-only QA main-ko.sqlite verified_photo; thumbnail SHA verified; no production index writes",
+        "printedLanguage": "ko",
+        "printedSetCode": "MC",
+        "printedNumber": "284",
+        "printedDenominator": "742",
+        "physicalFinish": "standard ex foil; same artwork and layout as official printing; not assigned to mirror/masterball",
+        "visualReview": "source full image and official index thumbnail reviewed side-by-side",
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2026001553",
+      "product": {
+        "id": "prod_01M7KJTQJZ1CR21PMH2DJ19XAE",
+        "title": "미라이돈 ex · MC 553/742 · 한국어판 · A",
+        "handle": "single-mir-2026-00002923",
+        "variantId": "variant_01M7KJTQQ57M7ZKNQDFDAPMNZW",
+        "sku": "202600002923",
+        "barcode": "202600002923",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1000
+        },
+        "metadata": {
+          "name_ko": "미라이돈 ex",
+          "serie": "MC",
+          "number_raw": "553/742",
+          "rarity": "",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2026001553",
+          "card_id": "card_01M1A558WBZB3BBG24A3BQ15Z9",
+          "serial": "MIR-2026-00002923"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1794879872407-33611758-05-front-l1.webp",
+          "https://api.mirtcg.com/static/1794879872408-33611758-05-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2026001553",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2026001553",
+        "cachedImmutablePage": false,
+        "observedAt": "2026-11-29T11:22:33.448809+00:00",
+        "sha256": "6912337efaf892c64e28317515d805c15491542681584db221eb8621dbac0f9d",
+        "name": "미라이돈 ex",
+        "number": "553",
+        "total": "742",
+        "rarity": "",
+        "image": "/public-assets/home/data/cards.image_www/data/wmimages/MEGA/MC/MC_553.webp?w=512",
+        "canonicalIdentityMatch": true,
+        "officialSetLogoCode": "MC",
+        "identityProofKind": "physical_source_photo_and_cached_official_printing",
+        "physicalPhotoSha256": "15b6725e3c4fbde0840cc1bb0abcca4381d7af3137e418f8bdbc18d1ae0f2454",
+        "officialOriginalImageSha256": "ce7c066e8a8dc872f0c244ff778170a072a5cd10aecf8636432e95e2553f751c",
+        "officialThumbnailSha256": "28dc32709b7a743ca7f56e43785ddc1c4620223cfdcc80e66d13bb7e51953fbf"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1794879872407-33611758-05-front-l1.webp",
+        "sourcePhotoSha256": "15b6725e3c4fbde0840cc1bb0abcca4381d7af3137e418f8bdbc18d1ae0f2454",
+        "sourcePhotoObservedAt": "2026-11-30T15:46:36.809116+00:00",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1794879872407-33611758-05-front-l1.webp",
+          "https://api.mirtcg.com/static/1794879872408-33611758-05-back-l1.webp"
+        ],
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2026001553",
+        "officialPageSha256": "6912337efaf892c64e28317515d805c15491542681584db221eb8621dbac0f9d",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/MC/MC_553.webp?w=512",
+        "officialOriginalImageSha256": "ce7c066e8a8dc872f0c244ff778170a072a5cd10aecf8636432e95e2553f751c",
+        "officialThumbnailSha256": "28dc32709b7a743ca7f56e43785ddc1c4620223cfdcc80e66d13bb7e51953fbf",
+        "officialImageProvenance": "read-only QA main-ko.sqlite verified_photo; thumbnail SHA verified; no production index writes",
+        "printedLanguage": "ko",
+        "printedSetCode": "MC",
+        "printedNumber": "553",
+        "printedDenominator": "742",
+        "physicalFinish": "standard ex foil; same artwork and layout as official printing; not assigned to mirror/masterball",
+        "visualReview": "source full image and official index thumbnail reviewed side-by-side",
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2026001353",
+      "product": {
+        "id": "prod_01M7KJTRP4KHSWAG2Z6FK2D8S7",
+        "title": "우렁찬꼬리 ex · MC 353/742 · 한국어판 · B",
+        "handle": "single-mir-2026-00002924",
+        "variantId": "variant_01M7KJTRT2MRKGD8X481N4QNEY",
+        "sku": "202600002924",
+        "barcode": "202600002924",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 500
+        },
+        "metadata": {
+          "name_ko": "우렁찬꼬리 ex",
+          "serie": "MC",
+          "number_raw": "353/742",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2026001353",
+          "card_id": "card_01M1A556HP67ZVSZW5DGJS1YW9",
+          "serial": "MIR-2026-00002924"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1794879873543-33611758-06-front-l1.webp",
+          "https://api.mirtcg.com/static/1794879873545-33611758-06-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2026001353",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2026001353",
+        "cachedImmutablePage": false,
+        "observedAt": "2026-11-29T11:22:29.603989+00:00",
+        "sha256": "dc94e5ac8d8ec91a2fa79e21b52e1d720d419838e4389f41e702bf0a0844b4bf",
+        "name": "우렁찬꼬리 ex",
+        "number": "353",
+        "total": "742",
+        "rarity": "",
+        "image": "/public-assets/home/data/cards.image_www/data/wmimages/MEGA/MC/MC_353.webp?w=512",
+        "canonicalIdentityMatch": true,
+        "officialSetLogoCode": "MC",
+        "identityProofKind": "physical_source_photo_and_cached_official_printing",
+        "physicalPhotoSha256": "218429d6523ba2307a3e0016c28e15965cb0e45e243f5c8fb89d3fedbfd375c9",
+        "officialOriginalImageSha256": "348562d99a678645fcdc9d0a07b320961e76c921875c613679d471d0b32df823",
+        "officialThumbnailSha256": "7582cc2da076314df10ee2c92a6958cbb2b5892e8098c60d3fd059dd70dcb081"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1794879873543-33611758-06-front-l1.webp",
+        "sourcePhotoSha256": "218429d6523ba2307a3e0016c28e15965cb0e45e243f5c8fb89d3fedbfd375c9",
+        "sourcePhotoObservedAt": "2026-11-30T15:46:38.481823+00:00",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1794879873543-33611758-06-front-l1.webp",
+          "https://api.mirtcg.com/static/1794879873545-33611758-06-back-l1.webp"
+        ],
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2026001353",
+        "officialPageSha256": "dc94e5ac8d8ec91a2fa79e21b52e1d720d419838e4389f41e702bf0a0844b4bf",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/MC/MC_353.webp?w=512",
+        "officialOriginalImageSha256": "348562d99a678645fcdc9d0a07b320961e76c921875c613679d471d0b32df823",
+        "officialThumbnailSha256": "7582cc2da076314df10ee2c92a6958cbb2b5892e8098c60d3fd059dd70dcb081",
+        "officialImageProvenance": "read-only QA main-ko.sqlite verified_photo; thumbnail SHA verified; no production index writes",
+        "printedLanguage": "ko",
+        "printedSetCode": "MC",
+        "printedNumber": "353",
+        "printedDenominator": "742",
+        "physicalFinish": "standard ex foil; same artwork and layout as official printing; not assigned to mirror/masterball",
+        "visualReview": "source full image and official index thumbnail reviewed side-by-side",
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2026001429",
+      "product": {
+        "id": "prod_01M7KJTTVE84CTH95GE91GDV2P",
+        "title": "무쇠암석 ex · MC 429/742 · 한국어판 · A",
+        "handle": "single-mir-2026-00002926",
+        "variantId": "variant_01M7KJTV0A1ABZHSH475DK03WY",
+        "sku": "202600002926",
+        "barcode": "202600002926",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 700
+        },
+        "metadata": {
+          "name_ko": "무쇠암석 ex",
+          "serie": "MC",
+          "number_raw": "429/742",
+          "rarity": "",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2026001429",
+          "card_id": "card_01M1A558W7AX1PYQ3WMNGRM8T8",
+          "serial": "MIR-2026-00002926"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1794879875725-33611758-08-front-l1.webp",
+          "https://api.mirtcg.com/static/1794879875727-33611758-08-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2026001429",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2026001429",
+        "cachedImmutablePage": false,
+        "observedAt": "2026-11-29T11:22:31.504600+00:00",
+        "sha256": "7490a5ec2641fd885f5fcffd0f0775c7ecd4b19b8a60514623634c0a88931ba7",
+        "name": "무쇠암석 ex",
+        "number": "429",
+        "total": "742",
+        "rarity": "",
+        "image": "/public-assets/home/data/cards.image_www/data/wmimages/MEGA/MC/MC_429.webp?w=512",
+        "canonicalIdentityMatch": true,
+        "officialSetLogoCode": "MC",
+        "identityProofKind": "physical_source_photo_and_cached_official_printing",
+        "physicalPhotoSha256": "de94792213a06a879b26a5dd017d7bef8a2c731b3a4a7d0c0d17c2834f04a0c8",
+        "officialOriginalImageSha256": "22b62ebdd94004c65b90c03d59c4c05f78edb6d89174668b3795efdf64d3f110",
+        "officialThumbnailSha256": "8dba40a09176c785fdcece184236c397d6d817896f71f1330b466aa2e481563d"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1794879875725-33611758-08-front-l1.webp",
+        "sourcePhotoSha256": "de94792213a06a879b26a5dd017d7bef8a2c731b3a4a7d0c0d17c2834f04a0c8",
+        "sourcePhotoObservedAt": "2026-11-30T15:46:40.160041+00:00",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1794879875725-33611758-08-front-l1.webp",
+          "https://api.mirtcg.com/static/1794879875727-33611758-08-back-l1.webp"
+        ],
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2026001429",
+        "officialPageSha256": "7490a5ec2641fd885f5fcffd0f0775c7ecd4b19b8a60514623634c0a88931ba7",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/MC/MC_429.webp?w=512",
+        "officialOriginalImageSha256": "22b62ebdd94004c65b90c03d59c4c05f78edb6d89174668b3795efdf64d3f110",
+        "officialThumbnailSha256": "8dba40a09176c785fdcece184236c397d6d817896f71f1330b466aa2e481563d",
+        "officialImageProvenance": "read-only QA main-ko.sqlite verified_photo; thumbnail SHA verified; no production index writes",
+        "printedLanguage": "ko",
+        "printedSetCode": "MC",
+        "printedNumber": "429",
+        "printedDenominator": "742",
+        "physicalFinish": "standard ex foil; same artwork and layout as official printing; not assigned to mirror/masterball",
+        "visualReview": "source full image and official index thumbnail reviewed side-by-side",
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "handle": "single-mir-2026-00003288",
+      "claimedSet": "MC",
+      "claimedNumber": "440/742",
+      "observedPhysicalSet": "M2a",
+      "observedPhysicalNumber": "101/193",
+      "reason": "source metadata contradicts physical source photo",
+      "imageSha256": "b48538b6246f6640944000c9a4a509b9d12ace374ff1f1430e7d95166156c057"
+    },
+    {
+      "handle": "single-mir-2026-00003289",
+      "claimedSet": "MC",
+      "claimedNumber": "440/742",
+      "observedPhysicalSet": "M2a",
+      "observedPhysicalNumber": "101/193",
+      "reason": "source metadata contradicts physical source photo",
+      "imageSha256": "8c440bf16d046f9fed2f72452c776f0d922c660fbc71eaf54e268c3bb278bc39"
+    }
+  ],
+  "version": 1
+}
