@@ -46,7 +46,7 @@ async function refresh(now=Date.now()){
         try{
             await require(source).refreshCashReferences(now)
         }catch(error){
-            console.error('Daily cash reference refresh failed',source,error.code||'UNKNOWN')
+            console.error('Daily cash reference refresh failed',source,error.code||'UNKNOWN',String(error.message||'').replace(/[\r\n]/g,' ').slice(0,160))
         }
     }
     try{
@@ -100,6 +100,7 @@ function startDailyRefresh(){
         try{
             const now=Date.now()
             await refresh(now)
+            console.log('Daily market refresh cycle finished',day(now))
             delay=Math.max(1000,Date.parse(day(now)+'T15:00:00Z')-Date.now())
         }catch(error){
             console.error('Daily market price refresh failed',error.code||'UNKNOWN')

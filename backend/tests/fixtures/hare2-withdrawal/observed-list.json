@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-11-30T05:36:51.355Z",
+  "sourceURL": "https://www.hare2buy.com/product-list?num=120&page=1",
+  "pageSha256": "6fc4a2c9c8c994aab09432e760b24165375f1c94e4f27b912f141846db60a94f",
+  "current": {
+    "id": "21434",
+    "name": "メガリザードンXex(SAR){炎}〈110/080〉[M2]",
+    "amountMinor": 64000,
+    "active": true,
+    "currency": "JPY"
+  },
+  "absentMappedProduct": {
+    "catalogKey": "tcgdex:ja:M5-099",
+    "sourceProductId": "23248"
+  },
+  "fullCatalogPages": 38,
+  "fullCatalogProducts": 4442
+}

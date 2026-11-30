@@ -8,6 +8,8 @@ const jsonFields=new Set(['payout_basis','language_proof','identity_proof'])
 const norm=s=>String(s??'').normalize('NFKC').replace(/\s+/gu,'').toLowerCase()
 const num=s=>/^\d+$/.test(String(s))?String(Number(s)):''
 const mapByKey=new Map(mapping.map(x=>[x.catalog_key,x]))
+const COMPLETE_CATALOG=Symbol('validated Hare2 catalog')
+const sourceError=(error,code)=>{if(!error.code)error.code=code;return error}
 function decode(s){
  return s.replace(/&(amp|lt|gt|quot|apos|#39|#x[0-9a-f]+|#\d+);/gi,(all,x)=>{
   const basic={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",'#39':"'"}
@@ -50,19 +52,22 @@ function validProof(item){
   /^[a-f0-9]{64}$/.test(p?.officialSourceSha256)&&/^[a-f0-9]{64}$/.test(p?.officialVariantLiteralSha256)&&
   item.language_proof?.kind==='native_japanese_listing_and_official_exact_name'&&norm(item.language_proof.nativeName)===norm(p.japaneseName)&&titleMatches(item)
 }
-function buildCashRows(current,items=mapping,now=Date.now()){
+function buildCashRows(current,items=mapping,now=Date.now(),completion){
  const source=new Map(),keys=new Set()
  for(const r of current){if(!r?.id||source.has(r.id))throw Error('Duplicate Hare2 source product');source.set(r.id,r)}
  const rows=[]
+ let matched=0
  for(const item of items){
   if(keys.has(item.catalog_key)||!validProof(item))throw Error('Invalid Hare2 pinned printing proof')
   keys.add(item.catalog_key)
   const r=source.get(item.source_product_id)
-  if(!r)throw Error('Incomplete Hare2 catalog: missing mapped product')
+  if(!r){if(completion===COMPLETE_CATALOG)continue;throw Error('Incomplete Hare2 catalog: missing mapped product')}
+  matched++
   if(norm(r.name)!==norm(item.source_name)||r.currency!=='JPY'||!Number.isSafeInteger(r.amountMinor)||r.amountMinor<0)throw Error('Changed Hare2 printing or JPY currency')
   if(r.active!==true||r.amountMinor===0)continue
   rows.push({...item,identity_proof:{...item.identity_proof,pageSha256:r.sourcePageSha256??item.identity_proof.pageSha256,sourcePage:r.sourcePage??item.identity_proof.sourcePage},amount_minor:r.amountMinor,observed_at:new Date(now).toISOString(),expires_at:new Date(now+AGE).toISOString()})
  }
+ if(completion===COMPLETE_CATALOG&&items.length&&matched===0)throw Error('Hare2 catalog contains no mapped products')
  return rows
 }
 async function replaceCashRows(rows,pool,now=Date.now()){
@@ -115,15 +120,20 @@ async function refreshCashReferences(now=Date.now(),options={}){
  let total=null,pages=1
  for(let page=1;page<=pages;page++){
   const url='https://www.hare2buy.com/product-list?num=120&page='+page
-  const response=await fetcher(url,{timeoutMs:25000,maxBytes:4194304,contentType:/^text\/html\b/i})
-  const parsed=parseListPage(response.bytes.toString('utf8'))
+  let response,parsed
+  try{response=await fetcher(url,{timeoutMs:25000,maxBytes:4194304,contentType:/^text\/html\b/i})}
+  catch(error){throw sourceError(error,Number.isInteger(error.upstreamStatus)?'HARE2_HTTP_'+error.upstreamStatus:'HARE2_FETCH')}
+  try{parsed=parseListPage(response.bytes.toString('utf8'))}
+  catch(error){throw sourceError(error,'HARE2_LIST_PARSE')}
   if(total===null){total=parsed.total;pages=Math.ceil(total/120)}
-  if(parsed.total!==total||parsed.rows.length!==(page<pages?120:total-(pages-1)*120))throw Error('Incomplete Hare2 pagination')
-  for(const row of parsed.rows){if(ids.has(row.id))throw Error('Duplicate Hare2 paginated product');ids.add(row.id);rows.push({...row,sourcePage:url,sourcePageSha256:createHash('sha256').update(response.bytes).digest('hex')})}
+  if(parsed.total!==total||parsed.rows.length!==(page<pages?120:total-(pages-1)*120))throw sourceError(Error('Incomplete Hare2 pagination'),'HARE2_PAGINATION')
+  for(const row of parsed.rows){if(ids.has(row.id))throw sourceError(Error('Duplicate Hare2 paginated product'),'HARE2_DUPLICATE_PRODUCT');ids.add(row.id);rows.push({...row,sourcePage:url,sourcePageSha256:createHash('sha256').update(response.bytes).digest('hex')})}
   if(page<pages)await (options.sleep??sleep)(1000)
  }
- if(rows.length!==total)throw Error('Incomplete Hare2 total')
- const qualified=buildCashRows(rows,options.mapping??mapping,now)
+ if(rows.length!==total)throw sourceError(Error('Incomplete Hare2 total'),'HARE2_TOTAL')
+ let qualified
+ try{qualified=buildCashRows(rows,options.mapping??mapping,now,COMPLETE_CATALOG)}
+ catch(error){throw sourceError(error,'HARE2_IDENTITY')}
  await replaceCashRows(qualified,options.pool??db.getPool(),now)
  console.log('Hare2 cash references refreshed',qualified.length,'from',total,'products')
  return qualified.length
