@@ -40,6 +40,7 @@ const normalized=value=>typeof value==='string'?value.normalize('NFKC').trim().r
 const numberToken=value=>/^[A-Za-z]*\d+[A-Za-z]*$/.test(value)?value.replace(/(^|\D)0+(?=\d)/g,'$1'):value
 const sourceFinishes={Normal:'n',Holofoil:'h','Reverse Holofoil':'r'}
 const sourceLanguages=new Map(Object.entries({en:'en',eng:'en',ja:'ja',jap:'ja',de:'de',es:'es',fr:'fr',it:'it',pt:'pt',ko:'ko',kor:'ko','zh-cn':'zh-cn','zh-tw':'zh-tw',th:'th',id:'id'}))
+const reviewedNames=require('../data/pokewallet-source-names.json')
 function sourceLanguage(value){return sourceLanguages.get(value)}
 function providerId(card,provider){
  try{
@@ -50,10 +51,28 @@ function providerId(card,provider){
   return /^[1-9]\d*$/.test(id||'')?id:null
  }catch{return null}
 }
+function nameEvidence(card,set,row,partial=false){
+ const info=card.card_info
+ if(normalized(row.name)===normalized(info.name)&&(partial||normalized(info.name)===normalized(info.clean_name||info.name)))return true
+ return reviewedNames.some(proof=>{
+  if(!['key','name','language','setCode','setName','number','total','provider','providerProductId','sourceSha256'].every(field=>row[field]===proof[field])||
+   !proof.finishes.includes(row.finish)||card.id!==proof.sourceProductId||info.name!==proof.sourceName||
+   ((info.clean_name!==undefined||!partial)&&info.clean_name!==proof.sourceCleanName))return false
+  const id=providerId(card,row.provider)
+  if((id||!partial)&&id!==proof.providerProductId)return false
+  if(info.language!==undefined&&sourceLanguage(info.language)!==proof.language)return false
+  if(!partial&&(sourceLanguage(set.language)!==proof.language||String(set.set_id)!==proof.originSet||set.set_code!==proof.originSetCode||set.name!==proof.setName))return false
+  if((info.set_id!==undefined||!partial)&&String(info.set_id)!==proof.originSet)return false
+  if((info.set_code!==undefined||!partial)&&info.set_code!==proof.originSetCode)return false
+  if((info.set_name!==undefined||!partial)&&info.set_name!==proof.setName)return false
+  if(!partial&&info.card_number!==proof.number+'/'+proof.total)return false
+  return true
+ })
+}
 function matchIdentity(card,set,manifest){
  const info=card?.card_info,language=sourceLanguage(set?.language)
  if(!['en','ja'].includes(language)||!info||(sourceLanguage(info.language)&&sourceLanguage(info.language)!==language)||info.product_type!=='card'||typeof card.id!=='string'||!/^[-_A-Za-z0-9]{1,128}$/.test(card.id)||
-  !normalized(info.name)||normalized(info.name)!==normalized(info.clean_name||info.name)||
+  !normalized(info.name)||
   !normalized(set.name)||![normalized(set.name),normalized(set.set_code),String(set.set_id)].includes(normalized(info.set_name))||
   (info.set_id!==undefined&&String(info.set_id)!==String(set.set_id))||
   (info.set_id===undefined&&![String(set.set_id),set.set_code].includes(info.set_code)))return []
@@ -66,7 +85,7 @@ function matchIdentity(card,set,manifest){
   const candidates=manifest.filter(row=>row.provider===provider&&row.providerProductId===id)
   if(new Set(candidates.map(row=>row.key)).size!==1)continue
   for(const row of candidates){
-   if(row.language!==language||normalized(row.name)!==normalized(info.name)||!sameNativeSet(row,set)||
+   if(row.language!==language||!nameEvidence(card,set,row)||!sameNativeSet(row,set)||
     numberToken(row.number)!==parts[0]||!row.total||(parts.length===2&&numberToken(row.total)!==parts[1])||!finishes[row.finish]||
     (provider==='Cardmarket'&&!isExpectedCardmarketProduct(row.key,id)))continue
    if(provider==='TCGplayer'&&(!Array.isArray(info.variants)||!info.variants.some(v=>sourceFinishes[v]===row.finish)))continue
@@ -107,7 +126,7 @@ function identityConflict(card,set,link){
  const native=link.identity_proof?.native,info=card?.card_info,proof=link.identity_proof
  if(!native||!info||card.id!==link.source_product_id)return false
  if(typeof info.product_type==='string'&&info.product_type!=='card')return true
- if(normalized(info.name)&&normalized(info.name)!==normalized(native.name))return true
+ if(normalized(info.name)&&!nameEvidence(card,set,native,true))return true
  if(normalized(info.card_number)){
   const parts=normalized(info.card_number).split('/').map(s=>numberToken(s.trim()))
   if(parts.length>2||parts[0]!==numberToken(native.number)||(parts.length===2&&parts[1]!==numberToken(native.total)))return true

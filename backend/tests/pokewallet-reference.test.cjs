@@ -98,6 +98,7 @@ test('explicit observed identity changes revoke a known source while empty price
  const set={set_id:'605',set_code:'BS2',name:'Base Set 2',language:'eng'}
  const card={id:'known-source',card_info:{name:'Alakazam',product_type:'card',set_name:'Base Set 2',set_id:'605',card_number:'1/130',variants:['Holofoil']},tcgplayer:{url:'https://www.tcgplayer.com/product/42444',prices:[]}}
  assert.equal(api.identityConflict(card,set,link),false)
+ assert.equal(api.identityConflict({...card,card_info:{...card.card_info,clean_name:'source-clean-field'}},set,link),false)
  assert.equal(api.identityConflict({id:card.id,card_info:{}},set,link),false)
  for(const patch of [{name:'Alakazam (Staff)'},{product_type:'sealed'},{card_number:'1/131'},{set_id:'999'},{variants:['Reverse Holofoil']}])assert.equal(api.identityConflict({...card,card_info:{...card.card_info,...patch}},set,link),true)
  assert.equal(api.identityConflict({...card,tcgplayer:{url:'https://www.tcgplayer.com/product/42445',prices:[]}},set,link),true)
@@ -116,4 +117,61 @@ test('recognized contradictory card language cannot match and reinsert a revoked
  const card={id:'pk_language',card_info:{name:'Alakazam',product_type:'card',set_name:'Base Set 2',set_id:'605',card_number:'1/130',variants:['Holofoil']},tcgplayer:{url:'https://www.tcgplayer.com/product/42444',prices:[]}}
  for(const language of ['ja','jap','ko','kor'])assert.deepEqual(api.matchIdentity({...card,card_info:{...card.card_info,language}},set,native),[])
  for(const language of ['en','eng','unrecognized'])assert.equal(api.matchIdentity({...card,card_info:{...card.card_info,language}},set,native).length,1)
+})
+
+const sourceNameFixture=require('./fixtures/pokewallet-source-names.json')
+const aliasLink=(card,set,native)=>({catalog_key:native.key,source_product_id:card.id,provider:native.provider,provider_product_id:native.providerProductId,finish:native.finish,identity_proof:{native,originSet:set.set_id,originLanguage:set.language,sourceName:card.card_info.name,sourceNumber:card.card_info.card_number}})
+test('captured exact Palkia and Volcarona names map only verified printing finishes and survive refresh',()=>{
+ assert.equal(sourceNameFixture.captureSha256,'fdb6b9ed2a469049cbf1c4b6b0fbad813c85522823ebaf40adae82ce6af30222')
+ for(const {card,set,native} of sourceNameFixture.fixtures){
+  const matched=api.matchIdentity(card,set,native)
+  assert.deepEqual(matched.map(r=>[r.key,r.providerProductId,r.finish]),native.map(r=>[r.key,r.providerProductId,r.finish]))
+  for(const row of native)assert.equal(api.identityConflict(card,set,aliasLink(card,set,row)),false)
+ }
+})
+test('captured aliases cannot bypass changed identity, absent denominator or unreviewed name variants',()=>{
+ for(const {card,set,native} of sourceNameFixture.fixtures){
+  const variants=[
+   {...card,id:card.id+'x'},
+   {...card,tcgplayer:{...card.tcgplayer,url:'https://www.tcgplayer.com/product/87915'}},
+   ...[{name:card.card_info.name+' (Staff)'},{name:card.card_info.name+' (1st Edition)'},{clean_name:card.card_info.clean_name+' Staff'},{clean_name:''},
+    {card_number:native[0].number},{card_number:native[0].number+'/102'},{card_number:'66/101'},{set_id:'999'},{set_name:'Other'},{set_code:'Other'},
+    {language:'ja'},{language:'ko'},{language:'unknown'},{product_type:'sealed'},{variants:['Cosmos Holofoil']}].map(patch=>({...card,card_info:{...card.card_info,...patch}}))
+  ]
+  for(const changed of variants)assert.deepEqual(api.matchIdentity(changed,set,native),[],JSON.stringify(changed.card_info))
+  for(const patch of [{key:'tcgdex:en:bw10-66'},{language:'ja'},{name:'Different'},{setCode:'other'},{sourceSha256:'0'.repeat(64)},{number:'66'},{total:'102'},{finish:'h'}]){
+   const changed=native.map(row=>({...row,...patch}));if(patch.finish&&native.every(r=>r.finish==='h'))continue
+   assert.deepEqual(api.matchIdentity(card,set,changed),[],JSON.stringify(patch))
+  }
+  assert.deepEqual(api.matchIdentity(card,{...set,language:'jap'},native),[])
+  assert.deepEqual(api.matchIdentity(card,set,[...native,{...native[0],key:'tcgdex:en:bw10-66'}]),[])
+ }
+})
+test('observed alias changes revoke existing links without revoking incomplete observations',()=>{
+ for(const {card,set,native} of sourceNameFixture.fixtures)for(const row of native){
+  const link=aliasLink(card,set,row)
+  assert.equal(api.identityConflict({id:card.id,card_info:{}},set,link),false)
+  assert.equal(api.identityConflict({id:card.id,card_info:{name:card.card_info.name}},set,link),false)
+  assert.equal(api.identityConflict({...card,card_info:{...card.card_info,card_number:row.number}},set,link),false)
+  for(const patch of [{name:card.card_info.name+' (Staff)'},{name:card.card_info.name+' (1st Edition)'},{clean_name:'wrong'},
+   {card_number:row.number+'/102'},{card_number:'66/101'},{set_id:'999'},{set_name:'Other'},{set_code:'Other'},{language:'ja'},{variants:['Cosmos Holofoil']}])
+   assert.equal(api.identityConflict({...card,card_info:{...card.card_info,...patch}},set,link),true,JSON.stringify(patch))
+  assert.equal(api.identityConflict({...card,tcgplayer:{url:'https://www.tcgplayer.com/product/87915'}},set,link),true)
+ }
+})
+test('reviewed name table binds every alias to the captured source and native evidence',()=>{
+ const reviewed=require('../data/pokewallet-source-names.json')
+ assert.equal(reviewed.length,2)
+ for(const proof of reviewed){
+  const fixture=sourceNameFixture.fixtures.find(f=>f.native[0].key===proof.key)
+  assert(fixture)
+  assert.equal(proof.captureSha256,sourceNameFixture.captureSha256)
+  assert.equal(proof.sourceProductId,fixture.card.id)
+  assert.equal(proof.sourceName,fixture.card.card_info.name)
+  assert.equal(proof.sourceCleanName,fixture.card.card_info.clean_name)
+  assert.equal(proof.originSet,fixture.set.set_id)
+  assert.equal(proof.originSetCode,fixture.set.set_code)
+  assert.deepEqual(proof.finishes,fixture.native.map(row=>row.finish))
+  for(const row of fixture.native)for(const field of ['key','name','language','setCode','setName','number','total','provider','providerProductId','sourceSha256'])assert.equal(proof[field],row[field],field)
+ }
 })
