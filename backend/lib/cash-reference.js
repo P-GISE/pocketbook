@@ -31,7 +31,7 @@ if(promoApproval.version!=='trainers-promo-030-mp-physical-20261201'||!Array.isA
 const promo=promoApproval.records[0],promoSource=promo?.sourceIdentity
 if(!promo||promo.key!=='pokemon-korea:ko:MP000000030'||promo.sourceId!=='p-30'||promo.setCode!=='P'||promo.number!=='30'||promo.total!==0||promo.rarity!=='-'||promo.finish!=='standard'||
  promo.canonicalSetCode!=='M-P'||promo.printedNumber!=='030'||promo.printedDenominatorLiteral!=='M-P'||promo.officialSetLogoCode!=='promo'||promo.officialRarityLiteral!==''||
- promoSource?.id!==promo.sourceId||promoSource.game!=='pokemon'||promoSource.series!==promo.setCode||promoSource.name!==promo.name||number(promoSource.card_number)!==promo.number||promoSource.rarity!==promo.rarity||promoSource.image_url!==promo.sourceImageURL||promoSource.image_text!==null||promoSource.min_grade_required!==null||
+ promoSource?.id!==promo.sourceId||promoSource.game!=='pokemon'||promoSource.series!==promo.setCode||promoSource.name!==promo.name||number(promoSource.card_number)!==promo.number||promoSource.rarity!==promo.rarity||promoSource.printed_in!==null||promoSource.image_url!==promo.sourceImageURL||promoSource.image_text!==null||promoSource.min_grade_required!==null||
  !/^https:\/\/zivkpftiydmknujgkzif[.]supabase[.]co\/storage\/v1\/object\/public\/card-images\/buysite\/[\w.-]+[.](?:jpg|png)$/.test(promo.sourceImageURL)||
  promo.officialURL!=='https://pokemoncard.co.kr/cards/detail/MP000000030'||promo.officialImageURL!=='https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M-P/M-P_030.webp?w=512'||
  ![promo.sourceImageSha256,promo.officialImageSha256,promo.officialHTMLSha256].every(x=>/^[a-f0-9]{64}$/.test(x))||
@@ -40,7 +40,7 @@ if(!promo||promo.key!=='pokemon-korea:ko:MP000000030'||promo.sourceId!=='p-30'||
 const promoMapping=Object.fromEntries(standardFields.map(k=>[k,promo[k]]))
 function approvedPromo(item){return standardFields.every(k=>item[k]===promoMapping[k])}
 function promoIdentity(item,row){
- return (item.key!==promo.key&&item.sourceId!==promo.sourceId)||(approvedPromo(item)&&row?.image_url===promo.sourceImageURL&&row.image_text===null)
+ return (item.key!==promo.key&&item.sourceId!==promo.sourceId)||(approvedPromo(item)&&row?.image_url===promo.sourceImageURL&&row.image_text===null&&(row.printed_in??null)===promoSource.printed_in)
 }
 const mirrorByKey=new Map(),mirrorSourceIds=new Set()
 function reviewedFinish(r){

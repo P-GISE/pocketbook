@@ -6,6 +6,7 @@ const build=(original=row,price=row,mapped=item,total=0)=>cash.buildCashRows({ca
 
 test('exact photo-verified 030/M-P promo produces one base cash reference without changing its printed denominator',()=>{
  const actual=build();assert.equal(actual.length,1)
+ assert.equal(build({...row,printed_in:null}).length,1)
  assert.equal(actual[0].key,'pokemon-korea:ko:MP000000030');assert.equal(actual[0].amountMinor,row.base_price)
  assert.equal(actual[0].metadata.canonicalSetCode,'M-P');assert.equal(actual[0].metadata.printedNumber,'030');assert.equal(actual[0].metadata.printedDenominatorLiteral,'M-P')
  assert.equal(actual[0].condition,'inspection_pending');assert.equal(actual[0].metadata.priceBasis,'base_cash_before_inspection')
@@ -13,7 +14,7 @@ test('exact photo-verified 030/M-P promo produces one base cash reference withou
 
 test('finite promo exception cannot admit a different promo, language, finish or numeric fraction',()=>{
  for(const patch of [{key:item.key+'m'},{key:'pokemon-korea:ja:MP000000030'},{key:'pokemon-korea:ko:MP000000031'},{sourceId:'p-31'},{setCode:'M-P'},{number:'31'},{total:30},{finish:'mirror'},{rarity:'RR'}])assert.deepEqual(build(row,row,{...item,...patch}),[])
- for(const patch of [{id:'p-31'},{series:'M-P'},{card_number:'31'},{name:'다른 카드'},{rarity:'RR'},{image_url:row.image_url+'?changed=1'},{image_text:'mirror'},{min_grade_required:10}]){
+ for(const patch of [{id:'p-31'},{series:'M-P'},{card_number:'31'},{name:'다른 카드'},{rarity:'RR'},{printed_in:'different printing'},{image_url:row.image_url+'?changed=1'},{image_text:'mirror'},{min_grade_required:10}]){
   assert.deepEqual(build({...row,...patch}),[]);assert.deepEqual(build(row,{...row,...patch}),[])
  }
  assert.deepEqual(build(row,row,item,30),[])
@@ -36,7 +37,7 @@ test('stored promo needs its exact printed identity and remains cash-only raw Ko
 test('unreviewed or corrupted promo approval cannot load as a global promo-number bypass',()=>{
  const source=fs.readFileSync(require.resolve('../lib/cash-reference'),'utf8')
  const load=a=>vm.runInNewContext(source,{module:{exports:{}},Buffer,require:id=>id==='./trainers-promo-approval-20261201.json'?a:id.startsWith('./')?require('../lib/'+id.slice(2)):require(id)})
- for(const change of [a=>a.version='disabled',a=>a.records.push(a.records[0]),a=>a.records[0].key+='m',a=>a.records[0].sourceId='p-31',a=>a.records[0].total=30,a=>a.records[0].printedDenominatorLiteral='000',a=>a.records[0].canonicalSetCode='P',a=>a.records[0].officialSetLogoCode='M-P',a=>a.records[0].officialImageSha256='',a=>a.records[0].sourceImageURL='https://example.com/card.png']){
+ for(const change of [a=>a.version='disabled',a=>a.records.push(a.records[0]),a=>a.records[0].key+='m',a=>a.records[0].sourceId='p-31',a=>a.records[0].total=30,a=>a.records[0].printedDenominatorLiteral='000',a=>a.records[0].canonicalSetCode='P',a=>a.records[0].officialSetLogoCode='M-P',a=>a.records[0].sourceIdentity.printed_in='different printing',a=>a.records[0].officialImageSha256='',a=>a.records[0].sourceImageURL='https://example.com/card.png']){
   const a=structuredClone(approval);change(a);assert.throws(()=>load(a),/Trainers promo approval/)
  }
 })
