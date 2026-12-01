@@ -11,10 +11,13 @@ test('hide sold out/zero price/zero stock',()=>{for(const patch of [{inStock:fal
 test('singleflight, cache expiry, wrong country/grade, failure hides old stock',async()=>{let calls=0,now=1000,fail=false;const provider=mir.createProvider({clock:()=>now,fetchCatalog:async()=>{calls++;if(fail)throw Error('down');return page(products)}});const params={key:mir.manifest.products[0].key,country:'KR',grade:'raw'};assert.deepEqual(await provider.offers({...params,country:'US'}),[]);assert.deepEqual(await provider.offers({...params,grade:'psa10'}),[]);const result=await Promise.all([provider.offers(params),provider.offers(params)]);assert.equal(calls,1);assert.ok(result[0].length);now+=300001;fail=true;assert.deepEqual(await provider.offers(params),[]);assert.equal(calls,2)})
 test('partial and schema errors rejected',()=>{assert.throws(()=>mir.parseCatalog(page(products).replace(String(products.length)+'개 제품','1622개 제품')));assert.throws(()=>mir.parseCatalog(page(products).slice(0,-100)));assert.throws(()=>mir.parseCatalog(page([{...products[0],stockQty:null}])));assert.throws(()=>mir.parseCatalog(page([products[0],products[0]])))})
 test('partial source never opens DB; insert failure rollback',async()=>{let opens=0;const bad=mir.createProvider({fetchCatalog:async()=>page(products).replace(String(products.length)+'개 제품','1622개 제품'),getPool:()=>{opens++;throw Error('must not open')}});await assert.rejects(bad.refreshOffers(1000));assert.equal(opens,0);const events=[];const c={beginTransaction:async()=>events.push('begin'),execute:async(sql)=>{events.push(sql);if(sql.startsWith('INSERT'))throw Error('failure')},commit:async()=>events.push('commit'),rollback:async()=>events.push('rollback'),release:()=>events.push('release')};const provider=mir.createProvider({fetchCatalog:async()=>page(products),getPool:()=>({getConnection:async()=>c})});await assert.rejects(provider.refreshOffers(1000));assert.ok(events.includes('rollback'));assert.ok(!events.includes('commit'));assert.equal(events.at(-1),'release');assert.ok(!events.some(x=>/market_printings|user_data/.test(x)))})
-if(fs.existsSync('/audit/category.html'))test('immutable real whole catalog retains original offers and admits the ten reviewed S10b products',()=>{
+if(fs.existsSync('/audit/category.html'))test('immutable real whole catalog retains original offers and admits reviewed S10b and S8a products',()=>{
  const ps=mir.parseCatalog(fs.readFileSync('/audit/category.html','utf8')),rows=mir.catalogOffers(ps,1000)
- assert.equal(ps.length,1904);assert.equal(rows.length,physicalApproval.previousProductsCount+10)
- const reviewed=new Set(physicalApproval.records.slice(33).map(r=>'https://mirtcg.com/ko/products/'+r.product.handle))
+ assert.equal(ps.length,1904)
+ const s8a=new Set(physicalApproval.records.slice(43,65).map(r=>'https://mirtcg.com/ko/products/'+r.product.handle))
+ assert.equal(rows.filter(r=>!s8a.has(r.url)).length,physicalApproval.previousProductsCount+10)
+ assert.equal(rows.filter(r=>s8a.has(r.url)).length,22)
+ const reviewed=new Set(physicalApproval.records.slice(33,43).map(r=>'https://mirtcg.com/ko/products/'+r.product.handle))
  assert.equal(rows.filter(r=>reviewed.has(r.url)).length,10)
 })
 

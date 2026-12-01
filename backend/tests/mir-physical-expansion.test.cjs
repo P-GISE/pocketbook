@@ -2,10 +2,10 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),crypto=re
 const mir=require('../lib/mir-purchase-offers'),approval=require('../lib/mir-physical-approval-20261201.json')
 const approved=approval.records,hash=value=>crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex')
 
-test('43 physical products add 26 keys while original and prior release approvals remain immutable',()=>{
- assert.equal(approval.version,3);assert.equal(approval.recordCount,43);assert.equal(approval.keyCount,26)
- assert.equal(approved.length,43);assert.equal(new Set(approved.map(r=>r.key)).size,26)
- assert.equal(mir.manifest.products.length,approval.originalProductsCount+43)
+test('65 physical products cover 38 keys while original and prior release approvals remain immutable',()=>{
+ assert.equal(approval.version,4);assert.equal(approval.recordCount,65);assert.equal(approval.keyCount,38)
+ assert.equal(approved.length,65);assert.equal(new Set(approved.map(r=>r.key)).size,38)
+ assert.equal(mir.manifest.products.length,approval.originalProductsCount+65)
  assert.equal(hash(mir.manifest.products.slice(0,approval.originalProductsCount)),approval.originalProductsSha256)
  assert.equal(hash(mir.manifest.products.slice(0,approval.previousProductsCount)),approval.previousProductsSha256)
  assert.equal(hash(approved.slice(0,5)),approval.previousPhysicalRecordsSha256)
@@ -14,8 +14,8 @@ test('43 physical products add 26 keys while original and prior release approval
  assert.equal(hash(approved.slice(0,33)),approval.precedingReleasePhysicalSha256)
  const originalKeys=new Set(mir.manifest.products.slice(0,approval.originalProductsCount).map(r=>r.key))
  assert.deepEqual([...new Set(approved.map(r=>r.key))].filter(key=>originalKeys.has(key)),approval.existingManifestKeyOverlap)
- assert.equal(approval.incrementalManifestKeyCount,25)
- assert.deepEqual(approval.cohorts.map(r=>[r.recordCount,r.keyCount]),[[5,5],[28,12],[10,9]])
+ assert.equal(approval.incrementalManifestKeyCount,37)
+ assert.deepEqual(approval.cohorts.map(r=>[r.recordCount,r.keyCount]),[[5,5],[28,12],[10,9],[22,12]])
  for(const r of approved){assert.deepEqual(mir.manifest.products.find(x=>x.product.id===r.product.id),{key:r.key,product:r.product,official:r.official});assert.equal(r.physicalEvidence.shippingMinor,null)}
 })
 
@@ -31,15 +31,15 @@ test('every reviewed source photo is bound even when the remaining metadata stil
  }
 })
 
-test('43 reviewed raw offers retain each literal source condition and unknown shipping',()=>{
+test('65 reviewed raw offers retain each literal source condition and unknown shipping',()=>{
  const rows=mir.catalogOffers(approved.map(x=>structuredClone(x.product)),1000)
- assert.equal(rows.length,43);assert.equal(new Set(rows.map(r=>r.key)).size,26)
+ assert.equal(rows.length,65);assert.equal(new Set(rows.map(r=>r.key)).size,38)
  assert.deepEqual(rows.map(r=>r.priceMinor),approved.map(r=>r.product.prices.krw))
  for(const r of rows){const ref=approved.find(a=>r.url==='https://mirtcg.com/ko/products/'+a.product.handle);assert(ref);assert.equal(r.country,'KR');assert.equal(r.grade,'raw');assert.equal(r.shippingMinor,null);assert.equal(r.seller,'MIR TCG · '+ref.product.metadata.grade)}
 })
 
 test('finite S10b R cohort keeps literal holo printing, stock state and all three seller conditions',()=>{
- const cohort=approved.slice(33)
+ const cohort=approved.slice(33,43)
  assert.equal(cohort.length,10);assert.equal(new Set(cohort.map(r=>r.key)).size,9)
  assert.deepEqual(cohort.map(r=>r.product.images.length),[1,1,1,2,2,2,2,2,2,2])
  assert.deepEqual(cohort.map(r=>r.product.metadata.grade),['A','S','A','B','A','B','B','B','B','A'])
@@ -53,7 +53,7 @@ test('finite S10b R cohort keeps literal holo printing, stock state and all thre
 test('missing, substituted or partially bound finite photo approval cannot load',()=>{
  const source=fs.readFileSync(require.resolve('../lib/mir-purchase-offers'),'utf8')
  const load=a=>vm.runInNewContext(source,{module:{exports:{}},require:id=>id==='./mir-physical-approval-20261201.json'?a:id==='./mir-purchase-map.json'?mir.manifest:require(id)})
- for(const mutate of [a=>a.version=2,a=>a.records.pop(),a=>a.records[33].key+='m',a=>a.records[33].physicalEvidence.sourceImageUrls=[],a=>a.records[33].physicalEvidence.sourceImageUrls.push('https://api.mirtcg.com/static/other.jpg'),a=>a.records[33].physicalEvidence.sourcePhotoSha256='',a=>a.records[34]=structuredClone(a.records[33])]){
+ for(const mutate of [a=>a.version=3,a=>a.records.pop(),a=>a.records[33].key+='m',a=>a.records[33].physicalEvidence.sourceImageUrls=[],a=>a.records[33].physicalEvidence.sourceImageUrls.push('https://api.mirtcg.com/static/other.jpg'),a=>a.records[33].physicalEvidence.sourcePhotoSha256='',a=>a.records[34]=structuredClone(a.records[33])]){
   const a=structuredClone(approval);mutate(a);assert.throws(()=>load(a),/MIR.*approval/)
  }
 })

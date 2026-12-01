@@ -979,5 +979,302 @@
     "sourceName": "Zinnia's Trust - 140/103",
     "sourceCleanName": "Zinnias Trust 140 103",
     "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+  },
+  {
+    "key": "tcgdex:en:hgss4-69",
+    "name": "Nidoran \u2640",
+    "language": "en",
+    "setCode": "hgss4",
+    "setName": "Triumphant",
+    "number": "69",
+    "total": "102",
+    "provider": "TCGplayer",
+    "providerProductId": "87720",
+    "sourceSha256": "59065aedacfef719d8c33b9219a7ea5cab61a431154e65484f208a50eed3249f",
+    "finishes": [
+      "n",
+      "r"
+    ],
+    "originSet": "1381",
+    "originSetCode": "TM",
+    "sourceProductId": "pk_c42b57c12c732784a69bbc09478f3adb947638c579424b1abdc3a19286a27521babf790306bbd5d2d30197689e",
+    "sourceName": "Nidoran F",
+    "sourceCleanName": "Nidoran F",
+    "captureSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c"
+  },
+  {
+    "key": "tcgdex:en:hgss4-70",
+    "name": "Nidoran \u2642",
+    "language": "en",
+    "setCode": "hgss4",
+    "setName": "Triumphant",
+    "number": "70",
+    "total": "102",
+    "provider": "TCGplayer",
+    "providerProductId": "87729",
+    "sourceSha256": "c5e4c331c7c58b53f72ee4fd2cfb74feb6a624968f8172939c21dde3abf56461",
+    "finishes": [
+      "n",
+      "r"
+    ],
+    "originSet": "1381",
+    "originSetCode": "TM",
+    "sourceProductId": "pk_8f0062943f1bd9b760cedc607baa06d66f31dd6e0657ab9180f74576908b445127750a1393fd9581144e091386",
+    "sourceName": "Nidoran M",
+    "sourceCleanName": "Nidoran M",
+    "captureSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c"
+  },
+  {
+    "key": "tcgdex:en:hgss4-92",
+    "name": "Celebi",
+    "language": "en",
+    "setCode": "hgss4",
+    "setName": "Triumphant",
+    "number": "92",
+    "total": "102",
+    "provider": "TCGplayer",
+    "providerProductId": "84148",
+    "sourceSha256": "b7c717b6d47f92e42c7ad767ba37a92244145908487779911fbed6857fc25c36",
+    "finishes": [
+      "h"
+    ],
+    "originSet": "1381",
+    "originSetCode": "TM",
+    "sourceProductId": "pk_ea88fb7ddd19b6265ab9d9392f94ff32cf734eab922c568c9124bb615d2f44e685d46c67d1b958c69670ac888d",
+    "sourceName": "Celebi (Prime)",
+    "sourceCleanName": "Celebi Prime",
+    "captureSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c"
+  },
+  {
+    "key": "tcgdex:en:hgss4-93",
+    "name": "Electrode",
+    "language": "en",
+    "setCode": "hgss4",
+    "setName": "Triumphant",
+    "number": "93",
+    "total": "102",
+    "provider": "TCGplayer",
+    "providerProductId": "85160",
+    "sourceSha256": "2cae5468d8ef7135f0489ca622021f11e785e22207d9ce6e8d84d248c8c4f5ff",
+    "finishes": [
+      "h"
+    ],
+    "originSet": "1381",
+    "originSetCode": "TM",
+    "sourceProductId": "pk_b2099087a2f24f75606c7699542a004c756ffa3871f40e327a5c558fb27a0fcb5d85c8bf7d6547cf0e32ce15a6",
+    "sourceName": "Electrode (Prime)",
+    "sourceCleanName": "Electrode Prime",
+    "captureSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c"
+  },
+  {
+    "key": "tcgdex:en:hgss4-95",
+    "name": "Machamp",
+    "language": "en",
+    "setCode": "hgss4",
+    "setName": "Triumphant",
+    "number": "95",
+    "total": "102",
+    "provider": "TCGplayer",
+    "providerProductId": "86968",
+    "sourceSha256": "aadda1aaf200fab255144e70d14f6fa79c9f5dba00d8da1d0618dfc1479d4a87",
+    "finishes": [
+      "h"
+    ],
+    "originSet": "1381",
+    "originSetCode": "TM",
+    "sourceProductId": "pk_888675a5730b9a68181692660673a31d6053035ec98fd2d84a8b4407ec25705be056fab653e56f50c31cad0a44",
+    "sourceName": "Machamp (Prime)",
+    "sourceCleanName": "Machamp Prime",
+    "captureSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c"
+  },
+  {
+    "key": "tcgdex:en:hgss4-98",
+    "name": "Yanmega",
+    "language": "en",
+    "setCode": "hgss4",
+    "setName": "Triumphant",
+    "number": "98",
+    "total": "102",
+    "provider": "TCGplayer",
+    "providerProductId": "90694",
+    "sourceSha256": "6d0be4e8228758a633f188610dd13621f60884ce8396326685dbde8211650cc5",
+    "finishes": [
+      "h"
+    ],
+    "originSet": "1381",
+    "originSetCode": "TM",
+    "sourceProductId": "pk_6596825d5ca032d401d0d1e83fcc28e9534735c103756f1c2f73b7b4049213c2d1155901782429fc7be91a0eeb",
+    "sourceName": "Yanmega (Prime)",
+    "sourceCleanName": "Yanmega Prime",
+    "captureSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c"
+  },
+  {
+    "key": "tcgdex:en:hgss1-105",
+    "name": "Ampharos",
+    "language": "en",
+    "setCode": "hgss1",
+    "setName": "HeartGold SoulSilver",
+    "number": "105",
+    "total": "123",
+    "provider": "TCGplayer",
+    "providerProductId": "83545",
+    "sourceSha256": "6620e0a0678ab84ff554fb431836e79e16220793ff62ff4cb3c0dd3e61bae0c3",
+    "finishes": [
+      "h"
+    ],
+    "originSet": "1402",
+    "originSetCode": "HS",
+    "sourceProductId": "pk_caf35c6b7185e63c8e4c5a78451c58840e9014b3f594fbf4b3a8b11afd135c39ba1593144f6af54aa120c2bd9b9e",
+    "sourceName": "Ampharos (Prime)",
+    "sourceCleanName": "Ampharos Prime",
+    "captureSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5"
+  },
+  {
+    "key": "tcgdex:en:hgss1-106",
+    "name": "Blissey",
+    "language": "en",
+    "setCode": "hgss1",
+    "setName": "HeartGold SoulSilver",
+    "number": "106",
+    "total": "123",
+    "provider": "TCGplayer",
+    "providerProductId": "83924",
+    "sourceSha256": "3836e734818e54597ca20a696f728bcf7cfd2f0d0cffa08c59100f0db3af07c1",
+    "finishes": [
+      "h"
+    ],
+    "originSet": "1402",
+    "originSetCode": "HS",
+    "sourceProductId": "pk_0fcec527c65d52db4295ef58552d14a7c60d923ac2782d37e92302d59f197265a12cafa52c0f3ea16e46bc93346b",
+    "sourceName": "Blissey (Prime)",
+    "sourceCleanName": "Blissey Prime",
+    "captureSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5"
+  },
+  {
+    "key": "tcgdex:en:hgss1-108",
+    "name": "Feraligatr",
+    "language": "en",
+    "setCode": "hgss1",
+    "setName": "HeartGold SoulSilver",
+    "number": "108",
+    "total": "123",
+    "provider": "TCGplayer",
+    "providerProductId": "85420",
+    "sourceSha256": "d6675f20f91f2fd1a479001c14f35d0c705b5f56f653ef87f44ee87b4f8bd5c5",
+    "finishes": [
+      "h"
+    ],
+    "originSet": "1402",
+    "originSetCode": "HS",
+    "sourceProductId": "pk_eea72e606bbeb3a849e579df93c9d836f866c7e2ea652c58eb4fc80cb15c571a345a26cac8cb3e678b73089d1e2d",
+    "sourceName": "Feraligatr (Prime)",
+    "sourceCleanName": "Feraligatr Prime",
+    "captureSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5"
+  },
+  {
+    "key": "tcgdex:en:hgss1-110",
+    "name": "Typhlosion",
+    "language": "en",
+    "setCode": "hgss1",
+    "setName": "HeartGold SoulSilver",
+    "number": "110",
+    "total": "123",
+    "provider": "TCGplayer",
+    "providerProductId": "90107",
+    "sourceSha256": "49d8ddaa2807f135dc6933f5c6f936226d20b94fed251b775b6bea560150f468",
+    "finishes": [
+      "h"
+    ],
+    "originSet": "1402",
+    "originSetCode": "HS",
+    "sourceProductId": "pk_f39267857e40b1669600a67d0a16069cd606dfa4af910f5adca36765553c926823cdb4513942ce1f6d18a043672c",
+    "sourceName": "Typhlosion (Prime)",
+    "sourceCleanName": "Typhlosion Prime",
+    "captureSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5"
+  },
+  {
+    "key": "tcgdex:en:hgss1-96",
+    "name": "Pok\u00e9gear 3.0",
+    "language": "en",
+    "setCode": "hgss1",
+    "setName": "HeartGold SoulSilver",
+    "number": "96",
+    "total": "123",
+    "provider": "TCGplayer",
+    "providerProductId": "88205",
+    "sourceSha256": "973e17e211befb47da43cdc5c3b4bace408a9700942a23ae0f6d69abf7b38993",
+    "finishes": [
+      "n",
+      "r"
+    ],
+    "originSet": "1402",
+    "originSetCode": "HS",
+    "sourceProductId": "pk_346cdab58287cf6aa240fdc1eaf36813c5ccde33e26f48d2a5f3275e8c07a3b3cc25c5817845676667b4370a5a",
+    "sourceName": "Pokegear 3.0",
+    "sourceCleanName": "Pokegear 30",
+    "captureSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5"
+  },
+  {
+    "key": "tcgdex:en:ex8-105",
+    "name": "Latias \u2606",
+    "language": "en",
+    "setCode": "ex8",
+    "setName": "Deoxys",
+    "number": "105",
+    "total": "107",
+    "provider": "TCGplayer",
+    "providerProductId": "86658",
+    "sourceSha256": "6fbb575350a4c04a89b1df8e02fbff9a8bc58a9b36e0621c9fa3308a376ab34a",
+    "finishes": [
+      "h"
+    ],
+    "originSet": "1404",
+    "originSetCode": "DX",
+    "sourceProductId": "pk_15db871e8ba4a6c7c87f7bb0c2f25111259f8f505ad59ed1ebf88e4829a444706e6b2eb657de27083b909ded1401",
+    "sourceName": "Latias Star",
+    "sourceCleanName": "Latias Star",
+    "captureSha256": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716"
+  },
+  {
+    "key": "tcgdex:en:ex8-106",
+    "name": "Latios \u2606",
+    "language": "en",
+    "setCode": "ex8",
+    "setName": "Deoxys",
+    "number": "106",
+    "total": "107",
+    "provider": "TCGplayer",
+    "providerProductId": "86672",
+    "sourceSha256": "87244d325b127a407e98bacf84fd7944f5685adee73a3d13a20647becb1b13e7",
+    "finishes": [
+      "h"
+    ],
+    "originSet": "1404",
+    "originSetCode": "DX",
+    "sourceProductId": "pk_6c518698970efbb1ebc5e1210d4e6fa6601feffa364e57526034a7728d6893c6b5708e07a5e2ca09e5cdea32a78a",
+    "sourceName": "Latios Star",
+    "sourceCleanName": "Latios Star",
+    "captureSha256": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716"
+  },
+  {
+    "key": "tcgdex:en:ex8-107",
+    "name": "Rayquaza \u2606",
+    "language": "en",
+    "setCode": "ex8",
+    "setName": "Deoxys",
+    "number": "107",
+    "total": "107",
+    "provider": "TCGplayer",
+    "providerProductId": "88636",
+    "sourceSha256": "9e967ac5254dd735f5059441812e473f6f78a363a8b7a54fcf3fa084b486fa5a",
+    "finishes": [
+      "h"
+    ],
+    "originSet": "1404",
+    "originSetCode": "DX",
+    "sourceProductId": "pk_478550315005f26aaeb176ef94f6ee2fa8b65826be196749e007a65ad6c3c6cc7e0ec9db222ec5457c7b8062c0c5",
+    "sourceName": "Rayquaza Star",
+    "sourceCleanName": "Rayquaza Star",
+    "captureSha256": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716"
   }
 ]

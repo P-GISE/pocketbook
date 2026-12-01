@@ -3399,6 +3399,1869 @@
         "shippingMinor": null,
         "lowestTotalEligible": false
       }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015001",
+      "product": {
+        "id": "prod_01M8BCYB63T3GKCM2PYRJMETXG",
+        "title": "피카츄 · S8a 001/028 · 한국어판 · A",
+        "handle": "single-mir-2026-00005914",
+        "variantId": "variant_01M8BCYBAZK7323ZT0553SR4PM",
+        "sku": "202600005914",
+        "barcode": "202600005914",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 8800
+        },
+        "metadata": {
+          "name_ko": "피카츄",
+          "serie": "S8a",
+          "number_raw": "001/028",
+          "rarity": "",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015001",
+          "card_id": "card_01M1A53Y80A4CK8P2YG3AGBDYN",
+          "serial": "MIR-2026-00005914"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679005627-eec80fdc-01-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679005627-eec80fdc-01-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015001",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015001",
+        "sha256": "b55ad9a09d9aeb117b9f7f0f1236c6deb30879ad0b6375ec94b83cc37165fb2d",
+        "name": "피카츄",
+        "number": "001",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "7638798e79f05c8a19c7d9be6684bef92c0463743d745cc7a6ac151996c29af3",
+        "officialOriginalImageSha256": "b137f9e1c9a522c2d8a03295c2d030dde548b1a2c3f4b73960a0db2005532f36",
+        "officialThumbnailSha256": "204af9a1143a31d9d7150058e67685752ee5991e8353c4eeee22d5b1a0edb22c"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679005627-eec80fdc-01-front-l1.webp",
+        "sourcePhotoSha256": "7638798e79f05c8a19c7d9be6684bef92c0463743d745cc7a6ac151996c29af3",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679005627-eec80fdc-01-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679005627-eec80fdc-01-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:03.542880+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015001",
+        "officialPageSha256": "b55ad9a09d9aeb117b9f7f0f1236c6deb30879ad0b6375ec94b83cc37165fb2d",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_001.webp?w=512",
+        "officialOriginalImageSha256": "b137f9e1c9a522c2d8a03295c2d030dde548b1a2c3f4b73960a0db2005532f36",
+        "officialThumbnailSha256": "204af9a1143a31d9d7150058e67685752ee5991e8353c4eeee22d5b1a0edb22c",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "001",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-0.jpg",
+          "sheetPosition": 0,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015010",
+      "product": {
+        "id": "prod_01M8BCYN14V1WZTV3M13AA75M0",
+        "title": "레시라무 · S8a 010/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00005922",
+        "variantId": "variant_01M8BCYN5KR0DQTD8QF04AVRRE",
+        "sku": "202600005922",
+        "barcode": "202600005922",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 2000
+        },
+        "metadata": {
+          "name_ko": "레시라무",
+          "serie": "S8a",
+          "number_raw": "010/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015010",
+          "card_id": "card_01M1A53Y804RT11FK1M511BBZY",
+          "serial": "MIR-2026-00005922"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679015714-eec80fdc-09-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679015716-eec80fdc-09-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015010",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015010",
+        "sha256": "13d7bfa8006f19948022e4aa20037c1d8c0fa31d173fb4869b87f161bd652565",
+        "name": "레시라무",
+        "number": "010",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "637df4e69d2943a4797fa3478b17f86374d2843a9cca23df8bf04bbc6089f008",
+        "officialOriginalImageSha256": "0c02c13e742037e77dfef9dbb401b44236cb77479f2cdce5877db154e7aee04e",
+        "officialThumbnailSha256": "a6f5816f9652120b58290060f104b40b99137bb1e1077c81a47088bcf75b1762"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679015714-eec80fdc-09-front-l1.webp",
+        "sourcePhotoSha256": "637df4e69d2943a4797fa3478b17f86374d2843a9cca23df8bf04bbc6089f008",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679015714-eec80fdc-09-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679015716-eec80fdc-09-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:05.737537+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015010",
+        "officialPageSha256": "13d7bfa8006f19948022e4aa20037c1d8c0fa31d173fb4869b87f161bd652565",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_010.webp?w=512",
+        "officialOriginalImageSha256": "0c02c13e742037e77dfef9dbb401b44236cb77479f2cdce5877db154e7aee04e",
+        "officialThumbnailSha256": "a6f5816f9652120b58290060f104b40b99137bb1e1077c81a47088bcf75b1762",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "010",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-0.jpg",
+          "sheetPosition": 1,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015007",
+      "product": {
+        "id": "prod_01M8BCYQ7FBDG4DWMG9AW8YSHE",
+        "title": "가이오가 · S8a 007/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00005924",
+        "variantId": "variant_01M8BCYQC2XHR6XFE3SM40RCTC",
+        "sku": "202600005924",
+        "barcode": "202600005924",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1400
+        },
+        "metadata": {
+          "name_ko": "가이오가",
+          "serie": "S8a",
+          "number_raw": "007/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015007",
+          "card_id": "card_01M1A53Y8075FWXW0GRWHJ11PC",
+          "serial": "MIR-2026-00005924"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679017983-eec80fdc-11-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679017985-eec80fdc-11-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015007",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015007",
+        "sha256": "67decf8fc8eb932195a5b51d5bb3cee3b9170707c333836a3d1845f160bdd680",
+        "name": "가이오가",
+        "number": "007",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "bfeb3c8d6382f6eef4c78162f08ff8f611946bebad04e01b556f1e0ff4fb3d33",
+        "officialOriginalImageSha256": "84d08e10978aaaeb3949ac015179c99855221c99c031514e45fa4432a6148147",
+        "officialThumbnailSha256": "ed3cd5c3a8d6fd2b979cc65b309b50b18cc7303b663229fbcaf6206f753c3f4b"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679017983-eec80fdc-11-front-l1.webp",
+        "sourcePhotoSha256": "bfeb3c8d6382f6eef4c78162f08ff8f611946bebad04e01b556f1e0ff4fb3d33",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679017983-eec80fdc-11-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679017985-eec80fdc-11-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:07.887305+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015007",
+        "officialPageSha256": "67decf8fc8eb932195a5b51d5bb3cee3b9170707c333836a3d1845f160bdd680",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_007.webp?w=512",
+        "officialOriginalImageSha256": "84d08e10978aaaeb3949ac015179c99855221c99c031514e45fa4432a6148147",
+        "officialThumbnailSha256": "ed3cd5c3a8d6fd2b979cc65b309b50b18cc7303b663229fbcaf6206f753c3f4b",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "007",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-0.jpg",
+          "sheetPosition": 2,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015008",
+      "product": {
+        "id": "prod_01M8BCYSNHW9WEAKSCZW6E2K9S",
+        "title": "디아루가 · S8a 008/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00005926",
+        "variantId": "variant_01M8BCYST8YMEQ59GZNH4BBR1B",
+        "sku": "202600005926",
+        "barcode": "202600005926",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1500
+        },
+        "metadata": {
+          "name_ko": "디아루가",
+          "serie": "S8a",
+          "number_raw": "008/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015008",
+          "card_id": "card_01M1A53Y80MF9PRHM42ZJDVNZG",
+          "serial": "MIR-2026-00005926"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679020418-eec80fdc-13-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679020421-eec80fdc-13-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015008",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015008",
+        "sha256": "1b79cfb60a5d30a0298720ddcda83fcc835882fe160eda7dd2ff656db1638055",
+        "name": "디아루가",
+        "number": "008",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "336a4da3378981c755958a42897cca070370d0b0d8d33b01ce4ce737d485f4d4",
+        "officialOriginalImageSha256": "d1b5710143de63a0b31ae69ec4f7c63f526356a8ba0a19a035535004e1e783d7",
+        "officialThumbnailSha256": "89babbd891f802b982e13ecacc50519bf95c70326e95408cd9343d75e31077ad"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679020418-eec80fdc-13-front-l1.webp",
+        "sourcePhotoSha256": "336a4da3378981c755958a42897cca070370d0b0d8d33b01ce4ce737d485f4d4",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679020418-eec80fdc-13-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679020421-eec80fdc-13-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:10.045418+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015008",
+        "officialPageSha256": "1b79cfb60a5d30a0298720ddcda83fcc835882fe160eda7dd2ff656db1638055",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_008.webp?w=512",
+        "officialOriginalImageSha256": "d1b5710143de63a0b31ae69ec4f7c63f526356a8ba0a19a035535004e1e783d7",
+        "officialThumbnailSha256": "89babbd891f802b982e13ecacc50519bf95c70326e95408cd9343d75e31077ad",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "008",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-0.jpg",
+          "sheetPosition": 3,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015009",
+      "product": {
+        "id": "prod_01M8BCYTVMNSBHAMZBYZ0F9C5W",
+        "title": "펄기아 · S8a 009/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00005927",
+        "variantId": "variant_01M8BCYV02RZHTQTB6DJ4J3QYE",
+        "sku": "202600005927",
+        "barcode": "202600005927",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1000
+        },
+        "metadata": {
+          "name_ko": "펄기아",
+          "serie": "S8a",
+          "number_raw": "009/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015009",
+          "card_id": "card_01M1A53Y80P8A9DR2NBYNM45KQ",
+          "serial": "MIR-2026-00005927"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679021651-eec80fdc-14-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679021654-eec80fdc-14-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015009",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015009",
+        "sha256": "5d7ba40d357e78baee16398e087a758730770c4f671a8e577a93f566a90c3efa",
+        "name": "펄기아",
+        "number": "009",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "3ae048b4b2d730796e9e74fd09585f21852a8ffbb7bc36e96063334756b8b757",
+        "officialOriginalImageSha256": "e2bed95e04cbb5c0c66a99d05fe4f798e1835c4fbf566d180704ff6f946eac28",
+        "officialThumbnailSha256": "45accf9fd0be57439fc246b3b559380532a44592c6c690ad9f85c3c52429b14b"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679021651-eec80fdc-14-front-l1.webp",
+        "sourcePhotoSha256": "3ae048b4b2d730796e9e74fd09585f21852a8ffbb7bc36e96063334756b8b757",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679021651-eec80fdc-14-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679021654-eec80fdc-14-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:12.156061+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015009",
+        "officialPageSha256": "5d7ba40d357e78baee16398e087a758730770c4f671a8e577a93f566a90c3efa",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_009.webp?w=512",
+        "officialOriginalImageSha256": "e2bed95e04cbb5c0c66a99d05fe4f798e1835c4fbf566d180704ff6f946eac28",
+        "officialThumbnailSha256": "45accf9fd0be57439fc246b3b559380532a44592c6c690ad9f85c3c52429b14b",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "009",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-0.jpg",
+          "sheetPosition": 4,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015005",
+      "product": {
+        "id": "prod_01M8BCYVXWYJKDJVZ7SADCVJ9T",
+        "title": "루기아 · S8a 005/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00005928",
+        "variantId": "variant_01M8BCYW2E08YAYT6G9CHETPQD",
+        "sku": "202600005928",
+        "barcode": "202600005928",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1300
+        },
+        "metadata": {
+          "name_ko": "루기아",
+          "serie": "S8a",
+          "number_raw": "005/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015005",
+          "card_id": "card_01M1A53Y80EKQ6BWQ742X0W486",
+          "serial": "MIR-2026-00005928"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679022823-eec80fdc-15-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679022822-eec80fdc-15-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015005",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015005",
+        "sha256": "e1e2f6b5a9e2cbb1648955641c70128bedea54c74296204b235a2ca7259bc40b",
+        "name": "루기아",
+        "number": "005",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "45567457a6cb6e1add326672d679fb22fd620524e9a92d054684917318d28fd7",
+        "officialOriginalImageSha256": "0b98585cbee42cbaa7ec97186931c78508eed1e8053389b20b20ed7827e318ba",
+        "officialThumbnailSha256": "0f029494470571434dce2ac7d502162a5c595ab1d5ff2ffd30d6820ffcc09247"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679022823-eec80fdc-15-front-l1.webp",
+        "sourcePhotoSha256": "45567457a6cb6e1add326672d679fb22fd620524e9a92d054684917318d28fd7",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679022823-eec80fdc-15-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679022822-eec80fdc-15-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:14.318115+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015005",
+        "officialPageSha256": "e1e2f6b5a9e2cbb1648955641c70128bedea54c74296204b235a2ca7259bc40b",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_005.webp?w=512",
+        "officialOriginalImageSha256": "0b98585cbee42cbaa7ec97186931c78508eed1e8053389b20b20ed7827e318ba",
+        "officialThumbnailSha256": "0f029494470571434dce2ac7d502162a5c595ab1d5ff2ffd30d6820ffcc09247",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "005",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-0.jpg",
+          "sheetPosition": 5,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015011",
+      "product": {
+        "id": "prod_01M8BCYZGAFVKA38JQQV3XENTF",
+        "title": "제크로무 · S8a 011/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00005931",
+        "variantId": "variant_01M8BCYZM860W1V2CNX4XQMJ5R",
+        "sku": "202600005931",
+        "barcode": "202600005931",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1100
+        },
+        "metadata": {
+          "name_ko": "제크로무",
+          "serie": "S8a",
+          "number_raw": "011/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015011",
+          "card_id": "card_01M1A53Y80JVB3NEMRHF8YD0T6",
+          "serial": "MIR-2026-00005931"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679026462-eec80fdc-18-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679026465-eec80fdc-18-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015011",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015011",
+        "sha256": "ce38f932f1dab806d9077b1edf61737e8a8f6046873176d64f0321da87b16633",
+        "name": "제크로무",
+        "number": "011",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "6547f069da80657408f6e863566d4075e3abf16f0c67e28b5292fceb200284ef",
+        "officialOriginalImageSha256": "e6a41a26ba70b2a8c2f1d2af0a727cefea37c7ba5c6a9e9bdfd29c517d7f81df",
+        "officialThumbnailSha256": "02c0f980395e5fbff919b4795ced8f899c6636fe04c112d555a20285a0c14aae"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679026462-eec80fdc-18-front-l1.webp",
+        "sourcePhotoSha256": "6547f069da80657408f6e863566d4075e3abf16f0c67e28b5292fceb200284ef",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679026462-eec80fdc-18-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679026465-eec80fdc-18-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:16.486087+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015011",
+        "officialPageSha256": "ce38f932f1dab806d9077b1edf61737e8a8f6046873176d64f0321da87b16633",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_011.webp?w=512",
+        "officialOriginalImageSha256": "e6a41a26ba70b2a8c2f1d2af0a727cefea37c7ba5c6a9e9bdfd29c517d7f81df",
+        "officialThumbnailSha256": "02c0f980395e5fbff919b4795ced8f899c6636fe04c112d555a20285a0c14aae",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "011",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-0.jpg",
+          "sheetPosition": 6,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015006",
+      "product": {
+        "id": "prod_01M8BCZ0H2BTK7M8N21X6M6NYV",
+        "title": "그란돈 · S8a 006/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00005932",
+        "variantId": "variant_01M8BCZ0NXSZG6R7JCE7N0J6KA",
+        "sku": "202600005932",
+        "barcode": "202600005932",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1100
+        },
+        "metadata": {
+          "name_ko": "그란돈",
+          "serie": "S8a",
+          "number_raw": "006/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015006",
+          "card_id": "card_01M1A53Y80TPGFYFHK52ANQ4HB",
+          "serial": "MIR-2026-00005932"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679027511-eec80fdc-19-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679027513-eec80fdc-19-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015006",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015006",
+        "sha256": "a2651df29437e3f880238b309b9e9aee88d265953046e42f9358e77c7126883b",
+        "name": "그란돈",
+        "number": "006",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "8838d614bd7596de21d4743cd697478390f2f2e90552453c9c74115ce5ec1638",
+        "officialOriginalImageSha256": "6892f3428b98fc5664a57b9d0085e231c8f103db2cc3b329ccee1f884c06c5c0",
+        "officialThumbnailSha256": "86d95943b895088df3388c1f1b7e9d47da5fbc41fb06cfb95cbeca9692308fe5"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679027511-eec80fdc-19-front-l1.webp",
+        "sourcePhotoSha256": "8838d614bd7596de21d4743cd697478390f2f2e90552453c9c74115ce5ec1638",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679027511-eec80fdc-19-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679027513-eec80fdc-19-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:18.688184+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015006",
+        "officialPageSha256": "a2651df29437e3f880238b309b9e9aee88d265953046e42f9358e77c7126883b",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_006.webp?w=512",
+        "officialOriginalImageSha256": "6892f3428b98fc5664a57b9d0085e231c8f103db2cc3b329ccee1f884c06c5c0",
+        "officialThumbnailSha256": "86d95943b895088df3388c1f1b7e9d47da5fbc41fb06cfb95cbeca9692308fe5",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "006",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-0.jpg",
+          "sheetPosition": 7,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015016",
+      "product": {
+        "id": "prod_01M8BCZ2RY500QHWKJ8NWYFWW2",
+        "title": "솔가레오 · S8a 016/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00005934",
+        "variantId": "variant_01M8BCZ2X3FZH2Y2M5X93N1GP8",
+        "sku": "202600005934",
+        "barcode": "202600005934",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1500
+        },
+        "metadata": {
+          "name_ko": "솔가레오",
+          "serie": "S8a",
+          "number_raw": "016/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015016",
+          "card_id": "card_01M1A53Y80TZBBTJ50WB2AQ8GX",
+          "serial": "MIR-2026-00005934"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679029822-eec80fdc-21-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679029822-eec80fdc-21-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015016",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015016",
+        "sha256": "44895ba11c8ac67bf94ccc710fc4b1d4a434309b01bdedaa867401e4ec958b5a",
+        "name": "솔가레오",
+        "number": "016",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "e4e281a1f95ed91b48dac0b0152d8a2934eea9105de4b5e519cf14455e6123fd",
+        "officialOriginalImageSha256": "859a9ef6700c7c1bff74451d737c540b50220c29ca67162d161c9669f65ec94e",
+        "officialThumbnailSha256": "ae0df3b2e98e0396ce4fd3cd26a616aab550eb456e9c4f3711ba94d3be111bd1"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679029822-eec80fdc-21-front-l1.webp",
+        "sourcePhotoSha256": "e4e281a1f95ed91b48dac0b0152d8a2934eea9105de4b5e519cf14455e6123fd",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679029822-eec80fdc-21-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679029822-eec80fdc-21-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:20.859941+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015016",
+        "officialPageSha256": "44895ba11c8ac67bf94ccc710fc4b1d4a434309b01bdedaa867401e4ec958b5a",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_016.webp?w=512",
+        "officialOriginalImageSha256": "859a9ef6700c7c1bff74451d737c540b50220c29ca67162d161c9669f65ec94e",
+        "officialThumbnailSha256": "ae0df3b2e98e0396ce4fd3cd26a616aab550eb456e9c4f3711ba94d3be111bd1",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "016",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-0.jpg",
+          "sheetPosition": 8,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015002",
+      "product": {
+        "id": "prod_01M8BCZ3TDQA8K1BZ9XKNPNEG3",
+        "title": "뮤 · S8a 002/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00005935",
+        "variantId": "variant_01M8BCZ3YGS4KXC8T0983AC1XM",
+        "sku": "202600005935",
+        "barcode": "202600005935",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 4000
+        },
+        "metadata": {
+          "name_ko": "뮤",
+          "serie": "S8a",
+          "number_raw": "002/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015002",
+          "card_id": "card_01M1A53Y80AV14Y1RVMEPNXN5A",
+          "serial": "MIR-2026-00005935"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679030929-eec80fdc-22-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679030930-eec80fdc-22-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015002",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015002",
+        "sha256": "eb945435f28804d52a9e07b187e730a0464c54ce2ddc928eba651948b5ed6fd0",
+        "name": "뮤",
+        "number": "002",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "93e7c7a529dba728a3366b2f17f210a3ffcf9671c8d95dcd195f8bd4213e0b05",
+        "officialOriginalImageSha256": "487d8395993ff2876ed8bd8e54f428f7666813b01e91d9ec7b47e2d7221b1155",
+        "officialThumbnailSha256": "1a08a2056789aad497c3b5e9ebbb77aa8fc6d007c99de6cce46ca7a52e41ed57"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679030929-eec80fdc-22-front-l1.webp",
+        "sourcePhotoSha256": "93e7c7a529dba728a3366b2f17f210a3ffcf9671c8d95dcd195f8bd4213e0b05",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679030929-eec80fdc-22-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679030930-eec80fdc-22-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:23.007107+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015002",
+        "officialPageSha256": "eb945435f28804d52a9e07b187e730a0464c54ce2ddc928eba651948b5ed6fd0",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_002.webp?w=512",
+        "officialOriginalImageSha256": "487d8395993ff2876ed8bd8e54f428f7666813b01e91d9ec7b47e2d7221b1155",
+        "officialThumbnailSha256": "1a08a2056789aad497c3b5e9ebbb77aa8fc6d007c99de6cce46ca7a52e41ed57",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "002",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-0.jpg",
+          "sheetPosition": 9,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015017",
+      "product": {
+        "id": "prod_01M7W0VQF6477DEHZS6GC5ND5V",
+        "title": "루나아라 · S8a 017/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00004037",
+        "variantId": "variant_01M7W0VQN8E2S036C6B11X8MGV",
+        "sku": "202600004037",
+        "barcode": "202600004037",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1000
+        },
+        "metadata": {
+          "name_ko": "루나아라",
+          "serie": "S8a",
+          "number_raw": "017/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2021015017",
+          "card_id": "card_01M1A53Y80PV0HKTEKXHJXJE85",
+          "serial": "MIR-2026-00004037"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795163020566-71b0d342-09-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163020569-71b0d342-09-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015017",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015017",
+        "sha256": "1949327ffd3a37451ba3c0c73df3b8b417bda9bb3fc50237758827ccd6164601",
+        "name": "루나아라",
+        "number": "017",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "4bd716d61737a14de5f53b55f9c20b114bf2323daaabaca9ad89e68ba1b4f11f",
+        "officialOriginalImageSha256": "264b7e42507f87d35f369e31b22cb60333f8d0e8fc671d14c073165f09e02969",
+        "officialThumbnailSha256": "2dc45f65696789a4d5bef6bb1084367eb61235396f9759943d1f57c255ceb92c"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795163020566-71b0d342-09-front-l1.webp",
+        "sourcePhotoSha256": "4bd716d61737a14de5f53b55f9c20b114bf2323daaabaca9ad89e68ba1b4f11f",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795163020566-71b0d342-09-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163020569-71b0d342-09-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:25.126308+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015017",
+        "officialPageSha256": "1949327ffd3a37451ba3c0c73df3b8b417bda9bb3fc50237758827ccd6164601",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_017.webp?w=512",
+        "officialOriginalImageSha256": "264b7e42507f87d35f369e31b22cb60333f8d0e8fc671d14c073165f09e02969",
+        "officialThumbnailSha256": "2dc45f65696789a4d5bef6bb1084367eb61235396f9759943d1f57c255ceb92c",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "017",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-0.jpg",
+          "sheetPosition": 10,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015004",
+      "product": {
+        "id": "prod_01M7W0VRPEEF5YC7DNZW5A1WZY",
+        "title": "칠색조 · S8a 004/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00004038",
+        "variantId": "variant_01M7W0VRWA288SMZ5GQHNRZ1F8",
+        "sku": "202600004038",
+        "barcode": "202600004038",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1300
+        },
+        "metadata": {
+          "name_ko": "칠색조",
+          "serie": "S8a",
+          "number_raw": "004/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2021015004",
+          "card_id": "card_01M1A53Y806056SG38FZ69SVED",
+          "serial": "MIR-2026-00004038"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795163021828-71b0d342-10-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163021830-71b0d342-10-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015004",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015004",
+        "sha256": "e6c0cdefa3bb5756d87b2cca250b034d2cb52d4e527ae063e2e9eb51cee532f2",
+        "name": "칠색조",
+        "number": "004",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "5f1361b65c822a94d15e70b3caae7358feb893fc29ea1fdd8c71f208f5e217f6",
+        "officialOriginalImageSha256": "bbb487842b8704b1a37c39d6a8e9cdb82232f0cc04f09fcdcc9428250323bf7c",
+        "officialThumbnailSha256": "06517f16170fcb0bee4c021edcb5ddc971b4e5c42d6d093c73eb223f7c492e7d"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795163021828-71b0d342-10-front-l1.webp",
+        "sourcePhotoSha256": "5f1361b65c822a94d15e70b3caae7358feb893fc29ea1fdd8c71f208f5e217f6",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795163021828-71b0d342-10-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163021830-71b0d342-10-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:27.286382+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015004",
+        "officialPageSha256": "e6c0cdefa3bb5756d87b2cca250b034d2cb52d4e527ae063e2e9eb51cee532f2",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_004.webp?w=512",
+        "officialOriginalImageSha256": "bbb487842b8704b1a37c39d6a8e9cdb82232f0cc04f09fcdcc9428250323bf7c",
+        "officialThumbnailSha256": "06517f16170fcb0bee4c021edcb5ddc971b4e5c42d6d093c73eb223f7c492e7d",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "004",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-0.jpg",
+          "sheetPosition": 11,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015001",
+      "product": {
+        "id": "prod_01M8BCYCSKA45H2M6T0V9AHT3J",
+        "title": "피카츄 · S8a 001/028 · 한국어판 · A",
+        "handle": "single-mir-2026-00005915",
+        "variantId": "variant_01M8BCYCYQ3E74SAC4JKAWM2K0",
+        "sku": "202600005915",
+        "barcode": "202600005915",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 8800
+        },
+        "metadata": {
+          "name_ko": "피카츄",
+          "serie": "S8a",
+          "number_raw": "001/028",
+          "rarity": "",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015001",
+          "card_id": "card_01M1A53Y80A4CK8P2YG3AGBDYN",
+          "serial": "MIR-2026-00005915"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679007319-eec80fdc-02-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679007320-eec80fdc-02-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015001",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015001",
+        "sha256": "b55ad9a09d9aeb117b9f7f0f1236c6deb30879ad0b6375ec94b83cc37165fb2d",
+        "name": "피카츄",
+        "number": "001",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "3eeaa0e0e6f9e2b3d57d7271b61a0948806988eed37d4b86c99868e5a6b41187",
+        "officialOriginalImageSha256": "b137f9e1c9a522c2d8a03295c2d030dde548b1a2c3f4b73960a0db2005532f36",
+        "officialThumbnailSha256": "204af9a1143a31d9d7150058e67685752ee5991e8353c4eeee22d5b1a0edb22c"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679007319-eec80fdc-02-front-l1.webp",
+        "sourcePhotoSha256": "3eeaa0e0e6f9e2b3d57d7271b61a0948806988eed37d4b86c99868e5a6b41187",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679007319-eec80fdc-02-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679007320-eec80fdc-02-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:29.397125+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015001",
+        "officialPageSha256": "b55ad9a09d9aeb117b9f7f0f1236c6deb30879ad0b6375ec94b83cc37165fb2d",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_001.webp?w=512",
+        "officialOriginalImageSha256": "b137f9e1c9a522c2d8a03295c2d030dde548b1a2c3f4b73960a0db2005532f36",
+        "officialThumbnailSha256": "204af9a1143a31d9d7150058e67685752ee5991e8353c4eeee22d5b1a0edb22c",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "001",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-1.jpg",
+          "sheetPosition": 0,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015010",
+      "product": {
+        "id": "prod_01M8BCYP51NKBKHJ02CN4WNPQH",
+        "title": "레시라무 · S8a 010/028 · 한국어판 · A",
+        "handle": "single-mir-2026-00005923",
+        "variantId": "variant_01M8BCYP94R0B5XNQ79XB9QXHR",
+        "sku": "202600005923",
+        "barcode": "202600005923",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 2800
+        },
+        "metadata": {
+          "name_ko": "레시라무",
+          "serie": "S8a",
+          "number_raw": "010/028",
+          "rarity": "",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015010",
+          "card_id": "card_01M1A53Y804RT11FK1M511BBZY",
+          "serial": "MIR-2026-00005923"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679016876-eec80fdc-10-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679016876-eec80fdc-10-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015010",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015010",
+        "sha256": "13d7bfa8006f19948022e4aa20037c1d8c0fa31d173fb4869b87f161bd652565",
+        "name": "레시라무",
+        "number": "010",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "9c1de64c6a2666a42fff537870890cc12bef7ba35c4f6ccaa9c5318a344e57c6",
+        "officialOriginalImageSha256": "0c02c13e742037e77dfef9dbb401b44236cb77479f2cdce5877db154e7aee04e",
+        "officialThumbnailSha256": "a6f5816f9652120b58290060f104b40b99137bb1e1077c81a47088bcf75b1762"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679016876-eec80fdc-10-front-l1.webp",
+        "sourcePhotoSha256": "9c1de64c6a2666a42fff537870890cc12bef7ba35c4f6ccaa9c5318a344e57c6",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679016876-eec80fdc-10-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679016876-eec80fdc-10-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:31.564721+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015010",
+        "officialPageSha256": "13d7bfa8006f19948022e4aa20037c1d8c0fa31d173fb4869b87f161bd652565",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_010.webp?w=512",
+        "officialOriginalImageSha256": "0c02c13e742037e77dfef9dbb401b44236cb77479f2cdce5877db154e7aee04e",
+        "officialThumbnailSha256": "a6f5816f9652120b58290060f104b40b99137bb1e1077c81a47088bcf75b1762",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "010",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-1.jpg",
+          "sheetPosition": 1,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015007",
+      "product": {
+        "id": "prod_01M8BCYRBZNAEBF8XZMXD85NE9",
+        "title": "가이오가 · S8a 007/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00005925",
+        "variantId": "variant_01M8BCYRGEN636T3J9FPGGFTY5",
+        "sku": "202600005925",
+        "barcode": "202600005925",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1400
+        },
+        "metadata": {
+          "name_ko": "가이오가",
+          "serie": "S8a",
+          "number_raw": "007/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015007",
+          "card_id": "card_01M1A53Y8075FWXW0GRWHJ11PC",
+          "serial": "MIR-2026-00005925"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679019158-eec80fdc-12-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679019160-eec80fdc-12-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015007",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015007",
+        "sha256": "67decf8fc8eb932195a5b51d5bb3cee3b9170707c333836a3d1845f160bdd680",
+        "name": "가이오가",
+        "number": "007",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "29cce77f87e6c87e1a9680f62685d6a6b9afa0e4843222b6ed325c2a8b6265a8",
+        "officialOriginalImageSha256": "84d08e10978aaaeb3949ac015179c99855221c99c031514e45fa4432a6148147",
+        "officialThumbnailSha256": "ed3cd5c3a8d6fd2b979cc65b309b50b18cc7303b663229fbcaf6206f753c3f4b"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679019158-eec80fdc-12-front-l1.webp",
+        "sourcePhotoSha256": "29cce77f87e6c87e1a9680f62685d6a6b9afa0e4843222b6ed325c2a8b6265a8",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679019158-eec80fdc-12-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679019160-eec80fdc-12-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:33.735855+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015007",
+        "officialPageSha256": "67decf8fc8eb932195a5b51d5bb3cee3b9170707c333836a3d1845f160bdd680",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_007.webp?w=512",
+        "officialOriginalImageSha256": "84d08e10978aaaeb3949ac015179c99855221c99c031514e45fa4432a6148147",
+        "officialThumbnailSha256": "ed3cd5c3a8d6fd2b979cc65b309b50b18cc7303b663229fbcaf6206f753c3f4b",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "007",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-1.jpg",
+          "sheetPosition": 2,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015005",
+      "product": {
+        "id": "prod_01M8BCYX22GJH1ECT0KVXA9X1J",
+        "title": "루기아 · S8a 005/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00005929",
+        "variantId": "variant_01M8BCYX6C8ZW0A4HJDR27RPYV",
+        "sku": "202600005929",
+        "barcode": "202600005929",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1300
+        },
+        "metadata": {
+          "name_ko": "루기아",
+          "serie": "S8a",
+          "number_raw": "005/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015005",
+          "card_id": "card_01M1A53Y80EKQ6BWQ742X0W486",
+          "serial": "MIR-2026-00005929"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679023986-eec80fdc-16-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679023989-eec80fdc-16-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015005",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015005",
+        "sha256": "e1e2f6b5a9e2cbb1648955641c70128bedea54c74296204b235a2ca7259bc40b",
+        "name": "루기아",
+        "number": "005",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "5a90ceb94bb9b3e790f2a25c4f83fec6dfa03ceb43e8eb2af35b023a13b06451",
+        "officialOriginalImageSha256": "0b98585cbee42cbaa7ec97186931c78508eed1e8053389b20b20ed7827e318ba",
+        "officialThumbnailSha256": "0f029494470571434dce2ac7d502162a5c595ab1d5ff2ffd30d6820ffcc09247"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679023986-eec80fdc-16-front-l1.webp",
+        "sourcePhotoSha256": "5a90ceb94bb9b3e790f2a25c4f83fec6dfa03ceb43e8eb2af35b023a13b06451",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679023986-eec80fdc-16-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679023989-eec80fdc-16-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:35.892313+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015005",
+        "officialPageSha256": "e1e2f6b5a9e2cbb1648955641c70128bedea54c74296204b235a2ca7259bc40b",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_005.webp?w=512",
+        "officialOriginalImageSha256": "0b98585cbee42cbaa7ec97186931c78508eed1e8053389b20b20ed7827e318ba",
+        "officialThumbnailSha256": "0f029494470571434dce2ac7d502162a5c595ab1d5ff2ffd30d6820ffcc09247",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "005",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-1.jpg",
+          "sheetPosition": 3,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015006",
+      "product": {
+        "id": "prod_01M8BCZ1QD6Z8FMX4XPZ833X6Z",
+        "title": "그란돈 · S8a 006/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00005933",
+        "variantId": "variant_01M8BCZ1W052BWK7JFGYX2413Q",
+        "sku": "202600005933",
+        "barcode": "202600005933",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1100
+        },
+        "metadata": {
+          "name_ko": "그란돈",
+          "serie": "S8a",
+          "number_raw": "006/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "graded": false,
+          "single": true,
+          "card_source_id": "BS2021015006",
+          "card_id": "card_01M1A53Y80TPGFYFHK52ANQ4HB",
+          "serial": "MIR-2026-00005933"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795679028744-eec80fdc-20-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679028748-eec80fdc-20-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015006",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015006",
+        "sha256": "a2651df29437e3f880238b309b9e9aee88d265953046e42f9358e77c7126883b",
+        "name": "그란돈",
+        "number": "006",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "77d2d3fd82e94a70262c4ae38ab8994dc8accf3273af8cb25a989fb001abe13b",
+        "officialOriginalImageSha256": "6892f3428b98fc5664a57b9d0085e231c8f103db2cc3b329ccee1f884c06c5c0",
+        "officialThumbnailSha256": "86d95943b895088df3388c1f1b7e9d47da5fbc41fb06cfb95cbeca9692308fe5"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795679028744-eec80fdc-20-front-l1.webp",
+        "sourcePhotoSha256": "77d2d3fd82e94a70262c4ae38ab8994dc8accf3273af8cb25a989fb001abe13b",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795679028744-eec80fdc-20-front-l1.webp",
+          "https://api.mirtcg.com/static/1795679028748-eec80fdc-20-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:38.059176+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015006",
+        "officialPageSha256": "a2651df29437e3f880238b309b9e9aee88d265953046e42f9358e77c7126883b",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_006.webp?w=512",
+        "officialOriginalImageSha256": "6892f3428b98fc5664a57b9d0085e231c8f103db2cc3b329ccee1f884c06c5c0",
+        "officialThumbnailSha256": "86d95943b895088df3388c1f1b7e9d47da5fbc41fb06cfb95cbeca9692308fe5",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "006",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-1.jpg",
+          "sheetPosition": 4,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015006",
+      "product": {
+        "id": "prod_01M7W0VG41NWGN5NBXBR8E5PRY",
+        "title": "그란돈 · S8a 006/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00004031",
+        "variantId": "variant_01M7W0VG9P76YT7FVRR8ZTV3H3",
+        "sku": "202600004031",
+        "barcode": "202600004031",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1300
+        },
+        "metadata": {
+          "name_ko": "그란돈",
+          "serie": "S8a",
+          "number_raw": "006/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2021015006",
+          "card_id": "card_01M1A53Y80TPGFYFHK52ANQ4HB",
+          "serial": "MIR-2026-00004031"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795163013031-71b0d342-03-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163013033-71b0d342-03-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015006",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015006",
+        "sha256": "a2651df29437e3f880238b309b9e9aee88d265953046e42f9358e77c7126883b",
+        "name": "그란돈",
+        "number": "006",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "e16ef3f39531f6dbb2d7b765db959ac87f6218245ec639eb22918da49de308c7",
+        "officialOriginalImageSha256": "6892f3428b98fc5664a57b9d0085e231c8f103db2cc3b329ccee1f884c06c5c0",
+        "officialThumbnailSha256": "86d95943b895088df3388c1f1b7e9d47da5fbc41fb06cfb95cbeca9692308fe5"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795163013031-71b0d342-03-front-l1.webp",
+        "sourcePhotoSha256": "e16ef3f39531f6dbb2d7b765db959ac87f6218245ec639eb22918da49de308c7",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795163013031-71b0d342-03-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163013033-71b0d342-03-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:40.256025+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015006",
+        "officialPageSha256": "a2651df29437e3f880238b309b9e9aee88d265953046e42f9358e77c7126883b",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_006.webp?w=512",
+        "officialOriginalImageSha256": "6892f3428b98fc5664a57b9d0085e231c8f103db2cc3b329ccee1f884c06c5c0",
+        "officialThumbnailSha256": "86d95943b895088df3388c1f1b7e9d47da5fbc41fb06cfb95cbeca9692308fe5",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "006",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-1.jpg",
+          "sheetPosition": 5,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015007",
+      "product": {
+        "id": "prod_01M7W0VHB7X3P4HJB6FW4AFS1R",
+        "title": "가이오가 · S8a 007/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00004032",
+        "variantId": "variant_01M7W0VHFF3EWXN0K55AWWD2X1",
+        "sku": "202600004032",
+        "barcode": "202600004032",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 2300
+        },
+        "metadata": {
+          "name_ko": "가이오가",
+          "serie": "S8a",
+          "number_raw": "007/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2021015007",
+          "card_id": "card_01M1A53Y8075FWXW0GRWHJ11PC",
+          "serial": "MIR-2026-00004032"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795163014296-71b0d342-04-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163014298-71b0d342-04-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015007",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015007",
+        "sha256": "67decf8fc8eb932195a5b51d5bb3cee3b9170707c333836a3d1845f160bdd680",
+        "name": "가이오가",
+        "number": "007",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "2e5efb7a00141af36db9a4608a3fa54109f39344c7763ee8c1e53d50019df386",
+        "officialOriginalImageSha256": "84d08e10978aaaeb3949ac015179c99855221c99c031514e45fa4432a6148147",
+        "officialThumbnailSha256": "ed3cd5c3a8d6fd2b979cc65b309b50b18cc7303b663229fbcaf6206f753c3f4b"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795163014296-71b0d342-04-front-l1.webp",
+        "sourcePhotoSha256": "2e5efb7a00141af36db9a4608a3fa54109f39344c7763ee8c1e53d50019df386",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795163014296-71b0d342-04-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163014298-71b0d342-04-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:42.381318+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015007",
+        "officialPageSha256": "67decf8fc8eb932195a5b51d5bb3cee3b9170707c333836a3d1845f160bdd680",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_007.webp?w=512",
+        "officialOriginalImageSha256": "84d08e10978aaaeb3949ac015179c99855221c99c031514e45fa4432a6148147",
+        "officialThumbnailSha256": "ed3cd5c3a8d6fd2b979cc65b309b50b18cc7303b663229fbcaf6206f753c3f4b",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "007",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-1.jpg",
+          "sheetPosition": 6,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015011",
+      "product": {
+        "id": "prod_01M7W0VJGWHCAKZX9APBQCQJGG",
+        "title": "제크로무 · S8a 011/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00004033",
+        "variantId": "variant_01M7W0VJN1B0SJQQZ3QXCCVWQG",
+        "sku": "202600004033",
+        "barcode": "202600004033",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1100
+        },
+        "metadata": {
+          "name_ko": "제크로무",
+          "serie": "S8a",
+          "number_raw": "011/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2021015011",
+          "card_id": "card_01M1A53Y80JVB3NEMRHF8YD0T6",
+          "serial": "MIR-2026-00004033"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795163015501-71b0d342-05-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163015503-71b0d342-05-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015011",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015011",
+        "sha256": "ce38f932f1dab806d9077b1edf61737e8a8f6046873176d64f0321da87b16633",
+        "name": "제크로무",
+        "number": "011",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "4945260ad820b61fe7e885dfdf016e2b824922d102c413a641383669e8b592c9",
+        "officialOriginalImageSha256": "e6a41a26ba70b2a8c2f1d2af0a727cefea37c7ba5c6a9e9bdfd29c517d7f81df",
+        "officialThumbnailSha256": "02c0f980395e5fbff919b4795ced8f899c6636fe04c112d555a20285a0c14aae"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795163015501-71b0d342-05-front-l1.webp",
+        "sourcePhotoSha256": "4945260ad820b61fe7e885dfdf016e2b824922d102c413a641383669e8b592c9",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795163015501-71b0d342-05-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163015503-71b0d342-05-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:44.513103+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015011",
+        "officialPageSha256": "ce38f932f1dab806d9077b1edf61737e8a8f6046873176d64f0321da87b16633",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_011.webp?w=512",
+        "officialOriginalImageSha256": "e6a41a26ba70b2a8c2f1d2af0a727cefea37c7ba5c6a9e9bdfd29c517d7f81df",
+        "officialThumbnailSha256": "02c0f980395e5fbff919b4795ced8f899c6636fe04c112d555a20285a0c14aae",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "011",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-1.jpg",
+          "sheetPosition": 7,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015010",
+      "product": {
+        "id": "prod_01M7W0VKQA0M392V8YRE6SHKEF",
+        "title": "레시라무 · S8a 010/028 · 한국어판 · A",
+        "handle": "single-mir-2026-00004034",
+        "variantId": "variant_01M7W0VKWXR9GH7DG7YTP9GYW2",
+        "sku": "202600004034",
+        "barcode": "202600004034",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 3300
+        },
+        "metadata": {
+          "name_ko": "레시라무",
+          "serie": "S8a",
+          "number_raw": "010/028",
+          "rarity": "",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2021015010",
+          "card_id": "card_01M1A53Y804RT11FK1M511BBZY",
+          "serial": "MIR-2026-00004034"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795163016731-71b0d342-06-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163016733-71b0d342-06-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015010",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015010",
+        "sha256": "13d7bfa8006f19948022e4aa20037c1d8c0fa31d173fb4869b87f161bd652565",
+        "name": "레시라무",
+        "number": "010",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "ab35aa31a2ed5e7427a3ed69d047789f5330f6c6a875f16cf202d437a3263ce5",
+        "officialOriginalImageSha256": "0c02c13e742037e77dfef9dbb401b44236cb77479f2cdce5877db154e7aee04e",
+        "officialThumbnailSha256": "a6f5816f9652120b58290060f104b40b99137bb1e1077c81a47088bcf75b1762"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795163016731-71b0d342-06-front-l1.webp",
+        "sourcePhotoSha256": "ab35aa31a2ed5e7427a3ed69d047789f5330f6c6a875f16cf202d437a3263ce5",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795163016731-71b0d342-06-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163016733-71b0d342-06-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:46.683410+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015010",
+        "officialPageSha256": "13d7bfa8006f19948022e4aa20037c1d8c0fa31d173fb4869b87f161bd652565",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_010.webp?w=512",
+        "officialOriginalImageSha256": "0c02c13e742037e77dfef9dbb401b44236cb77479f2cdce5877db154e7aee04e",
+        "officialThumbnailSha256": "a6f5816f9652120b58290060f104b40b99137bb1e1077c81a47088bcf75b1762",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "010",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-1.jpg",
+          "sheetPosition": 8,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2021015009",
+      "product": {
+        "id": "prod_01M7W0VN2385W8XYC3ZWCCK8Z9",
+        "title": "펄기아 · S8a 009/028 · 한국어판 · B",
+        "handle": "single-mir-2026-00004035",
+        "variantId": "variant_01M7W0VN79WYT7M1086KB2X071",
+        "sku": "202600004035",
+        "barcode": "202600004035",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 900
+        },
+        "metadata": {
+          "name_ko": "펄기아",
+          "serie": "S8a",
+          "number_raw": "009/028",
+          "rarity": "",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2021015009",
+          "card_id": "card_01M1A53Y80P8A9DR2NBYNM45KQ",
+          "serial": "MIR-2026-00004035"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795163018090-71b0d342-07-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163018090-71b0d342-07-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2021015009",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2021015009",
+        "sha256": "5d7ba40d357e78baee16398e087a758730770c4f671a8e577a93f566a90c3efa",
+        "name": "펄기아",
+        "number": "009",
+        "total": "028",
+        "rarity": "",
+        "officialSetLogoCode": "S8a",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "exact_source_photo_and_official_s8a_25th_commemorative_printing",
+        "physicalPhotoSha256": "e9115a4d762025256ccdf181736b048c6bb72b40bc908c7a2990eed57ffb8158",
+        "officialOriginalImageSha256": "e2bed95e04cbb5c0c66a99d05fe4f798e1835c4fbf566d180704ff6f946eac28",
+        "officialThumbnailSha256": "45accf9fd0be57439fc246b3b559380532a44592c6c690ad9f85c3c52429b14b"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795163018090-71b0d342-07-front-l1.webp",
+        "sourcePhotoSha256": "e9115a4d762025256ccdf181736b048c6bb72b40bc908c7a2990eed57ffb8158",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795163018090-71b0d342-07-front-l1.webp",
+          "https://api.mirtcg.com/static/1795163018090-71b0d342-07-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-12-01T16:25:48.814707+00:00",
+        "officialPageUrl": "https://pokemoncard.co.kr/cards/detail/BS2021015009",
+        "officialPageSha256": "5d7ba40d357e78baee16398e087a758730770c4f671a8e577a93f566a90c3efa",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S8a/S8a_009.webp?w=512",
+        "officialOriginalImageSha256": "e2bed95e04cbb5c0c66a99d05fe4f798e1835c4fbf566d180704ff6f946eac28",
+        "officialThumbnailSha256": "45accf9fd0be57439fc246b3b559380532a44592c6c690ad9f85c3c52429b14b",
+        "officialImageProvenance": "Readonly QA verified_photo thumbnail; thumbnail SHA verified; original source SHA preserved; cached official page identifies full printing",
+        "printedLanguage": "ko",
+        "printedSetCode": "S8a",
+        "printedNumber": "009",
+        "printedDenominator": "028",
+        "printedAnniversaryMark": "25th",
+        "physicalFinish": "25th commemorative foil as photographed and compared to official image; source finish/rarity remain literal empty strings",
+        "manualReview": {
+          "review": "s8a-25th-commemorative-foil-finite-20261202",
+          "contactSheet": "s8a-contact-1.jpg",
+          "sheetPosition": 9,
+          "printedNameNumberSetDenominatorAnd25thMarkMatch": true,
+          "artworkAndObservedSurfacePatternMatch": true,
+          "normalMirrorLabelNotInferred": true
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false,
+        "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+        "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
+      }
     }
   ],
   "excluded": [
@@ -3421,10 +5284,10 @@
       "imageSha256": "8c440bf16d046f9fed2f72452c776f0d922c660fbc71eaf54e268c3bb278bc39"
     }
   ],
-  "version": 3,
-  "recordCount": 43,
-  "keyCount": 26,
-  "incrementalManifestKeyCount": 25,
+  "version": 4,
+  "recordCount": 65,
+  "keyCount": 38,
+  "incrementalManifestKeyCount": 37,
   "existingManifestKeyOverlap": [
     "pokemon-korea:ko:BS2025015017"
   ],
@@ -3463,10 +5326,22 @@
         23,
         24
       ]
+    },
+    {
+      "id": "s8a-25th-physical-20261202",
+      "recordCount": 22,
+      "keyCount": 12,
+      "incrementalManifestKeyCount": 12,
+      "catalogObservedAt": "2026-12-01T16:25:00.746532+00:00",
+      "catalogSha256": "7420ae1efe7e543016e1daa266bdb4df0a1a101666d6982d0c35f759d7d49cca"
     }
   ],
   "precedingReleaseProductsCount": 1706,
   "precedingReleaseProductsSha256": "9f85e8770651e81368c3873ef927e9ae71e94745e141e91a15550fffbc28188e",
   "precedingReleasePhysicalCount": 33,
-  "precedingReleasePhysicalSha256": "65c1297030e3f5e01ff996ad56483f64cd59bb6c657de2d00a16f035056ea240"
+  "precedingReleasePhysicalSha256": "65c1297030e3f5e01ff996ad56483f64cd59bb6c657de2d00a16f035056ea240",
+  "beforeS8aProductsCount": 1716,
+  "beforeS8aProductsSha256": "0d2862991beb65c3539c3ddde1892dd16d033166e8d612da61001913a4324a43",
+  "beforeS8aPhysicalCount": 43,
+  "beforeS8aPhysicalSha256": "33d66f4493ee542fd5361bf10ceb8e81f26a0fcbf5534e0f93e8276fcd07d1c2"
 }

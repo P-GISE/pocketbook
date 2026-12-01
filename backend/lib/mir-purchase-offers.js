@@ -6,8 +6,8 @@ const singlePhotoKeys={
     'single-mir-2026-00000481':'pokemon-korea:ko:BS2022010022',
     'single-mir-2026-00000482':'pokemon-korea:ko:BS2022010043'
 }
-if(physicalApproval.version!==3||physicalApproval.recordCount!==43||physicalApproval.keyCount!==26||
-    !Array.isArray(physicalApproval.records)||physicalApproval.records.length!==43||new Set(physicalApproval.records.map(r=>r?.key)).size!==26)throw Error('Invalid MIR physical approval')
+if(physicalApproval.version!==4||physicalApproval.recordCount!==65||physicalApproval.keyCount!==38||
+    !Array.isArray(physicalApproval.records)||physicalApproval.records.length!==65||new Set(physicalApproval.records.map(r=>r?.key)).size!==38)throw Error('Invalid MIR physical approval')
 for(const row of physicalApproval.records){
     if(!row?.product)throw Error('Invalid MIR physical approval')
     const ref=manifest.products.find(x=>x.product.id===row.product.id),proof=row.physicalEvidence,urls=proof?.sourceImageUrls

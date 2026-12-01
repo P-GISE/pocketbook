@@ -21,7 +21,7 @@ test('finite expansion binds each proof to captured exact names, native fields, 
  assert.equal(captured.primarySha256,'19fea2288c49ac98b1745c43cf788beeab457c94c92012fc0a452ec0f947c008')
  assert.equal(captured.registrySha256,'ac575456c0816fc65b6f344e77aaca46f470e5f66d1ce8bf1a32e6ade76b35e2')
  assert.equal(captured.fixtures.length,44)
- const expansion=reviewed.filter(p=>!originalKeys.has(p.key))
+ const expansion=reviewed.filter(p=>!originalKeys.has(p.key)&&p.originSet==='24831')
  assert.equal(expansion.length,44)
  assert.equal(new Set(expansion.map(p=>p.key)).size,44)
  const clean=s=>s.replace(/&/g,'and').replace(/['’]/g,'').replace(/[-/]/g,' ').replace(/\s+/g,' ').trim()
