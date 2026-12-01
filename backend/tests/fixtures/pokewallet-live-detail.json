@@ -1,0 +1,120 @@
+{
+  "captureSha256": "74d0ee04d47ce91fdef39a77aaf7e9324e7830f466285a3ceab891fad7dfa5e7",
+  "broadQuery": "605 2",
+  "broadTotal": 245,
+  "set": {
+    "name": "Base Set 2",
+    "set_code": "BS2",
+    "set_id": "605",
+    "card_count": 130,
+    "sealed_count": 7,
+    "number_count": 130,
+    "language": "eng",
+    "release_date": "24th February, 2000"
+  },
+  "native": [
+    {
+      "key": "tcgdex:en:base4-1",
+      "language": "en",
+      "name": "Alakazam",
+      "setName": "Base Set 2",
+      "setCode": "base4",
+      "number": "1",
+      "total": "130",
+      "provider": "TCGplayer",
+      "providerProductId": "42444",
+      "finish": "h",
+      "sourceSha256": "5b5b79127a4c28d432ea4bafc6c21dbd5de21b958764e4657058a70e0ffcf488"
+    },
+    {
+      "key": "tcgdex:en:base4-1",
+      "language": "en",
+      "name": "Alakazam",
+      "setName": "Base Set 2",
+      "setCode": "base4",
+      "number": "1",
+      "total": "130",
+      "provider": "Cardmarket",
+      "providerProductId": "273924",
+      "finish": "h",
+      "sourceSha256": "5b5b79127a4c28d432ea4bafc6c21dbd5de21b958764e4657058a70e0ffcf488"
+    }
+  ],
+  "card": {
+    "id": "pk_60f9d04ad4167447aef27bcfe2312bbe44b597cbe9f7481e66d7030db7bcd0fa69a8e86073f29976a03c7c",
+    "card_info": {
+      "name": "Alakazam",
+      "clean_name": "Alakazam",
+      "set_name": "Base Set 2",
+      "set_code": "BS2",
+      "set_id": "605",
+      "card_number": "001/130",
+      "rarity": "Holo Rare",
+      "card_type": "Psychic",
+      "product_type": "card",
+      "hp": "80.0",
+      "stage": "Stage 2",
+      "card_text": "<strong>Pokémon Power: Damage Swap</strong> As often as you like during your turn <em>(before your attack)</em>, you may move 1 damage counter from 1 of your Pokémon to another as long as you don't Knock Out that Pokémon. This power can't be used if Alakazam is Asleep, Confused, or Paralyzed.",
+      "attacks": [
+        "[PPP] Confuse Ray (30)\r\n<br>Flip a coin. If heads, the Defending Pokémon is now Confused."
+      ],
+      "weakness": "P",
+      "resistance": null,
+      "retreat_cost": "3.0",
+      "variants": [
+        "Holofoil"
+      ],
+      "languages": {
+        "en": [
+          "data",
+          "image"
+        ]
+      }
+    },
+    "images": {
+      "languages": [
+        "en"
+      ]
+    },
+    "tcgplayer": {
+      "prices": [
+        {
+          "low_price": 34.57,
+          "mid_price": 58.37,
+          "high_price": 196.54,
+          "updated_at": "2026-12-01T05:01:38.819205",
+          "market_price": 50.93,
+          "direct_low_price": 64.19,
+          "sub_type_name": "Holofoil"
+        }
+      ],
+      "url": "https://www.tcgplayer.com/product/42444"
+    },
+    "cardmarket": {
+      "product_name": "Alakazam",
+      "prices": [
+        {
+          "avg": null,
+          "low": null,
+          "avg1": 19.95,
+          "avg7": 22.81,
+          "avg30": 21.3,
+          "trend": 22.63,
+          "updated_at": "2026-12-01T04:00:58.281489",
+          "variant_type": "holo"
+        },
+        {
+          "avg": 34.16,
+          "low": 12.3,
+          "avg1": 12,
+          "avg7": 24.93,
+          "avg30": 51.72,
+          "trend": 21.77,
+          "updated_at": "2026-12-01T04:00:58.281489",
+          "variant_type": "normal"
+        }
+      ],
+      "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Base-Set-2/Alakazam-B21"
+    }
+  }
+}

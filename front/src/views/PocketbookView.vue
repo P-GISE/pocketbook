@@ -412,6 +412,7 @@
                     </ul>
                     <small>상품별 시장 참고가이며 구매 가능한 매물 가격은 판매처에서 확인해주세요.</small>
                 </section>
+                <p v-if="offerGrade==='raw' && marketReferenceStatus" class="hint price-info" role="status" :aria-busy="marketReferenceBusy">{{ marketReferenceStatus }}</p>
                 <section v-if="offerGrade==='raw' && offers.apiReferenceQuotes?.length" class="pricebox" aria-label="외부 API 시장 참고가">
                     <h3 class="price-heading">외부 API 시장 참고가</h3>
                     <p>미등급 카드 참고가 · 배송비 미포함</p>
@@ -523,6 +524,8 @@ import {correctCardReference} from '@/lib/cardCatalog'
 import {catalogKey,copiesFor,locationsByCard} from '@/lib/collectionTools'
 import { auctionRegister, verifiedAuctions } from '@/lib/verifiedAuctions'
 import { catalogIdFor, priceKey, preferredPrice } from '@/lib/cardDetail'
+import { accountState } from '@/lib/account-session'
+import { refreshMarketReference, marketReferenceMessage } from '@/lib/market-reference-client'
 import {
     STORAGE_KEY,
     BOOKMARK_COLORS,
@@ -566,6 +569,7 @@ export default {
             backupBusy: false,
             detailDraft: null,
             offerCountry:'KR',offerGrade:'raw',offerJob:0,offerBusy:false,offerMessage:'',
+            marketReferenceAbort:null,marketReferenceBusy:false,marketReferenceStatus:'',
             offers:{totals:[],shippingUnknown:[],cashReferences:[],apiReferenceQuotes:[]},
             offerGrades:[['raw','미등급'],['psa-10','PSA 10'],['bgs-10','BGS 10'],
                 ['bgs-black-label-10','BGS Black Label 10'],['cgc-10','CGC 10'],['cgc-pristine-10','CGC Pristine 10'],
@@ -576,6 +580,7 @@ export default {
         }
     },
     computed: {
+        marketOwnerId() { return accountState.user?.id || null },
         activeBinderLabel() { return this.hoveredBinder || this.focusedBinder },
         gymRoad() { return GYM_ROAD },
         nextGym() { return this.gymRoad.find(gym => this.cards.length < gym.threshold) },
@@ -664,6 +669,9 @@ export default {
         },
     },
     watch: {
+        marketOwnerId(){this.resetOffers()},
+        offerGrade(){this.cancelMarketReference();this.offers.apiReferenceQuotes=[]},
+        offerCountry(){this.cancelMarketReference();this.offers.apiReferenceQuotes=[]},
         search() { this.drawerPage = 1 },
         drawerPageCount(count) { this.drawerPage = Math.min(this.drawerPage, count) },
         activeBinderId(){this.cancelPageTurn();this.bookPosition=-1;this.bookmarkTargetPage=null;this.$refs?.bookmarkDialog?.close()},
@@ -754,13 +762,14 @@ export default {
             return formatter.format(offer.amountMinor/10**formatter.resolvedOptions().maximumFractionDigits)
         },
         resetOffers(){
+            this.cancelMarketReference()
             this.offerJob++
             this.offers={totals:[],shippingUnknown:[],cashReferences:[],apiReferenceQuotes:[]}
             this.offerBusy=false
         },
         async loadOffers(){
             const key=this.selectedCatalogId,country=this.offerCountry.toUpperCase(),grade=this.offerGrade
-            const selected=this.selectedId,adapter=this.collectionAdapter
+            const selected=this.selectedId,adapter=this.collectionAdapter,ownerId=this.marketOwnerId
             this.resetOffers()
             const job=this.offerJob
             if(!key||!(/^[A-Z]{2}$/).test(country)){
@@ -768,15 +777,37 @@ export default {
                 return
             }
             this.offerBusy=true
-            const current=()=>job===this.offerJob&&key===this.selectedCatalogId&&selected===this.selectedId&&adapter===this.collectionAdapter&&grade===this.offerGrade&&country===this.offerCountry.toUpperCase()
+            const current=()=>job===this.offerJob&&key===this.selectedCatalogId&&selected===this.selectedId&&adapter===this.collectionAdapter&&ownerId===this.marketOwnerId&&grade===this.offerGrade&&country===this.offerCountry.toUpperCase()
             try{
                 const {data}=await this.$axios.get('/cards/catalog/offers/'+encodeURIComponent(key),
                     {params:{country,grade},timeout:10000})
                 if(!current())return
                 this.offers={...data,apiReferenceQuotes:grade==='raw'&&Array.isArray(data.apiReferenceQuotes)?data.apiReferenceQuotes:[]}
                 this.offerMessage=data.status==='available'?'이 조건으로 구매 가능한 매물이 없습니다.':'매물 정보를 확인할 수 없습니다.'
+                if(grade==='raw'&&!this.offers.apiReferenceQuotes.length)this.loadMarketReference(key,current)
             }catch{if(current())this.offerMessage='매물 정보를 불러오지 못했습니다.'}
             finally{if(current())this.offerBusy=false}
+        },
+        cancelMarketReference(){
+            this.marketReferenceAbort?.abort()
+            this.marketReferenceAbort=null
+            this.marketReferenceBusy=false
+            this.marketReferenceStatus=''
+        },
+        async loadMarketReference(key,offersCurrent){
+            const ownerId=this.marketOwnerId
+            if(!ownerId||!this.zoomOpen)return
+            const controller=new AbortController()
+            this.marketReferenceAbort=controller
+            const current=()=>!controller.signal.aborted&&this.marketReferenceAbort===controller&&ownerId===this.marketOwnerId&&this.zoomOpen&&this.offerGrade==='raw'&&offersCurrent()
+            this.marketReferenceBusy=true
+            this.marketReferenceStatus=marketReferenceMessage({status:'pending'})
+            await refreshMarketReference({key,ownerId,signal:controller.signal,isCurrent:current,onUpdate:result=>{
+                if(!current())return
+                if(result.quotes?.length)this.offers.apiReferenceQuotes=result.quotes
+                this.marketReferenceStatus=marketReferenceMessage(result)
+            }})
+            if(current()){this.marketReferenceBusy=false;this.marketReferenceAbort=null}
         },
         formatPriceTime(value) { const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('ko-KR'):'기준 시각 없음' },
         async loadSelectedPrices(force=false) {
@@ -826,6 +857,7 @@ export default {
         onImageZoomClose() {
             // A queued close event can arrive after the dialog has reopened.
             if(this.$refs.imageZoom?.open)return
+            this.resetOffers()
             this.zoomOpen=false
             this.detailDraft=null
         },

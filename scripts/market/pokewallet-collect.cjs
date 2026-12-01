@@ -18,16 +18,20 @@ function freeUrl(path){
  }
  return url
 }
-async function requestPage(connection,path,key,fetcher=fetch){
+async function requestPage(connection,path,key,fetcher=fetch,{allowMissing404=false}={}){
  const url=freeUrl(path)
- const [[state]]=await connection.execute("SELECT * FROM pokewallet_sync_state WHERE id='free'")
- const reserved=reserveQuota(state)
- if(!reserved)return null
- // The session advisory lock serializes reservations; commit the debit before any HTTP.
- await connection.execute("UPDATE pokewallet_sync_state SET reservations=?::jsonb,updated_at=CURRENT_TIMESTAMP WHERE id='free'",[JSON.stringify(reserved.reservations)])
+ await connection.beginTransaction()
+ try{
+  const [[state]]=await connection.execute("SELECT * FROM pokewallet_sync_state WHERE id='free' FOR UPDATE")
+  const reserved=reserveQuota(state)
+  if(!reserved){await connection.commit();return null}
+  await connection.execute("UPDATE pokewallet_sync_state SET reservations=?::jsonb,updated_at=CURRENT_TIMESTAMP WHERE id='free'",[JSON.stringify(reserved.reservations)])
+  await connection.commit()
+ }catch(error){await connection.rollback();throw error}
  let response
  try{
   response=await fetcher(url,{headers:{'X-API-Key':key,Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(20000)})
+  if(response.status===404&&allowMissing404&&url.pathname.startsWith('/cards/')){await response.body?.cancel();return {missing:true}}
   if(!response.ok)throw Object.assign(Error('Source response rejected'),{status:response.status})
   if(!/^application\/json\b/i.test(response.headers.get('content-type')||''))throw Error('Invalid source content')
   const chunks=[];let size=0
@@ -38,7 +42,7 @@ async function requestPage(connection,path,key,fetcher=fetch){
   }
   return parsed
  }catch(error){
-  await backoff(connection,response,error.status===401?86400000:3600000,error.status===401?'unauthorized':error.status===429?'rate_limit':'source_failure')
+  await backoff(connection,response,error.status===401?86400000:error.status===429?3600000:60000,error.status===401?'unauthorized':error.status===429?'rate_limit':'source_failure')
   return null
  }
 }
@@ -51,12 +55,21 @@ async function backoff(connection,response,minimum,status){
 }
 module.exports={reserveQuota,freeUrl,requestPage,backoff,lockId}
 async function persistPage(connection,cards,set,manifest,nextCursor,observedCards=cards){
+ return persistPrices(connection,cards,set,manifest,{nextCursor,observedCards})
+}
+async function persistPrices(connection,cards,set,manifest,{nextCursor,observedCards=cards,targetKey,attemptToken}={}){
  const {matchIdentity,normalizeQuotes,identityConflict}=require('../../backend/lib/pokewallet-reference')
  let links=0,quotes=0,revoked=0
  await connection.beginTransaction()
  try{
+  if(attemptToken){
+   const [[job]]=await connection.execute('SELECT attempt_token,lease_until,status FROM pokewallet_demand_jobs WHERE catalog_key=? FOR UPDATE',[targetKey])
+   if(job?.attempt_token!==attemptToken||job.status!=='pending'||Date.parse(job.lease_until)<=Date.now()){
+    await connection.commit();return {links,quotes,revoked,skipped:true}
+   }
+  }
   for(const card of observedCards){
-   const [known]=await connection.execute('SELECT * FROM pokewallet_printing_links WHERE source_product_id=?',[card.id])
+   const [known]=await connection.execute('SELECT * FROM pokewallet_printing_links WHERE source_product_id=?'+(targetKey?' AND catalog_key=?':''),targetKey?[card.id,targetKey]:[card.id])
    for(const link of known.filter(link=>identityConflict(card,set,link))){
     const tuple=[link.catalog_key,link.source_product_id,link.provider,link.provider_product_id,link.finish]
     const [removed]=await connection.execute('DELETE FROM pokewallet_reference_quotes WHERE catalog_key=? AND source_product_id=? AND provider=? AND provider_product_id=? AND finish=?',tuple)
@@ -65,7 +78,7 @@ async function persistPage(connection,cards,set,manifest,nextCursor,observedCard
    }
   }
   for(const card of cards){
-   const identities=matchIdentity(card,set,manifest)
+   const identities=matchIdentity(card,set,manifest).filter(row=>!targetKey||row.key===targetKey)
    for(const r of identities){
     const [written]=await connection.execute(`INSERT INTO pokewallet_printing_links(catalog_key,source_product_id,provider,provider_product_id,finish,language,identity_proof) SELECT ?,?,?,?,?,?,?::jsonb WHERE EXISTS(SELECT 1 FROM market_printings WHERE catalog_key=?) ON CONFLICT(catalog_key,source_product_id,provider,provider_product_id,finish) DO UPDATE SET identity_proof=EXCLUDED.identity_proof`,[r.key,r.sourceProductId,r.provider,r.providerProductId,r.finish,r.language,JSON.stringify({native:r,originSet:set.set_id,originLanguage:set.language,sourceName:card.card_info.name,sourceNumber:card.card_info.card_number}),r.key]);links+=written.affectedRows
    }
@@ -73,7 +86,7 @@ async function persistPage(connection,cards,set,manifest,nextCursor,observedCard
     const [written]=await connection.execute(`INSERT INTO pokewallet_reference_quotes(catalog_key,source_product_id,provider,provider_product_id,finish,currency,field,amount_minor,source_updated_at) SELECT ?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM pokewallet_printing_links WHERE catalog_key=? AND source_product_id=? AND provider=? AND provider_product_id=? AND finish=?) ON CONFLICT(catalog_key,source_product_id,provider,provider_product_id,finish) DO UPDATE SET amount_minor=EXCLUDED.amount_minor,source_updated_at=EXCLUDED.source_updated_at,fetched_at=CURRENT_TIMESTAMP WHERE pokewallet_reference_quotes.source_updated_at<=EXCLUDED.source_updated_at`,[r.catalog_key,r.source_product_id,r.provider,r.provider_product_id,r.finish,r.currency,r.field,r.amount_minor,r.source_updated_at,r.catalog_key,r.source_product_id,r.provider,r.provider_product_id,r.finish]);quotes+=written.affectedRows
    }
   }
-  await connection.execute("UPDATE pokewallet_sync_state SET cursor=?::jsonb,last_status='page_complete',updated_at=CURRENT_TIMESTAMP WHERE id='free'",[JSON.stringify(nextCursor)])
+  if(nextCursor!==undefined)await connection.execute("UPDATE pokewallet_sync_state SET cursor=?::jsonb,last_status='page_complete',updated_at=CURRENT_TIMESTAMP WHERE id='free'",[JSON.stringify(nextCursor)])
   await connection.commit();return {links,quotes,revoked}
  }catch(error){await connection.rollback();throw error}
 }
@@ -149,7 +162,7 @@ function readManifest(path){
  if(value.version!==1||value.primaryCommit!=='f4c5c759a18d154fba6de71d96c49a56eac73602'||value.primaryIndexSha256!=='eb64bf33a3866238e99d0f23192b30c134362f8e644a0ed00252a86248066c8a'||!Array.isArray(value.entries)||createHash('sha256').update(JSON.stringify(value.entries)).digest('hex')!==value.entriesSha256)throw Error('Invalid native manifest')
  return value.entries
 }
-Object.assign(module.exports,{persistPage,validateSetPage,collect,readManifest})
+Object.assign(module.exports,{persistPrices,persistPage,validateSetPage,collect,readManifest})
 if(require.main===module){
  const args=process.argv.slice(2),manifestPath=args[args.indexOf('--manifest')+1],limit=Number(args[args.indexOf('--max-requests')+1]||1)
  Promise.resolve().then(()=>collect({manifest:readManifest(manifestPath),maxRequests:limit})).then(result=>console.log(JSON.stringify(result))).catch(()=>{console.error('Pokewallet collector configuration failed');process.exitCode=1}).finally(()=>close())

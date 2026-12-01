@@ -17,7 +17,7 @@ test('client allows only fixed origin free endpoints and rejects translation',()
 })
 test('request reservation is durable before HTTP, failure consumes quota and keeps cursor',async()=>{
  let state={reservations:[],cursor:{index:2,page:3}},blocked=false
- const connection={execute:async(sql,args)=>{
+ const connection={beginTransaction:async()=>{},commit:async()=>{},rollback:async()=>{},execute:async(sql,args)=>{
   if(sql.startsWith('SELECT'))return [[state]]
   if(sql.includes('SET reservations='))state={...state,reservations:JSON.parse(args[0])}
   if(sql.includes('blocked_until=')){blocked=true;state.blocked_until=args[0]}
@@ -33,7 +33,7 @@ test('request reservation is durable before HTTP, failure consumes quota and kee
 })
 test('upstream day remaining header blocks further requests despite local quota',async()=>{
  let state={reservations:[]}
- const connection={execute:async(sql,args)=>{
+ const connection={beginTransaction:async()=>{},commit:async()=>{},rollback:async()=>{},execute:async(sql,args)=>{
   if(sql.startsWith('SELECT'))return [[state]]
   if(sql.includes('SET reservations='))state.reservations=JSON.parse(args[0])
   if(sql.includes('blocked_until='))state.blocked_until=args[0]

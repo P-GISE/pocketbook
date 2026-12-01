@@ -243,6 +243,18 @@
                         <template v-if="catalogMatch.prices?.length || !catalogPriceMessage">{{ priceSummary(catalogMatch) }}</template>
                     </p>
                     <button v-else type="button" @click="usePhotoRegistration">이 사진으로 바로 등록</button>
+                    <div v-if="catalogMatch && (catalogReferenceMessage || catalogApiReferenceQuotes.length)" class="hint price-info" aria-label="외부 API 시장 참고가">
+                        <p role="status" :aria-busy="catalogReferenceBusy">{{ catalogReferenceMessage }}</p>
+                        <p v-for="quote in catalogApiReferenceQuotes" :key="[quote.provider,quote.sourceProductId,quote.finish,quote.field,quote.currency].join(':')">
+                            <strong>{{ quote.provider }} · {{ quote.finish }} · {{ formatReferencePrice(quote) }} {{ quote.currency }}</strong><br />
+                            <small>{{ quote.languageNote }} · {{ formatReferenceTime(quote.observedAt) }} 가격 기준</small><br />
+                            <a :href="quote.url" target="_blank" rel="noopener noreferrer">{{ quote.provider }} 상품 확인 ↗</a>
+                        </p>
+                        <template v-if="catalogApiReferenceQuotes.length">
+                            <p>미등급 카드 참고가 · 배송비 미포함. 구매 가능한 매물 가격, 등급 10 가격 또는 완료 거래 가격이 아닙니다.</p>
+                            <a href="https://pokewallet.io" target="_blank" rel="noopener noreferrer">Data by PokéWallet</a>
+                        </template>
+                    </div>
                     <p v-if="(catalogNoMatch || catalogStatus) && !catalogBusy && !catalogMatch" class="hint">자동 검색은 한국어·일본어·영어 실물 TCG 카드를 지원합니다. Pocket·커스텀·비공식 카드는 현재 자동 검색과 시세 조회를 지원하지 않지만 수동으로 등록할 수 있어요.</p>
                     </div>
                     </template>
@@ -267,6 +279,8 @@ import { fileImage, imageCanvas, loadImage, searchQuery } from '@/lib/pocketbook
 import { rankImages, straightenCard, correctCardCorners, prepareCardDetection, detectCameraCard } from '@/lib/cardVision'
 import { createCaptureTracker } from '@/lib/cardCapture'
 import { catalogIdFor } from '@/lib/cardDetail'
+import { accountState } from '@/lib/account-session'
+import { refreshMarketReference, marketReferenceMessage } from '@/lib/market-reference-client'
 import { matchCatalog, normalizeCatalog, registrationRecord, priceSummary, printingLabel, searchCatalogPage, recognitionSummary } from '@/lib/cardCatalog'
 export default {
     components: { CardInfoFields },
@@ -300,6 +314,10 @@ export default {
             catalogPriceAbort: null,
             catalogPriceBusy: false,
             catalogPriceMessage: '',
+            catalogReferenceAbort: null,
+            catalogReferenceBusy: false,
+            catalogReferenceMessage: '',
+            catalogApiReferenceQuotes: [],
             referenceQuery: '',
             referenceLanguage: 'all',
             referenceCards: [],
@@ -332,6 +350,7 @@ export default {
         }
     },
     watch: {
+        marketOwnerId() { this.cancelCatalogReference() },
         catalogBusy(busy) {
             clearInterval(this.catalogElapsedTimer)
             this.catalogElapsedTimer = null
@@ -355,6 +374,7 @@ export default {
         this.invalidate()
     },
     computed: {
+        marketOwnerId() { return accountState.user?.id || null },
         clueLabel() { return this.registrationMode === 'pokemon' ? '확장팩' : '앨범·특전·세트' }
     },
     methods: {
@@ -895,14 +915,44 @@ export default {
             this.catalogMatch=card
             if(!this.manualInfo)this.form={name:card.name,person:card.person,clue:card.clue,memo:card.memo}
             this.loadCatalogPrices(card)
+            this.loadCatalogReference(card)
         },
         cancelCatalogPrices() {
+            this.cancelCatalogReference()
             this.catalogPriceJob++
             this.catalogPriceAbort?.abort()
             this.catalogPriceAbort=null
             this.catalogPriceBusy=false
             this.catalogPriceMessage=''
         },
+        cancelCatalogReference() {
+            this.catalogReferenceAbort?.abort()
+            this.catalogReferenceAbort=null
+            this.catalogReferenceBusy=false
+            this.catalogReferenceMessage=''
+            this.catalogApiReferenceQuotes=[]
+        },
+        async loadCatalogReference(card) {
+            this.cancelCatalogReference()
+            const ownerId=this.marketOwnerId,key=catalogIdFor({catalogId:card.id})
+            if(!ownerId||!key)return
+            const controller=new AbortController()
+            this.catalogReferenceAbort=controller
+            const current=()=>!controller.signal.aborted&&this.catalogReferenceAbort===controller&&this.marketOwnerId===ownerId&&this.catalogMatch?.id===card.id&&this.step===3&&this.$refs.dialog?.open
+            this.catalogReferenceBusy=true
+            this.catalogReferenceMessage=marketReferenceMessage({status:'pending'})
+            await refreshMarketReference({key,ownerId,signal:controller.signal,isCurrent:current,onUpdate:result=>{
+                if(!current())return
+                if(result.quotes?.length)this.catalogApiReferenceQuotes=result.quotes
+                this.catalogReferenceMessage=marketReferenceMessage(result)
+            }})
+            if(current()){this.catalogReferenceBusy=false;this.catalogReferenceAbort=null}
+        },
+        formatReferencePrice(quote) {
+            const formatter=new Intl.NumberFormat('ko-KR',{style:'currency',currency:quote.currency})
+            return formatter.format(quote.amountMinor/10**formatter.resolvedOptions().maximumFractionDigits)
+        },
+        formatReferenceTime(value) { const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('ko-KR'):'기준 시각 없음' },
         async loadCatalogPrices(card) {
             this.cancelCatalogPrices()
             if(String(card.id).startsWith('official-printing:ko:')){
