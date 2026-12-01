@@ -1,11 +1,19 @@
 const manifest=require('./mir-purchase-map.json')
 const physicalApproval=require('./mir-physical-approval-20261201.json')
 const physicalPhotos=new Map()
-if(physicalApproval.version!==2||physicalApproval.recordCount!==33||physicalApproval.keyCount!==17||
-    physicalApproval.records.length!==33||new Set(physicalApproval.records.map(r=>r.key)).size!==17)throw Error('Invalid MIR physical approval')
+const singlePhotoKeys={
+    'single-mir-2026-00000471':'pokemon-korea:ko:BS2022010029',
+    'single-mir-2026-00000481':'pokemon-korea:ko:BS2022010022',
+    'single-mir-2026-00000482':'pokemon-korea:ko:BS2022010043'
+}
+if(physicalApproval.version!==3||physicalApproval.recordCount!==43||physicalApproval.keyCount!==26||
+    !Array.isArray(physicalApproval.records)||physicalApproval.records.length!==43||new Set(physicalApproval.records.map(r=>r?.key)).size!==26)throw Error('Invalid MIR physical approval')
 for(const row of physicalApproval.records){
+    if(!row?.product)throw Error('Invalid MIR physical approval')
     const ref=manifest.products.find(x=>x.product.id===row.product.id),proof=row.physicalEvidence,urls=proof?.sourceImageUrls
-    if(!ref||ref.key!==row.key||physicalPhotos.has(row.product.id)||!Array.isArray(urls)||urls.length!==2||
+    const singlePhoto=singlePhotoKeys[row.product.handle]===row.key
+    if(!ref||ref.key!==row.key||physicalPhotos.has(row.product.id)||!Array.isArray(urls)||urls.length!==(singlePhoto?1:2)||
+        (singlePhoto&&proof?.manualReview?.review!=='s10b-r-holo-finite-20261201b')||
         urls.some(u=>typeof u!=='string'||!u.startsWith('https://api.mirtcg.com/static/'))||
         JSON.stringify(ref.product.images)!==JSON.stringify(urls)||JSON.stringify(row.product.images)!==JSON.stringify(urls)||
         proof.sourcePhotoUrl!==urls[0]||!/^[a-f0-9]{64}$/.test(proof.sourcePhotoSha256)||

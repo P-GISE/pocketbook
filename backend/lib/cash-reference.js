@@ -2,6 +2,7 @@ const {setTimeout:sleep}=require('node:timers/promises')
 const {createHash}=require('node:crypto')
 const baseMapping=require('./trainers-cash-reference-map.json')
 const standardApproval=require('./trainers-standard-approval-20261201.json')
+const promoApproval=require('./trainers-promo-approval-20261201.json')
 const mirrorApproval=require('./trainers-mirror-approval.json')
 const extraMirrorApproval=require('./trainers-mirror-extra-approval.json')
 const SOURCE='trainers',URL='https://buy.trainers.kr/series/M3',MAX_AGE=48*3600000
@@ -25,6 +26,21 @@ for(const r of standardApproval.records){
 function standardIdentity(item,row){
  const approved=standardByKey.get(item.key)||standardBySourceId.get(item.sourceId)
  return !approved||(standardFields.every(k=>item[k]===approved[k])&&row?.image_url===approved.sourceImageURL&&row.image_text===approved.sourceIdentity.image_text)
+}
+if(promoApproval.version!=='trainers-promo-030-mp-physical-20261201'||!Array.isArray(promoApproval.records)||promoApproval.records.length!==1)throw Error('Invalid Trainers promo approval')
+const promo=promoApproval.records[0],promoSource=promo?.sourceIdentity
+if(!promo||promo.key!=='pokemon-korea:ko:MP000000030'||promo.sourceId!=='p-30'||promo.setCode!=='P'||promo.number!=='30'||promo.total!==0||promo.rarity!=='-'||promo.finish!=='standard'||
+ promo.canonicalSetCode!=='M-P'||promo.printedNumber!=='030'||promo.printedDenominatorLiteral!=='M-P'||promo.officialSetLogoCode!=='promo'||promo.officialRarityLiteral!==''||
+ promoSource?.id!==promo.sourceId||promoSource.game!=='pokemon'||promoSource.series!==promo.setCode||promoSource.name!==promo.name||number(promoSource.card_number)!==promo.number||promoSource.rarity!==promo.rarity||promoSource.image_url!==promo.sourceImageURL||promoSource.image_text!==null||promoSource.min_grade_required!==null||
+ !/^https:\/\/zivkpftiydmknujgkzif[.]supabase[.]co\/storage\/v1\/object\/public\/card-images\/buysite\/[\w.-]+[.](?:jpg|png)$/.test(promo.sourceImageURL)||
+ promo.officialURL!=='https://pokemoncard.co.kr/cards/detail/MP000000030'||promo.officialImageURL!=='https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/MEGA/M-P/M-P_030.webp?w=512'||
+ ![promo.sourceImageSha256,promo.officialImageSha256,promo.officialHTMLSha256].every(x=>/^[a-f0-9]{64}$/.test(x))||
+ promo.registry?.catalog_key!==promo.key||promo.registry.set_code!=='M-P'||promo.registry.printed_number!=='030'||promo.registry.printed_total!=='M-P'||
+ baseMapping.some(r=>r.key===promo.key||r.sourceId===promo.sourceId))throw Error('Invalid Trainers promo approval')
+const promoMapping=Object.fromEntries(standardFields.map(k=>[k,promo[k]]))
+function approvedPromo(item){return standardFields.every(k=>item[k]===promoMapping[k])}
+function promoIdentity(item,row){
+ return (item.key!==promo.key&&item.sourceId!==promo.sourceId)||(approvedPromo(item)&&row?.image_url===promo.sourceImageURL&&row.image_text===null)
 }
 const mirrorByKey=new Map(),mirrorSourceIds=new Set()
 function reviewedFinish(r){
@@ -50,7 +66,7 @@ for(const r of reviewedRecords){
  ![r.sourceImageSha256,r.officialImageSha256,r.officialHTMLSha256].every(x=>/^[a-f0-9]{64}$/.test(x))||mirrorByKey.has(r.key)||mirrorSourceIds.has(r.sourceId)||baseMapping.some(p=>p.key===r.key||p.sourceId===r.sourceId))throw Error('Invalid Trainers mirror approval: '+r.key)
  mirrorByKey.set(r.key,r);mirrorSourceIds.add(r.sourceId)
 }
-const mapping=baseMapping.concat(reviewedRecords.map(r=>Object.fromEntries(['key','sourceId','name','setCode','number','total','rarity','finish'].map(k=>[k,r[k]]))))
+const mapping=baseMapping.concat(reviewedRecords.map(r=>Object.fromEntries(['key','sourceId','name','setCode','number','total','rarity','finish'].map(k=>[k,r[k]]))),promoMapping)
 function approvedMirror(item){const p=mirrorByKey.get(item.key);return !!p&&['key','sourceId','name','setCode','number','total','rarity','finish'].every(k=>item[k]===p[k])}
 const mirrorLabel=item=>item.finish==='grid_holo_mirror'?'격자 홀로 미러판':'몬스터볼 미러판'
 const mirrorIdentityError=item=>Object.assign(Error('Changed Trainers mirror identity'),{code:'TRAINERS_MIRROR_IDENTITY_'+item.sourceId})
@@ -86,7 +102,7 @@ function uniqueRows(rows){
  return index
 }
 function identity(item,row,total){
- return standardIdentity(item,row)&&row?.game==='pokemon'&&normalize(row.series)===normalize(item.setCode)&&normalize(row.name)===normalize(item.name)&&
+ return standardIdentity(item,row)&&promoIdentity(item,row)&&row?.game==='pokemon'&&normalize(row.series)===normalize(item.setCode)&&normalize(row.name)===normalize(item.name)&&
   number(row.card_number)===item.number&&row.rarity===item.rarity&&total===item.total&&
   row.id===item.sourceId&&row.min_grade_required===null&&
   (item.finish==='standard'?/^[a-z0-9]+-\d+$/.test(row.id):approvedMirror(item)&&Object.entries(mirrorByKey.get(item.key).sourceIdentity).every(([k,v])=>row[k]===v))
@@ -126,6 +142,7 @@ function buildCashRows(catalog,current,items=mapping,now=Date.now()){
    observedAt:new Date(now).toISOString(),metadata:{condition:'inspection_pending',language:'ko',setCode:item.setCode,
     number:item.number,total:item.total,name:item.name,rarity:item.rarity,finish:item.finish,capacity:'not_confirmed',
     priceBasis:'base_cash_before_inspection',cashOrPoints:'cash',boostedPriceExcluded:true,
+    ...(approvedPromo(item)?{canonicalSetCode:promo.canonicalSetCode,printedNumber:promo.printedNumber,printedDenominatorLiteral:promo.printedDenominatorLiteral,officialURL:promo.officialURL,sourceImageSha256:promo.sourceImageSha256,officialImageSha256:promo.officialImageSha256}:{}),
     ...(approvedMirror(item)?{variantLabel:mirrorLabel(item),sourceImageSha256:mirrorByKey.get(item.key).sourceImageSha256,officialImageSha256:mirrorByKey.get(item.key).officialImageSha256,officialURL:mirrorByKey.get(item.key).officialURL,
      ...(item.setCode!=='sv2a'?{canonicalName:mirrorByKey.get(item.key).canonicalName,primaryRarityLiteral:mirrorByKey.get(item.key).officialRarityLiteral}:{})}:{})}})
  }
@@ -158,7 +175,7 @@ async function cashReferences({key,grade,country},options={}){
   const [rows]=await (options.pool??db.getPool()).execute("SELECT source_card_id,currency,amount_minor,source_url,observed_at,metadata FROM market_cash_references WHERE catalog_key=? AND source='trainers' AND observed_at>=CURRENT_TIMESTAMP-INTERVAL '48 hours' AND observed_at<=CURRENT_TIMESTAMP",[key])
   return rows.filter(r=>r.source_card_id===item.sourceId&&r.currency==='KRW'&&Number.isSafeInteger(r.amount_minor)&&r.amount_minor>0&&
    Number.isFinite(Date.parse(r.observed_at))&&Date.parse(r.observed_at)<=now&&now-Date.parse(r.observed_at)<=MAX_AGE&&r.metadata?.condition==='inspection_pending'&&r.metadata?.priceBasis==='base_cash_before_inspection'&&r.metadata?.finish===item.finish&&normalize(r.metadata?.name)===normalize(item.name)&&r.metadata?.setCode===item.setCode&&r.metadata?.number===item.number&&r.metadata?.total===item.total&&
-   r.source_url==='https://buy.trainers.kr/series/'+encodeURIComponent(item.setCode)&&(!approvedMirror(item)||(r.metadata?.variantLabel===mirrorLabel(item)&&r.metadata?.sourceImageSha256===mirrorByKey.get(item.key).sourceImageSha256))).map(r=>({source:'trainers',sourceCountry:'KR',inspectionRequired:true,conditionNote:'국내 매입처 기준 · '+(approvedMirror(item)?mirrorLabel(item)+' · ':'')+'검수 전 현금 기준가 · 상태 검수 후 감액될 수 있습니다',seller:'트레이너스',kind:'cash_reference',
+   r.source_url==='https://buy.trainers.kr/series/'+encodeURIComponent(item.setCode)&&(!approvedPromo(item)||(r.metadata?.canonicalSetCode===promo.canonicalSetCode&&r.metadata?.printedNumber===promo.printedNumber&&r.metadata?.printedDenominatorLiteral===promo.printedDenominatorLiteral&&r.metadata?.sourceImageSha256===promo.sourceImageSha256))&&(!approvedMirror(item)||(r.metadata?.variantLabel===mirrorLabel(item)&&r.metadata?.sourceImageSha256===mirrorByKey.get(item.key).sourceImageSha256))).map(r=>({source:'trainers',sourceCountry:'KR',inspectionRequired:true,conditionNote:'국내 매입처 기준 · '+(approvedMirror(item)?mirrorLabel(item)+' · ':'')+'검수 전 현금 기준가 · 상태 검수 후 감액될 수 있습니다',seller:'트레이너스',kind:'cash_reference',
     label:'검수 전 현금 매입 기준가',currency:r.currency,amountMinor:r.amount_minor,url:r.source_url,observedAt:r.observed_at,
     condition:'inspection_pending',notice:'실물 검수 후 상태에 따라 감액되거나 매입이 거절될 수 있습니다. 확정 매입가가 아닙니다.'}))
  }catch(error){console.error('Cash reference lookup failed',error.code||'UNKNOWN');return []}

@@ -69,8 +69,17 @@ function reviewedSpecialFoil(r){
  v.size===null&&v.stampLiteral===null&&v.subtypeLiteral===null&&Object.keys(v).every(k=>['type','size','stampLiteral','foilLiteral','subtypeLiteral','propertyKeys'].includes(k))&&
  Array.isArray(v.propertyKeys)&&v.propertyKeys.length===3&&['type','foil','thirdParty'].every(k=>v.propertyKeys.includes(k))
 }
+// Five exact official-image reviews retain their original stamped or legacy variant metadata.
+const finitePrintingDigests={
+ 'tcgdex:en:30th-129':'6cf88c6e4cf6ba41abca45c3bc22e47187e35a79ee872a81f130b075b626f3f3',
+ 'tcgdex:en:30th-132':'6b9ca8dfedf01df6246652e9787837d5d20d439de74b182276bef09da5f054c7',
+ 'tcgdex:en:30th-140':'b3f3daea54622fc1d422d8ab223e7032ae3e363c8a5a6852212e722e5a4da90b',
+ 'tcgdex:en:30th-141':'32942770590737e0c287dc5c9db8609110e773317e5a5808cf4764c28a9f4b79',
+ 'tcgdex:en:swsh3.5-23':'fc08a330e15209319640194935d66f77b3e3fc44495925d4c8f842a5bde848eb'
+}
 function validRef(r){
  const p=r?.primary,l=r?.languageProof
+ if(finitePrintingDigests[r?.catalogKey]||r?.finitePrintingReview)return !!finitePrintingDigests[r?.catalogKey]&&digest(JSON.stringify(r))===finitePrintingDigests[r.catalogKey]
  return r?.language==='en'&&/^tcgdex:en:[\w.-]+$/.test(r.catalogKey)&&r.catalogKey==='tcgdex:en:'+p?.id&&p?.setId===r.setCode&&p?.nativeLiteralNameEn===r.name&&p?.set?.nameEn===r.setName&&
  Number(r.printedNumber)===Number(p?.localId)&&Number(r.printedTotal)===Number(p?.set?.officialCountLiteral)&&
  r.finish==='h'&&((specialFoilReviews[r.catalogKey]||r.specialFoilReview)?reviewedSpecialFoil(r):Array.isArray(p?.variantEntries)&&p.variantEntries.filter(v=>v.type==='holo').length===1&&
@@ -127,7 +136,7 @@ function parseProduct(r,html,observedAt){
  const image=[...html.matchAll(/<img\b[^>]*>/gi)].some(m=>{const u=attr(m[0],'src');return (u?.startsWith('/')?origin+u:u)===r.languageProof.imageUrl&&attr(m[0],'alt')===r.sourceTitle})
  if(!image)throw Error('Changed reviewed FoilCity English scan')
  const details=new Map([...html.matchAll(/<dt>([^<]+)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/gi)].map(m=>[text(m[1]),text(m[2])]))
- if(details.get('Game')!=='Pokémon'||details.get('Set')!==r.setName)throw Error('Changed FoilCity game or set')
+ if(details.get('Game')!=='Pokémon'||details.get('Set')!==(r.finitePrintingReview?.sourceDetailSetLiteral||r.setName))throw Error('Changed FoilCity game or set')
  const facts=publishedConditionPrice(html,{id:r.conditionId,label:r.condition,ref_value:'nm'})
  const {priceMinor:price,basePriceMinor:base,salePriceMinor:sale,stock,shippingMinor,shippingBasis}=facts
  if(stock===0)return []

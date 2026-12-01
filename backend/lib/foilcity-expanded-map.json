@@ -30256,6 +30256,505 @@
           "policySha256": "73434f31eb6d73d028b7ea17fd686e06e3f3fac850829fe507639f59a86ff24d"
         }
       }
+    },
+    {
+      "catalogKey": "tcgdex:en:30th-129",
+      "language": "en",
+      "name": "Alolan Exeggutor",
+      "setCode": "30th",
+      "setName": "30th Celebration",
+      "printedNumber": "129",
+      "printedTotal": "128",
+      "finish": "h",
+      "productId": 10171,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/alolan-exeggutor-129-128-30th-celebration/",
+      "sourceTitle": "Alolan Exeggutor - 129/128 (30th Celebration)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/alolan-exeggutor-129-128-30th-celebration/",
+        "merchantTitle": "Alolan Exeggutor - 129/128 (30th Celebration)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/10171/716218_in_1000x1000.600x0.jpg",
+        "imageAlt": "Alolan Exeggutor - 129/128 (30th Celebration)",
+        "observedAt": "2026-12-01T00:13:08.658214+00:00",
+        "productId": "10171",
+        "language": "English",
+        "printedName": "Alolan Exeggutor",
+        "printedCollectorNumber": "129/128",
+        "printedLanguageMark": "30C EN",
+        "visualEnglishEvidence": "Scale Up; Mega Drain",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "391985b9ee4b7e5eadeab0cbfab064af67b557e621b8295b6b042d006d02d74b",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "30th-129",
+        "setId": "30th",
+        "localId": "129",
+        "sourcePath": "data/Mega Evolution/30th Celebration/129.ts",
+        "sourceSha256": "36c4a5375eafdf57f5a22c1dd536d4a8eb12060e1314dd0c6554588ad5fa8edb",
+        "nativeLiteralNameEn": "Alolan Exeggutor",
+        "nativeLiteralRarity": "Illustration rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tstamp: [\"30th-anniversary\"],\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 907737,\n\t\t\t\ttcgplayer: 716218\n\t\t\t}\n\t\t}\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": "[\"30th-anniversary\"]",
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "stamp",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Mega Evolution/30th Celebration.ts",
+          "sha256": "d32bf00ffb8c8ef8def5cd7aefabc589e8d8e86c209871c641f9f43328ee27e3",
+          "nameEn": "30th Celebration",
+          "officialCountLiteral": "128"
+        },
+        "mapNameForComparisonOnly": "Alolan Exeggutor",
+        "mapRarityForComparisonOnly": "Illustration rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            907737
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201",
+        "officialPage": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/129",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/129",
+          "sha256": "b1015e0e08d74bc483412c32d7895acdd1fb34886c1eb865a4c5076824005808",
+          "status": 200,
+          "observedAt": "2026-12-01T00:13:16.807367+00:00",
+          "path": "/home/ubuntu/pb-foil-finite-20261201b/official-0.html"
+        },
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_129.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_129.png",
+          "sha256": "88fba5953e8e94ac8ce3ef28b9371664738c469421a7e67ca4597d38fd17c3f4",
+          "status": 200,
+          "observedAt": "2026-12-01T00:13:19.277922+00:00",
+          "path": "/home/ubuntu/pb-foil-finite-20261201b/official-0.png"
+        },
+        "officialRarity": "Illustration Rare",
+        "printedNumber": "129/128",
+        "printedLanguage": "English",
+        "stamp": "30th-anniversary",
+        "sourceHTMLSha256": "750288a00b752913a31f05c6ce20de6f09d90c88f5c6ab160635d38ef3d9e823",
+        "sourceImageSha256": "391985b9ee4b7e5eadeab0cbfab064af67b557e621b8295b6b042d006d02d74b",
+        "sourceObservedAt": "2026-12-01T00:09:36.813372+00:00",
+        "sameURLImageBytesReplacementDetected": false
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:30th-132",
+      "language": "en",
+      "name": "Articuno",
+      "setCode": "30th",
+      "setName": "30th Celebration",
+      "printedNumber": "132",
+      "printedTotal": "128",
+      "finish": "h",
+      "productId": 8472,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/articuno-132-128-30th-celebration/",
+      "sourceTitle": "Articuno - 132/128 (30th Celebration)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/articuno-132-128-30th-celebration/",
+        "merchantTitle": "Articuno - 132/128 (30th Celebration)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/8472/1600_7.600x0.jpg",
+        "imageAlt": "Articuno - 132/128 (30th Celebration)",
+        "observedAt": "2026-12-01T00:13:21.231974+00:00",
+        "productId": "8472",
+        "language": "English",
+        "printedName": "Articuno",
+        "printedCollectorNumber": "132/128",
+        "printedLanguageMark": "30C EN",
+        "visualEnglishEvidence": "Frosty Flapping; Hail",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "d3508f6af7ae1c6affc12a663f9dfabfaf75ef4f207b15e9ab5fe2c750281b9b",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "30th-132",
+        "setId": "30th",
+        "localId": "132",
+        "sourcePath": "data/Mega Evolution/30th Celebration/132.ts",
+        "sourceSha256": "4383018f272d297cd8f7ea1812be369fb7bf42772f7a1572d9c41b51051518f4",
+        "nativeLiteralNameEn": "Articuno",
+        "nativeLiteralRarity": "Illustration rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tstamp: [\"30th-anniversary\"],\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 907740,\n\t\t\t\ttcgplayer: 716220\n\t\t\t}\n\t\t}\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": "[\"30th-anniversary\"]",
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "stamp",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Mega Evolution/30th Celebration.ts",
+          "sha256": "d32bf00ffb8c8ef8def5cd7aefabc589e8d8e86c209871c641f9f43328ee27e3",
+          "nameEn": "30th Celebration",
+          "officialCountLiteral": "128"
+        },
+        "mapNameForComparisonOnly": "Articuno",
+        "mapRarityForComparisonOnly": "Illustration rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            907740
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201",
+        "officialPage": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/132",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/132",
+          "sha256": "699197278d123fd5cd8df687d645b43b150e527392dbf7f8a17ea33986f0936e",
+          "status": 200,
+          "observedAt": "2026-12-01T00:13:20.606066+00:00",
+          "path": "/home/ubuntu/pb-foil-finite-20261201b/official-1.html"
+        },
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_132.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_132.png",
+          "sha256": "21000b41256af3cef317b5678e1275b72e99abcb31cfacc571968b09ac2552d3",
+          "status": 200,
+          "observedAt": "2026-12-01T00:13:23.061444+00:00",
+          "path": "/home/ubuntu/pb-foil-finite-20261201b/official-1.png"
+        },
+        "officialRarity": "Illustration Rare",
+        "printedNumber": "132/128",
+        "printedLanguage": "English",
+        "stamp": "30th-anniversary",
+        "sourceHTMLSha256": "063f694f5e4e5cd5cabb7b5354ed88eb5f8c75fffff43f6f9b4530793a0020c3",
+        "sourceImageSha256": "d3508f6af7ae1c6affc12a663f9dfabfaf75ef4f207b15e9ab5fe2c750281b9b",
+        "sourceObservedAt": "2026-12-01T00:13:14.874538+00:00",
+        "sameURLImageBytesReplacementDetected": false
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:30th-140",
+      "language": "en",
+      "name": "Scraggy",
+      "setCode": "30th",
+      "setName": "30th Celebration",
+      "printedNumber": "140",
+      "printedTotal": "128",
+      "finish": "h",
+      "productId": 9392,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/scraggy-140-128-30th-celebration/",
+      "sourceTitle": "Scraggy - 140/128 (30th Celebration)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/scraggy-140-128-30th-celebration/",
+        "merchantTitle": "Scraggy - 140/128 (30th Celebration)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/9392/716225_in_1000x1000.600x0.jpg",
+        "imageAlt": "Scraggy - 140/128 (30th Celebration)",
+        "observedAt": "2026-12-01T00:13:33.728606+00:00",
+        "productId": "9392",
+        "language": "English",
+        "printedName": "Scraggy",
+        "printedCollectorNumber": "140/128",
+        "printedLanguageMark": "30C EN",
+        "visualEnglishEvidence": "Nitpick; Corkscrew Punch",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "36da2b0c336377733fbfd27a26a65d2f2c94e98adb82ced2d922b94206338840",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "30th-140",
+        "setId": "30th",
+        "localId": "140",
+        "sourcePath": "data/Mega Evolution/30th Celebration/140.ts",
+        "sourceSha256": "d95265030b166191b559b13d163fdeee7a6dbd8643b6fb8b5985a7d161906079",
+        "nativeLiteralNameEn": "Scraggy",
+        "nativeLiteralRarity": "Illustration rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tstamp: [\"30th-anniversary\"],\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 907748,\n\t\t\t\ttcgplayer: 716225\n\t\t\t}\n\t\t}\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": "[\"30th-anniversary\"]",
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "stamp",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Mega Evolution/30th Celebration.ts",
+          "sha256": "d32bf00ffb8c8ef8def5cd7aefabc589e8d8e86c209871c641f9f43328ee27e3",
+          "nameEn": "30th Celebration",
+          "officialCountLiteral": "128"
+        },
+        "mapNameForComparisonOnly": "Scraggy",
+        "mapRarityForComparisonOnly": "Illustration rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            907748
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201",
+        "officialPage": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/140",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/140",
+          "sha256": "a3cd311cd08fa5893c749cc50d015509c9723c0696b5d24f26bdd651c0ca1d93",
+          "status": 200,
+          "observedAt": "2026-12-01T00:13:24.346900+00:00",
+          "path": "/home/ubuntu/pb-foil-finite-20261201b/official-2.html"
+        },
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_140.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_140.png",
+          "sha256": "966d3e7fec950e2f9ceed9da916cf47e25ac611acd3b5cdf10312e1536a06734",
+          "status": 200,
+          "observedAt": "2026-12-01T00:13:26.840968+00:00",
+          "path": "/home/ubuntu/pb-foil-finite-20261201b/official-2.png"
+        },
+        "officialRarity": "Illustration Rare",
+        "printedNumber": "140/128",
+        "printedLanguage": "English",
+        "stamp": "30th-anniversary",
+        "sourceHTMLSha256": "8ec392da051e5e1421ab6250db451ceb550cf1debf5364652e95de9b081c77ff",
+        "sourceImageSha256": "36da2b0c336377733fbfd27a26a65d2f2c94e98adb82ced2d922b94206338840",
+        "sourceObservedAt": "2026-12-01T00:13:27.414771+00:00",
+        "sameURLImageBytesReplacementDetected": false
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:30th-141",
+      "language": "en",
+      "name": "Galarian Meowth",
+      "setCode": "30th",
+      "setName": "30th Celebration",
+      "printedNumber": "141",
+      "printedTotal": "128",
+      "finish": "h",
+      "productId": 9143,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/galarian-meowth-141-128-30th-celebration/",
+      "sourceTitle": "Galarian Meowth - 141/128 (30th Celebration)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/galarian-meowth-141-128-30th-celebration/",
+        "merchantTitle": "Galarian Meowth - 141/128 (30th Celebration)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/9143/images_73.600x0.jpeg",
+        "imageAlt": "Galarian Meowth - 141/128 (30th Celebration)",
+        "observedAt": "2026-12-01T00:13:46.487055+00:00",
+        "productId": "9143",
+        "language": "English",
+        "printedName": "Galarian Meowth",
+        "printedCollectorNumber": "141/128",
+        "printedLanguageMark": "30C EN",
+        "visualEnglishEvidence": "Pay Day; Treasure Rush",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "d1c6e7c78fe4397638ead97a8454c1b41dc226620e5772d5f0c64de016625c92",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "30th-141",
+        "setId": "30th",
+        "localId": "141",
+        "sourcePath": "data/Mega Evolution/30th Celebration/141.ts",
+        "sourceSha256": "c3c10eb84886303029565944c710819b7e42db9d0616a2146c77dc10562a0e46",
+        "nativeLiteralNameEn": "Galarian Meowth",
+        "nativeLiteralRarity": "Illustration rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tstamp: [\"30th-anniversary\"],\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 907749,\n\t\t\t\ttcgplayer: 716226\n\t\t\t}\n\t\t}\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": "[\"30th-anniversary\"]",
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "stamp",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Mega Evolution/30th Celebration.ts",
+          "sha256": "d32bf00ffb8c8ef8def5cd7aefabc589e8d8e86c209871c641f9f43328ee27e3",
+          "nameEn": "30th Celebration",
+          "officialCountLiteral": "128"
+        },
+        "mapNameForComparisonOnly": "Galarian Meowth",
+        "mapRarityForComparisonOnly": "Illustration rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            907749
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201",
+        "officialPage": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/141",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/141",
+          "sha256": "49cb239a17820d4453083e3243f733e35f23e13f26ddf942b741008ba291cfca",
+          "status": 200,
+          "observedAt": "2026-12-01T00:13:28.279867+00:00",
+          "path": "/home/ubuntu/pb-foil-finite-20261201b/official-3.html"
+        },
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_141.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_141.png",
+          "sha256": "dac9a40042d9ce1e53b0cbd051220d47824722e058be78cc7383d8d4c6258a20",
+          "status": 200,
+          "observedAt": "2026-12-01T00:13:30.545413+00:00",
+          "path": "/home/ubuntu/pb-foil-finite-20261201b/official-3.png"
+        },
+        "officialRarity": "Illustration Rare",
+        "printedNumber": "141/128",
+        "printedLanguage": "English",
+        "stamp": "30th-anniversary",
+        "sourceHTMLSha256": "33a6b761df41aa94ced76e92151a5ee5e4087736bed884144ed1daf2509a8a84",
+        "sourceImageSha256": "d1c6e7c78fe4397638ead97a8454c1b41dc226620e5772d5f0c64de016625c92",
+        "sourceObservedAt": "2026-12-01T00:13:39.934332+00:00",
+        "sameURLImageBytesReplacementDetected": false
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:swsh3.5-23",
+      "language": "en",
+      "name": "Alcremie VMAX",
+      "setCode": "swsh3.5",
+      "setName": "Champion's Path",
+      "printedNumber": "023",
+      "printedTotal": "073",
+      "finish": "h",
+      "productId": 12033,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/alcremie-vmax-023-073-champions-path/",
+      "sourceTitle": "Alcremie VMAX - 023/073 (Champion's Path)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/alcremie-vmax-023-073-champions-path/",
+        "merchantTitle": "Alcremie VMAX - 023/073 (Champion's Path)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/12033/1600_-_2026-10-30t113803_710.600x0.jpg",
+        "imageAlt": "Alcremie VMAX - 023/073 (Champion's Path)",
+        "observedAt": "2026-12-01T00:13:59.466460+00:00",
+        "productId": "12033",
+        "language": "English",
+        "printedName": "Alcremie VMAX",
+        "printedCollectorNumber": "023/073",
+        "printedLanguageMark": "D",
+        "visualEnglishEvidence": "Adornment; G-Max Whisk",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "a9a579428b43cfa671c013db35166dabd851f91871d4bd35a70ce4c3054cfdf6",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "swsh3.5-23",
+        "setId": "swsh3.5",
+        "localId": "23",
+        "sourcePath": "data/Sword & Shield/Champion's Path/23.ts",
+        "sourceSha256": "40e2cb19b5ea2c4fc4a0ff157b82333376c3ad50d03dda7518cddaa126787e91",
+        "nativeLiteralNameEn": "Alcremie VMAX",
+        "nativeLiteralRarity": "Holo Rare VMAX",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": "{\n\t\tnormal: false,\n\t\treverse: false,\n\t\tholo: true,\n\t\tfirstEdition: false\n\t}",
+        "variantEntries": [],
+        "legacyVariantFlags": {
+          "normal": false,
+          "reverse": false,
+          "holo": true,
+          "firstEdition": false
+        },
+        "variantModel": "legacy-object",
+        "set": {
+          "path": "data/Sword & Shield/Champion's Path.ts",
+          "sha256": "d5d646d01ef6da07c1fcbb8ca259b124dbc22d3e369cdaf4f5cba1c0c0e7d25d",
+          "nameEn": "Champion's Path",
+          "officialCountLiteral": "73"
+        },
+        "mapNameForComparisonOnly": "Alcremie VMAX",
+        "mapRarityForComparisonOnly": "Holo Rare VMAX",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            499970,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201",
+        "officialPage": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh35/23",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh35/23",
+          "sha256": "9a8b96419307febe399bd0e8aa413e56ac40f4155635eccb2e9a862e333f9463",
+          "status": 200,
+          "observedAt": "2026-12-01T00:13:31.911961+00:00",
+          "path": "/home/ubuntu/pb-foil-finite-20261201b/official-4.html"
+        },
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SWSH35/SWSH35_EN_23.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SWSH35/SWSH35_EN_23.png",
+          "sha256": "ea80fafcc7d1aecfb606543d04d8345042400177523beb79c5657b48249b2862",
+          "status": 200,
+          "observedAt": "2026-12-01T00:13:33.920127+00:00",
+          "path": "/home/ubuntu/pb-foil-finite-20261201b/official-4.png"
+        },
+        "officialRarity": "Holo Rare VMAX",
+        "printedNumber": "023/073",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "7325efaba5adfe0c36a64da17587a18175a4c83368d26a0c4675512063b54a10",
+        "sourceImageSha256": "a9a579428b43cfa671c013db35166dabd851f91871d4bd35a70ce4c3054cfdf6",
+        "sourceObservedAt": "2026-12-01T00:13:52.695369+00:00",
+        "sameURLImageBytesReplacementDetected": false,
+        "sourceDetailSetLiteral": "Champion&#039;s Path"
+      }
     }
   ]
 }

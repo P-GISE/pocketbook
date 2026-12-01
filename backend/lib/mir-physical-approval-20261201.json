@@ -1,7 +1,7 @@
 {
   "source": "mir-tcg",
   "runtimeImageGuard": "Approved source image URLs must remain identical. Bytes replaced at the same URL are not downloaded or rehashed on each price lookup.",
-  "observedAt": "2026-11-30T15:49:43.264520+00:00",
+  "observedAt": "2026-12-01T00:14:20.375056+00:00",
   "catalogUrl": "https://mirtcg.com/ko/cards/pokemon-card-korean",
   "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
   "catalogCount": 1981,
@@ -2605,6 +2605,800 @@
         "shippingMinor": null,
         "lowestTotalEligible": false
       }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2022010029",
+      "product": {
+        "id": "prod_01M61J0NCQN0W6Q5EAV8CCAYHC",
+        "title": "썬더 · S10b 029/071 · 한국어판 · A",
+        "handle": "single-mir-2026-00000471",
+        "variantId": "variant_01M61J0NKNQEZGDV0G5470NT2S",
+        "sku": "202600000471",
+        "barcode": "202600000471",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 2000
+        },
+        "metadata": {
+          "name_ko": "썬더",
+          "serie": "S10b",
+          "number_raw": "029/071",
+          "rarity": "R",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2022010029",
+          "card_id": "card_01M1A547HAKDH2VDVFK1Q8SE4Y",
+          "serial": "MIR-2026-00000471"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1793201296046-0e60a97f-00-front-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2022010029",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2022010029",
+        "sha256": "bdf4541024105767a247adb6c25b0067825d8bb980538141e220acac6c18f40a",
+        "name": "썬더",
+        "number": "029",
+        "total": "071",
+        "rarity": "R",
+        "officialSetLogoCode": "S10b",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "444567182dd53d9e92966a0a51d53b7b6c423b2745df4fa6931db3203ee846d6",
+        "officialOriginalImageSha256": "b4125931c9ab638e2fc54469ac403f56f475837a3c3bc6c0daab8a7a5c6e0574",
+        "officialThumbnailSha256": "7e44b0d4d50feaa0525f19eeffd51220537046d8ccfe72cf818154297c66e0ef"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1793201296046-0e60a97f-00-front-l1.webp",
+        "sourcePhotoSha256": "444567182dd53d9e92966a0a51d53b7b6c423b2745df4fa6931db3203ee846d6",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1793201296046-0e60a97f-00-front-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T15:46:53.306421+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S10b/S10b_029.webp?w=512",
+        "officialOriginalImageSha256": "b4125931c9ab638e2fc54469ac403f56f475837a3c3bc6c0daab8a7a5c6e0574",
+        "officialThumbnailSha256": "7e44b0d4d50feaa0525f19eeffd51220537046d8ccfe72cf818154297c66e0ef",
+        "officialImageEvidence": "verified_photo cached original-image SHA and SHA-verified thumbnail; no fresh official image request",
+        "catalogObservedAt": "2026-12-01T00:14:20.375056+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "S10b",
+        "printedNumber": "029",
+        "printedDenominator": "071",
+        "printedRarity": "R",
+        "physicalFinish": "standard R holo picture window; source and official printed background and artwork matched",
+        "manualReview": {
+          "contactSheet": "paired-0.jpg",
+          "sourceManifestIndex": 12,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true,
+          "review": "s10b-r-holo-finite-20261201b"
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2022010022",
+      "product": {
+        "id": "prod_01M61JDNGTM1XHYGY8JK8Q4XCS",
+        "title": "갸라도스 · S10b 022/071 · 한국어판 · S",
+        "handle": "single-mir-2026-00000481",
+        "variantId": "variant_01M61JDNKFCD6SG477ZXDQPAB1",
+        "sku": "202600000481",
+        "barcode": "202600000481",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 4000
+        },
+        "metadata": {
+          "name_ko": "갸라도스",
+          "serie": "S10b",
+          "number_raw": "022/071",
+          "rarity": "R",
+          "grade": "S",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2022010022",
+          "card_id": "card_01M1A547H98K2WP6XQZSXKND3Q",
+          "serial": "MIR-2026-00000481"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1793201722330-7d02db0a-04-front-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2022010022",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2022010022",
+        "sha256": "78936e956a5833b20f116c1c8ea38bcc588e15af153114835cd9e312475b4d1f",
+        "name": "갸라도스",
+        "number": "022",
+        "total": "071",
+        "rarity": "R",
+        "officialSetLogoCode": "S10b",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "8053478255c6a20b46a7229170697c3cdea8c49bfd64f697bdc0f14e5ea7b4f8",
+        "officialOriginalImageSha256": "58e8bf3517c1cd238888c0a22170141d88e03f784623386ca4fbc5632719ee88",
+        "officialThumbnailSha256": "40c016b993aa62ee9374dceced913d33f0209629b96351c128e4e213bc44bada"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1793201722330-7d02db0a-04-front-l1.webp",
+        "sourcePhotoSha256": "8053478255c6a20b46a7229170697c3cdea8c49bfd64f697bdc0f14e5ea7b4f8",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1793201722330-7d02db0a-04-front-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T15:46:54.973700+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S10b/S10b_022.webp?w=512",
+        "officialOriginalImageSha256": "58e8bf3517c1cd238888c0a22170141d88e03f784623386ca4fbc5632719ee88",
+        "officialThumbnailSha256": "40c016b993aa62ee9374dceced913d33f0209629b96351c128e4e213bc44bada",
+        "officialImageEvidence": "verified_photo cached original-image SHA and SHA-verified thumbnail; no fresh official image request",
+        "catalogObservedAt": "2026-12-01T00:14:20.375056+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "S10b",
+        "printedNumber": "022",
+        "printedDenominator": "071",
+        "printedRarity": "R",
+        "physicalFinish": "standard R holo picture window; source and official printed background and artwork matched",
+        "manualReview": {
+          "contactSheet": "paired-0.jpg",
+          "sourceManifestIndex": 13,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true,
+          "review": "s10b-r-holo-finite-20261201b"
+        },
+        "condition": "S",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2022010043",
+      "product": {
+        "id": "prod_01M61JDQNJKCRJSBTHF4HHNGNQ",
+        "title": "마기라스 · S10b 043/071 · 한국어판 · A",
+        "handle": "single-mir-2026-00000482",
+        "variantId": "variant_01M61JDQS2QQS92P87Q345VRKZ",
+        "sku": "202600000482",
+        "barcode": "202600000482",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 3000
+        },
+        "metadata": {
+          "name_ko": "마기라스",
+          "serie": "S10b",
+          "number_raw": "043/071",
+          "rarity": "R",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2022010043",
+          "card_id": "card_01M1A547HBJC59S809B61DECQG",
+          "serial": "MIR-2026-00000482"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1793201724613-7d02db0a-05-front-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2022010043",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2022010043",
+        "sha256": "463fe1ef006e3fe5117d0f92be4b6bde542d5be612cebd3c329148c0f9c2ff71",
+        "name": "마기라스",
+        "number": "043",
+        "total": "071",
+        "rarity": "R",
+        "officialSetLogoCode": "S10b",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "1022bb55409c6ba061f7a789daed060156f2d9abf0b1b3c656bac90311d5f67c",
+        "officialOriginalImageSha256": "2fb159b140669b0b0e8679fe4517a47a619a527b212050b1801287c7eb5dbf99",
+        "officialThumbnailSha256": "832f4970cb13c6ef34919d190f3132141ee2e4858c00e4481cd0f10fff659077"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1793201724613-7d02db0a-05-front-l1.webp",
+        "sourcePhotoSha256": "1022bb55409c6ba061f7a789daed060156f2d9abf0b1b3c656bac90311d5f67c",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1793201724613-7d02db0a-05-front-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T15:46:56.629882+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S10b/S10b_043.webp?w=512",
+        "officialOriginalImageSha256": "2fb159b140669b0b0e8679fe4517a47a619a527b212050b1801287c7eb5dbf99",
+        "officialThumbnailSha256": "832f4970cb13c6ef34919d190f3132141ee2e4858c00e4481cd0f10fff659077",
+        "officialImageEvidence": "verified_photo cached original-image SHA and SHA-verified thumbnail; no fresh official image request",
+        "catalogObservedAt": "2026-12-01T00:14:20.375056+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "S10b",
+        "printedNumber": "043",
+        "printedDenominator": "071",
+        "printedRarity": "R",
+        "physicalFinish": "standard R holo picture window; source and official printed background and artwork matched",
+        "manualReview": {
+          "contactSheet": "paired-0.jpg",
+          "sourceManifestIndex": 14,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true,
+          "review": "s10b-r-holo-finite-20261201b"
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2022010023",
+      "product": {
+        "id": "prod_01M7VWN14SA5YHEADF2SQQ3TR7",
+        "title": "라프라스 · S10b 023/071 · 한국어판 · B",
+        "handle": "single-mir-2026-00003934",
+        "variantId": "variant_01M7VWN22VDCEZ7AXSJJF9T42D",
+        "sku": "202600003934",
+        "barcode": "202600003934",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1500
+        },
+        "metadata": {
+          "name_ko": "라프라스",
+          "serie": "S10b",
+          "number_raw": "023/071",
+          "rarity": "R",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2022010023",
+          "card_id": "card_01M1A547H9WQG3BG5AK7PWP5JP",
+          "serial": "MIR-2026-00003934"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795158606005-4eb8828b-09-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158606008-4eb8828b-09-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2022010023",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2022010023",
+        "sha256": "a9b3e879f2b2ae862955362767f22590499656feffaefc306f8619321b625cc0",
+        "name": "라프라스",
+        "number": "023",
+        "total": "071",
+        "rarity": "R",
+        "officialSetLogoCode": "S10b",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "0fff45b0a608062218f647a4eeff4b39abde17de45f65334948a8729939cb0c5",
+        "officialOriginalImageSha256": "dab8db8f7fd350c26cadff4f8919400ba5f3467c7233a9d618d7b6bcd90789b9",
+        "officialThumbnailSha256": "866d8fd3bb3eb58d0bc4ccca752b5a7eb40783f5a77dcd83c664381c15e80ab7"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795158606005-4eb8828b-09-front-l1.webp",
+        "sourcePhotoSha256": "0fff45b0a608062218f647a4eeff4b39abde17de45f65334948a8729939cb0c5",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795158606005-4eb8828b-09-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158606008-4eb8828b-09-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T15:47:03.211349+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S10b/S10b_023.webp?w=512",
+        "officialOriginalImageSha256": "dab8db8f7fd350c26cadff4f8919400ba5f3467c7233a9d618d7b6bcd90789b9",
+        "officialThumbnailSha256": "866d8fd3bb3eb58d0bc4ccca752b5a7eb40783f5a77dcd83c664381c15e80ab7",
+        "officialImageEvidence": "verified_photo cached original-image SHA and SHA-verified thumbnail; no fresh official image request",
+        "catalogObservedAt": "2026-12-01T00:14:20.375056+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "S10b",
+        "printedNumber": "023",
+        "printedDenominator": "071",
+        "printedRarity": "R",
+        "physicalFinish": "standard R holo picture window; source and official printed background and artwork matched",
+        "manualReview": {
+          "contactSheet": "paired-0.jpg",
+          "sourceManifestIndex": 18,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true,
+          "review": "s10b-r-holo-finite-20261201b"
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2022010035",
+      "product": {
+        "id": "prod_01M7VWN3F2FNPR6JQ1Z0M36FCD",
+        "title": "님피아 · S10b 035/071 · 한국어판 · A",
+        "handle": "single-mir-2026-00003935",
+        "variantId": "variant_01M7VWN3N2T6FNYAGNE2V0B54F",
+        "sku": "202600003935",
+        "barcode": "202600003935",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 3900
+        },
+        "metadata": {
+          "name_ko": "님피아",
+          "serie": "S10b",
+          "number_raw": "035/071",
+          "rarity": "R",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2022010035",
+          "card_id": "card_01M1A547HANYPW5GGZRYPA5EAZ",
+          "serial": "MIR-2026-00003935"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795158609094-4eb8828b-10-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158609098-4eb8828b-10-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2022010035",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2022010035",
+        "sha256": "a11cd69dd290432b3b69653522c378993f69319eedf61939f25aca1444ec1fdc",
+        "name": "님피아",
+        "number": "035",
+        "total": "071",
+        "rarity": "R",
+        "officialSetLogoCode": "S10b",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "72e5e9f39c8d973e4157769fe0a026ed6f018878b0bcf4934eb145b987b786db",
+        "officialOriginalImageSha256": "2b59d69e0315843d2d3286d021eb4ac8f0e07caf285bd2348bb94f27b423dd46",
+        "officialThumbnailSha256": "271d2a6c22f9bc202d950af77f0155b48f6ef040e61096b14ebc0cde3046e5db"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795158609094-4eb8828b-10-front-l1.webp",
+        "sourcePhotoSha256": "72e5e9f39c8d973e4157769fe0a026ed6f018878b0bcf4934eb145b987b786db",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795158609094-4eb8828b-10-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158609098-4eb8828b-10-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T15:47:04.859160+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S10b/S10b_035.webp?w=512",
+        "officialOriginalImageSha256": "2b59d69e0315843d2d3286d021eb4ac8f0e07caf285bd2348bb94f27b423dd46",
+        "officialThumbnailSha256": "271d2a6c22f9bc202d950af77f0155b48f6ef040e61096b14ebc0cde3046e5db",
+        "officialImageEvidence": "verified_photo cached original-image SHA and SHA-verified thumbnail; no fresh official image request",
+        "catalogObservedAt": "2026-12-01T00:14:20.375056+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "S10b",
+        "printedNumber": "035",
+        "printedDenominator": "071",
+        "printedRarity": "R",
+        "physicalFinish": "standard R holo picture window; source and official printed background and artwork matched",
+        "manualReview": {
+          "contactSheet": "paired-1.jpg",
+          "sourceManifestIndex": 19,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true,
+          "review": "s10b-r-holo-finite-20261201b"
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2022010035",
+      "product": {
+        "id": "prod_01M7VWN5P02E4R060A2Q644D1S",
+        "title": "님피아 · S10b 035/071 · 한국어판 · B",
+        "handle": "single-mir-2026-00003936",
+        "variantId": "variant_01M7VWN6XG66G57459T4K317F4",
+        "sku": "202600003936",
+        "barcode": "202600003936",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 2700
+        },
+        "metadata": {
+          "name_ko": "님피아",
+          "serie": "S10b",
+          "number_raw": "035/071",
+          "rarity": "R",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2022010035",
+          "card_id": "card_01M1A547HANYPW5GGZRYPA5EAZ",
+          "serial": "MIR-2026-00003936"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795158610763-4eb8828b-11-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158610764-4eb8828b-11-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2022010035",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2022010035",
+        "sha256": "a11cd69dd290432b3b69653522c378993f69319eedf61939f25aca1444ec1fdc",
+        "name": "님피아",
+        "number": "035",
+        "total": "071",
+        "rarity": "R",
+        "officialSetLogoCode": "S10b",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "b5b1cb366b9e5b05ebcdb7271d47ec6a8e30a937f601f9908bd1c3e0e6148fd4",
+        "officialOriginalImageSha256": "2b59d69e0315843d2d3286d021eb4ac8f0e07caf285bd2348bb94f27b423dd46",
+        "officialThumbnailSha256": "271d2a6c22f9bc202d950af77f0155b48f6ef040e61096b14ebc0cde3046e5db"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795158610763-4eb8828b-11-front-l1.webp",
+        "sourcePhotoSha256": "b5b1cb366b9e5b05ebcdb7271d47ec6a8e30a937f601f9908bd1c3e0e6148fd4",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795158610763-4eb8828b-11-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158610764-4eb8828b-11-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T15:47:06.501136+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S10b/S10b_035.webp?w=512",
+        "officialOriginalImageSha256": "2b59d69e0315843d2d3286d021eb4ac8f0e07caf285bd2348bb94f27b423dd46",
+        "officialThumbnailSha256": "271d2a6c22f9bc202d950af77f0155b48f6ef040e61096b14ebc0cde3046e5db",
+        "officialImageEvidence": "verified_photo cached original-image SHA and SHA-verified thumbnail; no fresh official image request",
+        "catalogObservedAt": "2026-12-01T00:14:20.375056+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "S10b",
+        "printedNumber": "035",
+        "printedDenominator": "071",
+        "printedRarity": "R",
+        "physicalFinish": "standard R holo picture window; source and official printed background and artwork matched",
+        "manualReview": {
+          "contactSheet": "paired-1.jpg",
+          "sourceManifestIndex": 20,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true,
+          "review": "s10b-r-holo-finite-20261201b"
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2022010046",
+      "product": {
+        "id": "prod_01M7VWN8W5CMAV2RYYV4T8VADK",
+        "title": "멜메탈 · S10b 046/071 · 한국어판 · B",
+        "handle": "single-mir-2026-00003937",
+        "variantId": "variant_01M7VWNAA10YJX0GJKSTR6AM20",
+        "sku": "202600003937",
+        "barcode": "202600003937",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 500
+        },
+        "metadata": {
+          "name_ko": "멜메탈",
+          "serie": "S10b",
+          "number_raw": "046/071",
+          "rarity": "R",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2022010046",
+          "card_id": "card_01M1A547HBQMEA2RFT02G5RNB5",
+          "serial": "MIR-2026-00003937"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795158614719-4eb8828b-12-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158614723-4eb8828b-12-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2022010046",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2022010046",
+        "sha256": "72d7ea9e1f285c68319a992333610680b72adb9e79b9aa2432b267f49e9a9919",
+        "name": "멜메탈",
+        "number": "046",
+        "total": "071",
+        "rarity": "R",
+        "officialSetLogoCode": "S10b",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "682cde23ad249595a8a85dbdc2be822f2dad95e8d400602516fc4cad222b5bb0",
+        "officialOriginalImageSha256": "cf5a1d36a50db3343cd683029f56affc7631f2367c12957d44164a6bc4581e0b",
+        "officialThumbnailSha256": "8db6c17e224c0ee143ba1f5faa1f68efdbb48cc0e276c7eab81a2c6b87b2b3d6"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795158614719-4eb8828b-12-front-l1.webp",
+        "sourcePhotoSha256": "682cde23ad249595a8a85dbdc2be822f2dad95e8d400602516fc4cad222b5bb0",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795158614719-4eb8828b-12-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158614723-4eb8828b-12-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T15:47:08.195136+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S10b/S10b_046.webp?w=512",
+        "officialOriginalImageSha256": "cf5a1d36a50db3343cd683029f56affc7631f2367c12957d44164a6bc4581e0b",
+        "officialThumbnailSha256": "8db6c17e224c0ee143ba1f5faa1f68efdbb48cc0e276c7eab81a2c6b87b2b3d6",
+        "officialImageEvidence": "verified_photo cached original-image SHA and SHA-verified thumbnail; no fresh official image request",
+        "catalogObservedAt": "2026-12-01T00:14:20.375056+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "S10b",
+        "printedNumber": "046",
+        "printedDenominator": "071",
+        "printedRarity": "R",
+        "physicalFinish": "standard R holo picture window; source and official printed background and artwork matched",
+        "manualReview": {
+          "contactSheet": "paired-1.jpg",
+          "sourceManifestIndex": 21,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true,
+          "review": "s10b-r-holo-finite-20261201b"
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2022010010",
+      "product": {
+        "id": "prod_01M7VWNBTN194XY06C5RS6BPXK",
+        "title": "리자몽 · S10b 010/071 · 한국어판 · B",
+        "handle": "single-mir-2026-00003938",
+        "variantId": "variant_01M7VWNBZPRFVGVV3DMXNSSGSW",
+        "sku": "202600003938",
+        "barcode": "202600003938",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 7700
+        },
+        "metadata": {
+          "name_ko": "리자몽",
+          "serie": "S10b",
+          "number_raw": "010/071",
+          "rarity": "R",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2022010010",
+          "card_id": "card_01M1A547H9GQBRXACRN3KSKEPP",
+          "serial": "MIR-2026-00003938"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795158617697-4eb8828b-13-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158617700-4eb8828b-13-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2022010010",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2022010010",
+        "sha256": "0c84a4a4e1cf78c1feebabf70d8d85a8e64b75c7fbf3336c77a3aff4385c43f8",
+        "name": "리자몽",
+        "number": "010",
+        "total": "071",
+        "rarity": "R",
+        "officialSetLogoCode": "S10b",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "6884cb7c88f407b175a37965c465d754b1325b2ac2e0688c494e3c4b831c2f92",
+        "officialOriginalImageSha256": "0452c21a3344375dd09fe9736ad9b8e7d07e1d1ead21667db52cde0abef61f94",
+        "officialThumbnailSha256": "220871721a63266b6733df5efc14f13ff62a07d96cfcd62ca11a72da9881c66d"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795158617697-4eb8828b-13-front-l1.webp",
+        "sourcePhotoSha256": "6884cb7c88f407b175a37965c465d754b1325b2ac2e0688c494e3c4b831c2f92",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795158617697-4eb8828b-13-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158617700-4eb8828b-13-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T15:47:09.873117+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S10b/S10b_010.webp?w=512",
+        "officialOriginalImageSha256": "0452c21a3344375dd09fe9736ad9b8e7d07e1d1ead21667db52cde0abef61f94",
+        "officialThumbnailSha256": "220871721a63266b6733df5efc14f13ff62a07d96cfcd62ca11a72da9881c66d",
+        "officialImageEvidence": "verified_photo cached original-image SHA and SHA-verified thumbnail; no fresh official image request",
+        "catalogObservedAt": "2026-12-01T00:14:20.375056+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "S10b",
+        "printedNumber": "010",
+        "printedDenominator": "071",
+        "printedRarity": "R",
+        "physicalFinish": "standard R holo picture window; source and official printed background and artwork matched",
+        "manualReview": {
+          "contactSheet": "paired-1.jpg",
+          "sourceManifestIndex": 22,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true,
+          "review": "s10b-r-holo-finite-20261201b"
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2022010026",
+      "product": {
+        "id": "prod_01M7VWNEHY20ENKWCQ3RPXHG73",
+        "title": "갑주무사 · S10b 026/071 · 한국어판 · B",
+        "handle": "single-mir-2026-00003939",
+        "variantId": "variant_01M7VWNFEG1S2QB312991K6PBB",
+        "sku": "202600003939",
+        "barcode": "202600003939",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 1500
+        },
+        "metadata": {
+          "name_ko": "갑주무사",
+          "serie": "S10b",
+          "number_raw": "026/071",
+          "rarity": "R",
+          "grade": "B",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2022010026",
+          "card_id": "card_01M1A547HAJEYSWPH75ZG9HMYK",
+          "serial": "MIR-2026-00003939"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795158620149-4eb8828b-14-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158620152-4eb8828b-14-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2022010026",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2022010026",
+        "sha256": "813b781be6108da852c93cbd879e2acea1c0cad35285e5062112cc1e57f07a8f",
+        "name": "갑주무사",
+        "number": "026",
+        "total": "071",
+        "rarity": "R",
+        "officialSetLogoCode": "S10b",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "d0b91719ba57e0d2a5c9334cc52f2277a8e953abc6a5b62dd4b33648be7ca2de",
+        "officialOriginalImageSha256": "dbbcb23fb8344157153f872a9b0ce2459e909093978359546659412530dfeb14",
+        "officialThumbnailSha256": "a85fcff8077995c4fdf2c494c8078a91e93c699e5e82b09530802346d96de159"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795158620149-4eb8828b-14-front-l1.webp",
+        "sourcePhotoSha256": "d0b91719ba57e0d2a5c9334cc52f2277a8e953abc6a5b62dd4b33648be7ca2de",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795158620149-4eb8828b-14-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158620152-4eb8828b-14-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T15:47:11.543226+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S10b/S10b_026.webp?w=512",
+        "officialOriginalImageSha256": "dbbcb23fb8344157153f872a9b0ce2459e909093978359546659412530dfeb14",
+        "officialThumbnailSha256": "a85fcff8077995c4fdf2c494c8078a91e93c699e5e82b09530802346d96de159",
+        "officialImageEvidence": "verified_photo cached original-image SHA and SHA-verified thumbnail; no fresh official image request",
+        "catalogObservedAt": "2026-12-01T00:14:20.375056+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "S10b",
+        "printedNumber": "026",
+        "printedDenominator": "071",
+        "printedRarity": "R",
+        "physicalFinish": "standard R holo picture window; source and official printed background and artwork matched",
+        "manualReview": {
+          "contactSheet": "paired-2.jpg",
+          "sourceManifestIndex": 23,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true,
+          "review": "s10b-r-holo-finite-20261201b"
+        },
+        "condition": "B",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
+    },
+    {
+      "key": "pokemon-korea:ko:BS2022010052",
+      "product": {
+        "id": "prod_01M7VWNGRX44NYX0MM3235BE1V",
+        "title": "해피너스 · S10b 052/071 · 한국어판 · A",
+        "handle": "single-mir-2026-00003940",
+        "variantId": "variant_01M7VWNGYA9MF89DSXERYXVYNR",
+        "sku": "202600003940",
+        "barcode": "202600003940",
+        "inStock": true,
+        "stockQty": 1,
+        "categoryHandle": "pokemon-card-korean",
+        "prices": {
+          "krw": 2200
+        },
+        "metadata": {
+          "name_ko": "해피너스",
+          "serie": "S10b",
+          "number_raw": "052/071",
+          "rarity": "R",
+          "grade": "A",
+          "finish": "",
+          "langue": "KR",
+          "single": true,
+          "card_source_id": "BS2022010052",
+          "card_id": "card_01M1A547HBADNKKFPCG3PSH8GQ",
+          "serial": "MIR-2026-00003940"
+        },
+        "images": [
+          "https://api.mirtcg.com/static/1795158622757-4eb8828b-15-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158622759-4eb8828b-15-back-l1.webp"
+        ]
+      },
+      "official": {
+        "externalId": "BS2022010052",
+        "url": "https://pokemoncard.co.kr/cards/detail/BS2022010052",
+        "sha256": "a44383a8bb6e9f66299be12124e45e1f460f86ff9eb79f2d847fade6df5ecbf7",
+        "name": "해피너스",
+        "number": "052",
+        "total": "071",
+        "rarity": "R",
+        "officialSetLogoCode": "S10b",
+        "canonicalIdentityMatch": true,
+        "identityProofKind": "physical_source_photo_and_exact_official_page_and_image",
+        "physicalPhotoSha256": "459de31c8274b11089602e9dd0006765f09d3eaed1dcc903297a6ea9bea91002",
+        "officialOriginalImageSha256": "1c3af4de8d9df09a20a1ebc2ea4da12018b97266698f0f38085db6e5b09d99bb",
+        "officialThumbnailSha256": "1193a33ca0beeb1a6424e4c042b15ad575981f24983df779c3d16f4d4c2c9e47"
+      },
+      "physicalEvidence": {
+        "sourcePhotoUrl": "https://api.mirtcg.com/static/1795158622757-4eb8828b-15-front-l1.webp",
+        "sourcePhotoSha256": "459de31c8274b11089602e9dd0006765f09d3eaed1dcc903297a6ea9bea91002",
+        "sourceImageUrls": [
+          "https://api.mirtcg.com/static/1795158622757-4eb8828b-15-front-l1.webp",
+          "https://api.mirtcg.com/static/1795158622759-4eb8828b-15-back-l1.webp"
+        ],
+        "sourcePhotoObservedAt": "2026-11-30T15:47:13.193772+00:00",
+        "officialImageUrl": "https://pokemoncard.co.kr/public-assets/home/data/cards.image_www/data/wmimages/S/S10b/S10b_052.webp?w=512",
+        "officialOriginalImageSha256": "1c3af4de8d9df09a20a1ebc2ea4da12018b97266698f0f38085db6e5b09d99bb",
+        "officialThumbnailSha256": "1193a33ca0beeb1a6424e4c042b15ad575981f24983df779c3d16f4d4c2c9e47",
+        "officialImageEvidence": "verified_photo cached original-image SHA and SHA-verified thumbnail; no fresh official image request",
+        "catalogObservedAt": "2026-12-01T00:14:20.375056+00:00",
+        "catalogSha256": "f4781d7a11db6f5269700b64d2363d9a0e3973fec1013611a5c6550a39b59a02",
+        "printedLanguage": "ko",
+        "printedSetCode": "S10b",
+        "printedNumber": "052",
+        "printedDenominator": "071",
+        "printedRarity": "R",
+        "physicalFinish": "standard R holo picture window; source and official printed background and artwork matched",
+        "manualReview": {
+          "contactSheet": "paired-2.jpg",
+          "sourceManifestIndex": 24,
+          "frontPhotoLanguageSetFractionArtworkRarityMatch": true,
+          "review": "s10b-r-holo-finite-20261201b"
+        },
+        "condition": "A",
+        "conditionNotNMEquivalent": true,
+        "shippingMinor": null,
+        "lowestTotalEligible": false
+      }
     }
   ],
   "excluded": [
@@ -2627,11 +3421,13 @@
       "imageSha256": "8c440bf16d046f9fed2f72452c776f0d922c660fbc71eaf54e268c3bb278bc39"
     }
   ],
-  "version": 2,
-  "recordCount": 33,
-  "keyCount": 17,
-  "incrementalManifestKeyCount": 16,
-  "existingManifestKeyOverlap": ["pokemon-korea:ko:BS2025015017"],
+  "version": 3,
+  "recordCount": 43,
+  "keyCount": 26,
+  "incrementalManifestKeyCount": 25,
+  "existingManifestKeyOverlap": [
+    "pokemon-korea:ko:BS2025015017"
+  ],
   "previousProductsCount": 1678,
   "previousProductsSha256": "f970669acedb366b2a0337f94fb510bc1f9fa9e2b5bc7744784f2caa9e00414a",
   "previousPhysicalRecordsSha256": "6939ffa356a496591faaac41162a2e783d6e338f3a9f300ea1c72a78c31a4c11",
@@ -2648,6 +3444,29 @@
       "keyCount": 12,
       "incrementalManifestKeyCount": 11,
       "catalogObservedAt": "2026-11-30T15:49:43.264520+00:00"
+    },
+    {
+      "id": "s10b-r-holo-finite-20261201b",
+      "recordCount": 10,
+      "keyCount": 9,
+      "incrementalManifestKeyCount": 9,
+      "catalogObservedAt": "2026-12-01T00:14:20.375056+00:00",
+      "sourceManifestIndices": [
+        12,
+        13,
+        14,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
     }
-  ]
+  ],
+  "precedingReleaseProductsCount": 1706,
+  "precedingReleaseProductsSha256": "9f85e8770651e81368c3873ef927e9ae71e94745e141e91a15550fffbc28188e",
+  "precedingReleasePhysicalCount": 33,
+  "precedingReleasePhysicalSha256": "65c1297030e3f5e01ff996ad56483f64cd59bb6c657de2d00a16f035056ea240"
 }
