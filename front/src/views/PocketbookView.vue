@@ -412,6 +412,20 @@
                     </ul>
                     <small>상품별 시장 참고가이며 구매 가능한 매물 가격은 판매처에서 확인해주세요.</small>
                 </section>
+                <section v-if="offerGrade==='raw' && offers.apiReferenceQuotes?.length" class="pricebox" aria-label="외부 API 시장 참고가">
+                    <h3 class="price-heading">외부 API 시장 참고가</h3>
+                    <p>미등급 카드 참고가 · 배송비 미포함</p>
+                    <ul>
+                        <li v-for="quote in offers.apiReferenceQuotes" :key="[quote.provider,quote.sourceProductId,quote.finish,quote.field,quote.currency].join(':')">
+                            <strong>{{ quote.provider }} · {{ quote.finish }} · {{ formatOffer(quote) }}</strong>
+                            <small>{{ formatPriceTime(quote.observedAt) }} 가격 기준</small>
+                            <small>{{ quote.languageNote }}</small>
+                            <a :href="quote.url" target="_blank" rel="noopener noreferrer">{{ quote.provider }} 상품 확인 ↗</a>
+                        </li>
+                    </ul>
+                    <small>구매 가능한 매물 가격, 등급 10 가격 또는 완료 거래 가격이 아닙니다.</small>
+                    <a href="https://pokewallet.io" target="_blank" rel="noopener noreferrer">Data by PokéWallet</a>
+                </section>
                 <div v-if="offers.buyback" class="pricebox">
                     <div class="price-heading">판매가 · 매입처 공시 가격</div>
                     <strong>{{ formatOffer(offers.buyback) }}</strong>
@@ -552,7 +566,7 @@ export default {
             backupBusy: false,
             detailDraft: null,
             offerCountry:'KR',offerGrade:'raw',offerJob:0,offerBusy:false,offerMessage:'',
-            offers:{totals:[],shippingUnknown:[],cashReferences:[]},
+            offers:{totals:[],shippingUnknown:[],cashReferences:[],apiReferenceQuotes:[]},
             offerGrades:[['raw','미등급'],['psa-10','PSA 10'],['bgs-10','BGS 10'],
                 ['bgs-black-label-10','BGS Black Label 10'],['cgc-10','CGC 10'],['cgc-pristine-10','CGC Pristine 10'],
                 ['sgc-10','SGC 10'],['tag-10','TAG 10'],['ace-10','ACE 10']],
@@ -653,7 +667,10 @@ export default {
         search() { this.drawerPage = 1 },
         drawerPageCount(count) { this.drawerPage = Math.min(this.drawerPage, count) },
         activeBinderId(){this.cancelPageTurn();this.bookPosition=-1;this.bookmarkTargetPage=null;this.$refs?.bookmarkDialog?.close()},
+        collectionAdapter(){this.resetOffers()},
+        selectedCatalogId(){this.resetOffers()},
         selectedId() {
+            this.resetOffers()
             this.$refs.imageZoom?.close()
             this.zoomOpen=false
             this.priceJob++
@@ -709,6 +726,7 @@ export default {
         clearTimeout(this.toastTimer)
         clearInterval(this.priceTimer)
         this.priceJob++
+        this.resetOffers()
         this.endDrag()
     },
     methods: {
@@ -735,22 +753,27 @@ export default {
             const formatter=new Intl.NumberFormat('ko-KR',{style:'currency',currency:offer.currency})
             return formatter.format(offer.amountMinor/10**formatter.resolvedOptions().maximumFractionDigits)
         },
+        resetOffers(){
+            this.offerJob++
+            this.offers={totals:[],shippingUnknown:[],cashReferences:[],apiReferenceQuotes:[]}
+            this.offerBusy=false
+        },
         async loadOffers(){
             const key=this.selectedCatalogId,country=this.offerCountry.toUpperCase(),grade=this.offerGrade
-            const job=++this.offerJob
-            this.offers={totals:[],shippingUnknown:[],cashReferences:[]}
-            this.offerBusy=false
+            const selected=this.selectedId,adapter=this.collectionAdapter
+            this.resetOffers()
+            const job=this.offerJob
             if(!key||!(/^[A-Z]{2}$/).test(country)){
                 this.offerMessage='배송 국가 코드 두 글자를 입력해주세요.'
                 return
             }
             this.offerBusy=true
-            const current=()=>job===this.offerJob&&key===this.selectedCatalogId
+            const current=()=>job===this.offerJob&&key===this.selectedCatalogId&&selected===this.selectedId&&adapter===this.collectionAdapter&&grade===this.offerGrade&&country===this.offerCountry.toUpperCase()
             try{
                 const {data}=await this.$axios.get('/cards/catalog/offers/'+encodeURIComponent(key),
                     {params:{country,grade},timeout:10000})
                 if(!current())return
-                this.offers=data
+                this.offers={...data,apiReferenceQuotes:grade==='raw'&&Array.isArray(data.apiReferenceQuotes)?data.apiReferenceQuotes:[]}
                 this.offerMessage=data.status==='available'?'이 조건으로 구매 가능한 매물이 없습니다.':'매물 정보를 확인할 수 없습니다.'
             }catch{if(current())this.offerMessage='매물 정보를 불러오지 못했습니다.'}
             finally{if(current())this.offerBusy=false}

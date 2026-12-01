@@ -493,17 +493,19 @@ function lowestOffers(rows,{key,country,grade,now=Date.now()}){
 }
 
 async function purchaseOffers(params){
-    const [offers,buyback,referenceQuotes,cashReferences]=await Promise.all([
+    const [offers,buyback,referenceQuotes,cashReferences,apiReferenceQuotes]=await Promise.all([
         readPurchaseOffers(params),
         params.grade!=='raw' ? null :
             games401Products.has(params.key) ? readGames401Buyback(params.key) : null,
         require('./market-reference').referenceQuotes(params),
         Promise.allSettled(['./cash-reference','./capefear-cash-reference','./hare2-cash-reference','./f2f-cash-reference']
             .map(source=>Promise.resolve().then(()=>require(source).cashReferences(params))))
-            .then(results=>results.flatMap(result=>result.status==='fulfilled'&&Array.isArray(result.value)?result.value:[]))
+            .then(results=>results.flatMap(result=>result.status==='fulfilled'&&Array.isArray(result.value)?result.value:[])),
+        Promise.resolve().then(()=>require('./pokewallet-reference').apiReferenceQuotes(params)).catch(()=>[])
     ])
     offers.referenceQuotes=referenceQuotes
     offers.cashReferences=cashReferences
+    offers.apiReferenceQuotes=apiReferenceQuotes
     if(buyback)return {...offers,buyback}
     if(params.grade==='raw'&&params.key==='tcgdex:en:swsh9-174')
         return {...offers,buybackLink:{seller:'Card Cavern',url:cardCavernProduct}}
