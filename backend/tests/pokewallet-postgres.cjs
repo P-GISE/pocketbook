@@ -6,7 +6,7 @@ async function main(){
  assert.equal(dialect,'postgres')
  assert.equal(process.env.DB_NAME,'qa_pokewallet_20261201')
  const pool=getPool(),connection=await pool.getConnection()
- const [[saved]]=await connection.execute("SELECT * FROM pokewallet_sync_state WHERE id='free'")
+ const [[saved]]=await connection.execute("SELECT id,cursor,reservations,blocked_until::text AS blocked_until,last_status,updated_at::text AS updated_at FROM pokewallet_sync_state WHERE id='free'")
  const originalKey=process.env.POCKETBOOK_POKEWALLET_API_KEY
  process.env.POCKETBOOK_POKEWALLET_API_KEY='fixture-only-key'
  process.env.POCKETBOOK_POKEWALLET_REFERENCE='1'
@@ -57,7 +57,7 @@ async function main(){
   await connection.execute('DELETE FROM pokewallet_reference_quotes WHERE source_product_id=?',[card.id])
   await connection.execute('DELETE FROM pokewallet_printing_links WHERE source_product_id=?',[card.id])
   await connection.execute("UPDATE pokewallet_sync_state SET cursor=?::jsonb,reservations=?::jsonb,blocked_until=?,last_status=?,updated_at=? WHERE id='free'",[JSON.stringify(saved.cursor),JSON.stringify(saved.reservations),saved.blocked_until,saved.last_status,saved.updated_at])
-  const [[restored]]=await connection.execute("SELECT * FROM pokewallet_sync_state WHERE id='free'")
+  const [[restored]]=await connection.execute("SELECT id,cursor,reservations,blocked_until::text AS blocked_until,last_status,updated_at::text AS updated_at FROM pokewallet_sync_state WHERE id='free'")
   assert.deepEqual(restored,saved)
   console.log(JSON.stringify({syncStateRestored:true,reservedRequests:restored.reservations.length}))
   await connection.execute('SELECT pg_advisory_unlock(?)',[lockId]);connection.release()
