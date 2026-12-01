@@ -110,3 +110,10 @@ test('identity revocation recognizes source language aliases and preserves unkno
  for(const language of ['en','eng','unrecognized'])assert.equal(api.identityConflict({id:'known',card_info:{language}},{set_id:'999'},link),false)
  for(const language of ['ja','jap','ko'])assert.equal(api.identityConflict({id:'known',card_info:{language}},{set_id:'999'},link),true)
 })
+test('recognized contradictory card language cannot match and reinsert a revoked quote',()=>{
+ const native=[{key:'tcgdex:en:base4-1',language:'en',name:'Alakazam',setName:'Base Set 2',number:'1',total:'130',provider:'TCGplayer',providerProductId:'42444',finish:'h'}]
+ const set={set_id:'605',set_code:'BS2',name:'Base Set 2',language:'eng'}
+ const card={id:'pk_language',card_info:{name:'Alakazam',product_type:'card',set_name:'Base Set 2',set_id:'605',card_number:'1/130',variants:['Holofoil']},tcgplayer:{url:'https://www.tcgplayer.com/product/42444',prices:[]}}
+ for(const language of ['ja','jap','ko','kor'])assert.deepEqual(api.matchIdentity({...card,card_info:{...card.card_info,language}},set,native),[])
+ for(const language of ['en','eng','unrecognized'])assert.equal(api.matchIdentity({...card,card_info:{...card.card_info,language}},set,native).length,1)
+})

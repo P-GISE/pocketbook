@@ -45,7 +45,14 @@ async function main(){
   const [remaining]=await connection.execute('SELECT * FROM pokewallet_reference_quotes WHERE source_product_id=?',[card.id])
   const [remainingLinks]=await connection.execute('SELECT * FROM pokewallet_printing_links WHERE source_product_id=?',[card.id])
   assert.equal(remaining.length,0);assert.equal(remainingLinks.length,0)
-  console.log(JSON.stringify({revocationRollbackPreserved:true,explicitIdentityConflictRevoked:true,sessionLock:true,reservationBefore429:true,retryAfterPersisted:true,dbOnlyGet:true,rawOnly:true,emptyPricesPreserve:true,amountMinor:1230}))
+  await persistPage(connection,[card],set,[native],{fixture:4})
+  const wrongLanguage={...card,card_info:{...card.card_info,language:'jap'}}
+  await persistPage(connection,[wrongLanguage],set,[native],{fixture:5})
+  const [reinserted]=await connection.execute('SELECT * FROM pokewallet_reference_quotes WHERE source_product_id=?',[card.id])
+  const [relinked]=await connection.execute('SELECT * FROM pokewallet_printing_links WHERE source_product_id=?',[card.id])
+  assert.equal(reinserted.length,0,'Contradictory language must not reinsert a revoked quote')
+  assert.equal(relinked.length,0,'Contradictory language must not recreate a revoked link')
+  console.log(JSON.stringify({contradictoryLanguageNotReinserted:true,revocationRollbackPreserved:true,explicitIdentityConflictRevoked:true,sessionLock:true,reservationBefore429:true,retryAfterPersisted:true,dbOnlyGet:true,rawOnly:true,emptyPricesPreserve:true,amountMinor:1230}))
  }finally{
   await connection.execute('DELETE FROM pokewallet_reference_quotes WHERE source_product_id=?',[card.id])
   await connection.execute('DELETE FROM pokewallet_printing_links WHERE source_product_id=?',[card.id])

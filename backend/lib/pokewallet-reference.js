@@ -39,6 +39,8 @@ module.exports={minorAmount,sourceTime,publicQuote,apiReferenceQuotes}
 const normalized=value=>typeof value==='string'?value.normalize('NFKC').trim().replace(/\s+/g,' '):''
 const numberToken=value=>/^[A-Za-z]*\d+[A-Za-z]*$/.test(value)?value.replace(/(^|\D)0+(?=\d)/g,'$1'):value
 const sourceFinishes={Normal:'n',Holofoil:'h','Reverse Holofoil':'r'}
+const sourceLanguages=new Map(Object.entries({en:'en',eng:'en',ja:'ja',jap:'ja',de:'de',es:'es',fr:'fr',it:'it',pt:'pt',ko:'ko',kor:'ko','zh-cn':'zh-cn','zh-tw':'zh-tw',th:'th',id:'id'}))
+function sourceLanguage(value){return sourceLanguages.get(value)}
 function providerId(card,provider){
  try{
   const url=new URL(provider==='TCGplayer'?card.tcgplayer?.url:card.cardmarket?.product_url)
@@ -49,8 +51,8 @@ function providerId(card,provider){
  }catch{return null}
 }
 function matchIdentity(card,set,manifest){
- const info=card?.card_info,language={eng:'en',jap:'ja'}[set?.language]
- if(!language||!info||info.product_type!=='card'||typeof card.id!=='string'||!/^[-_A-Za-z0-9]{1,128}$/.test(card.id)||
+ const info=card?.card_info,language=sourceLanguage(set?.language)
+ if(!['en','ja'].includes(language)||!info||(sourceLanguage(info.language)&&sourceLanguage(info.language)!==language)||info.product_type!=='card'||typeof card.id!=='string'||!/^[-_A-Za-z0-9]{1,128}$/.test(card.id)||
   !normalized(info.name)||normalized(info.name)!==normalized(info.clean_name||info.name)||
   !normalized(set.name)||![normalized(set.name),normalized(set.set_code),String(set.set_id)].includes(normalized(info.set_name))||
   (info.set_id!==undefined&&String(info.set_id)!==String(set.set_id))||
@@ -112,11 +114,10 @@ function identityConflict(card,set,link){
  }
  if(info.set_id!==undefined&&info.set_id!==null&&String(info.set_id)!==String(proof.originSet))return true
  if(String(set?.set_id)===String(proof.originSet)){
-  if(typeof set.language==='string'&&set.language!==proof.originLanguage)return true
+  if(sourceLanguage(set.language)&&sourceLanguage(set.language)!==native.language)return true
   if(normalized(info.set_name)&&![normalized(set.name),normalized(set.set_code),String(set.set_id)].includes(normalized(info.set_name)))return true
  }
- const sourceLanguage={en:'en',eng:'en',ja:'ja',jap:'ja',de:'de',es:'es',fr:'fr',it:'it',pt:'pt',ko:'ko','zh-cn':'zh-cn','zh-tw':'zh-tw',th:'th',id:'id'}[info.language]
- if(sourceLanguage&&sourceLanguage!==native.language)return true
+ if(sourceLanguage(info.language)&&sourceLanguage(info.language)!==native.language)return true
  const id=providerId(card,link.provider)
  if(id&&id!==String(link.provider_product_id))return true
  if(link.provider==='TCGplayer'&&Array.isArray(info.variants)&&info.variants.length>0&&info.variants.every(v=>typeof v==='string')&&!info.variants.some(v=>sourceFinishes[v]===link.finish))return true
