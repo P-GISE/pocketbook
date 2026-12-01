@@ -10,6 +10,8 @@
 !backend/routes/**
 !backend/lib/
 !backend/lib/**
+!backend/data/
+!backend/data/pokewallet-source-names.json
 !backend/scripts/
 !backend/scripts/**
 !backend/sql/

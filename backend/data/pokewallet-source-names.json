@@ -1,0 +1,40 @@
+[
+  {
+    "key": "tcgdex:en:bw10-100",
+    "name": "Palkia-EX",
+    "language": "en",
+    "setCode": "bw10",
+    "setName": "Plasma Blast",
+    "number": "100",
+    "total": "101",
+    "provider": "TCGplayer",
+    "providerProductId": "87916",
+    "finishes": ["h"],
+    "sourceSha256": "025b5587f0529423b538731ac846e7e7117a60e993621f8eb51cba9d7e71ea5a",
+    "originSet": "1370",
+    "originSetCode": "PLB",
+    "sourceProductId": "pk_69cb591d279aaa41e4b48f9be2faffd4a1a9b2b00204fc9ae88d23a7d016cdee885f4514ce8cc65f04d1db0c919e",
+    "sourceName": "Palkia EX (Team Plasma) (100 Full Art)",
+    "sourceCleanName": "Palkia EX Team Plasma 100 Full Art",
+    "captureSha256": "fdb6b9ed2a469049cbf1c4b6b0fbad813c85522823ebaf40adae82ce6af30222"
+  },
+  {
+    "key": "tcgdex:en:bw10-13",
+    "name": "Volcarona",
+    "language": "en",
+    "setCode": "bw10",
+    "setName": "Plasma Blast",
+    "number": "13",
+    "total": "101",
+    "provider": "TCGplayer",
+    "providerProductId": "90405",
+    "finishes": ["n", "r"],
+    "sourceSha256": "b978c30ab17f5d0e92028ff6104e344a0a5d759ca64a00175a9c8912ea93e44e",
+    "originSet": "1370",
+    "originSetCode": "PLB",
+    "sourceProductId": "pk_02661cb6edbb1526c37d731f5c6a414d972b0c0c18329b7f9b3a00756f7b6a44d8fbc7f22d40e631599db8544f",
+    "sourceName": "Volcarona (Team Plasma)",
+    "sourceCleanName": "Volcarona Team Plasma",
+    "captureSha256": "fdb6b9ed2a469049cbf1c4b6b0fbad813c85522823ebaf40adae82ce6af30222"
+  }
+]
