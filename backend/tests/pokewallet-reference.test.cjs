@@ -121,6 +121,19 @@ test('recognized contradictory card language cannot match and reinsert a revoked
 
 const sourceNameFixture=require('./fixtures/pokewallet-source-names.json')
 const aliasLink=(card,set,native)=>({catalog_key:native.key,source_product_id:card.id,provider:native.provider,provider_product_id:native.providerProductId,finish:native.finish,identity_proof:{native,originSet:set.set_id,originLanguage:set.language,sourceName:card.card_info.name,sourceNumber:card.card_info.card_number}})
+
+test('reviewed source hints bind the complete native and origin evidence without replacing detail checks',()=>{
+ assert.equal(typeof api.reviewedSourceIds,'function')
+ for(const {card,set,native} of sourceNameFixture.fixtures){
+  assert.deepEqual(api.reviewedSourceIds(native[0].key,set,native),[card.id])
+  assert.deepEqual(api.reviewedSourceIds('tcgdex:en:unknown',set,native),[])
+  for(const patch of [{language:'jap'},{set_id:'999'},{set_code:'other'},{name:'Other'}])assert.deepEqual(api.reviewedSourceIds(native[0].key,{...set,...patch},native),[])
+  for(const patch of [{key:'tcgdex:en:other'},{name:'Other'},{number:'66'},{total:'102'},{language:'ja'},{setCode:'other'},{setName:'Other'},{providerProductId:'999'},{sourceSha256:'0'.repeat(64)},{finish:'unreviewed'}]){
+   assert.deepEqual(api.reviewedSourceIds(native[0].key,set,native.map(row=>({...row,...patch}))),[])
+  }
+  assert.deepEqual(api.reviewedSourceIds(native[0].key,set,[...native,{...native[0],key:'tcgdex:en:duplicate'}]),[])
+ }
+})
 test('captured exact Palkia and Volcarona names map only verified printing finishes and survive refresh',()=>{
  assert.equal(sourceNameFixture.captureSha256,'fdb6b9ed2a469049cbf1c4b6b0fbad813c85522823ebaf40adae82ce6af30222')
  for(const {card,set,native} of sourceNameFixture.fixtures){
@@ -161,10 +174,11 @@ test('observed alias changes revoke existing links without revoking incomplete o
 })
 test('reviewed name table binds every alias to the captured source and native evidence',()=>{
  const reviewed=require('../data/pokewallet-source-names.json')
- assert.equal(reviewed.length,2)
- for(const proof of reviewed){
-  const fixture=sourceNameFixture.fixtures.find(f=>f.native[0].key===proof.key)
-  assert(fixture)
+ assert.equal(sourceNameFixture.fixtures.length,2)
+ for(const fixture of sourceNameFixture.fixtures){
+  const proofs=reviewed.filter(p=>p.key===fixture.native[0].key)
+  assert.equal(proofs.length,1)
+  const proof=proofs[0]
   assert.equal(proof.captureSha256,sourceNameFixture.captureSha256)
   assert.equal(proof.sourceProductId,fixture.card.id)
   assert.equal(proof.sourceName,fixture.card.card_info.name)

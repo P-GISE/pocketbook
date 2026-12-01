@@ -41,6 +41,7 @@ const numberToken=value=>/^[A-Za-z]*\d+[A-Za-z]*$/.test(value)?value.replace(/(^
 const sourceFinishes={Normal:'n',Holofoil:'h','Reverse Holofoil':'r'}
 const sourceLanguages=new Map(Object.entries({en:'en',eng:'en',ja:'ja',jap:'ja',de:'de',es:'es',fr:'fr',it:'it',pt:'pt',ko:'ko',kor:'ko','zh-cn':'zh-cn','zh-tw':'zh-tw',th:'th',id:'id'}))
 const reviewedNames=require('../data/pokewallet-source-names.json')
+const nativeEvidenceFields=['key','name','language','setCode','setName','number','total','provider','providerProductId','sourceSha256']
 function sourceLanguage(value){return sourceLanguages.get(value)}
 function providerId(card,provider){
  try{
@@ -51,11 +52,20 @@ function providerId(card,provider){
   return /^[1-9]\d*$/.test(id||'')?id:null
  }catch{return null}
 }
+function reviewedSourceIds(key,set,manifest){
+ if(!set||!Array.isArray(manifest))return []
+ return [...new Set(reviewedNames.filter(proof=>{
+  if(proof.key!==key||sourceLanguage(set.language)!==proof.language||String(set.set_id)!==proof.originSet||set.set_code!==proof.originSetCode||set.name!==proof.setName||!/^[-_A-Za-z0-9]{1,128}$/.test(proof.sourceProductId))return false
+  const candidates=manifest.filter(row=>row.provider===proof.provider&&row.providerProductId===proof.providerProductId)
+  return candidates.every(row=>row.key===key)&&candidates.some(row=>nativeEvidenceFields.every(field=>row[field]===proof[field])&&proof.finishes.includes(row.finish))
+ }).map(proof=>proof.sourceProductId))]
+}
+Object.assign(module.exports,{reviewedSourceIds})
 function nameEvidence(card,set,row,partial=false){
  const info=card.card_info
  if(normalized(row.name)===normalized(info.name)&&(partial||normalized(info.name)===normalized(info.clean_name||info.name)))return true
  return reviewedNames.some(proof=>{
-  if(!['key','name','language','setCode','setName','number','total','provider','providerProductId','sourceSha256'].every(field=>row[field]===proof[field])||
+  if(!nativeEvidenceFields.every(field=>row[field]===proof[field])||
    !proof.finishes.includes(row.finish)||card.id!==proof.sourceProductId||info.name!==proof.sourceName||
    ((info.clean_name!==undefined||!partial)&&info.clean_name!==proof.sourceCleanName))return false
   const id=providerId(card,row.provider)

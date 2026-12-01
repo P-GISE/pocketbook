@@ -1,4 +1,4 @@
-const {publicQuote,matchIdentity}=require('./pokewallet-reference')
+const {publicQuote,matchIdentity,reviewedSourceIds}=require('./pokewallet-reference')
 const {requestPage,persistPrices,validateSetPage}=require('../../scripts/market/pokewallet-collect.cjs')
 const supported=({key,grade})=>grade==='raw'&&typeof key==='string'&&/^tcgdex:en:[^\s:]{1,150}$/.test(key)
 const iso=value=>value?new Date(value).toISOString():null
@@ -27,7 +27,8 @@ async function lookupCard({key,set,manifest,links,read}){
   if(card.id!==id||!card.card_info)throw Error('Invalid card detail')
   return {card,matched:matches(card)}
  }
- if(known.length===1){const found=await detail(known[0]);if(!found||!found.missing)return found}
+ const direct=known.length?known:reviewedSourceIds(key,set,manifest)
+ if(direct.length===1){const found=await detail(direct[0]);if(!found||!found.missing)return found}
  let cursor={sets:[set],index:0,page:1}
  for(let pageNumber=1;pageNumber<=2;pageNumber++){
   const data=await read('/sets/'+set.set_id+'?limit=200&page='+pageNumber)

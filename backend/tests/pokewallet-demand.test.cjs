@@ -139,3 +139,56 @@ test('captured245-result numeric search can supply only strictly matching discov
  assert.deepEqual(calls,['/sets/605?limit=200&page=1','/cards/'+fixture.card.id])
  assert.equal((await demand.lookupCard({key,set:fixture.set,manifest:fixture.native,links:[],read:async()=>({success:true,set:{...fixture.set,total_cards:1},cards:[{...fixture.card,card_info:{...fixture.card.card_info,card_number:'1/999'}}]})})).reason,'no_verified_identity')
 })
+
+test('reviewed source identity skips cold metadata discovery but revalidates card detail',async()=>{
+ for(const fixture of require('./fixtures/pokewallet-source-names.json').fixtures){
+  const {set,native:manifest,card}=fixture,key=manifest[0].key,calls=[]
+  const found=await demand.lookupCard({key,set,manifest,links:[],read:async path=>{
+   calls.push(path)
+   return path.startsWith('/cards/')?card:{success:true,set:{...set,total_cards:1},cards:[card]}
+  }})
+  assert.equal(found.matched,true);assert.equal(found.card.id,card.id)
+  assert.deepEqual(calls,['/cards/'+card.id])
+ }
+})
+
+test('reviewed direct-card404 retains strict metadata fallback',async()=>{
+ const {set,native:manifest,card}=require('./fixtures/pokewallet-source-names.json').fixtures[0],key=manifest[0].key,calls=[]
+ const found=await demand.lookupCard({key,set,manifest,links:[],read:async(path,options)=>{
+  calls.push(path)
+  if(calls.length===1){assert.equal(options?.allowMissing404,true);return {missing:true}}
+  return path.startsWith('/cards/')?card:{success:true,set:{...set,total_cards:1},cards:[card]}
+ }})
+ assert.equal(found.matched,true)
+ assert.deepEqual(calls,['/cards/'+card.id,'/sets/'+set.set_id+'?limit=200&page=1','/cards/'+card.id])
+})
+
+test('reviewed direct-card response cannot bypass printing validation',async()=>{
+ const {set,native:manifest,card}=require('./fixtures/pokewallet-source-names.json').fixtures[0],key=manifest[0].key
+ for(const patch of [{name:card.card_info.name+' Staff'},{card_number:'100/999'},{variants:['Normal']},{language:'jap'}]){
+  const calls=[],changed={...card,card_info:{...card.card_info,...patch}}
+  const found=await demand.lookupCard({key,set,manifest,links:[],read:async path=>{calls.push(path);return changed}})
+  assert.equal(found.matched,false);assert.deepEqual(calls,['/cards/'+card.id])
+ }
+})
+
+test('unreviewed native evidence still uses strict discovery',async()=>{
+ const fixture=require('./fixtures/pokewallet-source-names.json').fixtures[0],{set,card}=fixture,key=fixture.native[0].key
+ for(const patch of [{sourceSha256:'changed'},{providerProductId:'1'},{setCode:'other'},{finish:'r'}]){
+  const manifest=fixture.native.map(row=>({...row,...patch})),calls=[]
+  const found=await demand.lookupCard({key,set,manifest,links:[],read:async path=>{
+   calls.push(path);return {success:true,set:{...set,total_cards:1},cards:[card]}
+  }})
+  assert.equal(found.reason,'no_verified_identity');assert.deepEqual(calls,['/sets/'+set.set_id+'?limit=200&page=1'])
+ }
+})
+
+test('reviewed hint cannot override an existing identity link or retry unavailable HTTP',async()=>{
+ const {set,native:manifest,card}=require('./fixtures/pokewallet-source-names.json').fixtures[0],key=manifest[0].key
+ const link={catalog_key:key,language:'en',source_product_id:'pk_existing',provider:manifest[0].provider,provider_product_id:manifest[0].providerProductId,finish:manifest[0].finish,identity_proof:{originSet:set.set_id}}
+ const calls=[]
+ assert.equal(await demand.lookupCard({key,set,manifest,links:[link],read:async path=>{calls.push(path);return null}}),null)
+ assert.deepEqual(calls,['/cards/pk_existing']);calls.length=0
+ assert.equal(await demand.lookupCard({key,set,manifest,links:[],read:async path=>{calls.push(path);return null}}),null)
+ assert.deepEqual(calls,['/cards/'+card.id])
+})

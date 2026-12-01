@@ -1,0 +1,4412 @@
+{
+  "version": 1,
+  "primarySha256": "19fea2288c49ac98b1745c43cf788beeab457c94c92012fc0a452ec0f947c008",
+  "registrySha256": "ac575456c0816fc65b6f344e77aaca46f470e5f66d1ce8bf1a32e6ade76b35e2",
+  "captures": [
+    {
+      "file": "481328ba-306a-4953-830c-9320a4431b0c.json",
+      "sha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4",
+      "setId": "24831",
+      "cards": 162
+    },
+    {
+      "file": "78a8f322-743b-4606-bc01-94403b59ca59.json",
+      "sha256": "830d74ad484bfb11aae0b0df1d34cd4a4860684f48b2aaddf7394fe0f72a1113",
+      "setId": "1372",
+      "cards": 185
+    },
+    {
+      "file": "ddb264d4-416e-4ec1-9baf-f8770fac576f.json",
+      "sha256": "331993931334f7127444c2dac7d0527fe3af2d35398e710c928135808dda0f61",
+      "setId": "1391",
+      "cards": 122
+    },
+    {
+      "file": "58a94b95-da8e-4dd5-884b-1f621e0fe115.json",
+      "sha256": "2162f80f24abd7934d0b59fb60f80b44089d8d987386ad09be3f19ddf22ad75f",
+      "setId": "1441",
+      "cards": 140
+    }
+  ],
+  "fixtures": [
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-003",
+        "name": "Masquerain",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "003",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726510",
+        "sourceSha256": "83c1f895e813fd295a5e15874dcb3e61a159711dea63e015390d4e486499bc06",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_efecbc1addf69f85ee98a034c70ca0a90d565a78b88b03051725bea28d798469f631111c97396b1086812f228aba",
+        "sourceName": "Masquerain - 003/103",
+        "sourceCleanName": "Masquerain 003 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_efecbc1addf69f85ee98a034c70ca0a90d565a78b88b03051725bea28d798469f631111c97396b1086812f228aba",
+        "card_info": {
+          "name": "Masquerain - 003/103",
+          "clean_name": "Masquerain 003 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "003/103",
+          "rarity": "Common",
+          "card_type": "Grass",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": "110.0",
+          "stage": "Stage 1",
+          "card_text": null,
+          "attacks": [
+            "[C] Frightening Pattern (30)<br> During your opponent's next turn, the Defending Pokémon can't use attacks.",
+            "[G] Bug Out (50x)<br> Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+          ],
+          "weakness": "Rx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726510"
+        },
+        "cardmarket": {
+          "product_name": "Masquerain (DLR 003)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Masquerain-V1-DLR003"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-003",
+          "language": "en",
+          "name": "Masquerain",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "003",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726510",
+          "finish": "n",
+          "sourceSha256": "83c1f895e813fd295a5e15874dcb3e61a159711dea63e015390d4e486499bc06"
+        },
+        {
+          "key": "tcgdex:en:me06-003",
+          "language": "en",
+          "name": "Masquerain",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "003",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726510",
+          "finish": "r",
+          "sourceSha256": "83c1f895e813fd295a5e15874dcb3e61a159711dea63e015390d4e486499bc06"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-011",
+        "name": "Mega Golisopod ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "011",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726512",
+        "sourceSha256": "d77337b907115eff911085b4c2e72b72fbef39a5097ee7510afc77f9da5e6054",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_9f270593cae9824b6afdfc1afd7b175fc4830f2f814512da5a7ca90ab0df8e2047c345496df33f7dd5e2d65d1cd15b",
+        "sourceName": "Mega Golisopod ex - 011/103",
+        "sourceCleanName": "Mega Golisopod ex 011 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_9f270593cae9824b6afdfc1afd7b175fc4830f2f814512da5a7ca90ab0df8e2047c345496df33f7dd5e2d65d1cd15b",
+        "card_info": {
+          "name": "Mega Golisopod ex - 011/103",
+          "clean_name": "Mega Golisopod ex 011 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "011/103",
+          "rarity": "Double Rare",
+          "card_type": "Grass",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "340.0",
+          "stage": "Stage 1",
+          "card_text": null,
+          "attacks": [
+            "[G] Finishing Blow (60+)<br> If your opponent's Active Pokémon already has any damage counters on it, this attack does 160 more damage.",
+            "[CCC] Quadruple Hold (160)<br> During your opponent's next turn, the Defending Pokémon can't retreat."
+          ],
+          "weakness": "Rx2",
+          "resistance": null,
+          "retreat_cost": "3.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726512"
+        },
+        "cardmarket": {
+          "product_name": "Mega Golisopod ex (DLR 011)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Mega-Golisopod-ex-V1-DLR011"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-011",
+          "language": "en",
+          "name": "Mega Golisopod ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "011",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726512",
+          "finish": "h",
+          "sourceSha256": "d77337b907115eff911085b4c2e72b72fbef39a5097ee7510afc77f9da5e6054"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-012",
+        "name": "Sprigatito",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "012",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726513",
+        "sourceSha256": "5de2860b241d07b9fa9766bc9c76eebb7049030c02d2bf2add3bcd73ea1eb54a",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_7b777bc7461dcf6e6e8b308c99d72f46a1404a2aada56dc6cd999c17713da36c289749b0fc19c86bf40ae33035776d",
+        "sourceName": "Sprigatito - 012/103",
+        "sourceCleanName": "Sprigatito 012 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_7b777bc7461dcf6e6e8b308c99d72f46a1404a2aada56dc6cd999c17713da36c289749b0fc19c86bf40ae33035776d",
+        "card_info": {
+          "name": "Sprigatito - 012/103",
+          "clean_name": "Sprigatito 012 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "012/103",
+          "rarity": "Common",
+          "card_type": "Grass",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": "70.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[G] Play Rough (10+)<br> Flip a coin. If heads, this attack does 20 more damage."
+          ],
+          "weakness": "Rx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726513"
+        },
+        "cardmarket": {
+          "product_name": "Sprigatito (DLR 012)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Sprigatito-V1-DLR012"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-012",
+          "language": "en",
+          "name": "Sprigatito",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "012",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726513",
+          "finish": "n",
+          "sourceSha256": "5de2860b241d07b9fa9766bc9c76eebb7049030c02d2bf2add3bcd73ea1eb54a"
+        },
+        {
+          "key": "tcgdex:en:me06-012",
+          "language": "en",
+          "name": "Sprigatito",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "012",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726513",
+          "finish": "r",
+          "sourceSha256": "5de2860b241d07b9fa9766bc9c76eebb7049030c02d2bf2add3bcd73ea1eb54a"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-018",
+        "name": "Growlithe",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "018",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726516",
+        "sourceSha256": "f8653bf746446221546031cae5e4e29f7624a205d3a677167e35606924f09787",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_d322d8484874570ebe179b45cd168cfcd64dca3a79d7a95b1e3817d62863ea92540608038e5b89e5f88c2aced09d07",
+        "sourceName": "Growlithe - 018/103",
+        "sourceCleanName": "Growlithe 018 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_d322d8484874570ebe179b45cd168cfcd64dca3a79d7a95b1e3817d62863ea92540608038e5b89e5f88c2aced09d07",
+        "card_info": {
+          "name": "Growlithe - 018/103",
+          "clean_name": "Growlithe 018 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "018/103",
+          "rarity": "Common",
+          "card_type": "Fire",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": "80.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[C] Roar<br> Switch out your opponent's Active Pokémon to the Bench. <em>(Your opponent chooses the new Active Pokémon.)</em>",
+            "[RCC] Rear Kick (50)"
+          ],
+          "weakness": "Wx2",
+          "resistance": null,
+          "retreat_cost": "2.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726516"
+        },
+        "cardmarket": {
+          "product_name": "Growlithe (DLR 018)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Growlithe-V1-DLR018"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-018",
+          "language": "en",
+          "name": "Growlithe",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "018",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726516",
+          "finish": "n",
+          "sourceSha256": "f8653bf746446221546031cae5e4e29f7624a205d3a677167e35606924f09787"
+        },
+        {
+          "key": "tcgdex:en:me06-018",
+          "language": "en",
+          "name": "Growlithe",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "018",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726516",
+          "finish": "r",
+          "sourceSha256": "f8653bf746446221546031cae5e4e29f7624a205d3a677167e35606924f09787"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-023",
+        "name": "Heat Rotom ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "023",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726518",
+        "sourceSha256": "22dc497f9492490190dc56500487fdf2abde89b2436cdee6f1d83e0c556b695b",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_22cd2138d603d5a5783e1fe698983bab362edd6f9654e800ced883c6ac8b5167a9fc2c93ec443451cca01c8dea45b7",
+        "sourceName": "Heat Rotom ex - 023/103",
+        "sourceCleanName": "Heat Rotom ex 023 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_22cd2138d603d5a5783e1fe698983bab362edd6f9654e800ced883c6ac8b5167a9fc2c93ec443451cca01c8dea45b7",
+        "card_info": {
+          "name": "Heat Rotom ex - 023/103",
+          "clean_name": "Heat Rotom ex 023 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "023/103",
+          "rarity": "Double Rare",
+          "card_type": "Fire",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "190.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[CC] Rewarm (30x)<br> This attack does 30 damage for each Basic Fire Energy card in your discard pile. Then, shuffle those cards into your deck.",
+            "[RRC] Strong Flare (170)<br> Discard 2 Energy from this Pokémon."
+          ],
+          "weakness": "Wx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726518"
+        },
+        "cardmarket": {
+          "product_name": "Heat Rotom ex (DLR 023)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Heat-Rotom-ex-V1-DLR023"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-023",
+          "language": "en",
+          "name": "Heat Rotom ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "023",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726518",
+          "finish": "h",
+          "sourceSha256": "22dc497f9492490190dc56500487fdf2abde89b2436cdee6f1d83e0c556b695b"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-029",
+        "name": "Wishiwashi ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "029",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726520",
+        "sourceSha256": "bf7b5c1d2c97902ea1304aae560756711befcc5146b35b3444d748c7b608eacf",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_4c3862ec4e3e0960f71a911348564f9db1b08e1873a48c88fa8dd2a2c51b6cc9596e9c351879211f88de089badc53d",
+        "sourceName": "Wishiwashi ex - 029/103",
+        "sourceCleanName": "Wishiwashi ex 029 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_4c3862ec4e3e0960f71a911348564f9db1b08e1873a48c88fa8dd2a2c51b6cc9596e9c351879211f88de089badc53d",
+        "card_info": {
+          "name": "Wishiwashi ex - 029/103",
+          "clean_name": "Wishiwashi ex 029 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "029/103",
+          "rarity": "Double Rare",
+          "card_type": "Water",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "260.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[WWWC] Hydro Splash (220)"
+          ],
+          "weakness": "Lx2",
+          "resistance": null,
+          "retreat_cost": "3.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726520"
+        },
+        "cardmarket": {
+          "product_name": "Wishiwashi ex (DLR 029)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Wishiwashi-ex-V1-DLR029"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-029",
+          "language": "en",
+          "name": "Wishiwashi ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "029",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726520",
+          "finish": "h",
+          "sourceSha256": "bf7b5c1d2c97902ea1304aae560756711befcc5146b35b3444d748c7b608eacf"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-031",
+        "name": "Electivire",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "031",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726521",
+        "sourceSha256": "103db876a43e6af4c27caef79cf628ee81af06c8d2f411710e88938cea0deb07",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_431f28b8ccab814a557678ca689db67acde344a2446dfe19ef66ead596c597b25f6469bb993923f96fbfc58e73c448",
+        "sourceName": "Electivire - 031/103",
+        "sourceCleanName": "Electivire 031 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_431f28b8ccab814a557678ca689db67acde344a2446dfe19ef66ead596c597b25f6469bb993923f96fbfc58e73c448",
+        "card_info": {
+          "name": "Electivire - 031/103",
+          "clean_name": "Electivire 031 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "031/103",
+          "rarity": "Uncommon",
+          "card_type": "Lightning",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": "140.0",
+          "stage": "Stage 1",
+          "card_text": null,
+          "attacks": [
+            "[CC] Body Slam (30)<br> Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+            "[LLCC] Voltaic Hammer (60x)<br> Discard any amount of Basic Energy from this Pokémon, and this attack does 60 damage for each card you discarded in this way."
+          ],
+          "weakness": "Fx2",
+          "resistance": null,
+          "retreat_cost": "3.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726521"
+        },
+        "cardmarket": {
+          "product_name": "Electivire (DLR 031)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Electivire-V1-DLR031"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-031",
+          "language": "en",
+          "name": "Electivire",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "031",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726521",
+          "finish": "n",
+          "sourceSha256": "103db876a43e6af4c27caef79cf628ee81af06c8d2f411710e88938cea0deb07"
+        },
+        {
+          "key": "tcgdex:en:me06-031",
+          "language": "en",
+          "name": "Electivire",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "031",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726521",
+          "finish": "r",
+          "sourceSha256": "103db876a43e6af4c27caef79cf628ee81af06c8d2f411710e88938cea0deb07"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-033",
+        "name": "Raikou ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "033",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726523",
+        "sourceSha256": "026d43c33ab2c774ab82ae15baebc2edce11deaa76b12038a5933008d90407ef",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_664029e351c25342db21ecbf36dc3e12d639e33f3ef6d5520e9bf9dddd02c099c5a9d81dcddb84e9e746b3d46d3468",
+        "sourceName": "Raikou ex - 033/103",
+        "sourceCleanName": "Raikou ex 033 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_664029e351c25342db21ecbf36dc3e12d639e33f3ef6d5520e9bf9dddd02c099c5a9d81dcddb84e9e746b3d46d3468",
+        "card_info": {
+          "name": "Raikou ex - 033/103",
+          "clean_name": "Raikou ex 033 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "033/103",
+          "rarity": "Double Rare",
+          "card_type": "Lightning",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "200.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[L] Thunder-Clad<br> If you go first, you can use this attack during your first turn. Search your deck for an Energy card and attach it to this Pokémon. Then, shuffle your deck.",
+            "[LLC] Power Rush (200)<br> Flip a coin. If tails, during your next turn, this Pokémon can't use attacks."
+          ],
+          "weakness": "Fx2",
+          "resistance": null,
+          "retreat_cost": "0.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726523"
+        },
+        "cardmarket": {
+          "product_name": "Raikou ex (DLR 033)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Raikou-ex-V1-DLR033"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-033",
+          "language": "en",
+          "name": "Raikou ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "033",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726523",
+          "finish": "h",
+          "sourceSha256": "026d43c33ab2c774ab82ae15baebc2edce11deaa76b12038a5933008d90407ef"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-106",
+        "name": "Growlithe",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "106",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726559",
+        "sourceSha256": "e10fa9cec0097a1ae251698bdc270b02631a03dbd4a156502e28ae3f02771ae5",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_2258ac055d38e283de9a73b9ded7568ace4a6264f3f2e47569b9d2d8e616d66cbafd366f8ee43a35de7d2ec70cadb385",
+        "sourceName": "Growlithe - 106/103",
+        "sourceCleanName": "Growlithe 106 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_2258ac055d38e283de9a73b9ded7568ace4a6264f3f2e47569b9d2d8e616d66cbafd366f8ee43a35de7d2ec70cadb385",
+        "card_info": {
+          "name": "Growlithe - 106/103",
+          "clean_name": "Growlithe 106 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "106/103",
+          "rarity": "Illustration Rare",
+          "card_type": "Fire",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "80.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[C] Roar<br> Switch out your opponent's Active Pokémon to the Bench. <em>(Your opponent chooses the new Active Pokémon.)</em>",
+            "[RCC] Rear Kick (50)"
+          ],
+          "weakness": "Wx2",
+          "resistance": null,
+          "retreat_cost": "2.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726559"
+        },
+        "cardmarket": {
+          "product_name": "Growlithe (DLR 106)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Growlithe-V2-DLR106"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-106",
+          "language": "en",
+          "name": "Growlithe",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "106",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726559",
+          "finish": "h",
+          "sourceSha256": "e10fa9cec0097a1ae251698bdc270b02631a03dbd4a156502e28ae3f02771ae5"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-036",
+        "name": "Pincurchin",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "036",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726525",
+        "sourceSha256": "f28bd632e503a0c7b419923662582f8e8d4771be05a5c0a8d720e0706b02a95c",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_1a10b364acbb34065368a14cb2ef77feb04c33c5cec23ebf9cd101b1db5c545f8129a8ac4868e31da7bba4b918b1ba",
+        "sourceName": "Pincurchin - 036/103",
+        "sourceCleanName": "Pincurchin 036 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_1a10b364acbb34065368a14cb2ef77feb04c33c5cec23ebf9cd101b1db5c545f8129a8ac4868e31da7bba4b918b1ba",
+        "card_info": {
+          "name": "Pincurchin - 036/103",
+          "clean_name": "Pincurchin 036 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "036/103",
+          "rarity": "Common",
+          "card_type": "Lightning",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": "80.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[CC] Energy Crush (20x)<br> This attack does 20 damage for each Energy attached to all of your opponent's Pokémon."
+          ],
+          "weakness": "Fx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726525"
+        },
+        "cardmarket": {
+          "product_name": "Pincurchin (DLR 036)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Pincurchin-V1-DLR036"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-036",
+          "language": "en",
+          "name": "Pincurchin",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "036",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726525",
+          "finish": "n",
+          "sourceSha256": "f28bd632e503a0c7b419923662582f8e8d4771be05a5c0a8d720e0706b02a95c"
+        },
+        {
+          "key": "tcgdex:en:me06-036",
+          "language": "en",
+          "name": "Pincurchin",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "036",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726525",
+          "finish": "r",
+          "sourceSha256": "f28bd632e503a0c7b419923662582f8e8d4771be05a5c0a8d720e0706b02a95c"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-047",
+        "name": "Mega Golurk ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "047",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726528",
+        "sourceSha256": "173d7ed64e47bcb2610ff6d0f0b67febd28e8d6c6cd54d4a928a88adfd1301ba",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_4b10b3cac00565b59e845021034c788502ca1867ce2cc07991357a7e9439b108d3a4ac327653c33ea1c4c4ee974b4e",
+        "sourceName": "Mega Golurk ex - 047/103",
+        "sourceCleanName": "Mega Golurk ex 047 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_4b10b3cac00565b59e845021034c788502ca1867ce2cc07991357a7e9439b108d3a4ac327653c33ea1c4c4ee974b4e",
+        "card_info": {
+          "name": "Mega Golurk ex - 047/103",
+          "clean_name": "Mega Golurk ex 047 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "047/103",
+          "rarity": "Double Rare",
+          "card_type": "Psychic",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "350.0",
+          "stage": "Stage 1",
+          "card_text": null,
+          "attacks": [
+            "[PP] Goliath's Punch (300)<br> This Pokémon also does 30 damage to itself."
+          ],
+          "weakness": "Dx2",
+          "resistance": "F-30",
+          "retreat_cost": "3.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726528"
+        },
+        "cardmarket": {
+          "product_name": "Mega Golurk ex (DLR 047)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Mega-Golurk-ex-V1-DLR047"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-047",
+          "language": "en",
+          "name": "Mega Golurk ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "047",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726528",
+          "finish": "h",
+          "sourceSha256": "173d7ed64e47bcb2610ff6d0f0b67febd28e8d6c6cd54d4a928a88adfd1301ba"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-068",
+        "name": "Inkay",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "068",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "728041",
+        "sourceSha256": "3b26fd7446b0bbbcee8ea28ccea0d478f51f146c9ba50018ac1077e69bc3a91b",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_c97b136a68ab172e6197bfee2f39d65a3942717a599f7ab19402bb9fa3dd5b1762c36d1231a8a40a94026a24f9ecdd",
+        "sourceName": "Inkay - 068/103",
+        "sourceCleanName": "Inkay 068 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_c97b136a68ab172e6197bfee2f39d65a3942717a599f7ab19402bb9fa3dd5b1762c36d1231a8a40a94026a24f9ecdd",
+        "card_info": {
+          "name": "Inkay - 068/103",
+          "clean_name": "Inkay 068 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "068/103",
+          "rarity": "Common",
+          "card_type": "Darkness",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": "60.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[D] Knock Off (10)<br> Discard a random card from your opponent's hand."
+          ],
+          "weakness": "Gx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/728041"
+        },
+        "cardmarket": {
+          "product_name": "Inkay (DLR 068)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Inkay-V1-DLR068"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-068",
+          "language": "en",
+          "name": "Inkay",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "068",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728041",
+          "finish": "n",
+          "sourceSha256": "3b26fd7446b0bbbcee8ea28ccea0d478f51f146c9ba50018ac1077e69bc3a91b"
+        },
+        {
+          "key": "tcgdex:en:me06-068",
+          "language": "en",
+          "name": "Inkay",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "068",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728041",
+          "finish": "r",
+          "sourceSha256": "3b26fd7446b0bbbcee8ea28ccea0d478f51f146c9ba50018ac1077e69bc3a91b"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-069",
+        "name": "Mega Malamar ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "069",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726534",
+        "sourceSha256": "f995e9baee21302456f884de6dd49ab0b6bdcebe8e5cdfb5acb0b2dacb4f9ae3",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_b13c42f57c6b6977c4f6ff7b8e3afdad16c3257c91b45ebdbfd07074792c2d485874285a7cd192566bb8bc7af59103",
+        "sourceName": "Mega Malamar ex - 069/103",
+        "sourceCleanName": "Mega Malamar ex 069 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_b13c42f57c6b6977c4f6ff7b8e3afdad16c3257c91b45ebdbfd07074792c2d485874285a7cd192566bb8bc7af59103",
+        "card_info": {
+          "name": "Mega Malamar ex - 069/103",
+          "clean_name": "Mega Malamar ex 069 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "069/103",
+          "rarity": "Double Rare",
+          "card_type": "Darkness",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "320.0",
+          "stage": "Stage 1",
+          "card_text": null,
+          "attacks": [
+            "[DD] Psychic Marionette (70x)<br> This attack does 70 damage for each of your opponent's Benched Pokémon.",
+            "[DDD] Eerie Wave (200)<br> Your opponent's Active Pokémon is now Confused."
+          ],
+          "weakness": "Gx2",
+          "resistance": null,
+          "retreat_cost": "2.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726534"
+        },
+        "cardmarket": {
+          "product_name": "Mega Malamar ex (DLR 069)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Mega-Malamar-ex-V1-DLR069"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-069",
+          "language": "en",
+          "name": "Mega Malamar ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "069",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726534",
+          "finish": "h",
+          "sourceSha256": "f995e9baee21302456f884de6dd49ab0b6bdcebe8e5cdfb5acb0b2dacb4f9ae3"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-073",
+        "name": "Jangmo-o",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "073",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "728042",
+        "sourceSha256": "c42999991141c1a781692c7645649b23b9e9d9feb434a3248147fd6809db8e1c",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_136e3910c318f7d40a7f7b1574779fb00f7987141e19d6344aad4d03145105a25c88ff1a58a0490c7a3a858936a574",
+        "sourceName": "Jangmo-o",
+        "sourceCleanName": "Jangmo o",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_136e3910c318f7d40a7f7b1574779fb00f7987141e19d6344aad4d03145105a25c88ff1a58a0490c7a3a858936a574",
+        "card_info": {
+          "name": "Jangmo-o",
+          "clean_name": "Jangmo o",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "073/103",
+          "rarity": "Common",
+          "card_type": "Dragon",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": "70.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[LF] Hard Head (30)<br> During your opponent's next turn, this Pokémon takes 30 less damage from attacks <em>(after applying Weakness and Resistance)</em>."
+          ],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/728042"
+        },
+        "cardmarket": {
+          "product_name": "Jangmo-o (DLR 073)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Jangmo-o-DLR073"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-073",
+          "language": "en",
+          "name": "Jangmo-o",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "073",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728042",
+          "finish": "n",
+          "sourceSha256": "c42999991141c1a781692c7645649b23b9e9d9feb434a3248147fd6809db8e1c"
+        },
+        {
+          "key": "tcgdex:en:me06-073",
+          "language": "en",
+          "name": "Jangmo-o",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "073",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728042",
+          "finish": "r",
+          "sourceSha256": "c42999991141c1a781692c7645649b23b9e9d9feb434a3248147fd6809db8e1c"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-074",
+        "name": "Hakamo-o",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "074",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "728043",
+        "sourceSha256": "db7bacf51c6a123043dad2295b1d825c8a24e0bad284f47298ebd08e8005e478",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_c043b6985393771233320101d0a59385283d5b8b4b13cdb54c971132fc6d23aa1426290d1ee956994439c684c8bb19",
+        "sourceName": "Hakamo-o",
+        "sourceCleanName": "Hakamo o",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_c043b6985393771233320101d0a59385283d5b8b4b13cdb54c971132fc6d23aa1426290d1ee956994439c684c8bb19",
+        "card_info": {
+          "name": "Hakamo-o",
+          "clean_name": "Hakamo o",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "074/103",
+          "rarity": "Common",
+          "card_type": "Dragon",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": "100.0",
+          "stage": "Stage 1",
+          "card_text": null,
+          "attacks": [
+            "[LF] Double Smash (70x)<br> Flip 2 coins. This attack does 70 damage for each heads."
+          ],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": "2.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/728043"
+        },
+        "cardmarket": {
+          "product_name": "Hakamo-o (DLR 074)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Hakamo-o-DLR074"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-074",
+          "language": "en",
+          "name": "Hakamo-o",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "074",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728043",
+          "finish": "n",
+          "sourceSha256": "db7bacf51c6a123043dad2295b1d825c8a24e0bad284f47298ebd08e8005e478"
+        },
+        {
+          "key": "tcgdex:en:me06-074",
+          "language": "en",
+          "name": "Hakamo-o",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "074",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728043",
+          "finish": "r",
+          "sourceSha256": "db7bacf51c6a123043dad2295b1d825c8a24e0bad284f47298ebd08e8005e478"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-075",
+        "name": "Kommo-o",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "075",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726538",
+        "sourceSha256": "100a16b15550aecc55d4b4e67f6e167e90ac5081aa519317403530500b956def",
+        "finishes": [
+          "h",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_3808cfc5c2a422724e680574cfd48997408014ddb31effaf5387be59aecc9e833236bb8af2b8f81dae9ae13c8664bb",
+        "sourceName": "Kommo-o",
+        "sourceCleanName": "Kommo o",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_3808cfc5c2a422724e680574cfd48997408014ddb31effaf5387be59aecc9e833236bb8af2b8f81dae9ae13c8664bb",
+        "card_info": {
+          "name": "Kommo-o",
+          "clean_name": "Kommo o",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "075/103",
+          "rarity": "Rare",
+          "card_type": "Dragon",
+          "product_type": "card",
+          "variants": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ],
+          "hp": "160.0",
+          "stage": "Stage 2",
+          "card_text": null,
+          "attacks": [
+            "[LFC] Hammer In (170)"
+          ],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": "2.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726538"
+        },
+        "cardmarket": {
+          "product_name": "Kommo-o (DLR 075)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Kommo-o-DLR075"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-075",
+          "language": "en",
+          "name": "Kommo-o",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "075",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726538",
+          "finish": "h",
+          "sourceSha256": "100a16b15550aecc55d4b4e67f6e167e90ac5081aa519317403530500b956def"
+        },
+        {
+          "key": "tcgdex:en:me06-075",
+          "language": "en",
+          "name": "Kommo-o",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "075",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726538",
+          "finish": "r",
+          "sourceSha256": "100a16b15550aecc55d4b4e67f6e167e90ac5081aa519317403530500b956def"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-082",
+        "name": "Altaria",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "082",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "728047",
+        "sourceSha256": "2216f7d4e70715fc61557a71520b7bafe9b95f13ad54b749dcfaaada32ee16eb",
+        "finishes": [
+          "h",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_92ced933ad14625f9eb02c50eeeb293ef93afff74a055a10e42ea9e265c0f1fedc28601665b8359341b291f9d94d3a",
+        "sourceName": "Altaria - 082/103",
+        "sourceCleanName": "Altaria 082 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_92ced933ad14625f9eb02c50eeeb293ef93afff74a055a10e42ea9e265c0f1fedc28601665b8359341b291f9d94d3a",
+        "card_info": {
+          "name": "Altaria - 082/103",
+          "clean_name": "Altaria 082 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "082/103",
+          "rarity": "Rare",
+          "card_type": "Colorless",
+          "product_type": "card",
+          "variants": [
+            "Holofoil",
+            "Reverse Holofoil"
+          ],
+          "hp": "110.0",
+          "stage": "Stage 1",
+          "card_text": null,
+          "attacks": [
+            "[CCC] Flap (80)"
+          ],
+          "weakness": "Lx2",
+          "resistance": "F-30",
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/728047"
+        },
+        "cardmarket": {
+          "product_name": "Altaria (DLR 082)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Altaria-V1-DLR082"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-082",
+          "language": "en",
+          "name": "Altaria",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "082",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728047",
+          "finish": "h",
+          "sourceSha256": "2216f7d4e70715fc61557a71520b7bafe9b95f13ad54b749dcfaaada32ee16eb"
+        },
+        {
+          "key": "tcgdex:en:me06-082",
+          "language": "en",
+          "name": "Altaria",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "082",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728047",
+          "finish": "r",
+          "sourceSha256": "2216f7d4e70715fc61557a71520b7bafe9b95f13ad54b749dcfaaada32ee16eb"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-088",
+        "name": "Talonflame ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "088",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "728050",
+        "sourceSha256": "d6444b2915a7e2481fda0f1b742fbff1b7bda3167ec007abfe87173d0a7b1e50",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_f27fbb799911c8878ad7e8f0bbc4428607986dca4982c445a870b9c92ad77d67fffb323e2743bc061b464c4085be22",
+        "sourceName": "Talonflame ex - 088/103",
+        "sourceCleanName": "Talonflame ex 088 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_f27fbb799911c8878ad7e8f0bbc4428607986dca4982c445a870b9c92ad77d67fffb323e2743bc061b464c4085be22",
+        "card_info": {
+          "name": "Talonflame ex - 088/103",
+          "clean_name": "Talonflame ex 088 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "088/103",
+          "rarity": "Double Rare",
+          "card_type": "Colorless",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "280.0",
+          "stage": "Stage 2",
+          "card_text": null,
+          "attacks": [
+            "[CC] Talon Hunt (150)<br> You may search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck."
+          ],
+          "weakness": "Lx2",
+          "resistance": "F-30",
+          "retreat_cost": "0.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/728050"
+        },
+        "cardmarket": {
+          "product_name": "Talonflame ex (DLR 088)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Talonflame-ex-V1-DLR088"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-088",
+          "language": "en",
+          "name": "Talonflame ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "088",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728050",
+          "finish": "h",
+          "sourceSha256": "d6444b2915a7e2481fda0f1b742fbff1b7bda3167ec007abfe87173d0a7b1e50"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-089",
+        "name": "Aarune",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "089",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726545",
+        "sourceSha256": "c4c6e620240e1047afabded141aa1a8226bfec8315ad8502598687b0d2de154a",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_153116b44bba65edf8dde7411b2a81094f209d0aa5937774043aa8c5050fef83c58ce484e4707f9cd16c08ded2cc06",
+        "sourceName": "Aarune - 089/103",
+        "sourceCleanName": "Aarune 089 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_153116b44bba65edf8dde7411b2a81094f209d0aa5937774043aa8c5050fef83c58ce484e4707f9cd16c08ded2cc06",
+        "card_info": {
+          "name": "Aarune - 089/103",
+          "clean_name": "Aarune 089 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "089/103",
+          "rarity": "Uncommon",
+          "card_type": "Trainer - Supporter",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": null,
+          "stage": null,
+          "card_text": null,
+          "attacks": [],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726545"
+        },
+        "cardmarket": {
+          "product_name": "Aarune (DLR 089)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Aarune-V1-DLR089"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-089",
+          "language": "en",
+          "name": "Aarune",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "089",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726545",
+          "finish": "n",
+          "sourceSha256": "c4c6e620240e1047afabded141aa1a8226bfec8315ad8502598687b0d2de154a"
+        },
+        {
+          "key": "tcgdex:en:me06-089",
+          "language": "en",
+          "name": "Aarune",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "089",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726545",
+          "finish": "r",
+          "sourceSha256": "c4c6e620240e1047afabded141aa1a8226bfec8315ad8502598687b0d2de154a"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-109",
+        "name": "Pincurchin",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "109",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726561",
+        "sourceSha256": "c417f605fbaca20badae27d5faef26cfee03058ffcdf37c4fde407a99fcf762c",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_af5ff08a3882095e62c53f9b43f09b8279e3fe1fb1186fb2d8ee2522e044a9248c9a80b12d5c2d48fc24a73bd018c617",
+        "sourceName": "Pincurchin - 109/103",
+        "sourceCleanName": "Pincurchin 109 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_af5ff08a3882095e62c53f9b43f09b8279e3fe1fb1186fb2d8ee2522e044a9248c9a80b12d5c2d48fc24a73bd018c617",
+        "card_info": {
+          "name": "Pincurchin - 109/103",
+          "clean_name": "Pincurchin 109 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "109/103",
+          "rarity": "Illustration Rare",
+          "card_type": "Lightning",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "80.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[CC] Energy Crush (20x)<br> This attack does 20 damage for each Energy attached to all of your opponent's Pokémon."
+          ],
+          "weakness": "Fx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726561"
+        },
+        "cardmarket": {
+          "product_name": "Pincurchin (DLR 109)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Pincurchin-V2-DLR109"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-109",
+          "language": "en",
+          "name": "Pincurchin",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "109",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726561",
+          "finish": "h",
+          "sourceSha256": "c417f605fbaca20badae27d5faef26cfee03058ffcdf37c4fde407a99fcf762c"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-092",
+        "name": "Emcee's Hype",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "092",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726548",
+        "sourceSha256": "2b64c50fafe700bcdb6ed8705a716a92b8f3f24b889955e58863c76c376102d1",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_a29e2d78ed2360be48e2904bec8b158acc09d3c5f5286ec8e9992047d50f14013a22c11a72528f6512000bd94a48c1",
+        "sourceName": "Emcee's Hype",
+        "sourceCleanName": "Emcees Hype",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_a29e2d78ed2360be48e2904bec8b158acc09d3c5f5286ec8e9992047d50f14013a22c11a72528f6512000bd94a48c1",
+        "card_info": {
+          "name": "Emcee's Hype",
+          "clean_name": "Emcees Hype",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "092/103",
+          "rarity": "Common",
+          "card_type": "Trainer - Supporter",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": null,
+          "stage": null,
+          "card_text": null,
+          "attacks": [],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726548"
+        },
+        "cardmarket": {
+          "product_name": "Emcee's Hype (DLR 092)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Emcees-Hype-V1-DLR092"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-092",
+          "language": "en",
+          "name": "Emcee's Hype",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "092",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726548",
+          "finish": "n",
+          "sourceSha256": "2b64c50fafe700bcdb6ed8705a716a92b8f3f24b889955e58863c76c376102d1"
+        },
+        {
+          "key": "tcgdex:en:me06-092",
+          "language": "en",
+          "name": "Emcee's Hype",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "092",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726548",
+          "finish": "r",
+          "sourceSha256": "2b64c50fafe700bcdb6ed8705a716a92b8f3f24b889955e58863c76c376102d1"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-110",
+        "name": "Enamorus",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "110",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726562",
+        "sourceSha256": "bf11a10f1fd195997abc65cd1509d1121f7bccd2e59d3890ff02b134b57bfc93",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_bde193e36c39c26d3535e4523b24dc445bf505bb497914684f0c599990a96a4d2ecb48e0511fa94ce63093e9ebc5ac9b",
+        "sourceName": "Enamorus - 110/103",
+        "sourceCleanName": "Enamorus 110 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_bde193e36c39c26d3535e4523b24dc445bf505bb497914684f0c599990a96a4d2ecb48e0511fa94ce63093e9ebc5ac9b",
+        "card_info": {
+          "name": "Enamorus - 110/103",
+          "clean_name": "Enamorus 110 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "110/103",
+          "rarity": "Illustration Rare",
+          "card_type": "Psychic",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "120.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[PPCC] Rising Heart (100+)<br> If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage."
+          ],
+          "weakness": "Mx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726562"
+        },
+        "cardmarket": {
+          "product_name": "Enamorus (DLR 110)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Enamorus-V2-DLR110"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-110",
+          "language": "en",
+          "name": "Enamorus",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "110",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726562",
+          "finish": "h",
+          "sourceSha256": "bf11a10f1fd195997abc65cd1509d1121f7bccd2e59d3890ff02b134b57bfc93"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-102",
+        "name": "Tate & Liza's Training",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "102",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726555",
+        "sourceSha256": "7a89ea912acbb88172125a9be198bf6e56606504f16a0c1b475c5db5180763ac",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_32eb7e9f6ac7d6da1cc0aa08ba9a3421135b08ab9e95c623b3916294d25c61350ace50e26c5c7adb130827cc8b660d8b",
+        "sourceName": "Tate & Liza's Training",
+        "sourceCleanName": "Tate and Lizas Training",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_32eb7e9f6ac7d6da1cc0aa08ba9a3421135b08ab9e95c623b3916294d25c61350ace50e26c5c7adb130827cc8b660d8b",
+        "card_info": {
+          "name": "Tate & Liza's Training",
+          "clean_name": "Tate and Lizas Training",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "102/103",
+          "rarity": "Uncommon",
+          "card_type": "Trainer - Supporter",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": null,
+          "stage": null,
+          "card_text": null,
+          "attacks": [],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726555"
+        },
+        "cardmarket": {
+          "product_name": "Tate & Liza's Training (DLR 102)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Tate-Lizas-Training-V1-DLR102"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-102",
+          "language": "en",
+          "name": "Tate & Liza's Training",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "102",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726555",
+          "finish": "n",
+          "sourceSha256": "7a89ea912acbb88172125a9be198bf6e56606504f16a0c1b475c5db5180763ac"
+        },
+        {
+          "key": "tcgdex:en:me06-102",
+          "language": "en",
+          "name": "Tate & Liza's Training",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "102",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726555",
+          "finish": "r",
+          "sourceSha256": "7a89ea912acbb88172125a9be198bf6e56606504f16a0c1b475c5db5180763ac"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-103",
+        "name": "Zinnia's Trust",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "103",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726556",
+        "sourceSha256": "6c5c70e95f85ce2d5d85bf53eb545b4c9e70dbc18e936134ebd2d47659127927",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_b0af19c6a0f6d228241992e47d308713173f40c3c650017c39240eaf6a5e6772f621a0b061274691d2d325b1e7db29d4",
+        "sourceName": "Zinnia's Trust - 103/103",
+        "sourceCleanName": "Zinnias Trust 103 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_b0af19c6a0f6d228241992e47d308713173f40c3c650017c39240eaf6a5e6772f621a0b061274691d2d325b1e7db29d4",
+        "card_info": {
+          "name": "Zinnia's Trust - 103/103",
+          "clean_name": "Zinnias Trust 103 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "103/103",
+          "rarity": "Uncommon",
+          "card_type": "Trainer - Supporter",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": null,
+          "stage": null,
+          "card_text": null,
+          "attacks": [],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726556"
+        },
+        "cardmarket": {
+          "product_name": "Zinnia's Trust (DLR 103)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Zinnias-Trust-V1-DLR103"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-103",
+          "language": "en",
+          "name": "Zinnia's Trust",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "103",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726556",
+          "finish": "n",
+          "sourceSha256": "6c5c70e95f85ce2d5d85bf53eb545b4c9e70dbc18e936134ebd2d47659127927"
+        },
+        {
+          "key": "tcgdex:en:me06-103",
+          "language": "en",
+          "name": "Zinnia's Trust",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "103",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726556",
+          "finish": "r",
+          "sourceSha256": "6c5c70e95f85ce2d5d85bf53eb545b4c9e70dbc18e936134ebd2d47659127927"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-105",
+        "name": "Sprigatito",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "105",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726558",
+        "sourceSha256": "1378045d8130f787121170a640a651c3c6e41e6741ddd954d87178b44c8997de",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_5fcf16f1287081b74ad999d1484baa972ddc9777283f6e99dcbe7c2470f29e74da0d41e11740de776528c72ad6c880b3",
+        "sourceName": "Sprigatito - 105/103",
+        "sourceCleanName": "Sprigatito 105 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_5fcf16f1287081b74ad999d1484baa972ddc9777283f6e99dcbe7c2470f29e74da0d41e11740de776528c72ad6c880b3",
+        "card_info": {
+          "name": "Sprigatito - 105/103",
+          "clean_name": "Sprigatito 105 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "105/103",
+          "rarity": "Illustration Rare",
+          "card_type": "Grass",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "70.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[G] Play Rough (10+)<br> Flip a coin. If heads, this attack does 20 more damage."
+          ],
+          "weakness": "Rx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726558"
+        },
+        "cardmarket": {
+          "product_name": "Sprigatito (DLR 105)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Sprigatito-V2-DLR105"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-105",
+          "language": "en",
+          "name": "Sprigatito",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "105",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726558",
+          "finish": "h",
+          "sourceSha256": "1378045d8130f787121170a640a651c3c6e41e6741ddd954d87178b44c8997de"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-112",
+        "name": "Zorua",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "112",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726564",
+        "sourceSha256": "8977d75758a4c4bee5ab36f9fec387bf78662669bf239e2057bf6f067f098ceb",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_553b4a1c6af53b81feaa6dbeab8c9727393cef8ac1840f7af85056ac7b84f9316d7ae6ab92ae35e9cb5f4d2553b167cb",
+        "sourceName": "Zorua - 112/103",
+        "sourceCleanName": "Zorua 112 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_553b4a1c6af53b81feaa6dbeab8c9727393cef8ac1840f7af85056ac7b84f9316d7ae6ab92ae35e9cb5f4d2553b167cb",
+        "card_info": {
+          "name": "Zorua - 112/103",
+          "clean_name": "Zorua 112 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "112/103",
+          "rarity": "Illustration Rare",
+          "card_type": "Darkness",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "70.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[D] Stampede (10)",
+            "[DC] Scratch (30)"
+          ],
+          "weakness": "Gx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726564"
+        },
+        "cardmarket": {
+          "product_name": "Zorua (DLR 112)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Zorua-V2-DLR112"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-112",
+          "language": "en",
+          "name": "Zorua",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "112",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726564",
+          "finish": "h",
+          "sourceSha256": "8977d75758a4c4bee5ab36f9fec387bf78662669bf239e2057bf6f067f098ceb"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-113",
+        "name": "Inkay",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "113",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "728051",
+        "sourceSha256": "e0fdb58c95fa7b70a065afc362293bfb9619ec55bfa22b82506debadd3d946cc",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_0f43dc0be76b4e2795fe8b86f89adbd52d1aedb1515324b92555d6f8c137cbf206760fd27edb0ce37f26b77eb2952fbe",
+        "sourceName": "Inkay - 113/103",
+        "sourceCleanName": "Inkay 113 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_0f43dc0be76b4e2795fe8b86f89adbd52d1aedb1515324b92555d6f8c137cbf206760fd27edb0ce37f26b77eb2952fbe",
+        "card_info": {
+          "name": "Inkay - 113/103",
+          "clean_name": "Inkay 113 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "113/103",
+          "rarity": "Illustration Rare",
+          "card_type": "Darkness",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "60.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[D] Knock Off (10)<br> Discard a random card from your opponent's hand."
+          ],
+          "weakness": "Gx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/728051"
+        },
+        "cardmarket": {
+          "product_name": "Inkay (DLR 113)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Inkay-V2-DLR113"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-113",
+          "language": "en",
+          "name": "Inkay",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "113",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728051",
+          "finish": "h",
+          "sourceSha256": "e0fdb58c95fa7b70a065afc362293bfb9619ec55bfa22b82506debadd3d946cc"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-114",
+        "name": "Eevee",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "114",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726565",
+        "sourceSha256": "25d03e577cef14a8007b7f7ead848490cf4a55f6216830347ea9ddb17b17b13e",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_d388327b8b3205adc95d34b942c27d0d635d4f2fb89b1694e547f7bb8cc8f47bdfb172f8dc0b9a8980ec5c4a3bf5e450",
+        "sourceName": "Eevee - 114/103",
+        "sourceCleanName": "Eevee 114 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_d388327b8b3205adc95d34b942c27d0d635d4f2fb89b1694e547f7bb8cc8f47bdfb172f8dc0b9a8980ec5c4a3bf5e450",
+        "card_info": {
+          "name": "Eevee - 114/103",
+          "clean_name": "Eevee 114 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "114/103",
+          "rarity": "Illustration Rare",
+          "card_type": "Colorless",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "70.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[C] Nap<br> Heal 20 damage from this Pokémon.",
+            "[C] Headbutt (10)"
+          ],
+          "weakness": "Fx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726565"
+        },
+        "cardmarket": {
+          "product_name": "Eevee (DLR 114)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Eevee-V2-DLR114"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-114",
+          "language": "en",
+          "name": "Eevee",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "114",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726565",
+          "finish": "h",
+          "sourceSha256": "25d03e577cef14a8007b7f7ead848490cf4a55f6216830347ea9ddb17b17b13e"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-115",
+        "name": "Azurill",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "115",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726566",
+        "sourceSha256": "eaae61c497214f2c4c3357163b4ea7473c49e884acbf24287fcf31d442748553",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_fbcd86184d175ee2ac1db94e08a50dda2db19094dc9aaffa97d2f11955b17b6e5add8f3dad359a2e1f56de724f3d8fbc",
+        "sourceName": "Azurill - 115/103",
+        "sourceCleanName": "Azurill 115 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_fbcd86184d175ee2ac1db94e08a50dda2db19094dc9aaffa97d2f11955b17b6e5add8f3dad359a2e1f56de724f3d8fbc",
+        "card_info": {
+          "name": "Azurill - 115/103",
+          "clean_name": "Azurill 115 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "115/103",
+          "rarity": "Illustration Rare",
+          "card_type": "Colorless",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "30.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "Bouncy-Bounce Charge<br> Search your deck for an Energy card and attach it to 1 of your Benched Pokémon. Then, shuffle your deck."
+          ],
+          "weakness": "Fx2",
+          "resistance": null,
+          "retreat_cost": "0.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726566"
+        },
+        "cardmarket": {
+          "product_name": "Azurill (DLR 115)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Azurill-V2-DLR115"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-115",
+          "language": "en",
+          "name": "Azurill",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "115",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726566",
+          "finish": "h",
+          "sourceSha256": "eaae61c497214f2c4c3357163b4ea7473c49e884acbf24287fcf31d442748553"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-117",
+        "name": "Kecleon",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "117",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726567",
+        "sourceSha256": "171205cfd017e237f8633a2b7ba5b68aa752416a41dedff6cc269fa1d664bb47",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_4a83fdc7e5fe01d3a28da601f6bb46a04bbb41004a4169b09028e975f4df680b0967f90df960307a3b5feec0f17c618f",
+        "sourceName": "Kecleon - 117/103",
+        "sourceCleanName": "Kecleon 117 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_4a83fdc7e5fe01d3a28da601f6bb46a04bbb41004a4169b09028e975f4df680b0967f90df960307a3b5feec0f17c618f",
+        "card_info": {
+          "name": "Kecleon - 117/103",
+          "clean_name": "Kecleon 117 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "117/103",
+          "rarity": "Illustration Rare",
+          "card_type": "Colorless",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "90.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[CC] Colorful Whip (30x)<br> Reveal any number of Pokémon from your hand, and this attack does 30 damage for each different type of Pokémon you revealed in this way."
+          ],
+          "weakness": "Fx2",
+          "resistance": null,
+          "retreat_cost": "2.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726567"
+        },
+        "cardmarket": {
+          "product_name": "Kecleon (DLR 117)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Kecleon-V2-DLR117"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-117",
+          "language": "en",
+          "name": "Kecleon",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "117",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726567",
+          "finish": "h",
+          "sourceSha256": "171205cfd017e237f8633a2b7ba5b68aa752416a41dedff6cc269fa1d664bb47"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-118",
+        "name": "Mega Golisopod ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "118",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "727588",
+        "sourceSha256": "20743ed5531c98361d01327fc673d95a0440c9d7bbfc353bc4f9c83528587c44",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_4093bfcae44f3d51197498c15cab7342deec2b824003ae210e0f2e8f3d054d1019da63fd096f277208deb33fcd589d9f",
+        "sourceName": "Mega Golisopod ex - 118/103",
+        "sourceCleanName": "Mega Golisopod ex 118 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_4093bfcae44f3d51197498c15cab7342deec2b824003ae210e0f2e8f3d054d1019da63fd096f277208deb33fcd589d9f",
+        "card_info": {
+          "name": "Mega Golisopod ex - 118/103",
+          "clean_name": "Mega Golisopod ex 118 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "118/103",
+          "rarity": "Ultra Rare",
+          "card_type": "Grass",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "340.0",
+          "stage": "Stage 1",
+          "card_text": null,
+          "attacks": [
+            "[G] Finishing Blow (60+)<br> If your opponent's Active Pokémon already has any damage counters on it, this attack does 160 more damage.",
+            "[CCC] Quadruple Hold (160)<br> During your opponent's next turn, the Defending Pokémon can't retreat."
+          ],
+          "weakness": "Rx2",
+          "resistance": null,
+          "retreat_cost": "3.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/727588"
+        },
+        "cardmarket": {
+          "product_name": "Mega Golisopod ex (DLR 118)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Mega-Golisopod-ex-V2-DLR118"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-118",
+          "language": "en",
+          "name": "Mega Golisopod ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "118",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "727588",
+          "finish": "h",
+          "sourceSha256": "20743ed5531c98361d01327fc673d95a0440c9d7bbfc353bc4f9c83528587c44"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-121",
+        "name": "Raikou ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "121",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "727591",
+        "sourceSha256": "4030edf2f7c051974f8aa1859d5176699cdbeb4f2fc9b4a7a71601ecfd211dd4",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_464d16784179132aa078ba8c9537f3ab97f481b9e82caea608f55f10dcb44b8d185093d9636d190f723533998d9d0e26",
+        "sourceName": "Raikou ex - 121/103",
+        "sourceCleanName": "Raikou ex 121 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_464d16784179132aa078ba8c9537f3ab97f481b9e82caea608f55f10dcb44b8d185093d9636d190f723533998d9d0e26",
+        "card_info": {
+          "name": "Raikou ex - 121/103",
+          "clean_name": "Raikou ex 121 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "121/103",
+          "rarity": "Ultra Rare",
+          "card_type": "Lightning",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "200.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[L] Thunder-Clad<br> If you go first, you can use this attack during your first turn. Search your deck for an Energy card and attach it to this Pokémon. Then, shuffle your deck.",
+            "[LLC] Power Rush (200)<br> Flip a coin. If tails, during your next turn, this Pokémon can't use attacks."
+          ],
+          "weakness": "Fx2",
+          "resistance": null,
+          "retreat_cost": "0.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/727591"
+        },
+        "cardmarket": {
+          "product_name": "Raikou ex (DLR 121)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Raikou-ex-V2-DLR121"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-121",
+          "language": "en",
+          "name": "Raikou ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "121",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "727591",
+          "finish": "h",
+          "sourceSha256": "4030edf2f7c051974f8aa1859d5176699cdbeb4f2fc9b4a7a71601ecfd211dd4"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-122",
+        "name": "Mega Golurk ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "122",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "728053",
+        "sourceSha256": "3b889bd17ccfc1336f08275b823adf9e2aa20d5fb6cd7b44a2be41f92a405ab2",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_5db63b60fbc62322feea616f26db956ca14279c6cff76e33b96c1301d67e5241baab2384fa7109f62f565a6643854f4d",
+        "sourceName": "Mega Golurk ex - 122/103",
+        "sourceCleanName": "Mega Golurk ex 122 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_5db63b60fbc62322feea616f26db956ca14279c6cff76e33b96c1301d67e5241baab2384fa7109f62f565a6643854f4d",
+        "card_info": {
+          "name": "Mega Golurk ex - 122/103",
+          "clean_name": "Mega Golurk ex 122 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "122/103",
+          "rarity": "Ultra Rare",
+          "card_type": "Psychic",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "350.0",
+          "stage": "Stage 1",
+          "card_text": null,
+          "attacks": [
+            "[PP] Goliath's Punch (300)<br> This Pokémon also does 30 damage to itself."
+          ],
+          "weakness": "Dx2",
+          "resistance": "F-30",
+          "retreat_cost": "3.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/728053"
+        },
+        "cardmarket": {
+          "product_name": "Mega Golurk ex (DLR 122)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Mega-Golurk-ex-V2-DLR122"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-122",
+          "language": "en",
+          "name": "Mega Golurk ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "122",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728053",
+          "finish": "h",
+          "sourceSha256": "3b889bd17ccfc1336f08275b823adf9e2aa20d5fb6cd7b44a2be41f92a405ab2"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-125",
+        "name": "Aarune",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "125",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726568",
+        "sourceSha256": "9eb8841230b29c7ef38c9884f90ff03290c4fa9786f94ff5049b73fc11e66a3d",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_970fc0ef69609f9b053456ec07b31fc1d22b4118ed26476ffb0b29cc3c5b6100a79105520f80a3356fb5257633dce935",
+        "sourceName": "Aarune - 125/103",
+        "sourceCleanName": "Aarune 125 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_970fc0ef69609f9b053456ec07b31fc1d22b4118ed26476ffb0b29cc3c5b6100a79105520f80a3356fb5257633dce935",
+        "card_info": {
+          "name": "Aarune - 125/103",
+          "clean_name": "Aarune 125 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "125/103",
+          "rarity": "Ultra Rare",
+          "card_type": "Trainer - Supporter",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": null,
+          "stage": null,
+          "card_text": null,
+          "attacks": [],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726568"
+        },
+        "cardmarket": {
+          "product_name": "Aarune (DLR 125)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Aarune-V2-DLR125"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-125",
+          "language": "en",
+          "name": "Aarune",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "125",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726568",
+          "finish": "h",
+          "sourceSha256": "9eb8841230b29c7ef38c9884f90ff03290c4fa9786f94ff5049b73fc11e66a3d"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-126",
+        "name": "Adventure Lantern",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "126",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726569",
+        "sourceSha256": "71c91b555a605e466b6dc811e69b3d7de89226f45888b3f9a2aa3be285d63f0b",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_30f107fe0879830ae4319b7b79fa2c7eea9c4abf2512924012911fd8945e163f892424b91f257220a7a9e99bb503b907",
+        "sourceName": "Adventure Lantern - 126/103",
+        "sourceCleanName": "Adventure Lantern 126 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_30f107fe0879830ae4319b7b79fa2c7eea9c4abf2512924012911fd8945e163f892424b91f257220a7a9e99bb503b907",
+        "card_info": {
+          "name": "Adventure Lantern - 126/103",
+          "clean_name": "Adventure Lantern 126 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "126/103",
+          "rarity": "Ultra Rare",
+          "card_type": "Trainer - Item",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": null,
+          "stage": null,
+          "card_text": null,
+          "attacks": [],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726569"
+        },
+        "cardmarket": {
+          "product_name": "Adventure Lantern (DLR 126)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Adventure-Lantern-V2-DLR126"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-126",
+          "language": "en",
+          "name": "Adventure Lantern",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "126",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726569",
+          "finish": "h",
+          "sourceSha256": "71c91b555a605e466b6dc811e69b3d7de89226f45888b3f9a2aa3be285d63f0b"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-127",
+        "name": "Custom Vest",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "127",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726570",
+        "sourceSha256": "aacffdc3afe812bd7042c56668e9a201fcc9932043f2728734231a525417ce15",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_77a2cc0d944d6579fc03858ccc27648b5b0a868ff1d96b50480eb1bb8710392f3bf9d288da8de1e2188ee071564fe75d",
+        "sourceName": "Custom Vest - 127/103",
+        "sourceCleanName": "Custom Vest 127 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_77a2cc0d944d6579fc03858ccc27648b5b0a868ff1d96b50480eb1bb8710392f3bf9d288da8de1e2188ee071564fe75d",
+        "card_info": {
+          "name": "Custom Vest - 127/103",
+          "clean_name": "Custom Vest 127 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "127/103",
+          "rarity": "Ultra Rare",
+          "card_type": "Trainer - Pokemon Tool",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": null,
+          "stage": null,
+          "card_text": null,
+          "attacks": [],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726570"
+        },
+        "cardmarket": {
+          "product_name": "Custom Vest (DLR 127)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Custom-Vest-V2-DLR127"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-127",
+          "language": "en",
+          "name": "Custom Vest",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "127",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726570",
+          "finish": "h",
+          "sourceSha256": "aacffdc3afe812bd7042c56668e9a201fcc9932043f2728734231a525417ce15"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-128",
+        "name": "Emcee's Hype",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "128",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726571",
+        "sourceSha256": "01eb1cdb60ae90c4813a37c25326ca240f19f5abd8443b4fe0aae9d5270f5af4",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_53148edb4669531de8d698dfc80e1909215d2513556b0dab4436682acd504ecc02ffd389d0067dd66a89b1ac8568a239",
+        "sourceName": "Emcee's Hype - 128/103",
+        "sourceCleanName": "Emcees Hype 128 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_53148edb4669531de8d698dfc80e1909215d2513556b0dab4436682acd504ecc02ffd389d0067dd66a89b1ac8568a239",
+        "card_info": {
+          "name": "Emcee's Hype - 128/103",
+          "clean_name": "Emcees Hype 128 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "128/103",
+          "rarity": "Ultra Rare",
+          "card_type": "Trainer - Supporter",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": null,
+          "stage": null,
+          "card_text": null,
+          "attacks": [],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726571"
+        },
+        "cardmarket": {
+          "product_name": "Emcee's Hype (DLR 128)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Emcees-Hype-V2-DLR128"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-128",
+          "language": "en",
+          "name": "Emcee's Hype",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "128",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726571",
+          "finish": "h",
+          "sourceSha256": "01eb1cdb60ae90c4813a37c25326ca240f19f5abd8443b4fe0aae9d5270f5af4"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-130",
+        "name": "Tate & Liza's Training",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "130",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726572",
+        "sourceSha256": "b9d34b1289566c78d1178625a0fd0ad9d55ed036fa23852725bbc2de4201e3de",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_0178256643a7add22ceaf8ef2316cae5482c69b5504c20d81d1164d464d0d1d92cde7b373198fb31f1c4c8ddf491a1ac",
+        "sourceName": "Tate & Liza's Training - 130/103",
+        "sourceCleanName": "Tate and Lizas Training 130 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_0178256643a7add22ceaf8ef2316cae5482c69b5504c20d81d1164d464d0d1d92cde7b373198fb31f1c4c8ddf491a1ac",
+        "card_info": {
+          "name": "Tate & Liza's Training - 130/103",
+          "clean_name": "Tate and Lizas Training 130 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "130/103",
+          "rarity": "Ultra Rare",
+          "card_type": "Trainer - Supporter",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": null,
+          "stage": null,
+          "card_text": null,
+          "attacks": [],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726572"
+        },
+        "cardmarket": {
+          "product_name": "Tate & Liza's Training (DLR 130)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Tate-Lizas-Training-V2-DLR130"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-130",
+          "language": "en",
+          "name": "Tate & Liza's Training",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "130",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726572",
+          "finish": "h",
+          "sourceSha256": "b9d34b1289566c78d1178625a0fd0ad9d55ed036fa23852725bbc2de4201e3de"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-131",
+        "name": "Zinnia's Trust",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "131",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726573",
+        "sourceSha256": "a683b7bd89ea9e21394670d6d80939971bc85a8e1a861805010dcc9071f262c7",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_e9d1f76e493b95c7a36efa7840ae1f7ce4ec6cb5e71068109144ffb72e1636bc5b918f3ceea6a0ae41447c14f105867f",
+        "sourceName": "Zinnia's Trust - 131/103",
+        "sourceCleanName": "Zinnias Trust 131 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_e9d1f76e493b95c7a36efa7840ae1f7ce4ec6cb5e71068109144ffb72e1636bc5b918f3ceea6a0ae41447c14f105867f",
+        "card_info": {
+          "name": "Zinnia's Trust - 131/103",
+          "clean_name": "Zinnias Trust 131 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "131/103",
+          "rarity": "Ultra Rare",
+          "card_type": "Trainer - Supporter",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": null,
+          "stage": null,
+          "card_text": null,
+          "attacks": [],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726573"
+        },
+        "cardmarket": {
+          "product_name": "Zinnia's Trust (DLR 131)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Zinnias-Trust-V2-DLR131"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-131",
+          "language": "en",
+          "name": "Zinnia's Trust",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "131",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726573",
+          "finish": "h",
+          "sourceSha256": "a683b7bd89ea9e21394670d6d80939971bc85a8e1a861805010dcc9071f262c7"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-135",
+        "name": "Mega Golisopod ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "135",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "727592",
+        "sourceSha256": "c92d20e4e46a5590e7f843ac886d47e1eb48ccf4089aae2ad8856a1143833724",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_fe92b4eb4dc3eef86f247d270d19eb874f8729d73203b20e7cbcc070a1c50b88a78544447c649be392f049a8c1f78c04",
+        "sourceName": "Mega Golisopod ex - 135/103",
+        "sourceCleanName": "Mega Golisopod ex 135 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_fe92b4eb4dc3eef86f247d270d19eb874f8729d73203b20e7cbcc070a1c50b88a78544447c649be392f049a8c1f78c04",
+        "card_info": {
+          "name": "Mega Golisopod ex - 135/103",
+          "clean_name": "Mega Golisopod ex 135 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "135/103",
+          "rarity": "Special Illustration Rare",
+          "card_type": "Grass",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "340.0",
+          "stage": "Stage 1",
+          "card_text": null,
+          "attacks": [
+            "[G] Finishing Blow (60+)<br> If your opponent's Active Pokémon already has any damage counters on it, this attack does 160 more damage.",
+            "[CCC] Quadruple Hold (160)<br> During your opponent's next turn, the Defending Pokémon can't retreat."
+          ],
+          "weakness": "Rx2",
+          "resistance": null,
+          "retreat_cost": "3.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/727592"
+        },
+        "cardmarket": {
+          "product_name": "Mega Golisopod ex (DLR 135)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Mega-Golisopod-ex-V3-DLR135"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-135",
+          "language": "en",
+          "name": "Mega Golisopod ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "135",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "727592",
+          "finish": "h",
+          "sourceSha256": "c92d20e4e46a5590e7f843ac886d47e1eb48ccf4089aae2ad8856a1143833724"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-137",
+        "name": "Mega Golurk ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "137",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "728060",
+        "sourceSha256": "7a5a73b1a8a3794dd85977e4743c1136d4b92e967c060fe3027678704aab0923",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_f28bb2cdf5ba6fb0aab7d9b630620461cd23c921421ff31a0c4e98d6e08d5981311f3773c69262e7be4e58fc96853f95",
+        "sourceName": "Mega Golurk ex - 137/103",
+        "sourceCleanName": "Mega Golurk ex 137 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_f28bb2cdf5ba6fb0aab7d9b630620461cd23c921421ff31a0c4e98d6e08d5981311f3773c69262e7be4e58fc96853f95",
+        "card_info": {
+          "name": "Mega Golurk ex - 137/103",
+          "clean_name": "Mega Golurk ex 137 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "137/103",
+          "rarity": "Special Illustration Rare",
+          "card_type": "Psychic",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "350.0",
+          "stage": "Stage 1",
+          "card_text": null,
+          "attacks": [
+            "[PP] Goliath's Punch (300)<br> This Pokémon also does 30 damage to itself."
+          ],
+          "weakness": "Dx2",
+          "resistance": "F-30",
+          "retreat_cost": "3.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/728060"
+        },
+        "cardmarket": {
+          "product_name": "Mega Golurk ex (DLR 137)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Mega-Golurk-ex-V3-DLR137"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-137",
+          "language": "en",
+          "name": "Mega Golurk ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "137",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728060",
+          "finish": "h",
+          "sourceSha256": "7a5a73b1a8a3794dd85977e4743c1136d4b92e967c060fe3027678704aab0923"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-138",
+        "name": "Mega Rayquaza ex",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "138",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "728061",
+        "sourceSha256": "cd153353c371f9b9d166f4fd6d51c46a6c042f468bb655156e4f7acac8e8d5d7",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_a85b1b976d129dcf370fe90b3c5de077338e3a2df1c19acaff7c6929db9e9d7201225ac54ddc2398db5dbf57c23a6099",
+        "sourceName": "Mega Rayquaza ex - 138/103",
+        "sourceCleanName": "Mega Rayquaza ex 138 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_a85b1b976d129dcf370fe90b3c5de077338e3a2df1c19acaff7c6929db9e9d7201225ac54ddc2398db5dbf57c23a6099",
+        "card_info": {
+          "name": "Mega Rayquaza ex - 138/103",
+          "clean_name": "Mega Rayquaza ex 138 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "138/103",
+          "rarity": "Special Illustration Rare",
+          "card_type": "Colorless",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "280.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[RLC] Storm Emerald (50x)<br> This attack does 50 damage for each Fire Energy and each Lightning Energy attached to all of your Pokémon."
+          ],
+          "weakness": "Lx2",
+          "resistance": "F-30",
+          "retreat_cost": "2.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/728061"
+        },
+        "cardmarket": {
+          "product_name": "Mega Rayquaza ex (DLR 138)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Mega-Rayquaza-ex-V2-DLR138"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-138",
+          "language": "en",
+          "name": "Mega Rayquaza ex",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "138",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "728061",
+          "finish": "h",
+          "sourceSha256": "cd153353c371f9b9d166f4fd6d51c46a6c042f468bb655156e4f7acac8e8d5d7"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-139",
+        "name": "Aarune",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "139",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726575",
+        "sourceSha256": "0a4992fcc604fc325d29f373b2bc60dfb9862a265f0a9d1b4677044c0b7b1c70",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_f0d3e0dbe704dd2a1486cbd1c9b3a2e4bc712f1eb4af4215bc21d6254935d15ec85ceae7224d7482f6b714c890c90d28",
+        "sourceName": "Aarune - 139/103",
+        "sourceCleanName": "Aarune 139 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_f0d3e0dbe704dd2a1486cbd1c9b3a2e4bc712f1eb4af4215bc21d6254935d15ec85ceae7224d7482f6b714c890c90d28",
+        "card_info": {
+          "name": "Aarune - 139/103",
+          "clean_name": "Aarune 139 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "139/103",
+          "rarity": "Special Illustration Rare",
+          "card_type": "Trainer - Supporter",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": null,
+          "stage": null,
+          "card_text": null,
+          "attacks": [],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726575"
+        },
+        "cardmarket": {
+          "product_name": "Aarune (DLR 139)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Aarune-V3-DLR139"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-139",
+          "language": "en",
+          "name": "Aarune",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "139",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726575",
+          "finish": "h",
+          "sourceSha256": "0a4992fcc604fc325d29f373b2bc60dfb9862a265f0a9d1b4677044c0b7b1c70"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:me06-140",
+        "name": "Zinnia's Trust",
+        "language": "en",
+        "setCode": "me06",
+        "setName": "Delta Reign",
+        "number": "140",
+        "total": "103",
+        "provider": "TCGplayer",
+        "providerProductId": "726576",
+        "sourceSha256": "a141e9eb3f99507e918c06c6df6f1051de7982461caff1049df9e12d898b31fa",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "24831",
+        "originSetCode": "DLR",
+        "sourceProductId": "pk_12461fdfd52d9b451dab0f4c220fb4ecb31099c4a3cb115176a180bcfb1da5a6cae867efe44cf9327182d2a942432e53",
+        "sourceName": "Zinnia's Trust - 140/103",
+        "sourceCleanName": "Zinnias Trust 140 103",
+        "captureSha256": "3840822c8c39cc1acae3d6d2f51247462db6d05d5fd4bd219993a9697125e0f4"
+      },
+      "card": {
+        "id": "pk_12461fdfd52d9b451dab0f4c220fb4ecb31099c4a3cb115176a180bcfb1da5a6cae867efe44cf9327182d2a942432e53",
+        "card_info": {
+          "name": "Zinnia's Trust - 140/103",
+          "clean_name": "Zinnias Trust 140 103",
+          "set_name": "Delta Reign",
+          "set_code": "DLR",
+          "set_id": "24831",
+          "card_number": "140/103",
+          "rarity": "Special Illustration Rare",
+          "card_type": "Trainer - Supporter",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": null,
+          "stage": null,
+          "card_text": null,
+          "attacks": [],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/726576"
+        },
+        "cardmarket": {
+          "product_name": "Zinnia's Trust (DLR 140)",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Delta-Reign/Zinnias-Trust-V3-DLR140"
+        }
+      },
+      "set": {
+        "name": "Delta Reign",
+        "set_code": "DLR",
+        "set_id": "24831",
+        "card_count": 141,
+        "sealed_count": 21,
+        "number_count": 141,
+        "language": "eng",
+        "release_date": "6th November, 2026"
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:me06-140",
+          "language": "en",
+          "name": "Zinnia's Trust",
+          "setName": "Delta Reign",
+          "setCode": "me06",
+          "number": "140",
+          "total": "103",
+          "provider": "TCGplayer",
+          "providerProductId": "726576",
+          "finish": "h",
+          "sourceSha256": "a141e9eb3f99507e918c06c6df6f1051de7982461caff1049df9e12d898b31fa"
+        }
+      ],
+      "captureFile": "481328ba-306a-4953-830c-9320a4431b0c.json"
+    }
+  ]
+}

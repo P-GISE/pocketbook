@@ -198,7 +198,7 @@ function projected(p,literal=false){
  const fields=['title','handle','Language','General_Card_Language','product_type','Game Type','Set','Card Name','Collector Number','Finish','PKM_Foil_Option','Rarity','Edition','publishedF2FSell','General_PreOrder_Availability','indexedAt']
  return {...Object.fromEntries(fields.map(k=>[k,p[k]])),...(literal?literalPhysicalFields(p):{}),variants:Array.isArray(p.variants)?p.variants.map(v=>({id:v.id,selectedOptions:v.selectedOptions,sellPrice:v.sellPrice,...(literal?{sku:v.sku??null,image:{altText:v.image?.altText??null}}:{})})):p.variants}
 }
-async function collectReferences(items=references,dependencies={}){
+async function collectReferenceSnapshot(items=references,dependencies={}){
  const fetcher=dependencies.fetchBounded??require('./upstream').fetchBounded,wait=dependencies.sleep??sleep
  const expected=new Map(items.map(r=>[r.sourceProductId,r])),found=new Map(),hashes=new Map()
  let requests=0
@@ -233,8 +233,12 @@ async function collectReferences(items=references,dependencies={}){
    if(parsed.total!==lookupTotal||parsed.hits.length!==(page<maxPage?96:lookupTotal-(maxPage-1)*96))throw Error('Incomplete F2F keyword pagination')
   }
  }
- if([...expected.keys()].some(id=>!found.has(id)))throw Error('F2F mapped product still missing; withdrawal unverified')
- return found
+ return {documents:found,unresolvedProductIds:[...expected.keys()].filter(id=>!found.has(id))}
+}
+async function collectReferences(items=references,dependencies={}){
+ const snapshot=await collectReferenceSnapshot(items,dependencies)
+ if(snapshot.unresolvedProductIds.length)throw Error('F2F mapped product still missing; withdrawal unverified')
+ return snapshot.documents
 }
 function buildCashRows(documents,items=references,now=Date.now()){
  const rows=[],seen=new Set();let withdrawn=0
@@ -264,13 +268,15 @@ function buildCashRows(documents,items=references,now=Date.now()){
  }
  return {rows,withdrawn}
 }
-async function replaceCashRows(rows,pool,now=Date.now()){
+async function replaceCashRows(rows,pool,now=Date.now(),preserveProductIds=[]){
+ if(!Array.isArray(preserveProductIds)||preserveProductIds.some(id=>!/^gid:\/\/shopify\/Product\/\d+$/.test(id))||rows.some(r=>preserveProductIds.includes(r.source_product_id)))throw Error('Invalid F2F preservation scope')
  const c=await pool.getConnection()
  try{
   await c.beginTransaction();await c.execute('SELECT pg_advisory_xact_lock(706278023)')
   const [[latest]]=await c.execute("SELECT GREATEST((SELECT MAX(observed_at) FROM market_public_buylist_references WHERE source='f2f'),(SELECT observed_at FROM market_f2f_cash_refresh_state WHERE source='f2f')) AS observed")
   if(latest?.observed&&stamp(latest.observed)>now){await c.rollback();return false}
-  await c.execute("DELETE FROM market_public_buylist_references WHERE source='f2f'")
+  if(preserveProductIds.length)await c.execute("DELETE FROM market_public_buylist_references WHERE source='f2f' AND NOT (source_product_id=ANY(?::text[]))",[preserveProductIds])
+  else await c.execute("DELETE FROM market_public_buylist_references WHERE source='f2f'")
   for(let i=0;i<rows.length;i+=100){const batch=rows.slice(i,i+100);await c.execute('INSERT INTO market_public_buylist_references ('+columns.join(',')+') VALUES '+batch.map(()=>'('+columns.map(k=>jsonFields.has(k)?'?::jsonb':'?').join(',')+')').join(','),batch.flatMap(r=>columns.map(k=>jsonFields.has(k)?JSON.stringify(r[k]):r[k])))}
   await c.execute("INSERT INTO market_f2f_cash_refresh_state(source,observed_at) VALUES('f2f',?::timestamptz) ON CONFLICT(source) DO UPDATE SET observed_at=GREATEST(market_f2f_cash_refresh_state.observed_at,EXCLUDED.observed_at)",[new Date(now).toISOString()]);
   await c.commit();return true
@@ -296,8 +302,10 @@ async function cashReferences({key,country,grade},options={}){
 async function performRefresh(now,options){
  const db=options.pool?null:require('./db')
  if(!(options.enabled??(db.dialect==='postgres'&&process.env.POCKETBOOK_MARKET_PRICE_HISTORY==='1')))return
- const documents=await collectReferences(options.references??references,options),snapshot=buildCashRows(documents,options.references??references,now)
- const replaced=await replaceCashRows(snapshot.rows,options.pool??db.getPool(),now)
+ const items=options.references??references,{documents,unresolvedProductIds}=await collectReferenceSnapshot(items,options)
+ const snapshot=buildCashRows(documents,items.filter(r=>documents.has(r.sourceProductId)),now)
+ const replaced=documents.size?await replaceCashRows(snapshot.rows,options.pool??db.getPool(),now,unresolvedProductIds):false
+ if(unresolvedProductIds.length)throw Object.assign(Error('F2F mapped product still missing; withdrawal unverified; refreshed '+(replaced?snapshot.rows.length:0)+' rows, unresolved '+unresolvedProductIds.length+' products'),{code:'F2F_PARTIAL_REFRESH',refreshedRows:replaced?snapshot.rows.length:0,withdrawn:replaced?snapshot.withdrawn:0,unresolvedProductIds,skippedOlder:documents.size>0&&!replaced})
  return {...(replaced?snapshot:{rows:[],withdrawn:0}),skippedOlder:!replaced}
 }
 function refreshCashReferences(now=Date.now(),options={}){if(inFlight)return inFlight;inFlight=performRefresh(now,options).finally(()=>{inFlight=undefined});return inFlight}
