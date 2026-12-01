@@ -7,7 +7,7 @@ const sha=value=>crypto.createHash('sha256').update(JSON.stringify(value)).diges
 
 test('finite official five preserve all295 earlier rows and exact original primary variant evidence',()=>{
  assert.equal(sha(map.references.slice(0,295)),'3163972d49ab638a5527ed796ece2f4fed96ea9709329580cde227c72c444153')
- const rows=refs();assert.deepEqual(map.references.slice(295).map(r=>r.catalogKey),keys)
+ const rows=refs();assert.deepEqual(map.references.slice(295,300).map(r=>r.catalogKey),keys)
  for(const [i,r] of rows.entries()){
   assert.equal(api.validRef(r),true);assert.equal(r.finitePrintingReview.printedLanguage,'English')
   if(i<4){assert.equal(r.primary.variantEntries.length,1);assert.equal(r.primary.variantEntries[0].stampLiteral,'["30th-anniversary"]');assert.equal(r.finitePrintingReview.stamp,'30th-anniversary')}

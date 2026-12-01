@@ -30755,6 +30755,2466 @@
         "sameURLImageBytesReplacementDetected": false,
         "sourceDetailSetLiteral": "Champion&#039;s Path"
       }
+    },
+    {
+      "catalogKey": "tcgdex:en:30th-133",
+      "language": "en",
+      "name": "Zapdos",
+      "setCode": "30th",
+      "setName": "30th Celebration",
+      "printedNumber": "133",
+      "printedTotal": "128",
+      "finish": "h",
+      "productId": 13166,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/zapdos-133-128-30th-celebration/",
+      "sourceTitle": "Zapdos - 133/128 (30th Celebration)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/zapdos-133-128-30th-celebration/",
+        "merchantTitle": "Zapdos - 133/128 (30th Celebration)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/13166/716221_in_1000x1000.600x0.jpg",
+        "imageAlt": "Zapdos - 133/128 (30th Celebration)",
+        "observedAt": "2026-12-01T04:31:58.298189+00:00",
+        "productId": "13166",
+        "language": "English",
+        "printedName": "Zapdos",
+        "printedCollectorNumber": "133/128",
+        "printedLanguageMark": "30C",
+        "visualEnglishEvidence": "Flash-Top Flapping; Thundering Lightning",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "664103e32b32e35fb1429e8998c219e10617f1107f4869edd266f56ae43458b0",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "30th-133",
+        "setId": "30th",
+        "localId": "133",
+        "sourcePath": "data/Mega Evolution/30th Celebration/133.ts",
+        "sourceSha256": "fca82bb4eba2bf018a36804998ddf8f60e2e6360d0d8797886dee3a6e88b58ae",
+        "nativeLiteralNameEn": "Zapdos",
+        "nativeLiteralRarity": "Illustration rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tstamp: [\"30th-anniversary\"],\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 907741,\n\t\t\t\ttcgplayer: 716221\n\t\t\t}\n\t\t}\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": "[\"30th-anniversary\"]",
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "stamp",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Mega Evolution/30th Celebration.ts",
+          "sha256": "d32bf00ffb8c8ef8def5cd7aefabc589e8d8e86c209871c641f9f43328ee27e3",
+          "nameEn": "30th Celebration",
+          "officialCountLiteral": "128"
+        },
+        "mapNameForComparisonOnly": "Zapdos",
+        "mapRarityForComparisonOnly": "Illustration rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            907741
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "officialPage": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/133",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/133",
+          "sha256": "34b3a78d027f1210d51a216b5df8f88ede72e58316c4cc5e8de9fc2afd11e184",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:19.074520+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-0.html"
+        },
+        "officialRarity": "Illustration Rare",
+        "officialPageNumberRarityLiteral": "133/128 Illustration Rare",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_133.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_133.png",
+          "sha256": "75b4c6d4722c2655989e0bb591af54e71686347fc11b02f1b1c5ee2dabf319b9",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:21.534813+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-0.png"
+        },
+        "nativeRarity": "Illustration rare",
+        "finishEvidence": "Matching 30th anniversary stamped illustration-rare holographic printing",
+        "printedNumber": "133/128",
+        "printedLanguage": "English",
+        "stamp": "30th-anniversary",
+        "sourceHTMLSha256": "cea5e77941e328917282171e82c799db2fb20f754cd947f8afc452bb65cb1956",
+        "sourceImageSha256": "664103e32b32e35fb1429e8998c219e10617f1107f4869edd266f56ae43458b0",
+        "sourceObservedAt": "2026-12-01T04:31:51.733329+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:30th-133",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Mega%20Evolution/30th%20Celebration/133.ts",
+            "status": 200,
+            "sha256": "fca82bb4eba2bf018a36804998ddf8f60e2e6360d0d8797886dee3a6e88b58ae",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/30th-133-card.ts",
+            "observedAt": "2026-12-01T04:35:05.802293+00:00"
+          },
+          {
+            "key": "tcgdex:en:30th-133",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Mega%20Evolution/30th%20Celebration.ts",
+            "status": 200,
+            "sha256": "d32bf00ffb8c8ef8def5cd7aefabc589e8d8e86c209871c641f9f43328ee27e3",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/30th-133-set.ts",
+            "observedAt": "2026-12-01T04:35:07.258929+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:30th-136",
+      "language": "en",
+      "name": "Drifloon",
+      "setCode": "30th",
+      "setName": "30th Celebration",
+      "printedNumber": "136",
+      "printedTotal": "128",
+      "finish": "h",
+      "productId": 8283,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/drifloon-136-128-30th-celebration/",
+      "sourceTitle": "Drifloon - 136/128 (30th Celebration)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/drifloon-136-128-30th-celebration/",
+        "merchantTitle": "Drifloon - 136/128 (30th Celebration)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/8283/1600_-_2026-09-24t124924_483.600x0.jpg",
+        "imageAlt": "Drifloon - 136/128 (30th Celebration)",
+        "observedAt": "2026-12-01T04:32:11.237865+00:00",
+        "productId": "8283",
+        "language": "English",
+        "printedName": "Drifloon",
+        "printedCollectorNumber": "136/128",
+        "printedLanguageMark": "30C",
+        "visualEnglishEvidence": "Float Up",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "71ac6cbd33260d78f906d13e2e3f24e475f6420a307b7cc0145a51e17040fb61",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "30th-136",
+        "setId": "30th",
+        "localId": "136",
+        "sourcePath": "data/Mega Evolution/30th Celebration/136.ts",
+        "sourceSha256": "fee58860f4aed37a1192c9058282df3e597e45dfa1a64c954dbdc3c6eacae488",
+        "nativeLiteralNameEn": "Drifloon",
+        "nativeLiteralRarity": "Illustration rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tstamp: [\"30th-anniversary\"],\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 907744,\n\t\t\t\ttcgplayer: 696684\n\t\t\t}\n\t\t}\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": "[\"30th-anniversary\"]",
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "stamp",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Mega Evolution/30th Celebration.ts",
+          "sha256": "d32bf00ffb8c8ef8def5cd7aefabc589e8d8e86c209871c641f9f43328ee27e3",
+          "nameEn": "30th Celebration",
+          "officialCountLiteral": "128"
+        },
+        "mapNameForComparisonOnly": "Drifloon",
+        "mapRarityForComparisonOnly": "Illustration rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            907744
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "officialPage": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/136",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/136",
+          "sha256": "e8b3a2b87d451df36ac8b4aa79302a6867edf6238afff3249c589e17ba10987c",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:23.331019+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-1.html"
+        },
+        "officialRarity": "Illustration Rare",
+        "officialPageNumberRarityLiteral": "136/128 Illustration Rare",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_136.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_136.png",
+          "sha256": "38b500a4211f9462027d07d92b6852e89c089b802f4428628995f5b01be642f2",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:25.763011+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-1.png"
+        },
+        "nativeRarity": "Illustration rare",
+        "finishEvidence": "Matching 30th anniversary stamped illustration-rare holographic printing",
+        "printedNumber": "136/128",
+        "printedLanguage": "English",
+        "stamp": "30th-anniversary",
+        "sourceHTMLSha256": "f15b100eec5aa48104bbc63b49b24913a544551ea49cb8c196bb681c14ddb5ef",
+        "sourceImageSha256": "71ac6cbd33260d78f906d13e2e3f24e475f6420a307b7cc0145a51e17040fb61",
+        "sourceObservedAt": "2026-12-01T04:32:04.493733+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:30th-136",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Mega%20Evolution/30th%20Celebration/136.ts",
+            "status": 200,
+            "sha256": "fee58860f4aed37a1192c9058282df3e597e45dfa1a64c954dbdc3c6eacae488",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/30th-136-card.ts",
+            "observedAt": "2026-12-01T04:35:08.597058+00:00"
+          },
+          {
+            "key": "tcgdex:en:30th-136",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Mega%20Evolution/30th%20Celebration.ts",
+            "status": 200,
+            "sha256": "d32bf00ffb8c8ef8def5cd7aefabc589e8d8e86c209871c641f9f43328ee27e3",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/30th-136-set.ts",
+            "observedAt": "2026-12-01T04:35:09.710266+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:30th-145",
+      "language": "en",
+      "name": "Hisuian Zorua",
+      "setCode": "30th",
+      "setName": "30th Celebration",
+      "printedNumber": "145",
+      "printedTotal": "128",
+      "finish": "h",
+      "productId": 10573,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/hisuian-zorua-145-128-30th-celebration/",
+      "sourceTitle": "Hisuian Zorua - 145/128 (30th Celebration)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/hisuian-zorua-145-128-30th-celebration/",
+        "merchantTitle": "Hisuian Zorua - 145/128 (30th Celebration)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/10573/1600_-_2026-10-17t171956_530.600x0.jpg",
+        "imageAlt": "Hisuian Zorua - 145/128 (30th Celebration)",
+        "observedAt": "2026-12-01T04:32:24.008735+00:00",
+        "productId": "10573",
+        "language": "English",
+        "printedName": "Hisuian Zorua",
+        "printedCollectorNumber": "145/128",
+        "printedLanguageMark": "30C",
+        "visualEnglishEvidence": "Scratch",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "c09728fc8bfb3a5b551ac0696ce5cbcf6cf352092e3c2fab2bf1aa9be36f3814",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "30th-145",
+        "setId": "30th",
+        "localId": "145",
+        "sourcePath": "data/Mega Evolution/30th Celebration/145.ts",
+        "sourceSha256": "5348daa7946dccf791d6125c67f5a7b0aa38b356065ee0ecf4a1a622aadf299d",
+        "nativeLiteralNameEn": "Hisuian Zorua",
+        "nativeLiteralRarity": "Illustration rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tstamp: [\"30th-anniversary\"],\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 907752,\n\t\t\t\ttcgplayer: 696686\n\t\t\t}\n\t\t}\n\t]",
+        "variantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": "[\"30th-anniversary\"]",
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "stamp",
+              "thirdParty"
+            ]
+          }
+        ],
+        "legacyVariantFlags": null,
+        "variantModel": "typed-array",
+        "set": {
+          "path": "data/Mega Evolution/30th Celebration.ts",
+          "sha256": "d32bf00ffb8c8ef8def5cd7aefabc589e8d8e86c209871c641f9f43328ee27e3",
+          "nameEn": "30th Celebration",
+          "officialCountLiteral": "128"
+        },
+        "mapNameForComparisonOnly": "Hisuian Zorua",
+        "mapRarityForComparisonOnly": "Illustration rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "h",
+            907752
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "officialPage": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/145",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/145",
+          "sha256": "9cc6bb7af6af2cc750b6bc05ee5aa9127d106cab874da14ec43055941e92dd77",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:27.558851+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-2.html"
+        },
+        "officialRarity": "Illustration Rare",
+        "officialPageNumberRarityLiteral": "145/128 Illustration Rare",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_145.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_145.png",
+          "sha256": "019060a7320ca0e380789f2f706d268f253851d0f37317ea7eae1757cc23a5ed",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:30.002108+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-2.png"
+        },
+        "nativeRarity": "Illustration rare",
+        "finishEvidence": "Matching 30th anniversary stamped illustration-rare holographic printing",
+        "printedNumber": "145/128",
+        "printedLanguage": "English",
+        "stamp": "30th-anniversary",
+        "sourceHTMLSha256": "e245ea804470bdd6274f0e8c215224ec2fffb3177f57e23b7117af1e575553f3",
+        "sourceImageSha256": "c09728fc8bfb3a5b551ac0696ce5cbcf6cf352092e3c2fab2bf1aa9be36f3814",
+        "sourceObservedAt": "2026-12-01T04:32:17.445099+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:30th-145",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Mega%20Evolution/30th%20Celebration/145.ts",
+            "status": 200,
+            "sha256": "5348daa7946dccf791d6125c67f5a7b0aa38b356065ee0ecf4a1a622aadf299d",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/30th-145-card.ts",
+            "observedAt": "2026-12-01T04:35:11.139879+00:00"
+          },
+          {
+            "key": "tcgdex:en:30th-145",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Mega%20Evolution/30th%20Celebration.ts",
+            "status": 200,
+            "sha256": "d32bf00ffb8c8ef8def5cd7aefabc589e8d8e86c209871c641f9f43328ee27e3",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/30th-145-set.ts",
+            "observedAt": "2026-12-01T04:35:12.250796+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:g1-17",
+      "language": "en",
+      "name": "Blastoise EX",
+      "setCode": "g1",
+      "setName": "Generations",
+      "printedNumber": "17",
+      "printedTotal": "83",
+      "finish": "h",
+      "productId": 9593,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/blastoise-ex-17-83-generations/",
+      "sourceTitle": "Blastoise EX - 17/83 (Generations)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/blastoise-ex-17-83-generations/",
+        "merchantTitle": "Blastoise EX - 17/83 (Generations)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/9593/1600_-_2026-10-07t112023_514.600x0.jpg",
+        "imageAlt": "Blastoise EX - 17/83 (Generations)",
+        "observedAt": "2026-12-01T04:33:02.393356+00:00",
+        "productId": "9593",
+        "language": "English",
+        "printedName": "Blastoise EX",
+        "printedCollectorNumber": "17/83",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Hyper Whirlpool; Hydro Press",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "303dbf7228a9bb255cc91d36916e8421d4c946a4b0d909da142187db0ebec871",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "g1-17",
+        "setId": "g1",
+        "localId": "17",
+        "sourcePath": "data/XY/Generations/17.ts",
+        "sourceSha256": "c4c1dd2271e1e2ecd2c950a02225c3fe4aa99cc2992db8ee710d7399d6a43fa3",
+        "nativeLiteralNameEn": "Blastoise EX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/XY/Generations.ts",
+          "sha256": "78d00de2e575501fa7d947db7fe94249f54419748d5aff8dbef030530460cbdf",
+          "nameEn": "Generations",
+          "officialCountLiteral": "83"
+        },
+        "mapNameForComparisonOnly": "Blastoise EX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            288457,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/g1/17",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/g1/17",
+          "sha256": "d1844488452ddd1cb97f23d93e9b3e45bc321693c47b4e3802248dd23ab76061",
+          "status": 200,
+          "observedAt": "2026-12-01T04:36:17.242941+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-5.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/G1/G1_EN_17.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/G1/G1_EN_17.png",
+          "sha256": "0baf9cdbe7a310de757f28689c15b07dc917314075bdb583cd8c9da5a96a7ea7",
+          "status": 200,
+          "observedAt": "2026-12-01T04:36:19.702203+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-5.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "17/83",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "fbf2ae7f24fe2821f234153b27f055917721e95972eee13ddb5f8e3e119025fd",
+        "sourceImageSha256": "303dbf7228a9bb255cc91d36916e8421d4c946a4b0d909da142187db0ebec871",
+        "sourceObservedAt": "2026-12-01T04:32:55.821192+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:g1-17",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/XY/Generations/17.ts",
+            "status": 200,
+            "sha256": "c4c1dd2271e1e2ecd2c950a02225c3fe4aa99cc2992db8ee710d7399d6a43fa3",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/g1-17-card.ts",
+            "observedAt": "2026-12-01T04:35:19.171359+00:00"
+          },
+          {
+            "key": "tcgdex:en:g1-17",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/XY/Generations.ts",
+            "status": 200,
+            "sha256": "78d00de2e575501fa7d947db7fe94249f54419748d5aff8dbef030530460cbdf",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/g1-17-set.ts",
+            "observedAt": "2026-12-01T04:35:20.283227+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:g1-18",
+      "language": "en",
+      "name": "M Blastoise EX",
+      "setCode": "g1",
+      "setName": "Generations",
+      "printedNumber": "18",
+      "printedTotal": "83",
+      "finish": "h",
+      "productId": 9590,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/m-blastoise-ex-18-83-generations/",
+      "sourceTitle": "M Blastoise EX - 18/83 (Generations)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/m-blastoise-ex-18-83-generations/",
+        "merchantTitle": "M Blastoise EX - 18/83 (Generations)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/9590/images_-_2026-10-07t111822_726.600x0.jpeg",
+        "imageAlt": "M Blastoise EX - 18/83 (Generations)",
+        "observedAt": "2026-12-01T04:33:15.126056+00:00",
+        "productId": "9590",
+        "language": "English",
+        "printedName": "M Blastoise EX",
+        "printedCollectorNumber": "18/83",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Dread Launcher",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "774e9a4ee10f0e1a32810f527bb2119ff618cc400d0e3b28db58839be10509ed",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "g1-18",
+        "setId": "g1",
+        "localId": "18",
+        "sourcePath": "data/XY/Generations/18.ts",
+        "sourceSha256": "9ee7ff160f258185d1000c977fe949cf531938f883ef8d4d788111fbae31e3eb",
+        "nativeLiteralNameEn": "M Blastoise EX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/XY/Generations.ts",
+          "sha256": "78d00de2e575501fa7d947db7fe94249f54419748d5aff8dbef030530460cbdf",
+          "nameEn": "Generations",
+          "officialCountLiteral": "83"
+        },
+        "mapNameForComparisonOnly": "M Blastoise EX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            288458,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/g1/18",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/g1/18",
+          "sha256": "52a3a48e9d157992abf94919c64f9619e18feebbebd491cc8248d2f661ea533b",
+          "status": 200,
+          "observedAt": "2026-12-01T04:36:20.819731+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-6.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/G1/G1_EN_18.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/G1/G1_EN_18.png",
+          "sha256": "d4316334a2fb4311b3562954162086595253cf70bc76ea02b78fb861bbb4ecf0",
+          "status": 200,
+          "observedAt": "2026-12-01T04:36:23.284664+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-6.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "18/83",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "95e216e9cb535c860ec738c94e28286a4f9a86b9c109ed8832cd1e4ed21cdae0",
+        "sourceImageSha256": "774e9a4ee10f0e1a32810f527bb2119ff618cc400d0e3b28db58839be10509ed",
+        "sourceObservedAt": "2026-12-01T04:33:08.611392+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:g1-18",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/XY/Generations/18.ts",
+            "status": 200,
+            "sha256": "9ee7ff160f258185d1000c977fe949cf531938f883ef8d4d788111fbae31e3eb",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/g1-18-card.ts",
+            "observedAt": "2026-12-01T04:35:21.720078+00:00"
+          },
+          {
+            "key": "tcgdex:en:g1-18",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/XY/Generations.ts",
+            "status": 200,
+            "sha256": "78d00de2e575501fa7d947db7fe94249f54419748d5aff8dbef030530460cbdf",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/g1-18-set.ts",
+            "observedAt": "2026-12-01T04:35:23.946361+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm10-1",
+      "language": "en",
+      "name": "Pheromosa & Buzzwole GX",
+      "setCode": "sm10",
+      "setName": "Unbroken Bonds",
+      "printedNumber": "1",
+      "printedTotal": "214",
+      "finish": "h",
+      "productId": 5924,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/pheromosa-buzzwole-gx-1-214/",
+      "sourceTitle": "Pheromosa & Buzzwole GX - 1/214 (Unbroken Bonds)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/pheromosa-buzzwole-gx-1-214/",
+        "merchantTitle": "Pheromosa & Buzzwole GX - 1/214 (Unbroken Bonds)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/5924/1600_-_2026-09-08t181346_585.600x0.jpg",
+        "imageAlt": "Pheromosa & Buzzwole GX - 1/214 (Unbroken Bonds)",
+        "observedAt": "2026-12-01T04:34:06.050243+00:00",
+        "productId": "5924",
+        "language": "English",
+        "printedName": "Pheromosa & Buzzwole GX",
+        "printedCollectorNumber": "1/214",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Jet Punch; Elegant Sole",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "7d838a8f2b1a425e579f43cb71f8463a257b94250cf487a886eb92d19d8600aa",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm10-1",
+        "setId": "sm10",
+        "localId": "1",
+        "sourcePath": "data/Sun & Moon/Unbroken Bonds/1.ts",
+        "sourceSha256": "af15b4f6e7744175f8409a96f61e5e79d22e20c6fa72211acfa087f314ec8f6c",
+        "nativeLiteralNameEn": "Pheromosa & Buzzwole GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Unbroken Bonds.ts",
+          "sha256": "7d56a4267fc29a89f32510064a804a09331bc123f77dff100fdb1ea2e80c33af",
+          "nameEn": "Unbroken Bonds",
+          "officialCountLiteral": "214"
+        },
+        "mapNameForComparisonOnly": "Pheromosa & Buzzwole GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            370785,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "officialPage": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm10/1",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm10/1",
+          "sha256": "7f68292b180bcf0386537ebb3fd685374d2016abf646997f335342aba412d9ae",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:31.397920+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-10.html"
+        },
+        "officialRarity": "Rare Holo GX",
+        "officialPageNumberRarityLiteral": "1/234 Rare Holo GX",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM10/SM10_EN_1.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM10/SM10_EN_1.png",
+          "sha256": "b14dc92d6da3e7f4d99650b7dcd2668397f2b53b67a23b1674bde7f8f5f3b009",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:33.905321+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-10.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "1/214",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "0af2b235ef08e2d40c15db615b396adb49921bef5da4e8f1c3fb7d7aaa3e715c",
+        "sourceImageSha256": "7d838a8f2b1a425e579f43cb71f8463a257b94250cf487a886eb92d19d8600aa",
+        "sourceObservedAt": "2026-12-01T04:33:59.337334+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm10-1",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Unbroken%20Bonds/1.ts",
+            "status": 200,
+            "sha256": "af15b4f6e7744175f8409a96f61e5e79d22e20c6fa72211acfa087f314ec8f6c",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm10-1-card.ts",
+            "observedAt": "2026-12-01T04:35:33.790944+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm10-1",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Unbroken%20Bonds.ts",
+            "status": 200,
+            "sha256": "7d56a4267fc29a89f32510064a804a09331bc123f77dff100fdb1ea2e80c33af",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm10-1-set.ts",
+            "observedAt": "2026-12-01T04:35:35.140312+00:00"
+          }
+        ],
+        "officialPageDenominatorReview": "Page lists 234 total cards including secret cards; official image and merchant image both print 214. Pinned primary officialCountLiteral is 214."
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm10-120",
+      "language": "en",
+      "name": "Lucario & Melmetal GX",
+      "setCode": "sm10",
+      "setName": "Unbroken Bonds",
+      "printedNumber": "120",
+      "printedTotal": "214",
+      "finish": "h",
+      "productId": 5927,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/lucario-melmetal-gx-120-214/",
+      "sourceTitle": "Lucario & Melmetal GX - 120/214 (Unbroken Bonds)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/lucario-melmetal-gx-120-214/",
+        "merchantTitle": "Lucario & Melmetal GX - 120/214 (Unbroken Bonds)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/5927/188406_in_1000x1000.600x0.jpg",
+        "imageAlt": "Lucario & Melmetal GX - 120/214 (Unbroken Bonds)",
+        "observedAt": "2026-12-01T04:34:18.798255+00:00",
+        "productId": "5927",
+        "language": "English",
+        "printedName": "Lucario & Melmetal GX",
+        "printedCollectorNumber": "120/214",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Steel Fist; Heavy Impact",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "0abe2f1c223adfdaa4547e7099d4a56fc4052f2c7ff9bee758a5f78735c59aba",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm10-120",
+        "setId": "sm10",
+        "localId": "120",
+        "sourcePath": "data/Sun & Moon/Unbroken Bonds/120.ts",
+        "sourceSha256": "95fcef3283fad19146a956fbc19d38ceb5aed89c74bd22b740238eb37a0d90f8",
+        "nativeLiteralNameEn": "Lucario & Melmetal GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Unbroken Bonds.ts",
+          "sha256": "7d56a4267fc29a89f32510064a804a09331bc123f77dff100fdb1ea2e80c33af",
+          "nameEn": "Unbroken Bonds",
+          "officialCountLiteral": "214"
+        },
+        "mapNameForComparisonOnly": "Lucario & Melmetal GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            370789,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "officialPage": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm10/120",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm10/120",
+          "sha256": "1cb3d7f325041774419a227a267c93780e5af867cf1dd46504484dbd9d1aba54",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:35.346244+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-11.html"
+        },
+        "officialRarity": "Rare Holo GX",
+        "officialPageNumberRarityLiteral": "120/234 Rare Holo GX",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM10/SM10_EN_120.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM10/SM10_EN_120.png",
+          "sha256": "4177a353779dcdb9cb15b7ecbaaf47aee8937c59aab0567f3c9ac0fb88128b58",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:37.800333+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-11.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "120/214",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "6e4223c7ea63d8c3a7dfdaea8b89bf942f28fd2ee9a488fd50085fbbd1923195",
+        "sourceImageSha256": "0abe2f1c223adfdaa4547e7099d4a56fc4052f2c7ff9bee758a5f78735c59aba",
+        "sourceObservedAt": "2026-12-01T04:34:12.229592+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm10-120",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Unbroken%20Bonds/120.ts",
+            "status": 200,
+            "sha256": "95fcef3283fad19146a956fbc19d38ceb5aed89c74bd22b740238eb37a0d90f8",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm10-120-card.ts",
+            "observedAt": "2026-12-01T04:35:36.486787+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm10-120",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Unbroken%20Bonds.ts",
+            "status": 200,
+            "sha256": "7d56a4267fc29a89f32510064a804a09331bc123f77dff100fdb1ea2e80c33af",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm10-120-set.ts",
+            "observedAt": "2026-12-01T04:35:37.950994+00:00"
+          }
+        ],
+        "officialPageDenominatorReview": "Page lists 234 total cards including secret cards; official image and merchant image both print 214. Pinned primary officialCountLiteral is 214."
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm10-130",
+      "language": "en",
+      "name": "Gardevoir & Sylveon GX",
+      "setCode": "sm10",
+      "setName": "Unbroken Bonds",
+      "printedNumber": "130",
+      "printedTotal": "214",
+      "finish": "h",
+      "productId": 12294,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/gardevoir-sylveon-gx-130-214-unbroken-bonds/",
+      "sourceTitle": "Gardevoir & Sylveon GX - 130/214 (Unbroken Bonds)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/gardevoir-sylveon-gx-130-214-unbroken-bonds/",
+        "merchantTitle": "Gardevoir & Sylveon GX - 130/214 (Unbroken Bonds)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/12294/1600_-_2026-11-03t150458_053.600x0.jpg",
+        "imageAlt": "Gardevoir & Sylveon GX - 130/214 (Unbroken Bonds)",
+        "observedAt": "2026-12-01T04:34:31.761133+00:00",
+        "productId": "12294",
+        "language": "English",
+        "printedName": "Gardevoir & Sylveon GX",
+        "printedCollectorNumber": "130/214",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Fairy Song; Kaleidostorm",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "85d1b585084b0e185d54c367650a0bd4f3cf3833bb2a7a1ca9af878ecebd749a",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm10-130",
+        "setId": "sm10",
+        "localId": "130",
+        "sourcePath": "data/Sun & Moon/Unbroken Bonds/130.ts",
+        "sourceSha256": "9346d173bcbf0d94e96db9cf9c34ac800af59b6c3edb611ebc9247c9e6aba299",
+        "nativeLiteralNameEn": "Gardevoir & Sylveon GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Unbroken Bonds.ts",
+          "sha256": "7d56a4267fc29a89f32510064a804a09331bc123f77dff100fdb1ea2e80c33af",
+          "nameEn": "Unbroken Bonds",
+          "officialCountLiteral": "214"
+        },
+        "mapNameForComparisonOnly": "Gardevoir & Sylveon GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            null
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm10/130",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm10/130",
+          "sha256": "089a2bb59d2c361ad554f3686340efc76ea24727ed759409f659a353f805e46f",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:38.933280+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-12.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM10/SM10_EN_130.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM10/SM10_EN_130.png",
+          "sha256": "4e3380400abaea9095e4427763ac476168770361430a776cb2b6a0f7721e3173",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:41.377534+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-12.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "130/214",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "b31cdfc4d9fc28db1044463e731cd527195df4f10ea3d1517af3743bdfd749b6",
+        "sourceImageSha256": "85d1b585084b0e185d54c367650a0bd4f3cf3833bb2a7a1ca9af878ecebd749a",
+        "sourceObservedAt": "2026-12-01T04:34:24.983943+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm10-130",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Unbroken%20Bonds/130.ts",
+            "status": 200,
+            "sha256": "9346d173bcbf0d94e96db9cf9c34ac800af59b6c3edb611ebc9247c9e6aba299",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm10-130-card.ts",
+            "observedAt": "2026-12-01T04:35:39.393246+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm10-130",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Unbroken%20Bonds.ts",
+            "status": 200,
+            "sha256": "7d56a4267fc29a89f32510064a804a09331bc123f77dff100fdb1ea2e80c33af",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm10-130-set.ts",
+            "observedAt": "2026-12-01T04:35:40.505577+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm10-20",
+      "language": "en",
+      "name": "Reshiram & Charizard GX",
+      "setCode": "sm10",
+      "setName": "Unbroken Bonds",
+      "printedNumber": "20",
+      "printedTotal": "214",
+      "finish": "h",
+      "productId": 13246,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/reshiram-charizard-gx-20-214-unbroken-bonds/",
+      "sourceTitle": "Reshiram & Charizard GX - 20/214 (Unbroken Bonds)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/reshiram-charizard-gx-20-214-unbroken-bonds/",
+        "merchantTitle": "Reshiram & Charizard GX - 20/214 (Unbroken Bonds)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/13246/images_22.600x0.jpeg",
+        "imageAlt": "Reshiram & Charizard GX - 20/214 (Unbroken Bonds)",
+        "observedAt": "2026-12-01T04:34:44.472157+00:00",
+        "productId": "13246",
+        "language": "English",
+        "printedName": "Reshiram & Charizard GX",
+        "printedCollectorNumber": "20/214",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Outrage; Flare Strike",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "4b7a97c1ec9ff75172549ac473c3adee78daf8ca3bfa27d3e575274c97d01cac",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm10-20",
+        "setId": "sm10",
+        "localId": "20",
+        "sourcePath": "data/Sun & Moon/Unbroken Bonds/20.ts",
+        "sourceSha256": "ef1a53da0be05534b8e64715cd62406b75f2ceeaf14e45029c66ccef8f5e88c5",
+        "nativeLiteralNameEn": "Reshiram & Charizard GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Unbroken Bonds.ts",
+          "sha256": "7d56a4267fc29a89f32510064a804a09331bc123f77dff100fdb1ea2e80c33af",
+          "nameEn": "Unbroken Bonds",
+          "officialCountLiteral": "214"
+        },
+        "mapNameForComparisonOnly": "Reshiram & Charizard GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            null
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm10/20",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm10/20",
+          "sha256": "95398fcc6e0220e0d9d5f2065ed16e856ce9723746aae1c9b7e56d4738fcab27",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:42.512399+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-13.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM10/SM10_EN_20.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM10/SM10_EN_20.png",
+          "sha256": "5902352e146fecc416b952645a133b1bf492dcc861a88b545947223c001b125d",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:44.974813+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-13.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "20/214",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "b8abb6837e6c5b5a3e3c2c6ffb23c059ca0674e54c05e7828cc0ae9d45e4cdf9",
+        "sourceImageSha256": "4b7a97c1ec9ff75172549ac473c3adee78daf8ca3bfa27d3e575274c97d01cac",
+        "sourceObservedAt": "2026-12-01T04:34:37.947646+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm10-20",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Unbroken%20Bonds/20.ts",
+            "status": 200,
+            "sha256": "ef1a53da0be05534b8e64715cd62406b75f2ceeaf14e45029c66ccef8f5e88c5",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm10-20-card.ts",
+            "observedAt": "2026-12-01T04:35:41.856290+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm10-20",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Unbroken%20Bonds.ts",
+            "status": 200,
+            "sha256": "7d56a4267fc29a89f32510064a804a09331bc123f77dff100fdb1ea2e80c33af",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm10-20-set.ts",
+            "observedAt": "2026-12-01T04:35:42.971608+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm10-61",
+      "language": "en",
+      "name": "Muk & Alolan Muk GX",
+      "setCode": "sm10",
+      "setName": "Unbroken Bonds",
+      "printedNumber": "61",
+      "printedTotal": "214",
+      "finish": "h",
+      "productId": 10160,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/muk-alolan-muk-gx-61-214-unbroken-bonds/",
+      "sourceTitle": "Muk & Alolan Muk GX - 61/214 (Unbroken Bonds)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/muk-alolan-muk-gx-61-214-unbroken-bonds/",
+        "merchantTitle": "Muk & Alolan Muk GX - 61/214 (Unbroken Bonds)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/10160/images_-_2026-10-10t121545_699.600x0.jpeg",
+        "imageAlt": "Muk & Alolan Muk GX - 61/214 (Unbroken Bonds)",
+        "observedAt": "2026-12-01T04:34:57.334872+00:00",
+        "productId": "10160",
+        "language": "English",
+        "printedName": "Muk & Alolan Muk GX",
+        "printedCollectorNumber": "61/214",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Severe Poison; Poison Absorption",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "9b934ba63dd2cb7651e6857ee39c8b0150abf9d1232ecc7246df17879dc19d0d",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm10-61",
+        "setId": "sm10",
+        "localId": "61",
+        "sourcePath": "data/Sun & Moon/Unbroken Bonds/61.ts",
+        "sourceSha256": "23e9c5fc12061a4d16cb864842cacd57b13c05ba00120df8ac8040a99c21b8d6",
+        "nativeLiteralNameEn": "Muk & Alolan Muk GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Unbroken Bonds.ts",
+          "sha256": "7d56a4267fc29a89f32510064a804a09331bc123f77dff100fdb1ea2e80c33af",
+          "nameEn": "Unbroken Bonds",
+          "officialCountLiteral": "214"
+        },
+        "mapNameForComparisonOnly": "Muk & Alolan Muk GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            370786,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm10/61",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm10/61",
+          "sha256": "b604dd2456ed88c16b257aa792d9a91a8c48c1a8947181e6c143c656f3d25a8e",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:46.092229+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-14.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM10/SM10_EN_61.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM10/SM10_EN_61.png",
+          "sha256": "b72a5e12f025e9befc7b6dda9e9bad9f4da8b7fb58bda3d62707edc3c87848c3",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:48.509827+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-14.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "61/214",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "719a0c8856ffb10f557aa839760ce11454cc3bd8358a99c504e2355d0bff911d",
+        "sourceImageSha256": "9b934ba63dd2cb7651e6857ee39c8b0150abf9d1232ecc7246df17879dc19d0d",
+        "sourceObservedAt": "2026-12-01T04:34:50.659387+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm10-61",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Unbroken%20Bonds/61.ts",
+            "status": 200,
+            "sha256": "23e9c5fc12061a4d16cb864842cacd57b13c05ba00120df8ac8040a99c21b8d6",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm10-61-card.ts",
+            "observedAt": "2026-12-01T04:35:44.418359+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm10-61",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Unbroken%20Bonds.ts",
+            "status": 200,
+            "sha256": "7d56a4267fc29a89f32510064a804a09331bc123f77dff100fdb1ea2e80c33af",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm10-61-set.ts",
+            "observedAt": "2026-12-01T04:35:45.529117+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm10-82",
+      "language": "en",
+      "name": "Marshadow & Machamp GX",
+      "setCode": "sm10",
+      "setName": "Unbroken Bonds",
+      "printedNumber": "82",
+      "printedTotal": "214",
+      "finish": "h",
+      "productId": 5942,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/marshadow-machamp-gx-82-214/",
+      "sourceTitle": "Marshadow & Machamp GX - 82/214 (Unbroken Bonds)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/marshadow-machamp-gx-82-214/",
+        "merchantTitle": "Marshadow & Machamp GX - 82/214 (Unbroken Bonds)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/5942/1600_-_2026-09-08t183001_720.600x0.jpg",
+        "imageAlt": "Marshadow & Machamp GX - 82/214 (Unbroken Bonds)",
+        "observedAt": "2026-12-01T04:35:10.266448+00:00",
+        "productId": "5942",
+        "language": "English",
+        "printedName": "Marshadow & Machamp GX",
+        "printedCollectorNumber": "82/214",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Revenge; Hundred-Blows Impact",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "39b63abb8e57a7aab86c40e070ccc1b6c56a13cd8f463eae39641b614a9fd43c",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm10-82",
+        "setId": "sm10",
+        "localId": "82",
+        "sourcePath": "data/Sun & Moon/Unbroken Bonds/82.ts",
+        "sourceSha256": "0a56385a06fe94af7a27bb790da50eddc46a712c645be259ea2b1c8ec708e180",
+        "nativeLiteralNameEn": "Marshadow & Machamp GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Unbroken Bonds.ts",
+          "sha256": "7d56a4267fc29a89f32510064a804a09331bc123f77dff100fdb1ea2e80c33af",
+          "nameEn": "Unbroken Bonds",
+          "officialCountLiteral": "214"
+        },
+        "mapNameForComparisonOnly": "Marshadow & Machamp GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            370787,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm10/82",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm10/82",
+          "sha256": "49d654b623f365f50977f01fc3c34a40f5d45382858eb5d0a9a2e5df934a4da3",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:49.623797+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-15.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM10/SM10_EN_82.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM10/SM10_EN_82.png",
+          "sha256": "85a69e3a615643b578554888ed47bf4b457b5d61a35c8a654315cb9b0ea28919",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:52.078669+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-15.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "82/214",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "66c54bb140bf47e60e28d62d5a5361dc2af523728ac69e8ed69b44a00ca996d9",
+        "sourceImageSha256": "39b63abb8e57a7aab86c40e070ccc1b6c56a13cd8f463eae39641b614a9fd43c",
+        "sourceObservedAt": "2026-12-01T04:35:03.519212+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm10-82",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Unbroken%20Bonds/82.ts",
+            "status": 200,
+            "sha256": "0a56385a06fe94af7a27bb790da50eddc46a712c645be259ea2b1c8ec708e180",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm10-82-card.ts",
+            "observedAt": "2026-12-01T04:35:46.898059+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm10-82",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Unbroken%20Bonds.ts",
+            "status": 200,
+            "sha256": "7d56a4267fc29a89f32510064a804a09331bc123f77dff100fdb1ea2e80c33af",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm10-82-set.ts",
+            "observedAt": "2026-12-01T04:35:48.008736+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm12-158",
+      "language": "en",
+      "name": "Naganadel & Guzzlord GX",
+      "setCode": "sm12",
+      "setName": "Cosmic Eclipse",
+      "printedNumber": "158",
+      "printedTotal": "236",
+      "finish": "h",
+      "productId": 5920,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/naganadel-guzzlord-gx-158-236/",
+      "sourceTitle": "Naganadel & Guzzlord GX - 158/236 (Cosmic Eclipse)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/naganadel-guzzlord-gx-158-236/",
+        "merchantTitle": "Naganadel & Guzzlord GX - 158/236 (Cosmic Eclipse)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/5920/1600_-_2026-09-08t180719_755.600x0.jpg",
+        "imageAlt": "Naganadel & Guzzlord GX - 158/236 (Cosmic Eclipse)",
+        "observedAt": "2026-12-01T04:35:35.903528+00:00",
+        "productId": "5920",
+        "language": "English",
+        "printedName": "Naganadel & Guzzlord GX",
+        "printedCollectorNumber": "158/236",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Violent Appetite; Jet Pierce",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "9583bbe891f38ba7ca34a16474c68a10d5951eadc9e8ecfb46892258a53501db",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm12-158",
+        "setId": "sm12",
+        "localId": "158",
+        "sourcePath": "data/Sun & Moon/Cosmic Eclipse/158.ts",
+        "sourceSha256": "f8f06a062c58fce4640c3403aebdb1c5188b85ae75202a619a6f35f0d1cface1",
+        "nativeLiteralNameEn": "Naganadel & Guzzlord GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Cosmic Eclipse.ts",
+          "sha256": "08120138cea54dff55a98a858d01550f75bec368ec14b6352431316b7fabdbd5",
+          "nameEn": "Cosmic Eclipse",
+          "officialCountLiteral": "236"
+        },
+        "mapNameForComparisonOnly": "Naganadel & Guzzlord GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            398479,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm12/158",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm12/158",
+          "sha256": "cbc7383d7c29a10129ad0853a77190dd5021e8397dad95f045061611271c1475",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:56.776042+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-17.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM12/SM12_EN_158.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM12/SM12_EN_158.png",
+          "sha256": "805178aaf72db724c45bb8efc0700ff933a730e084856807a910f104bdb50f38",
+          "status": 200,
+          "observedAt": "2026-12-01T04:32:59.206877+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-17.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "158/236",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "9b6c285d7477957295f97a291437c8131af1837eb555a74e7fbc77569b180933",
+        "sourceImageSha256": "9583bbe891f38ba7ca34a16474c68a10d5951eadc9e8ecfb46892258a53501db",
+        "sourceObservedAt": "2026-12-01T04:35:29.172179+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm12-158",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Cosmic%20Eclipse/158.ts",
+            "status": 200,
+            "sha256": "f8f06a062c58fce4640c3403aebdb1c5188b85ae75202a619a6f35f0d1cface1",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm12-158-card.ts",
+            "observedAt": "2026-12-01T04:35:52.218874+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm12-158",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Cosmic%20Eclipse.ts",
+            "status": 200,
+            "sha256": "08120138cea54dff55a98a858d01550f75bec368ec14b6352431316b7fabdbd5",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm12-158-set.ts",
+            "observedAt": "2026-12-01T04:35:53.586824+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm12-210",
+      "language": "en",
+      "name": "Venusaur & Snivy GX",
+      "setCode": "sm12",
+      "setName": "Cosmic Eclipse",
+      "printedNumber": "210",
+      "printedTotal": "236",
+      "finish": "h",
+      "productId": 13486,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/venusaur-snivy-gx-210-236-cosmic-eclipse/",
+      "sourceTitle": "Venusaur & Snivy GX - 210/236 (Cosmic Eclipse)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/venusaur-snivy-gx-210-236-cosmic-eclipse/",
+        "merchantTitle": "Venusaur & Snivy GX - 210/236 (Cosmic Eclipse)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/13486/images_41.600x0.jpeg",
+        "imageAlt": "Venusaur & Snivy GX - 210/236 (Cosmic Eclipse)",
+        "observedAt": "2026-12-01T04:35:48.663308+00:00",
+        "productId": "13486",
+        "language": "English",
+        "printedName": "Venusaur & Snivy GX",
+        "printedCollectorNumber": "210/236",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Shining Vine; Forest Dump",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "cf1fa7ddc2ed8382e62197785e7b9519cd9014f41ef7c092f6080eed20abc752",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm12-210",
+        "setId": "sm12",
+        "localId": "210",
+        "sourcePath": "data/Sun & Moon/Cosmic Eclipse/210.ts",
+        "sourceSha256": "3786955de94f188dd8600d9c6e731f4df6ff36f21fbf60bf6587875b9f2a92e7",
+        "nativeLiteralNameEn": "Venusaur & Snivy GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Cosmic Eclipse.ts",
+          "sha256": "08120138cea54dff55a98a858d01550f75bec368ec14b6352431316b7fabdbd5",
+          "nameEn": "Cosmic Eclipse",
+          "officialCountLiteral": "236"
+        },
+        "mapNameForComparisonOnly": "Venusaur & Snivy GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            408644,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm12/210",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm12/210",
+          "sha256": "2afd76ad535e15adf8dd980533a2830b30c57d1f983b15585ad431938f62ad83",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:00.326128+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-18.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM12/SM12_EN_210.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM12/SM12_EN_210.png",
+          "sha256": "75975e9c287b4291bfe040716b49f5c148d9af782ff52aeabf653318c84c4452",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:02.772933+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-18.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "210/236",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "acc8a658d94ea9836b92b0105214216bd41776b94cc4e107acf30720cc81ed2b",
+        "sourceImageSha256": "cf1fa7ddc2ed8382e62197785e7b9519cd9014f41ef7c092f6080eed20abc752",
+        "sourceObservedAt": "2026-12-01T04:35:42.132060+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm12-210",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Cosmic%20Eclipse/210.ts",
+            "status": 200,
+            "sha256": "3786955de94f188dd8600d9c6e731f4df6ff36f21fbf60bf6587875b9f2a92e7",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm12-210-card.ts",
+            "observedAt": "2026-12-01T04:35:55.048323+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm12-210",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Cosmic%20Eclipse.ts",
+            "status": 200,
+            "sha256": "08120138cea54dff55a98a858d01550f75bec368ec14b6352431316b7fabdbd5",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm12-210-set.ts",
+            "observedAt": "2026-12-01T04:35:56.165190+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm12-22",
+      "language": "en",
+      "name": "Charizard & Braixen GX",
+      "setCode": "sm12",
+      "setName": "Cosmic Eclipse",
+      "printedNumber": "22",
+      "printedTotal": "236",
+      "finish": "h",
+      "productId": 5930,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/charizard-braixen-gx-22-236/",
+      "sourceTitle": "Charizard & Braixen GX - 22/236 (Cosmic Eclipse)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/charizard-braixen-gx-22-236/",
+        "merchantTitle": "Charizard & Braixen GX - 22/236 (Cosmic Eclipse)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/5930/200351_in_1000x1000.600x0.jpg",
+        "imageAlt": "Charizard & Braixen GX - 22/236 (Cosmic Eclipse)",
+        "observedAt": "2026-12-01T04:36:01.850014+00:00",
+        "productId": "5930",
+        "language": "English",
+        "printedName": "Charizard & Braixen GX",
+        "printedCollectorNumber": "22/236",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Brilliant Flare; Crimson Flame Pillar GX",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "653e53c3a348f872c9af1622924094a0b4a4a580cfdd3d12e1af9e8de344ec9c",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm12-22",
+        "setId": "sm12",
+        "localId": "22",
+        "sourcePath": "data/Sun & Moon/Cosmic Eclipse/22.ts",
+        "sourceSha256": "b1e50d472143e623f81035d1c3c4dfb7e43799457f85ddd53202baa51359b97d",
+        "nativeLiteralNameEn": "Charizard & Braixen GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Cosmic Eclipse.ts",
+          "sha256": "08120138cea54dff55a98a858d01550f75bec368ec14b6352431316b7fabdbd5",
+          "nameEn": "Cosmic Eclipse",
+          "officialCountLiteral": "236"
+        },
+        "mapNameForComparisonOnly": "Charizard & Braixen GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            398454,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm12/22",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm12/22",
+          "sha256": "da3e44203481ff9a69c9fff0e6f70f0ff955e45986bb3b4e93342e68df7376e2",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:03.888528+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-19.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM12/SM12_EN_22.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM12/SM12_EN_22.png",
+          "sha256": "c5b513288cd10c9a5f372d88d9eac7e06d7853a49214fcb6f6ebbb6d6ed79cf0",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:06.347560+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-19.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "22/236",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "5c630bb1042635519f7ab419a773d5cef8a570b46fd2cc6296f9c3c6f55f6a57",
+        "sourceImageSha256": "653e53c3a348f872c9af1622924094a0b4a4a580cfdd3d12e1af9e8de344ec9c",
+        "sourceObservedAt": "2026-12-01T04:35:54.837063+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm12-22",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Cosmic%20Eclipse/22.ts",
+            "status": 200,
+            "sha256": "b1e50d472143e623f81035d1c3c4dfb7e43799457f85ddd53202baa51359b97d",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm12-22-card.ts",
+            "observedAt": "2026-12-01T04:35:57.671073+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm12-22",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Cosmic%20Eclipse.ts",
+            "status": 200,
+            "sha256": "08120138cea54dff55a98a858d01550f75bec368ec14b6352431316b7fabdbd5",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm12-22-set.ts",
+            "observedAt": "2026-12-01T04:35:59.112067+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm4-74",
+      "language": "en",
+      "name": "Alolan Exeggutor GX",
+      "setCode": "sm4",
+      "setName": "Crimson Invasion",
+      "printedNumber": "74",
+      "printedTotal": "111",
+      "finish": "h",
+      "productId": 12558,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/alolan-exeggutor-gx-74-111-crimson-invasion/",
+      "sourceTitle": "Alolan Exeggutor GX - 74/111 (Crimson Invasion)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/alolan-exeggutor-gx-74-111-crimson-invasion/",
+        "merchantTitle": "Alolan Exeggutor GX - 74/111 (Crimson Invasion)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/12558/1600_-_2026-11-09t131825_053.600x0.jpg",
+        "imageAlt": "Alolan Exeggutor GX - 74/111 (Crimson Invasion)",
+        "observedAt": "2026-12-01T04:36:14.590240+00:00",
+        "productId": "12558",
+        "language": "English",
+        "printedName": "Alolan Exeggutor GX",
+        "printedCollectorNumber": "74/111",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Tropical Head; Dragon Hammer",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "f8c805741864502a4f5afcaff4f131cf8516c4f127b8c8b4394aa942d395b1f4",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm4-74",
+        "setId": "sm4",
+        "localId": "74",
+        "sourcePath": "data/Sun & Moon/Crimson Invasion/74.ts",
+        "sourceSha256": "8c77f214023502f63bf57c167ea56d6147eaabef752526cc24b722d2ef8bce18",
+        "nativeLiteralNameEn": "Alolan Exeggutor GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Crimson Invasion.ts",
+          "sha256": "2d88b037bb9d10f09e101830acb4e351d8e5d991bc605e7cd86dbaa8e95c52bb",
+          "nameEn": "Crimson Invasion",
+          "officialCountLiteral": "111"
+        },
+        "mapNameForComparisonOnly": "Alolan Exeggutor GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            301682,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm4/74",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm4/74",
+          "sha256": "8f88faf16db3ee189f255e64bc4fe2a402e377253f96ba3406b8aa991e72136b",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:07.460945+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-20.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM4/SM4_EN_74.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM4/SM4_EN_74.png",
+          "sha256": "b8c0480bf71602f7f1f0ba1d6f1fd8eee12f6db3e14e5d76234dc4048ad91d75",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:09.895226+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-20.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "74/111",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "bc77b8af16af521715461aac2c550ef3c82dd29186a249bae9d83cba3fe62c38",
+        "sourceImageSha256": "f8c805741864502a4f5afcaff4f131cf8516c4f127b8c8b4394aa942d395b1f4",
+        "sourceObservedAt": "2026-12-01T04:36:08.035247+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm4-74",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Crimson%20Invasion/74.ts",
+            "status": 200,
+            "sha256": "8c77f214023502f63bf57c167ea56d6147eaabef752526cc24b722d2ef8bce18",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm4-74-card.ts",
+            "observedAt": "2026-12-01T04:36:00.558390+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm4-74",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Crimson%20Invasion.ts",
+            "status": 200,
+            "sha256": "2d88b037bb9d10f09e101830acb4e351d8e5d991bc605e7cd86dbaa8e95c52bb",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm4-74-set.ts",
+            "observedAt": "2026-12-01T04:36:01.952773+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm7.5-65",
+      "language": "en",
+      "name": "Reshiram GX",
+      "setCode": "sm7.5",
+      "setName": "Dragon Majesty",
+      "printedNumber": "65",
+      "printedTotal": "70",
+      "finish": "h",
+      "productId": 11463,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/reshiram-gx-65-70-dragon-majesty/",
+      "sourceTitle": "Reshiram GX - 65/70 (Dragon Majesty)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/reshiram-gx-65-70-dragon-majesty/",
+        "merchantTitle": "Reshiram GX - 65/70 (Dragon Majesty)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/11463/images_-_2026-10-25t114240_774.600x0.jpeg",
+        "imageAlt": "Reshiram GX - 65/70 (Dragon Majesty)",
+        "observedAt": "2026-12-01T04:36:40.047559+00:00",
+        "productId": "11463",
+        "language": "English",
+        "printedName": "Reshiram GX",
+        "printedCollectorNumber": "65/70",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Flame Charge; Scorching Column",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "426d11fa933994558bfc7dfd48b8cb5d8729393e514f00c93fd6b9173f87834c",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm7.5-65",
+        "setId": "sm7.5",
+        "localId": "65",
+        "sourcePath": "data/Sun & Moon/Dragon Majesty/65.ts",
+        "sourceSha256": "288ce8b71a2f2a56f867a521ef625e5b79a4b0f421b2a32247f2b4edd4492701",
+        "nativeLiteralNameEn": "Reshiram GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Dragon Majesty.ts",
+          "sha256": "6a352755d5261605215fafe01d63934b27e1bc3e72632b967035303f40acc8db",
+          "nameEn": "Dragon Majesty",
+          "officialCountLiteral": "70"
+        },
+        "mapNameForComparisonOnly": "Reshiram GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            null
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm75/65",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm75/65",
+          "sha256": "c38fa6a295891d881c0d98a14050c8adb3ed04823f8ce79b6ab6c701ebdebd4d",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:14.454884+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-22.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM75/SM75_EN_65.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM75/SM75_EN_65.png",
+          "sha256": "f47e07e7049f0894f3923c2b6d28633f2dc6a44a9110cc9c4d8b08790752a351",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:16.929858+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-22.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "65/70",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "5f160405b928d53f4282f39d8b8bdde281986db0bc88cbb401e445d74735ae7d",
+        "sourceImageSha256": "426d11fa933994558bfc7dfd48b8cb5d8729393e514f00c93fd6b9173f87834c",
+        "sourceObservedAt": "2026-12-01T04:36:33.533710+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm7.5-65",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Dragon%20Majesty/65.ts",
+            "status": 200,
+            "sha256": "288ce8b71a2f2a56f867a521ef625e5b79a4b0f421b2a32247f2b4edd4492701",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm7.5-65-card.ts",
+            "observedAt": "2026-12-01T04:36:06.304792+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm7.5-65",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Dragon%20Majesty.ts",
+            "status": 200,
+            "sha256": "6a352755d5261605215fafe01d63934b27e1bc3e72632b967035303f40acc8db",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm7.5-65-set.ts",
+            "observedAt": "2026-12-01T04:36:07.744220+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm8-130",
+      "language": "en",
+      "name": "Genesect GX",
+      "setCode": "sm8",
+      "setName": "Lost Thunder",
+      "printedNumber": "130",
+      "printedTotal": "214",
+      "finish": "h",
+      "productId": 10124,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/genesect-gx-130-214-lost-thunder/",
+      "sourceTitle": "Genesect GX - 130/214 (Lost Thunder)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/genesect-gx-130-214-lost-thunder/",
+        "merchantTitle": "Genesect GX - 130/214 (Lost Thunder)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/10124/1600_-_2026-10-10t112239_957.600x0.jpg",
+        "imageAlt": "Genesect GX - 130/214 (Lost Thunder)",
+        "observedAt": "2026-12-01T04:36:52.742323+00:00",
+        "productId": "10124",
+        "language": "English",
+        "printedName": "Genesect GX",
+        "printedCollectorNumber": "130/214",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Double Drive; Burst Shot",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "e329271a917a2d674fb427b53fd44a440ac1107ac190528265ec1171ca166dbc",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm8-130",
+        "setId": "sm8",
+        "localId": "130",
+        "sourcePath": "data/Sun & Moon/Lost Thunder/130.ts",
+        "sourceSha256": "4cc12b9fc0e61d1c8b31cf8899eeb5e18856f0594d299c1e1b370100c7aa613b",
+        "nativeLiteralNameEn": "Genesect GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Lost Thunder.ts",
+          "sha256": "124055da0526b123028c09f47dc321b1722ffbba81a916bf100e070fedaf99b8",
+          "nameEn": "Lost Thunder",
+          "officialCountLiteral": "214"
+        },
+        "mapNameForComparisonOnly": "Genesect GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            365767,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm8/130",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm8/130",
+          "sha256": "f92a909978cc15dcd4f8635180d12cbeddb8edf796cc0b91ac69423d3276a874",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:18.054286+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-23.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM8/SM8_EN_130.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM8/SM8_EN_130.png",
+          "sha256": "ad29478c9ba688a22e9fe2535976e5264c0fbcd54a2415e8deb5aaac8e922f1d",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:20.255835+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-23.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "130/214",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "8e2e8963836f9181d1d3419b9ebd588979d4ef1f842a411d25c8877fab54fd92",
+        "sourceImageSha256": "e329271a917a2d674fb427b53fd44a440ac1107ac190528265ec1171ca166dbc",
+        "sourceObservedAt": "2026-12-01T04:36:46.226443+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm8-130",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Lost%20Thunder/130.ts",
+            "status": 200,
+            "sha256": "4cc12b9fc0e61d1c8b31cf8899eeb5e18856f0594d299c1e1b370100c7aa613b",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm8-130-card.ts",
+            "observedAt": "2026-12-01T04:36:09.183418+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm8-130",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Lost%20Thunder.ts",
+            "status": 200,
+            "sha256": "124055da0526b123028c09f47dc321b1722ffbba81a916bf100e070fedaf99b8",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm8-130-set.ts",
+            "observedAt": "2026-12-01T04:36:10.625601+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm9-1",
+      "language": "en",
+      "name": "Celebi & Venusaur GX",
+      "setCode": "sm9",
+      "setName": "Team Up",
+      "printedNumber": "1",
+      "printedTotal": "181",
+      "finish": "h",
+      "productId": 8587,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/celebi-venusaur-gx-1-181-team-up/",
+      "sourceTitle": "Celebi & Venusaur GX - 1/181 (Team Up)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/celebi-venusaur-gx-1-181-team-up/",
+        "merchantTitle": "Celebi & Venusaur GX - 1/181 (Team Up)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/8587/1600_22.600x0.jpg",
+        "imageAlt": "Celebi & Venusaur GX - 1/181 (Team Up)",
+        "observedAt": "2026-12-01T04:37:05.651995+00:00",
+        "productId": "8587",
+        "language": "English",
+        "printedName": "Celebi & Venusaur GX",
+        "printedCollectorNumber": "1/181",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Pollen Hazard; Solar Beam",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "e35551ffa4ed982574acab81a8c04f9a87ba3e7fd98835a6edbc3d674c3c8665",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm9-1",
+        "setId": "sm9",
+        "localId": "1",
+        "sourcePath": "data/Sun & Moon/Team Up/1.ts",
+        "sourceSha256": "aac9e049cd1ee4c98c11ced5ee6fd7af6899443a3452c7db12667ffd10b1af04",
+        "nativeLiteralNameEn": "Celebi & Venusaur GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Team Up.ts",
+          "sha256": "e43bc1dd274dad3520d0dad6ad40f4036bc4036559f8ce0d399daf44d540befd",
+          "nameEn": "Team Up",
+          "officialCountLiteral": "181"
+        },
+        "mapNameForComparisonOnly": "Celebi & Venusaur GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            367097,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm9/1",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm9/1",
+          "sha256": "80ae59cec4684aad0d9a5f123feb10300ea997ee4de4a50a02c3ce1ad7696b03",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:21.387648+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-24.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM9/SM9_EN_1.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM9/SM9_EN_1.png",
+          "sha256": "f62836b6f58e97be78df0e2e6a13ba73630f5eb4f803973eda7ead5296b2ce09",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:23.375881+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-24.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "1/181",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "76d346aa14eeef66337e3143498dbb6f0c27fd23e5d907f1b3ec4c7cfb1742d0",
+        "sourceImageSha256": "e35551ffa4ed982574acab81a8c04f9a87ba3e7fd98835a6edbc3d674c3c8665",
+        "sourceObservedAt": "2026-12-01T04:36:58.977818+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm9-1",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Team%20Up/1.ts",
+            "status": 200,
+            "sha256": "aac9e049cd1ee4c98c11ced5ee6fd7af6899443a3452c7db12667ffd10b1af04",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm9-1-card.ts",
+            "observedAt": "2026-12-01T04:36:11.988380+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm9-1",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Team%20Up.ts",
+            "status": 200,
+            "sha256": "e43bc1dd274dad3520d0dad6ad40f4036bc4036559f8ce0d399daf44d540befd",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm9-1-set.ts",
+            "observedAt": "2026-12-01T04:36:13.339371+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:sm9-53",
+      "language": "en",
+      "name": "Gengar & Mimikyu GX",
+      "setCode": "sm9",
+      "setName": "Team Up",
+      "printedNumber": "53",
+      "printedTotal": "181",
+      "finish": "h",
+      "productId": 10157,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/gengar-mimikyu-gx-53-181-team-up/",
+      "sourceTitle": "Gengar & Mimikyu GX - 53/181 (Team Up)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/gengar-mimikyu-gx-53-181-team-up/",
+        "merchantTitle": "Gengar & Mimikyu GX - 53/181 (Team Up)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/10157/183828_in_1000x1000.600x0.jpg",
+        "imageAlt": "Gengar & Mimikyu GX - 53/181 (Team Up)",
+        "observedAt": "2026-12-01T04:37:31.069115+00:00",
+        "productId": "10157",
+        "language": "English",
+        "printedName": "Gengar & Mimikyu GX",
+        "printedCollectorNumber": "53/181",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Poltergeist; Horror House GX",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "7c9f685fd37b81de25e13a68e1591e2155fb9f1722a5615f8ae64816d51ed030",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "sm9-53",
+        "setId": "sm9",
+        "localId": "53",
+        "sourcePath": "data/Sun & Moon/Team Up/53.ts",
+        "sourceSha256": "457273d658673f4a94c7b5928f86f1e931680af0afccc4d2facdd45a974c4f0f",
+        "nativeLiteralNameEn": "Gengar & Mimikyu GX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/Sun & Moon/Team Up.ts",
+          "sha256": "e43bc1dd274dad3520d0dad6ad40f4036bc4036559f8ce0d399daf44d540befd",
+          "nameEn": "Team Up",
+          "officialCountLiteral": "181"
+        },
+        "mapNameForComparisonOnly": "Gengar & Mimikyu GX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            367141,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm9/53",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm9/53",
+          "sha256": "c499246b40aa3ec86d414d71cf6b1e5680fa3eee39e91d99f9396f4e7b21c71c",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:27.636041+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-26.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM9/SM9_EN_53.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/SM9/SM9_EN_53.png",
+          "sha256": "97261dd6e73ba4ecaee1d260b48c2aaa3b26cc95e248ece10df1b03ba96db422",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:29.643925+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-26.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "53/181",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "8cdb1d12264791dee7f092c0d77e113c4103b8cfecc39a2081a99da4b9d0367c",
+        "sourceImageSha256": "7c9f685fd37b81de25e13a68e1591e2155fb9f1722a5615f8ae64816d51ed030",
+        "sourceObservedAt": "2026-12-01T04:37:24.554869+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:sm9-53",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Team%20Up/53.ts",
+            "status": 200,
+            "sha256": "457273d658673f4a94c7b5928f86f1e931680af0afccc4d2facdd45a974c4f0f",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm9-53-card.ts",
+            "observedAt": "2026-12-01T04:36:17.510369+00:00"
+          },
+          {
+            "key": "tcgdex:en:sm9-53",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/Sun%20%26%20Moon/Team%20Up.ts",
+            "status": 200,
+            "sha256": "e43bc1dd274dad3520d0dad6ad40f4036bc4036559f8ce0d399daf44d540befd",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/sm9-53-set.ts",
+            "observedAt": "2026-12-01T04:36:18.621004+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:xy11-78",
+      "language": "en",
+      "name": "Gardevoir EX",
+      "setCode": "xy11",
+      "setName": "Steam Siege",
+      "printedNumber": "78",
+      "printedTotal": "114",
+      "finish": "h",
+      "productId": 8716,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/gardevoir-ex-78-114-steam-siege/",
+      "sourceTitle": "Gardevoir EX - 78/114 (Steam Siege)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/gardevoir-ex-78-114-steam-siege/",
+        "merchantTitle": "Gardevoir EX - 78/114 (Steam Siege)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/8716/1600_34.600x0.jpg",
+        "imageAlt": "Gardevoir EX - 78/114 (Steam Siege)",
+        "observedAt": "2026-12-01T04:37:43.839964+00:00",
+        "productId": "8716",
+        "language": "English",
+        "printedName": "Gardevoir EX",
+        "printedCollectorNumber": "78/114",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Link Blast; Luminous Blade",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "9476d5d913ef357986c92142add6a0a2c13beb03b15c66194aabbd064d463ce8",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "xy11-78",
+        "setId": "xy11",
+        "localId": "78",
+        "sourcePath": "data/XY/Steam Siege/78.ts",
+        "sourceSha256": "18378142298f2450939c84d8c8aeb8a5821622f9562ec367e30a9e4f93a11c96",
+        "nativeLiteralNameEn": "Gardevoir EX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/XY/Steam Siege.ts",
+          "sha256": "6baf5fd0872aa086265f748063e0e987715e3774b438adc9358b0ef68f2904cf",
+          "nameEn": "Steam Siege",
+          "officialCountLiteral": "114"
+        },
+        "mapNameForComparisonOnly": "Gardevoir EX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            290993,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/xy11/78",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/xy11/78",
+          "sha256": "f800e75a13e51046a57d1a7aa2a16acb6fe871f31af36a5da25713c68f5422bf",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:30.764068+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-27.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/XY11/XY11_EN_78.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/XY11/XY11_EN_78.png",
+          "sha256": "5a0775cb663c8ea786006e4e12039f3a1adbe7f7bf48ac3ad8f134957121b1f4",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:33.219773+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-27.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "78/114",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "464911af96b4c89afc4cc46d0cb971d079737529aa62ae9b158ca51c1bcee6ba",
+        "sourceImageSha256": "9476d5d913ef357986c92142add6a0a2c13beb03b15c66194aabbd064d463ce8",
+        "sourceObservedAt": "2026-12-01T04:37:37.285444+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:xy11-78",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/XY/Steam%20Siege/78.ts",
+            "status": 200,
+            "sha256": "18378142298f2450939c84d8c8aeb8a5821622f9562ec367e30a9e4f93a11c96",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/xy11-78-card.ts",
+            "observedAt": "2026-12-01T04:36:19.982155+00:00"
+          },
+          {
+            "key": "tcgdex:en:xy11-78",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/XY/Steam%20Siege.ts",
+            "status": 200,
+            "sha256": "6baf5fd0872aa086265f748063e0e987715e3774b438adc9358b0ef68f2904cf",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/xy11-78-set.ts",
+            "observedAt": "2026-12-01T04:36:21.325292+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:xy12-104",
+      "language": "en",
+      "name": "Pidgeot EX",
+      "setCode": "xy12",
+      "setName": "Evolutions",
+      "printedNumber": "104",
+      "printedTotal": "108",
+      "finish": "h",
+      "productId": 14105,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/pidgeot-ex-104-108-evolutions/",
+      "sourceTitle": "Pidgeot EX - 104/108 (Evolutions)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/pidgeot-ex-104-108-evolutions/",
+        "merchantTitle": "Pidgeot EX - 104/108 (Evolutions)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/14105/1600_73.600x0.jpg",
+        "imageAlt": "Pidgeot EX - 104/108 (Evolutions)",
+        "observedAt": "2026-12-01T04:37:56.569632+00:00",
+        "productId": "14105",
+        "language": "English",
+        "printedName": "Pidgeot EX",
+        "printedCollectorNumber": "104/108",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Mirror Move; Feather Lance",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "494e9bb7d997c7ef88823a1c46dd4cdb668384d567d69a6881ff5c4df4ca3e73",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "xy12-104",
+        "setId": "xy12",
+        "localId": "104",
+        "sourcePath": "data/XY/Evolutions/104.ts",
+        "sourceSha256": "f0f727b24fec96769b1b8077c479f451f6130e58ad247765821c5e785560787d",
+        "nativeLiteralNameEn": "Pidgeot EX",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Pokemon",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/XY/Evolutions.ts",
+          "sha256": "bc7e681a69bdaad717dbe68438599c629b699659fd568e8cb4748dcddb5b047d",
+          "nameEn": "Evolutions",
+          "officialCountLiteral": "108"
+        },
+        "mapNameForComparisonOnly": "Pidgeot EX",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            293478,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/xy12/104",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/xy12/104",
+          "sha256": "a767d38de4a8c94d6c20895125d987b954040c22f26f1fab272700cd034aeadf",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:34.336686+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-28.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/XY12/XY12_EN_104.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/XY12/XY12_EN_104.png",
+          "sha256": "7eaea2c5c0cc42228a7ac31c64a1cfb857853ba6ced78b3fb046bdbd1dd0414e",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:36.810435+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-28.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique English GX or EX holographic printing; exact artwork, number and denominator; native Ultra Rare",
+        "printedNumber": "104/108",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "747ef84b81411681c12ddfeae238fa85628fba692d80a0dc4ccc95f1a279cce2",
+        "sourceImageSha256": "494e9bb7d997c7ef88823a1c46dd4cdb668384d567d69a6881ff5c4df4ca3e73",
+        "sourceObservedAt": "2026-12-01T04:37:50.022857+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:xy12-104",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/XY/Evolutions/104.ts",
+            "status": 200,
+            "sha256": "f0f727b24fec96769b1b8077c479f451f6130e58ad247765821c5e785560787d",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/xy12-104-card.ts",
+            "observedAt": "2026-12-01T04:36:22.679926+00:00"
+          },
+          {
+            "key": "tcgdex:en:xy12-104",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/XY/Evolutions.ts",
+            "status": 200,
+            "sha256": "bc7e681a69bdaad717dbe68438599c629b699659fd568e8cb4748dcddb5b047d",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/xy12-104-set.ts",
+            "observedAt": "2026-12-01T04:36:24.901009+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "catalogKey": "tcgdex:en:xy9-122",
+      "language": "en",
+      "name": "Skyla",
+      "setCode": "xy9",
+      "setName": "BREAKpoint",
+      "printedNumber": "122",
+      "printedTotal": "122",
+      "finish": "h",
+      "productId": 13477,
+      "conditionId": 1054,
+      "condition": "NM - Near Mint",
+      "sourceURL": "https://foilcitycards.com/products/skyla-122-122-breakpoint/",
+      "sourceTitle": "Skyla - 122/122 (BREAKpoint)",
+      "languageProof": {
+        "productUrl": "https://foilcitycards.com/products/skyla-122-122-breakpoint/",
+        "merchantTitle": "Skyla - 122/122 (BREAKpoint)",
+        "imageUrl": "https://foilcitycards.com/site/assets/files/13477/1600_46.600x0.jpg",
+        "imageAlt": "Skyla - 122/122 (BREAKpoint)",
+        "observedAt": "2026-12-01T04:39:13.695997+00:00",
+        "productId": "13477",
+        "language": "English",
+        "printedName": "Skyla",
+        "printedCollectorNumber": "122/122",
+        "printedLanguageMark": "English card text and exact set symbol matched to official image",
+        "visualEnglishEvidence": "Search your deck for a Trainer card, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "status": "verified_match",
+        "productTitleMatchedToImageAlt": true,
+        "imageSha256": "a8ce34b24dbc875c5ee435ca2defa8df548b45c5bc02b9a87435915c3817ba89",
+        "productIdSource": "Public const productId and product page button; not inferred from image path"
+      },
+      "primary": {
+        "id": "xy9-122",
+        "setId": "xy9",
+        "localId": "122",
+        "sourcePath": "data/XY/BREAKpoint/122.ts",
+        "sourceSha256": "99ef2ac357d64f676373ae066bc0754acbc63f805671cbf6b9a775a0f328585a",
+        "nativeLiteralNameEn": "Skyla",
+        "nativeLiteralRarity": "Ultra Rare",
+        "category": "Trainer",
+        "energyType": null,
+        "variantsLiteral": null,
+        "variantEntries": [],
+        "legacyVariantFlags": null,
+        "variantModel": "absent-or-indirect",
+        "set": {
+          "path": "data/XY/BREAKpoint.ts",
+          "sha256": "50aa9d77faf2b39129382f8d19562dd11f86a196d6b04edc787abfca97cfdcbb",
+          "nameEn": "BREAKpoint",
+          "officialCountLiteral": "122"
+        },
+        "mapNameForComparisonOnly": "Skyla",
+        "mapRarityForComparisonOnly": "Ultra Rare",
+        "mapVariantCodesForComparisonOnly": [
+          [
+            "n",
+            288297,
+            "m"
+          ]
+        ]
+      },
+      "finitePrintingReview": {
+        "review": "foilcity-official-finite-20261201c",
+        "unusablePageCapture": {
+          "url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/xy9/122",
+          "finalURL": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/xy9/122",
+          "sha256": "8f7e76138d5021d78e324a440cb3ef50d0ba91cd204a1c5e840144f612a8d71e",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:54.959902+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-34.html"
+        },
+        "pageCaptureStatus": "interstitial_not_identity_evidence",
+        "officialImage": {
+          "url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/XY9/XY9_EN_122.png",
+          "finalURL": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/XY9/XY9_EN_122.png",
+          "sha256": "885205f25f6a37b6994b1ecd3ea2809e14575edc0fd8ba6db69d9203a85aaf94",
+          "status": 200,
+          "observedAt": "2026-12-01T04:33:57.209064+00:00",
+          "path": "/home/ubuntu/pb-market-next-20261201c-foil/official-34.png"
+        },
+        "nativeRarity": "Ultra Rare",
+        "finishEvidence": "Matching unique full-art Skyla 122/122 holographic printing, native Ultra Rare",
+        "printedNumber": "122/122",
+        "printedLanguage": "English",
+        "stamp": null,
+        "sourceHTMLSha256": "27da54de88b6af705a7aa4c417f6c01507da464efaf54561cd25d91f165120d7",
+        "sourceImageSha256": "a8ce34b24dbc875c5ee435ca2defa8df548b45c5bc02b9a87435915c3817ba89",
+        "sourceObservedAt": "2026-12-01T04:39:07.205120+00:00",
+        "primaryCaptures": [
+          {
+            "key": "tcgdex:en:xy9-122",
+            "kind": "card",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/XY/BREAKpoint/122.ts",
+            "status": 200,
+            "sha256": "99ef2ac357d64f676373ae066bc0754acbc63f805671cbf6b9a775a0f328585a",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/xy9-122-card.ts",
+            "observedAt": "2026-12-01T04:36:39.287780+00:00"
+          },
+          {
+            "key": "tcgdex:en:xy9-122",
+            "kind": "set",
+            "url": "https://raw.githubusercontent.com/tcgdex/cards-database/f4c5c759a18d154fba6de71d96c49a56eac73602/data/XY/BREAKpoint.ts",
+            "status": 200,
+            "sha256": "50aa9d77faf2b39129382f8d19562dd11f86a196d6b04edc787abfca97cfdcbb",
+            "path": "/home/ubuntu/pb-market-next-20261201c-foil/primary/xy9-122-set.ts",
+            "observedAt": "2026-12-01T04:36:40.644108+00:00"
+          }
+        ]
+      }
     }
   ]
 }

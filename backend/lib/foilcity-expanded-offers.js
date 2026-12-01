@@ -69,8 +69,30 @@ function reviewedSpecialFoil(r){
  v.size===null&&v.stampLiteral===null&&v.subtypeLiteral===null&&Object.keys(v).every(k=>['type','size','stampLiteral','foilLiteral','subtypeLiteral','propertyKeys'].includes(k))&&
  Array.isArray(v.propertyKeys)&&v.propertyKeys.length===3&&['type','foil','thirdParty'].every(k=>v.propertyKeys.includes(k))
 }
-// Five exact official-image reviews retain their original stamped or legacy variant metadata.
+// Exact official-image reviews retain their original stamped or legacy variant metadata.
 const finitePrintingDigests={
+ 'tcgdex:en:30th-133':'3dcced84a2fa85315f200577efe3608f3902d29bb06add961636a004068c995f',
+ 'tcgdex:en:30th-136':'b3df7d90fe2fea7b576013187584a637ef81d9c735437f4cae45c72f9221747c',
+ 'tcgdex:en:30th-145':'07851b649c7b1b1dca95b52f8edbfbb514eb7150c977dd7cd2568d2cd0598301',
+ 'tcgdex:en:g1-17':'5b24524149c76070a78ab06a4835d89a6ea90fb585d19f61f3adf8ca93461159',
+ 'tcgdex:en:g1-18':'7155f2c47118991f45640e43454a68d2fd94eb5103fa10eba708acb7b3655c2f',
+ 'tcgdex:en:sm10-1':'d02cdc05612549181818df3fcf99956ce47347c7f7d035728c0ebc35126e366e',
+ 'tcgdex:en:sm10-120':'51c5b2478660105c91eb3fd31ff60b634bced6b697b6d7fdd23edd96b591ad9c',
+ 'tcgdex:en:sm10-130':'56fd5e0dae7bdcf30b2c3dd61ffc7d2a3f089b070131e095cf270b5cd5aca655',
+ 'tcgdex:en:sm10-20':'1a475f535e96d7f01c368b46421874b364d9262966f453e851a1f2007ae95d72',
+ 'tcgdex:en:sm10-61':'b92438bc7692da5c1872bd1519fa735161bb8444857c8d2ac9487c1792e211b5',
+ 'tcgdex:en:sm10-82':'ca08d31de111d6583afb74f9e0666bc8bca7c8465f6b849293e95a83496e23ce',
+ 'tcgdex:en:sm12-158':'f292522f0a665651ac9cb5052aa067c31bcec9f4ff28c767e5ab0c6f5b167953',
+ 'tcgdex:en:sm12-210':'01a1dc091b21987628c5a6944543eb49ba28fccddb8196775d533dc9dc8008d2',
+ 'tcgdex:en:sm12-22':'537259cefda8ade18940bba303565ee969aa3ffeb679c100f661915801d5651e',
+ 'tcgdex:en:sm4-74':'ee8e3b2e7153a7a5df8425e42c981c9e531780f50005689f57571eb5a871f88d',
+ 'tcgdex:en:sm7.5-65':'b9dba62cd89991cb256ef7380bf57807ad0f8464f3c90f567661d72742fea34e',
+ 'tcgdex:en:sm8-130':'c2c2bd4c0566564a9d60e3bfbc4841df059a6ab204dbf205511979a74ed29db3',
+ 'tcgdex:en:sm9-1':'d8e93c8c687fa2687e1568cca04db53a65b832312bb4a440726df15a4187cff8',
+ 'tcgdex:en:sm9-53':'301566acd914f1081e6b9ce17a21eaf3e735b336a7ca0d5e960454fa446e863a',
+ 'tcgdex:en:xy11-78':'780869b01d1c814ed0762721e47ac84c618d5b4a7250984768853ead9ecfc663',
+ 'tcgdex:en:xy12-104':'6d0385b31b7dfd8e1365c4353d4b964882cbdc514a63e6a2c976768caf8b605d',
+ 'tcgdex:en:xy9-122':'464e0a61fda82077fb4bff1f58424abd155108ece6bdb7100eddf2c64205e6e4',
  'tcgdex:en:30th-129':'6cf88c6e4cf6ba41abca45c3bc22e47187e35a79ee872a81f130b075b626f3f3',
  'tcgdex:en:30th-132':'6b9ca8dfedf01df6246652e9787837d5d20d439de74b182276bef09da5f054c7',
  'tcgdex:en:30th-140':'b3f3daea54622fc1d422d8ab223e7032ae3e363c8a5a6852212e722e5a4da90b',

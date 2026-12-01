@@ -26,13 +26,14 @@ for(const externalId of ['exu-!','exu-%3F'])test('fresh/cache preserve encoded I
  assert.equal(b.cached,true);assert.equal(count,requests);assert.equal(b.value.prices.length,a.value.prices.length)
  console.log(JSON.stringify({externalId,quotes:a.value.prices.length,urls}))
 })
-test('mapped bang Cardmarket reader admits exact tuple only',async()=>{
+test('bang Cardmarket reader rejects the legacy tuple without primary product identity',async()=>{
  process.env.POCKETBOOK_MARKET_PRICE_HISTORY='1'
  const mapping=baseRequire('./cardmarket-reference-map.json'),r=mapping.find(x=>x.key==='tcgdex:en:exu-!')
  assert.ok(r)
  let calls=0
  const api=load('market-reference',{'./db':{dialect:'postgres',getPool:()=>({execute:async(sql,args)=>{calls++;assert.equal(args[0],r.key);return [[{product_id:r.productId,finish:r.finish,field:r.field,amount_minor:1234,source_updated_at:new Date().toISOString()},{product_id:1,finish:r.finish,field:r.field,amount_minor:999,source_updated_at:new Date().toISOString()}]]}})}})
- assert.equal((await api.referenceQuotes({key:r.key,grade:'raw'})).length,1);assert.equal(calls,1)
+ // The pinned native printing has no Cardmarket ID; a legacy map alone is insufficient.
+ assert.equal((await api.referenceQuotes({key:r.key,grade:'raw'})).length,0);assert.equal(calls,1)
  assert.equal((await api.referenceQuotes({key:'tcgdex:en:exu-!?x',grade:'raw'})).length,0)
  assert.equal((await api.referenceQuotes({key:r.key,grade:'psa-10'})).length,0)
 })

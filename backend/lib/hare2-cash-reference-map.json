@@ -132886,5 +132886,124 @@
     "observed_at": "2026-11-29T09:40:50.462593+00:00",
     "expires_at": "2026-12-01T09:40:50.462593+00:00",
     "source_name": "マグマの滝壺(UR){スタジアム}〈127/100〉[S9]"
+  },
+  {
+    "catalog_key": "tcgdex:ja:M5-103",
+    "source": "hare2",
+    "source_product_id": "23252",
+    "source_variant_id": "23252",
+    "language": "ja",
+    "currency": "JPY",
+    "amount_minor": 150,
+    "condition_label": "検品前",
+    "finish": "h",
+    "edition": "standard",
+    "source_country": "JP",
+    "condition_note": "일본 거주자 대상 · 검수 전 현금 매입 기준가 · 상태 검수 후 감액 가능 · 본인 명의 계좌 송금",
+    "inspection_required": true,
+    "payout_basis": {
+      "method": "bank_transfer",
+      "japanResidentsOnly": true,
+      "grossReferenceBeforeInspection": true,
+      "notNetPayoutAfterFees": true,
+      "notGrade10": true,
+      "notCompletedSale": true,
+      "policyUrl": "https://www.hare2buy.com/page/2",
+      "conditionPolicyUrl": "https://www.hare2buy.com/page/3"
+    },
+    "language_proof": {
+      "kind": "native_japanese_listing_and_official_exact_name",
+      "nativeName": "エネルギーつけかえ",
+      "allSellerImagesVerified": false
+    },
+    "identity_proof": {
+      "catalogKey": "tcgdex:ja:M5-103",
+      "japaneseName": "エネルギーつけかえ",
+      "setCode": "M5",
+      "printedNumber": "103",
+      "printedTotal": "081",
+      "sellerRaritySymbol": "SR",
+      "officialRarityLabel": "Ultra Rare",
+      "rarityComparison": "direct_common_label",
+      "finishProof": "exactly_one_explicit_literal_plain_variant",
+      "verifiedFinish": "h",
+      "officialSourcePath": "data-asia/M/M5/103.ts",
+      "officialSourceSha256": "7d0dfa291f93ff57c534152fd9932cd5f43570d9e630c3279e02913806e2bb50",
+      "officialSourceCommit": "f4c5c759a18d154fba6de71d96c49a56eac73602",
+      "officialVariantLiteralSha256": "04a1458bffdfb029b293de2ec79962f8182920f2c439df882c650cfd4d780e3e",
+      "pageSha256": "6fc4a2c9c8c994aab09432e760b24165375f1c94e4f27b912f141846db60a94f",
+      "sourcePage": "https://www.hare2buy.com/product-list?num=120&page=1",
+      "denominatorEvidence": {
+        "kind": "pinned_tcgdex_set_source",
+        "value": "81",
+        "path": "data-asia/M/M5.ts",
+        "sha256": "1db9d1f230e08df727cea33bf0d20dcd0f3a3cefe88c1c26c06990cffb58eb2a"
+      }
+    },
+    "source_url": "https://www.hare2buy.com/product/23252",
+    "buying_quantity": null,
+    "observed_at": "2026-11-30T05:36:51.000Z",
+    "expires_at": "2026-12-02T05:36:51.000Z",
+    "source_name": "エネルギーつけかえ(SR){グッズ}〈103/081〉[M5]"
+  },
+  {
+    "catalog_key": "tcgdex:ja:MC-644",
+    "source": "hare2",
+    "source_product_id": "22658",
+    "source_variant_id": "22658",
+    "language": "ja",
+    "currency": "JPY",
+    "amount_minor": 100,
+    "condition_label": "検品前",
+    "finish": "n",
+    "edition": "standard",
+    "source_country": "JP",
+    "condition_note": "일본 거주자 대상 · 검수 전 현금 매입 기준가 · 상태 검수 후 감액 가능 · 본인 명의 계좌 송금",
+    "inspection_required": true,
+    "payout_basis": {
+      "method": "bank_transfer",
+      "japanResidentsOnly": true,
+      "grossReferenceBeforeInspection": true,
+      "notNetPayoutAfterFees": true,
+      "notGrade10": true,
+      "notCompletedSale": true,
+      "policyUrl": "https://www.hare2buy.com/page/2",
+      "conditionPolicyUrl": "https://www.hare2buy.com/page/3"
+    },
+    "language_proof": {
+      "kind": "native_japanese_listing_and_official_exact_name",
+      "nativeName": "クラッシュハンマー",
+      "allSellerImagesVerified": false
+    },
+    "identity_proof": {
+      "catalogKey": "tcgdex:ja:MC-644",
+      "japaneseName": "クラッシュハンマー",
+      "setCode": "MC",
+      "printedNumber": "644",
+      "printedTotal": "742",
+      "sellerRaritySymbol": "-",
+      "officialRarityLabel": "None",
+      "rarityComparison": "direct_common_label",
+      "finishProof": "exactly_one_explicit_literal_plain_variant",
+      "verifiedFinish": "n",
+      "officialSourcePath": "data-asia/M/MC/644.ts",
+      "officialSourceSha256": "0a6be31f3d4a181727782d9e2473426eece242e4b2d10d2164f54451236d33a5",
+      "officialSourceCommit": "f4c5c759a18d154fba6de71d96c49a56eac73602",
+      "officialVariantLiteralSha256": "1a8ecd559fe54c7650a08bb05fd6c78aa9f4a9b3a28a91cd4a80da0a1f02e23a",
+      "pageSha256": "cb0d0ffd78a3efa65682bab7707be1a43ba3eecc3cdc021d60d9d2e681456970",
+      "sourcePage": "https://www.hare2buy.com/product-list?num=120&page=2",
+      "denominatorEvidence": {
+        "kind": "pinned_tcgdex_set_source",
+        "value": "742",
+        "path": "data-asia/M/MC.ts",
+        "sha256": "8b8dd1cc7786bc61e05350f7fe2ab4aeb1b57ef9f56081a73a64186bc70116dc"
+      }
+    },
+    "source_url": "https://www.hare2buy.com/product/22658",
+    "buying_quantity": null,
+    "observed_at": "2026-11-30T05:36:51.000Z",
+    "expires_at": "2026-12-02T05:36:51.000Z",
+    "source_name": "クラッシュハンマー(-){グッズ}〈644/742〉[MC]"
   }
+
 ]
