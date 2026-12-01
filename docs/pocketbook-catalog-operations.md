@@ -4,6 +4,8 @@
 
 현재 운영은 PostgreSQL `pocketbook_migration_cutover`와 `pocketbook_app` 역할을 사용한다. 아래 2026-11-02 MySQL 내용은 당시의 기록이며 현재 접속·마이그레이션 기준으로 사용하지 않는다. 운영 기준은 실제 배포 영수증·컨테이너 이미지·현재 DB를 다시 확인한다.
 
+- 2026-12-01 21:07 KST [가격 근거 중복 제거 집계](market-coverage-20261201-union.md): 기존 판매처와 무료 API 합집합28,055키, Pocket 제외 실물 미포함27,092키다. 새 API는1,105키·1,903가격이며 기존 출처 대비84키 순증이다. 현재 DB 저장 근거와 과거 거래·관측을 분리한 수치로, 전 세계 판매처의 현재 재고를 모두 확인한 결과는 아니다.
+
 - **최신 운영 배포는 `81ce170`**, 이미지 `sha256:5ee6c32ff24ed795d40b8accb25b8454e7bf8a857b1db49713f33c5e30b344fd`다. 무료 PokéWallet 미감정 참고가를 별도 표시한다. 2026-12-01 20:37 KST 기준561판본·960가격, 매시간 제한 수집 활성·실제 systemd 실행 성공·초기 cycle 진행 중이다. 기존 인식 색인57,627과 시세 일일 갱신은 유지했다. 구 MySQL만 연결0·백업을 확인 후 중지해 메모리를 회수했으며 볼륨·데이터는 보존했다. [무료 API 연결·검증·운영 기록](pokewallet-free-reference-20261201.md)을 따른다. 아래 `b851bf9` 기록과 집계는 직전 배포 시점의 근거다.
 
 - 검증된 운영 애플리케이션 배포는 `b851bf9`, 이미지 `sha256:6412990a74a0035dfe8af88dfbf8435fb7bb6f17538f39ea9672b311424ada94`다. 2026-12-01 17:41:35 KST에 전체 cycle이 종료됐고 5개 출처·Cardmarket 갱신을 확인했다. F2F는 `mapped product still missing; withdrawal unverified`로 실패해 기존 11,581행(10:40 KST 관측)을 보존했다. 17:43:44 KST 영수증은 `partial_source_refresh_failure`·`first_refresh_verified:false`·`first_cycle_all_providers_succeeded:false`로 기록했다. 기존 일일 수집 코드·활성 설정은 변경하지 않았다. 카탈로그 키는 57,627개다. 원문으로 확인한 Pocket 디지털 2,480키는 실물 구매가·현금 매입가·감정등급 가격 연결 대상에서 제외하되 카탈로그·인식 색인에서 삭제하지 않는다.
