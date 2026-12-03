@@ -1,6 +1,6 @@
 <template>
   <main class="community community-page">
-    <div class="community-heading community-page-heading"><div><p class="community-eyebrow">내 컬렉션 · 거래 문의</p><h1>카드 대화</h1><p class="community-hint">관심 있는 카드를 이야기하고 거래를 이어가세요.</p></div><router-link class="community-back" to="/">내 바인더 <span aria-hidden="true">↗</span></router-link></div>
+    <div class="community-heading community-page-heading"><div class="community-title-group"><i class="mdi mdi-message-text-outline community-heading-icon" aria-hidden="true"></i><div><p class="community-eyebrow">내 컬렉션 · 거래 문의</p><h1>카드 대화</h1><p class="community-hint">관심 있는 카드를 이야기하고 거래를 이어가세요.</p></div></div><router-link class="community-back" to="/">내 바인더 <span aria-hidden="true">↗</span></router-link></div>
     <p v-if="loading" role="status">대화를 불러오고 있어요…</p>
     <div v-if="error" class="community-feedback community-feedback-error" role="alert"><p>{{ error }}</p><button type="button" :disabled="busy" @click="poller?.refresh()">다시 확인</button></div>
     <p v-if="notice" class="community-feedback" role="status">{{ notice }}</p>
@@ -8,7 +8,7 @@
       <aside class="community-panel conversation-sidebar" aria-label="내 대화 목록">
         <div class="conversation-list-heading"><h2>내 대화</h2><span class="community-count">{{ conversations.length }}</span></div>
         <p v-if="!loading&&!conversations.length" class="community-hint community-empty-copy">아직 대화가 없어요.<br />공유 바인더에서 관심 있는 카드를 문의해보세요.</p>
-        <ul class="conversation-list"><li v-for="item in conversations" :key="item.id"><router-link :to="'/conversations/'+encodeURIComponent(item.id)" :aria-current="item.id===$route.params.id?'page':undefined"><img v-if="item.card.image" :src="item.card.image" alt="" referrerpolicy="no-referrer" /><span v-else class="conversation-thumbnail-empty" aria-hidden="true">▦</span><span class="conversation-list-copy"><strong>{{ item.card.name }}</strong><span class="community-hint">{{ item.ownerId===state.user?.id?'판매 문의':'구매 문의' }}</span><span class="community-status" :data-state="item.state">{{ labels[item.state] || item.state }}</span></span></router-link></li></ul>
+        <ul class="conversation-list"><li v-for="item in conversations" :key="item.id"><router-link :to="'/conversations/'+encodeURIComponent(item.id)" :aria-current="item.id===$route.params.id?'page':undefined"><img v-if="item.card.image" :src="item.card.image" alt="" referrerpolicy="no-referrer" /><span v-else class="conversation-thumbnail-empty" aria-hidden="true">▦</span><span class="conversation-list-copy"><strong>{{ item.card.name }}</strong><span class="community-hint">{{ item.ownerId===state.user?.id?'판매 문의':'구매 문의' }}</span><span class="community-status" :data-state="item.state">{{ labels[item.state] || item.state }}</span></span><i v-if="item.id===$route.params.id" class="mdi mdi-check-circle-outline conversation-selected" aria-hidden="true"></i></router-link></li></ul>
       </aside>
       <section v-if="conversation" class="conversation-detail" aria-label="선택한 대화">
         <div class="community-panel conversation-card"><img v-if="conversation.card.image" :src="conversation.card.image" :alt="conversation.card.name" referrerpolicy="no-referrer" /><div><p class="community-eyebrow">{{ isSeller?'판매 문의':'구매 문의' }}</p><h2>{{ conversation.card.name }}</h2><p v-if="conversation.card.catalogId" class="community-hint">{{ conversation.card.catalogId }}</p></div><span class="community-status" :data-state="conversation.state">{{ labels[conversation.state] || conversation.state }}</span></div>
@@ -36,7 +36,7 @@
           <form class="message-compose" @submit.prevent="send"><label>메시지<textarea v-model="draft" maxlength="2000" required :disabled="sending" placeholder="거래 상대에게 메시지를 남겨보세요." /></label><div class="message-compose-actions"><span class="community-hint">{{ draft.length }} / 2,000자</span><button type="submit" class="primary" :disabled="sending||!draft.trim()">{{ sending?'전송 중…':'메시지 보내기' }}</button></div></form>
         </section>
       </section>
-      <section v-else-if="!loading" class="community-panel community-empty-state"><span class="community-empty-icon" aria-hidden="true">▦</span><h2>대화를 선택해주세요</h2><p class="community-hint">카드 문의와 예약 상태를 여기서 확인할 수 있어요.</p></section>
+      <section v-else-if="!loading" class="community-panel community-empty-state"><i class="mdi mdi-message-text-outline community-empty-icon" aria-hidden="true"></i><h2>대화를 선택해주세요</h2><p class="community-hint">카드 문의와 예약 상태를 여기서 확인할 수 있어요.</p></section>
     </div>
   </main>
 </template>

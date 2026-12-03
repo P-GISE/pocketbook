@@ -48,7 +48,7 @@ export default {
 .account-brand > span { padding-left:19px; color:var(--trainer-muted,#687898); font-size:.625rem; line-height:1.2; letter-spacing:1.5px; }
 .account-nav :deep(.resting-place) { flex:1 1 auto; }
 .template-picker { display:flex; flex:none; align-items:center; gap:6px; margin-left:auto; color:var(--trainer-muted); font-size:11px; white-space:nowrap; }
-.template-picker select { min-height:44px; min-width:84px; padding:6px 20px 6px 8px; border:1px solid var(--trainer-line); border-radius:8px; background:var(--surface); color:var(--trainer-navy); font:inherit; }
+.template-picker select { appearance:auto; min-height:44px; min-width:84px; padding:6px 8px; border:1px solid var(--trainer-line); border-radius:8px; background:var(--surface); color:var(--trainer-navy); font:inherit; }
 .template-picker select:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
 .account-nav-links { display:flex; flex:none; justify-content:flex-end; align-items:center; gap:12px; max-width:45%; min-width:0; margin-left:auto; }
 .account-nav-links a { position:relative; display:inline-flex; flex:none; align-items:center; justify-content:center; min-height:44px; color:var(--trainer-navy,#263c5d); font-weight:700; text-decoration:none; white-space:nowrap; }
@@ -57,18 +57,13 @@ export default {
 .account-nav-name { min-width:0; color:var(--trainer-muted,#687898); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .account-nav-divider { opacity:.4; }
 @media(max-width:700px) {
-    .account-nav { gap:6px; padding-inline:12px; }
+    .account-nav { flex-wrap:wrap; height:auto; max-height:none; gap:6px; padding:0 12px 4px; }
     .account-nav-links { max-width:50%; gap:8px; }
     .account-brand strong { font-size:17px; }
     .account-brand > span { padding-left:18px; font-size:8px; letter-spacing:1.2px; }
-    .template-picker > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-    .template-picker select { min-width:72px; padding-right:16px; font-size:11px; }
-    .account-nav-name { display:none; }
-}
-@media(max-width:380px) {
-    .account-nav { flex-wrap:wrap; height:auto; max-height:none; padding-bottom:4px; }
     .template-picker { order:3; width:100%; justify-content:flex-end; }
-    .template-picker > span { position:static; width:auto; height:auto; overflow:visible; clip-path:none; }
+    .template-picker select { min-width:84px; font-size:11px; }
+    .account-nav-name { display:none; }
 }
 @media(max-width:390px) {
     .account-nav { gap:4px; padding-inline:10px; }

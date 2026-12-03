@@ -1,8 +1,8 @@
 <template>
   <span class="community-share-entry">
-    <button type="button" :disabled="disabled || !binder" @click="open">바인더 공유</button>
+    <button type="button" :disabled="disabled || !binder" @click="open"><i class="mdi mdi-share-variant-outline" aria-hidden="true"></i> 바인더 공유</button>
     <dialog ref="dialog" class="community community-share-dialog" aria-labelledby="community-share-title" @close="close" @cancel="close">
-      <div class="community-heading"><div><p class="community-eyebrow">내 컬렉션</p><h2 id="community-share-title">바인더 공유</h2></div><button type="button" class="community-close" @click="$refs.dialog.close()">닫기</button></div>
+      <div class="community-heading"><div class="community-title-group"><i class="mdi mdi-share-variant-outline community-heading-icon" aria-hidden="true"></i><div><p class="community-eyebrow">내 컬렉션</p><h2 id="community-share-title">바인더 공유</h2></div></div><button type="button" class="community-close" @click="$refs.dialog.close()">닫기</button></div>
       <div class="share-binder-preview"><span class="share-binder-icon" :style="{backgroundColor:binder?.theme?.cover}" aria-hidden="true">▦</span><div><strong>{{ binder?.name }}</strong><p class="community-hint">카드와 포켓 배치를 함께 공유해요.</p></div><span v-if="!loading" class="community-status" :data-state="share?'shared':'available'">{{ share?'공유 중':'비공개' }}</span></div>
       <p class="community-hint share-disclosure">링크를 아는 사람은 로그인 없이 볼 수 있어요. 개인 메모·매입 비용·다른 바인더는 공개하지 않습니다.</p>
       <p v-if="error" class="community-feedback community-feedback-error" role="alert">{{ error }}</p><p v-if="notice" class="community-feedback" role="status">{{ notice }}</p>

@@ -1,6 +1,6 @@
 <template>
   <main class="community community-page">
-    <div class="community-heading community-page-heading"><div><p class="community-eyebrow">공유 바인더 · 읽기 전용</p><h1>{{ payload?.binder.name || '공유 바인더' }}</h1></div><router-link class="community-back" to="/conversations">내 대화 <span aria-hidden="true">↗</span></router-link></div>
+    <div class="community-heading community-page-heading"><div class="community-title-group"><i class="mdi mdi-book-open-page-variant-outline community-heading-icon" aria-hidden="true"></i><div><p class="community-eyebrow">공유 바인더 · 읽기 전용</p><h1>{{ payload?.binder.name || '공유 바인더' }}</h1></div></div><router-link class="community-back" to="/conversations">내 대화 <span aria-hidden="true">↗</span></router-link></div>
     <p v-if="loading" role="status">바인더를 불러오고 있어요…</p>
     <div v-if="error" class="community-feedback community-feedback-error" role="alert"><p>{{ error }}</p><button type="button" :disabled="loading" @click="load">다시 불러오기</button></div>
     <template v-if="payload">

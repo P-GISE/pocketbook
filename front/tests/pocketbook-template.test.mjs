@@ -99,23 +99,29 @@ test('the four updated Vue components compile without template errors',async()=>
 
 test('the actual header change handler updates the shared root theme and hides Pokemon decoration',async()=>{
     const api=moduleWith(memoryStorage())
+    const account={ready:true,user:null}
     const headerText=await readFile(new URL('../src/components/account/AccountNav.vue',import.meta.url),'utf8')
     const header=parse(headerText).descriptor
     const script=header.script.content.replace(/^import .*$/gm,'').replace('export default','return')
     const component=new Function('accountState','TrainerRestingPlace','pocketbookTemplate','setPocketbookTemplate','POCKETBOOK_TEMPLATES',script)(
-        {ready:true,user:null},{template:'<div data-testid="resting-pokemon"></div>'},api.pocketbookTemplate,api.setPocketbookTemplate,api.POCKETBOOK_TEMPLATES)
+        account,{template:'<div data-testid="resting-pokemon"></div>'},api.pocketbookTemplate,api.setPocketbookTemplate,api.POCKETBOOK_TEMPLATES)
     component.components.RouterLink={props:['to'],template:'<a :href="to"><slot/></a>'}
     component.render=Vue.compile(header.template.content)
     const appText=await readFile(new URL('../src/App.vue',import.meta.url),'utf8')
     const appScript=parse(appText).descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','return')
     const root=new Function('AccountNav','accountState','pocketbookTemplate',appScript)(component,{ready:true,user:null},api.pocketbookTemplate)
-    for(const {value,label} of api.POCKETBOOK_TEMPLATES){
-        component.methods.changePocketbookTemplate({target:{value}})
-        assert.equal(root.computed.pocketbookTemplate(),value)
-        const html=await renderToString(Vue.createSSRApp(component))
-        assert.ok(html.includes('aria-label="화면 테마 선택"'))
-        assert.equal((html.match(/<option\b/g)||[]).length,4)
-        assert.ok(html.includes(label))
-        assert.equal(html.includes('data-testid="resting-pokemon"'),value==='pokemon')
+    for(const user of [null,{id:'theme-user',nickname:'테마 사용자'}]){
+        account.user=user
+        for(const {value,label} of [...api.POCKETBOOK_TEMPLATES,api.POCKETBOOK_TEMPLATES[0]]){
+            component.methods.changePocketbookTemplate({target:{value}})
+            assert.equal(root.computed.pocketbookTemplate(),value)
+            const html=await renderToString(Vue.createSSRApp(component))
+            assert.ok(html.includes('aria-label="화면 테마 선택"'))
+            assert.equal((html.match(/<option\b/g)||[]).length,4)
+            assert.ok(html.includes(label))
+            assert.equal(html.includes('data-testid="resting-pokemon"'),value==='pokemon')
+            assert.equal(html.includes('마이페이지'),Boolean(user))
+            assert.equal(html.includes('회원가입'),!user)
+        }
     }
 })
