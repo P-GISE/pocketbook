@@ -1,5 +1,5 @@
 <template>
-    <div class="pocketbook">
+    <div class="pocketbook" :data-pocketbook-template="pocketbookTemplate">
         <header>
             <Teleport to="#accountBinderSlot">
             <div class="binder-view-controls">
@@ -93,43 +93,51 @@
             <template v-if="activeBinder">
                 <section class="champion-road" aria-labelledby="champion-road-title">
                     <div class="champion-road-hero">
-                        <span class="champion-road-kicker">KANTO · TRAINER'S JOURNEY</span>
+                        <span class="champion-road-kicker">{{ themePresentation.kicker }}</span>
                         <div class="champion-road-heading">
                             <div>
-                                <h1 id="champion-road-title">챔피언 로드</h1>
-                                <p>카드를 모으며 관동의 체육관에 도전해요</p>
+                                <h1 id="champion-road-title">{{ themePresentation.title }}</h1>
+                                <p>{{ themePresentation.subtitle }}</p>
                             </div>
                             <span class="champion-road-count"><strong>{{ cards.length }}</strong><small>COLLECTED</small></span>
                         </div>
                         <div class="champion-road-cta-row">
-                            <button type="button" class="champion-road-cta" @click="$refs.registration.open()">카드 모으기 <span>↗</span></button>
-                            <span class="champion-road-caption">{{ unlockedGymCount }} / 8 GYM BADGES</span>
+                            <button type="button" class="champion-road-cta" @click="$refs.registration.open()">{{ themePresentation.action }} <span>↗</span></button>
+                            <span class="champion-road-caption">{{ unlockedRouteCount }} / 8 {{ themePresentation.progressLabel }}</span>
                         </div>
                         <div class="champion-art" aria-hidden="true">
-                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" />
-                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="" />
-                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="" />
+                            <template v-if="pocketbookTemplate === 'pokemon'">
+                                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" />
+                                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="" />
+                                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="" />
+                            </template>
+                            <span v-else class="template-hero-art" :class="'template-hero-art-' + pocketbookTemplate"><i></i><i></i><i></i></span>
                         </div>
                         <span class="hero-orbit hero-orbit-one" aria-hidden="true">✦</span>
                         <span class="hero-orbit hero-orbit-two" aria-hidden="true">✧</span>
                     </div>
                     <div class="champion-road-route">
                         <div class="road-topline">
-                            <div><span class="road-kicker">YOUR KANTO ROUTE</span><strong>체육관 배지</strong></div>
+                            <div><span class="road-kicker">{{ themePresentation.routeKicker }}</span><strong>{{ themePresentation.routeTitle }}</strong></div>
                             <span class="road-progress">카드 {{ cards.length }}장 수집</span>
                         </div>
-                        <div class="gym-route" role="list" aria-label="관동 체육관 배지 진행 상황">
-                            <div v-for="(gym,index) in gymRoad" :key="gym.leader" class="gym-stop" :class="['gym-'+gym.type,{ 'is-cleared': cards.length >= gym.threshold }]" role="listitem" :title="gym.leader + ' 체육관 · ' + gym.badge + ' · 카드 ' + gym.threshold + '장'">
-                                <span class="gym-badge"><img :src="gym.sprite" alt="" loading="lazy" /><i>{{ cards.length >= gym.threshold ? '✓' : String(index+1).padStart(2,'0') }}</i></span>
+                        <div class="gym-route" role="list" :aria-label="themePresentation.routeAriaLabel">
+                            <div v-for="(gym,index) in routeStops" :key="gym.key || gym.leader" class="gym-stop" :class="['gym-'+gym.type,{ 'is-cleared': cards.length >= gym.threshold }]" role="listitem" :title="(pocketbookTemplate === 'pokemon' ? gym.leader + ' 체육관' : gym.leader) + ' · ' + gym.badge + ' · 카드 ' + gym.threshold + '장'">
+                                <span class="gym-badge">
+                                    <img v-if="pocketbookTemplate === 'pokemon'" :src="gym.sprite" alt="" loading="lazy" />
+                                    <span v-else class="theme-route-symbol">{{ gym.symbol }}</span>
+                                    <i>{{ cards.length >= gym.threshold ? '✓' : String(index+1).padStart(2,'0') }}</i>
+                                </span>
                                 <strong>{{ gym.leader }}</strong>
                                 <small>{{ gym.badge }}</small>
                                 <span class="gym-threshold">{{ gym.threshold }}장</span>
                             </div>
                             <span class="road-line" aria-hidden="true"></span>
                         </div>
-                        <div class="champion-finale" :class="{ 'is-cleared': cards.length >= 40 }">
-                            <span class="finale-star">✦</span><span><small>FINAL BATTLE</small><strong>챔피언</strong></span>
-                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png" alt="" loading="lazy" />
+                        <div class="champion-finale" :class="[{ 'is-cleared': cards.length >= 40 }, 'finale-' + pocketbookTemplate]">
+                            <span class="finale-star">✦</span><span><small>{{ themePresentation.finaleKicker }}</small><strong>{{ themePresentation.finaleTitle }}</strong></span>
+                            <img v-if="pocketbookTemplate === 'pokemon'" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png" alt="" loading="lazy" />
+                            <span v-else class="finale-art" aria-hidden="true">{{ themePresentation.finaleMark }}</span>
                         </div>
                     </div>
                 </section>
@@ -487,6 +495,7 @@ import CardInfoFields from '@/components/pocketbook/CardInfoFields.vue'
 import CardRegistration from '@/components/pocketbook/CardRegistration.vue'
 import CardReferenceEditor from '@/components/pocketbook/CardReferenceEditor.vue'
 import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
+import {pocketbookTemplate} from '@/lib/pocketbook-template'
 import {correctCardReference} from '@/lib/cardCatalog'
 import {catalogKey,copiesFor,locationsByCard} from '@/lib/collectionTools'
 import { catalogIdFor, priceKey, preferredPrice } from '@/lib/cardDetail'
@@ -534,6 +543,65 @@ export default {
         }
     },
     computed: {
+        pocketbookTemplate() { return pocketbookTemplate.value },
+        themePresentation() {
+            return {
+                pokemon: {
+                    kicker: "KANTO · TRAINER'S JOURNEY", title: '챔피언 로드',
+                    subtitle: '카드를 모으며 관동의 체육관에 도전해요', action: '카드 모으기',
+                    progressLabel: 'GYM BADGES', routeKicker: 'YOUR KANTO ROUTE',
+                    routeTitle: '체육관 배지', routeAriaLabel: '관동 체육관 배지 진행 상황',
+                    finaleKicker: 'FINAL BATTLE', finaleTitle: '챔피언', finaleMark: '♛'
+                },
+                sports: {
+                    kicker: 'COLLECTOR LEAGUE · SEASON 01', title: '경기 수집 리그',
+                    subtitle: '좋아하는 팀과 선수의 장면을 모아요', action: '카드 모으기',
+                    progressLabel: 'SEASON STAGES', routeKicker: 'MY SPORTS SEASON',
+                    routeTitle: '시즌 수집 트랙', routeAriaLabel: '스포츠 시즌 수집 진행 상황',
+                    finaleKicker: 'FINAL ROUND', finaleTitle: '레전드', finaleMark: '🏆'
+                },
+                idol: {
+                    kicker: 'COMEBACK ARCHIVE · ERA 01', title: '컴백 아카이브',
+                    subtitle: '앨범과 팬 이벤트의 순간을 모아요', action: '포토카드 모으기',
+                    progressLabel: 'ERA MILESTONES', routeKicker: 'MY FAN ARCHIVE',
+                    routeTitle: '활동 기록', routeAriaLabel: '앨범 활동 수집 진행 상황',
+                    finaleKicker: 'ENCORE STAGE', finaleTitle: '앤코어', finaleMark: '✦'
+                },
+                general: {
+                    kicker: 'POCKETBOOK · PERSONAL ARCHIVE', title: '나만의 컬렉션',
+                    subtitle: '좋아하는 기억과 수집품을 모아봐요', action: '카드 모으기',
+                    progressLabel: 'COLLECTION STAGES', routeKicker: 'MY COLLECTION INDEX',
+                    routeTitle: '수집 기록', routeAriaLabel: '컬렉션 수집 진행 상황',
+                    finaleKicker: 'ARCHIVE COMPLETE', finaleTitle: '완성', finaleMark: '▤'
+                }
+            }[this.pocketbookTemplate]
+        },
+        routeStops() {
+            if (this.pocketbookTemplate === 'pokemon') return this.gymRoad
+            const thresholds = [1, 3, 5, 8, 12, 18, 26, 36]
+            const routes = {
+                sports: [
+                    ['야구', '루키', '⚾'], ['농구', '올스타', '🏀'], ['축구', '더비', '⚽'],
+                    ['배구', '에이스', '🏐'], ['레이스', '피트', '◉'], ['플레이오프', '4강', '▤'],
+                    ['파이널', '결승', '🏆'], ['레전드', '명예의 전당', '✦']
+                ],
+                idol: [
+                    ['티저', '콘셉트 포토', '◇'], ['컴백', '앨범 버전', '✦'], ['음방', '첫 주 활동', '◎'],
+                    ['팬사인회', '럭키드로우', '♡'], ['팬미팅', '포토카드', '✧'], ['투어', '공연 기록', '◉'],
+                    ['앙코르', '추가 특전', '✶'], ['아카이브', '활동 완성', '★']
+                ],
+                general: [
+                    ['시작', '첫 수집', '01'], ['기록', '수집 시작', '02'], ['분류', '갈래 만들기', '03'],
+                    ['정리', '절반 달성', '04'], ['발견', '새 관심사', '05'], ['확장', '바인더 추가', '06'],
+                    ['완성', '기록 돌아보기', '07'], ['보관', '아카이브', '08']
+                ]
+            }
+            return routes[this.pocketbookTemplate].map(([leader, badge, symbol], index) => ({
+                key: leader, leader, badge, symbol, type: this.pocketbookTemplate,
+                threshold: thresholds[index]
+            }))
+        },
+        unlockedRouteCount() { return this.routeStops.filter(stop => this.cards.length >= stop.threshold).length },
         gymRoad() {
             return [
                 {leader:'웅', badge:'회색 배지', type:'rock', threshold:1, sprite:'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/95.png'},
@@ -1521,4 +1589,101 @@ header a.logo {
     .champion-road-hero { min-height:96px; }
     .champion-road-route { min-height:120px; }
 }
+
+/* Collection templates change only their visual skin; the shared route and workspace geometry stays fixed. */
+.pocketbook[data-pocketbook-template="sports"] .champion-road-hero { color:#f8f9fc; background:radial-gradient(circle at 92% 10%,#f3a44b 0 7%,transparent 7.5%),radial-gradient(circle at 77% 116%,#3d71c4 0 17%,transparent 17.5%),linear-gradient(118deg,#111927 0%,#1e2b43 52%,#31588f 100%); box-shadow:0 8px 18px #243b6030; }
+.pocketbook[data-pocketbook-template="sports"] .champion-road-hero::before { border-color:#ffffff76; box-shadow:0 0 0 15px #ffffff18,0 0 0 31px #ffffff12; }
+.pocketbook[data-pocketbook-template="sports"] .champion-road-kicker,.pocketbook[data-pocketbook-template="sports"] .champion-road-caption { color:#d7e0f0; }
+.pocketbook[data-pocketbook-template="sports"] .champion-road-heading p { color:#e0e5ee; }
+.pocketbook[data-pocketbook-template="sports"] .champion-road-cta { background:#f49a43; color:#182033; }
+.pocketbook[data-pocketbook-template="sports"] .champion-road-cta:hover { background:#ffb65f; }
+.pocketbook[data-pocketbook-template="sports"] .champion-road-route { background:linear-gradient(112deg,#eaf0fa,#f5f3ef 58%,#f8eadc); border-color:#d5deed; box-shadow:0 8px 18px #31476b18; }
+.pocketbook[data-pocketbook-template="sports"] .champion-road-route::after { opacity:.19; background-image:radial-gradient(#566a8c 1px,transparent 1px); }
+.pocketbook[data-pocketbook-template="sports"] .road-kicker { color:#536887; }
+.pocketbook[data-pocketbook-template="sports"] .road-progress { color:#233650; }
+.pocketbook[data-pocketbook-template="sports"] .road-line { background:linear-gradient(90deg,#263c60,#3975ce,#ed9a46,#d6dce5,#263c60,#3975ce,#ed9a46,#263c60); }
+.pocketbook[data-pocketbook-template="sports"] .gym-badge { background:#e8edf5; }
+.pocketbook[data-pocketbook-template="sports"] .gym-stop:nth-child(4n+1) { --gym-color:#e8edf5; }
+.pocketbook[data-pocketbook-template="sports"] .gym-stop:nth-child(4n+2) { --gym-color:#dce7fb; }
+.pocketbook[data-pocketbook-template="sports"] .gym-stop:nth-child(4n+2) .gym-badge { background:#dce7fb; }
+.pocketbook[data-pocketbook-template="sports"] .gym-stop:nth-child(4n+3) { --gym-color:#ffe2be; }
+.pocketbook[data-pocketbook-template="sports"] .gym-stop:nth-child(4n+3) .gym-badge { background:#ffe2be; }
+.pocketbook[data-pocketbook-template="sports"] .gym-stop:nth-child(4n+4) { --gym-color:#dfe2e6; }
+.pocketbook[data-pocketbook-template="sports"] .gym-stop:nth-child(4n+4) .gym-badge { background:#dfe2e6; }
+.pocketbook[data-pocketbook-template="sports"] .gym-stop strong { color:#27364e; }
+.pocketbook[data-pocketbook-template="sports"] .gym-stop small,.pocketbook[data-pocketbook-template="sports"] .gym-threshold { color:#5f6b7c; }
+.pocketbook[data-pocketbook-template="sports"] .gym-stop.is-cleared .gym-badge i { background:#315b9e; }
+.pocketbook[data-pocketbook-template="sports"] .champion-finale { background:linear-gradient(145deg,#f8f7f3,#f4d3ad); color:#26334a; }
+.pocketbook[data-pocketbook-template="sports"] .finale-star { color:#d87825; }
+.pocketbook[data-pocketbook-template="sports"] .champion-finale.is-cleared { box-shadow:0 0 0 2px #ed9a46,0 4px 9px #26334a24; }
+
+.pocketbook[data-pocketbook-template="idol"] .champion-road-hero { color:#fff9fa; background:radial-gradient(circle at 92% 8%,#e8b4ae 0 7%,transparent 7.5%),radial-gradient(circle at 78% 116%,#9a4058 0 18%,transparent 18.5%),linear-gradient(118deg,#211d22 0%,#49303c 54%,#792c44 100%); box-shadow:0 8px 18px #5725382d; }
+.pocketbook[data-pocketbook-template="idol"] .champion-road-hero::before { border-color:#fff9; box-shadow:0 0 0 15px #ffffff16,0 0 0 31px #ffffff0e; }
+.pocketbook[data-pocketbook-template="idol"] .champion-road-kicker,.pocketbook[data-pocketbook-template="idol"] .champion-road-caption { color:#f1dadd; }
+.pocketbook[data-pocketbook-template="idol"] .champion-road-heading p { color:#f0e2e5; }
+.pocketbook[data-pocketbook-template="idol"] .champion-road-cta { background:#f5e8e7; color:#512637; }
+.pocketbook[data-pocketbook-template="idol"] .champion-road-cta:hover { background:#fff; }
+.pocketbook[data-pocketbook-template="idol"] .champion-road-route { background:linear-gradient(112deg,#f2e8e9,#eee8f0 55%,#f5e9e2); border-color:#e1d2d7; box-shadow:0 8px 18px #603b5018; }
+.pocketbook[data-pocketbook-template="idol"] .champion-road-route::after { opacity:.2; background-image:radial-gradient(#986f7a 1px,transparent 1px); }
+.pocketbook[data-pocketbook-template="idol"] .road-kicker { color:#765362; }
+.pocketbook[data-pocketbook-template="idol"] .road-progress { color:#60374a; }
+.pocketbook[data-pocketbook-template="idol"] .road-line { background:linear-gradient(90deg,#915367,#c67e7c,#d7abbc,#856783,#b75e72,#e0a17a,#79576c,#bd7781); }
+.pocketbook[data-pocketbook-template="idol"] .gym-stop:nth-child(4n+1) { --gym-color:#e7c1c4; }
+.pocketbook[data-pocketbook-template="idol"] .gym-stop:nth-child(4n+1) .gym-badge { background:#e7c1c4; }
+.pocketbook[data-pocketbook-template="idol"] .gym-stop:nth-child(4n+2) { --gym-color:#d5c4df; }
+.pocketbook[data-pocketbook-template="idol"] .gym-stop:nth-child(4n+2) .gym-badge { background:#d5c4df; }
+.pocketbook[data-pocketbook-template="idol"] .gym-stop:nth-child(4n+3) { --gym-color:#e5d3b8; }
+.pocketbook[data-pocketbook-template="idol"] .gym-stop:nth-child(4n+3) .gym-badge { background:#e5d3b8; }
+.pocketbook[data-pocketbook-template="idol"] .gym-stop:nth-child(4n+4) { --gym-color:#cbb5c8; }
+.pocketbook[data-pocketbook-template="idol"] .gym-stop:nth-child(4n+4) .gym-badge { background:#cbb5c8; }
+.pocketbook[data-pocketbook-template="idol"] .gym-stop strong { color:#46323e; }
+.pocketbook[data-pocketbook-template="idol"] .gym-stop small,.pocketbook[data-pocketbook-template="idol"] .gym-threshold { color:#766374; }
+.pocketbook[data-pocketbook-template="idol"] .gym-stop.is-cleared .gym-badge i { background:#8d3c55; }
+.pocketbook[data-pocketbook-template="idol"] .champion-finale { background:linear-gradient(145deg,#fff5eb,#e7bdc5); color:#512b3c; }
+.pocketbook[data-pocketbook-template="idol"] .finale-star { color:#a74865; }
+.pocketbook[data-pocketbook-template="idol"] .champion-finale.is-cleared { box-shadow:0 0 0 2px #bb6b82,0 4px 9px #512b3c24; }
+
+.pocketbook[data-pocketbook-template="general"] .champion-road-hero { color:#f7f7f6; background:radial-gradient(circle at 92% 9%,#d7dadd 0 7%,transparent 7.5%),radial-gradient(circle at 78% 116%,#65717a 0 18%,transparent 18.5%),linear-gradient(118deg,#30373d 0%,#515b63 54%,#727d83 100%); box-shadow:0 8px 18px #28303820; }
+.pocketbook[data-pocketbook-template="general"] .champion-road-hero::before { border-color:#fff9; box-shadow:0 0 0 15px #ffffff16,0 0 0 31px #ffffff0e; }
+.pocketbook[data-pocketbook-template="general"] .champion-road-kicker,.pocketbook[data-pocketbook-template="general"] .champion-road-caption { color:#e1e5e7; }
+.pocketbook[data-pocketbook-template="general"] .champion-road-heading p { color:#e3e6e7; }
+.pocketbook[data-pocketbook-template="general"] .champion-road-cta { background:#f4f5f4; color:#343b40; }
+.pocketbook[data-pocketbook-template="general"] .champion-road-cta:hover { background:#fff; }
+.pocketbook[data-pocketbook-template="general"] .champion-road-route { background:linear-gradient(112deg,#edf0f0,#f5f5f3 55%,#e9ecee); border-color:#d9dfe1; box-shadow:0 8px 18px #353c4215; }
+.pocketbook[data-pocketbook-template="general"] .champion-road-route::after { opacity:.15; background-image:radial-gradient(#737e84 1px,transparent 1px); }
+.pocketbook[data-pocketbook-template="general"] .road-kicker { color:#657078; }
+.pocketbook[data-pocketbook-template="general"] .road-progress { color:#4d565c; }
+.pocketbook[data-pocketbook-template="general"] .road-line { background:linear-gradient(90deg,#58656d,#909ba1,#c0c7ca,#737e84,#4c5962,#a4adb2,#68757d,#424e55); }
+.pocketbook[data-pocketbook-template="general"] .gym-stop:nth-child(odd) { --gym-color:#e5e8e8; }
+.pocketbook[data-pocketbook-template="general"] .gym-stop:nth-child(odd) .gym-badge { background:#e5e8e8; }
+.pocketbook[data-pocketbook-template="general"] .gym-stop:nth-child(even) { --gym-color:#d7dcdf; }
+.pocketbook[data-pocketbook-template="general"] .gym-stop:nth-child(even) .gym-badge { background:#d7dcdf; }
+.pocketbook[data-pocketbook-template="general"] .gym-stop strong { color:#3e484e; }
+.pocketbook[data-pocketbook-template="general"] .gym-stop small,.pocketbook[data-pocketbook-template="general"] .gym-threshold { color:#68747a; }
+.pocketbook[data-pocketbook-template="general"] .gym-stop.is-cleared .gym-badge i { background:#505d64; }
+.pocketbook[data-pocketbook-template="general"] .champion-finale { background:linear-gradient(145deg,#f8f8f5,#d5dbde); color:#3f4a50; }
+.pocketbook[data-pocketbook-template="general"] .finale-star { color:#68747a; }
+.pocketbook[data-pocketbook-template="general"] .champion-finale.is-cleared { box-shadow:0 0 0 2px #87939a,0 4px 9px #3f4a5024; }
+
+.theme-route-symbol { display:grid; place-items:center; width:30px; height:30px; color:#172033; font-size:16px; font-weight:700; line-height:1; }
+.pocketbook[data-pocketbook-template="general"] .theme-route-symbol { font-size:11px; letter-spacing:-.3px; }
+.template-hero-art { position:relative; display:block; width:146px; height:82px; margin-left:auto; }
+.template-hero-art i { position:absolute; display:block; font-style:normal; }
+.template-hero-art-sports i:first-child { right:36px; bottom:2px; z-index:2; width:67px; height:67px; border-radius:50%; background:radial-gradient(circle at 30% 25%,#ffbb70,#e27634 72%,#a74524); box-shadow:inset -5px -6px 9px #56231f42,0 5px 5px #14203342; }
+.template-hero-art-sports i:first-child::before { position:absolute; inset:0; content:""; border:2px solid #20202a; border-radius:50%; background:linear-gradient(90deg,transparent 47%,#20202a 48% 50%,transparent 51%),linear-gradient(0deg,transparent 47%,#20202a 48% 50%,transparent 51%); clip-path:circle(49%); }
+.template-hero-art-sports i:nth-child(2) { right:4px; bottom:10px; z-index:1; width:45px; height:45px; border:5px solid #f2f3f5; border-radius:50%; background:linear-gradient(90deg,transparent 45%,#273148 46% 54%,transparent 55%),linear-gradient(0deg,transparent 45%,#273148 46% 54%,transparent 55%); box-shadow:0 3px 6px #1420333d; }
+.template-hero-art-sports i:nth-child(3) { right:86px; bottom:11px; width:39px; height:39px; border:2px solid #fff; border-radius:50%; background:radial-gradient(circle at 50% 50%,#d94745 0 2px,transparent 3px),linear-gradient(28deg,transparent 45%,#d94745 46% 50%,transparent 51%),linear-gradient(-28deg,transparent 45%,#d94745 46% 50%,transparent 51%),#f8f5ed; box-shadow:0 3px 6px #1420333d; }
+.template-hero-art-idol i { bottom:3px; width:48px; height:66px; border:1px solid #ffffffb0; border-radius:4px; background:linear-gradient(145deg,#b56775,#4a2d3b 58%,#1d1d22); box-shadow:0 5px 10px #1d101c66; }
+.template-hero-art-idol i::before { position:absolute; inset:10px 7px 25px; content:""; border:1px solid #ffffff90; border-radius:50%; box-shadow:0 0 0 5px #ffffff18; }
+.template-hero-art-idol i:nth-child(1) { right:61px; transform:rotate(-11deg); }
+.template-hero-art-idol i:nth-child(2) { right:31px; bottom:8px; z-index:1; transform:rotate(5deg); background:linear-gradient(145deg,#c8b2d4,#564257 58%,#26212a); }
+.template-hero-art-idol i:nth-child(3) { right:0; transform:rotate(13deg); background:linear-gradient(145deg,#dcad91,#704651 58%,#281e29); }
+.template-hero-art-general i { bottom:5px; width:53px; height:68px; border:1px solid #e1e5e7; border-left:7px solid #6c7880; border-radius:5px; background:linear-gradient(110deg,#d8dfe1,#fff 27%,#e8ecee); box-shadow:0 4px 8px #202a3333; }
+.template-hero-art-general i:nth-child(1) { right:62px; transform:rotate(-9deg); }
+.template-hero-art-general i:nth-child(2) { right:31px; z-index:1; border-left-color:#9a8580; transform:rotate(1deg); }
+.template-hero-art-general i:nth-child(3) { right:0; transform:rotate(9deg); }
+.finale-art { position:absolute; right:4px; bottom:2px; color:currentColor; font-size:28px; line-height:1; text-shadow:0 2px 4px #2223; }
+.pocketbook[data-pocketbook-template="sports"] .finale-art { font-size:25px; }
+.pocketbook[data-pocketbook-template="idol"] .finale-art { color:#a74865; }
+.pocketbook[data-pocketbook-template="general"] .finale-art { color:#69767c; font-size:21px; }
 </style>
