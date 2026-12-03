@@ -12,7 +12,7 @@ const parsed=parse(await readFile(new URL('../src/views/PocketbookView.vue',impo
 const script=parsed.descriptor.script.content
     .replace(/^import[\s\S]*?from ['"][^'"]+['"]\r?$/gm,'')
     .replace('export default','return')
-const dependencies=['BinderShare','BinderEditor','CardInfoFields','CardRegistration','CardReferenceEditor','CardDetailPanel','GymBadgePanel','CardShowcase','JourneyBackdrop','BinderCover','CollectionTracker','BOOKMARK_COLORS','coverStyle']
+const dependencies=['CollectionSprite','BinderShare','BinderEditor','CardInfoFields','CardRegistration','CardReferenceEditor','CardDetailPanel','GymBadgePanel','CardShowcase','JourneyBackdrop','BinderCover','CollectionTracker','BOOKMARK_COLORS','coverStyle']
 const component=new Function(...dependencies,script)(...dependencies.map(name=>name==='coverStyle'?()=>{}:{}))
 const marketTemplate=parsed.descriptor.template.content.split('<section class="gallery-market"')[1].split('<div class="gallery-danger">')[0]
 const renderMarket=new Function('Vue',compile('<section class="gallery-market"'+marketTemplate,{mode:'function'}).code)(Vue)

@@ -9,7 +9,7 @@ const {catalogIdFor,preferredPrice,priceKey}=await import(`data:text/javascript;
 const pocketbookSource=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),'utf8')
 const {BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(pocketbookSource).toString('base64')}`)
 const parsed=parse(await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8'))
-const script=`const BOOKMARK_COLORS=${JSON.stringify(BOOKMARK_COLORS)};\n`+parsed.descriptor.script.content.replace(/^import[\s\S]*?from ['"][^'"]+['"]\r?$/gm,'').replace('export default','const CardInfoFields = {}, BinderShare = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}, CardShowcase = {}, JourneyBackdrop = {}, GYM_ROAD = []; return')
+const script=`const BOOKMARK_COLORS=${JSON.stringify(BOOKMARK_COLORS)};\n`+parsed.descriptor.script.content.replace(/^import[\s\S]*?from ['"][^'"]+['"]\r?$/gm,'').replace('export default','const CollectionSprite = {}, CardInfoFields = {}, BinderShare = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}, CardShowcase = {}, JourneyBackdrop = {}, GYM_ROAD = []; return')
 test('price lookup uses stored catalog identity, never guessing by a user-edited name',()=>{
     assert.equal(catalogIdFor({catalogId:4,name:'내 리자몽'}),'4')
     assert.equal(catalogIdFor({image:'/api/cards/catalog/4/image?v=hash'}),'4')

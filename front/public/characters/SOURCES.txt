@@ -1,0 +1,5 @@
+Character artwork: PokeAPI/sprites, pokemon/other/official-artwork (025, 133, 151).
+Source: https://github.com/PokeAPI/sprites
+Pokemon characters and artwork belong to their respective rights holders.
+Used as decorative character artwork in the local Pocketbook concept.
+Additional artwork: 001 Bulbasaur, 004 Charmander, 007 Squirtle (same source).

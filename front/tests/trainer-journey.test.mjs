@@ -43,8 +43,8 @@ test('16 cards means two badges and Lt Surge in two more, with 44 until champion
 const view=await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8')
 const componentScript=parse(view).descriptor.script.content.replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','return')
 function registrationFixture(count,adapter){
- const names=['getJourney','BOOKMARK_COLORS','BinderShare','BinderEditor','CardRegistration','CardInfoFields','CardReferenceEditor','CollectionTracker','BinderCover','CardDetailPanel','GymBadgePanel','CardShowcase','JourneyBackdrop','coverStyle']
- const component=new Function(...names,componentScript)(getJourney,{},...Array(12).fill({}))
+ const names=['getJourney','BOOKMARK_COLORS','CollectionSprite','BinderShare','BinderEditor','CardRegistration','CardInfoFields','CardReferenceEditor','CollectionTracker','BinderCover','CardDetailPanel','GymBadgePanel','CardShowcase','JourneyBackdrop','coverStyle']
+ const component=new Function(...names,componentScript)(getJourney,{},...Array(13).fill({}))
  const notifications=[],ctx={...component.data(),cards:Array.from({length:count},(_,i)=>({id:String(i),name:'existing'})),collectionAdapter:adapter,$refs:{registration:{finish(){}}},transaction(change){change();return true},notify(...args){notifications.push(args)}}
  return {component,ctx,notifications}
 }

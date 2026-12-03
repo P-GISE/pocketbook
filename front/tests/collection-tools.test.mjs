@@ -15,7 +15,7 @@ const set={language:'ja',setCode:'sv1',setName:'セット'}
 async function view(){
     const api=await import(uri(await src('lib/pocketbook.js')))
     const catalog=await import(uri(await src('lib/cardCatalog.js')))
-    const script=(await src('views/PocketbookView.vue')).match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CardInfoFields = {}, BinderShare = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}, JourneyBackdrop = {}, CardShowcase = {}, GYM_ROAD = []; return')
+    const script=(await src('views/PocketbookView.vue')).match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CollectionSprite = {}, CardInfoFields = {}, BinderShare = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}, JourneyBackdrop = {}, CardShowcase = {}, GYM_ROAD = []; return')
     const deps={...api,...catalog,catalogKey,cardLocations,copiesFor,BinderEditor:{},CardRegistration:{},CardReferenceEditor:{},CollectionTracker:{}}
     const component=new Function(...Object.keys(deps),script)(...Object.values(deps))
     const b=newBinder()

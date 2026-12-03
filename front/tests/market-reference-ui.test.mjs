@@ -16,7 +16,7 @@ async function fixture(file){
     const source=parsed.descriptor.script.content.replace(/^import[\s\S]*?from ['"][^'"]+['"]\r?$/gm,'').replace('export default','return')
     const requests=[],accountState={user:{id:'owner-a'}}
     const deps={accountState,marketReferenceMessage,catalogIdFor,registrationRecord,priceSummary,printingLabel,recognitionSummary,coverStyle:()=>{},BOOKMARK_COLORS:{},markRaw:value=>value}
-    for(const name of ['BinderShare','BinderEditor','CardInfoFields','CardRegistration','CardReferenceEditor','CardDetailPanel','GymBadgePanel','CardShowcase','JourneyBackdrop','BinderCover','CollectionTracker'])deps[name]={}
+    for(const name of ['CollectionSprite','BinderShare','BinderEditor','CardInfoFields','CardRegistration','CardReferenceEditor','CardDetailPanel','GymBadgePanel','CardShowcase','JourneyBackdrop','BinderCover','CollectionTracker'])deps[name]={}
     deps.refreshMarketReference=options=>new Promise(resolve=>requests.push({...options,resolve}))
     const component=new Function(...Object.keys(deps),source)(...Object.values(deps))
     const ctx={...component.data(),step:3,registrationMode:'pokemon',zoomOpen:true,selectedId:'owned-a',selectedCatalogId:'tcgdex:en:sv01-001',collectionAdapter:{ownerId:'owner-a'},$refs:{dialog:{open:true},imageZoom:{open:true,close(){this.open=false}}},$axios:{get:()=>new Promise(()=>{})}}
