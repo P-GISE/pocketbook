@@ -15,7 +15,8 @@ fetch_tool 'https://api.github.com/repos/aquasecurity/trivy/releases/assets/6622
 # Only tracked HEAD content; no runner credentials, Git metadata, or untracked environment files.
 git archive --format=tar HEAD | tar -xf - -C "$scan_temp/inputs/tree"
 python3 scripts/security/prepare-inputs.py "$scan_temp"
-printf '[extend]\nuseDefault = true\n' > "$scan_temp/gitleaks.toml"
+cp scripts/security/gitleaks.toml "$scan_temp/gitleaks.toml"
+GITLEAKS_TEST_BINARY="$scan_temp/bin/gitleaks" python3 scripts/security/test_gitleaks_config.py
 export GITLEAKS_CONFIG="$scan_temp/gitleaks.toml"
 unset GITLEAKS_CONFIG_TOML || true
 leak_args=(--config "$scan_temp/gitleaks.toml" --gitleaks-ignore-path "$scan_temp/ignore" --ignore-gitleaks-allow --redact=100 --no-banner --no-color --log-level error --report-format json)

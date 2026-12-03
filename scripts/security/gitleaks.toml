@@ -1,0 +1,24 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Public Fullcomp identity-evidence SHA256 fields, not API credentials"
+condition = "AND"
+regexTarget = "match"
+paths = ['''(?:^|[/\\])backend[/\\]lib[/\\]fullcomp-expanded-map\.json$''']
+# The second expression is the exact public digest prefix cut by an existing scanner fragment.
+# Complete source digest: a8a5ec373fa866ecc8e15902a3e29c2242f85903a33b49ee9b31e186b0128938.
+regexes = [
+  '''^(?:canonicalApiSha256|printedApiSha256)"[ \t]*:[ \t]*"[0-9a-f]{64}"?$''',
+  '''^canonicalApiSha256":"a8a5ec373fa866ecc8e15902a3e29c2242f85903a33b49e$'''
+]
+
+[[rules.allowlists]]
+description = "The existing Vue API-client/conversation-ID assignment is static code"
+condition = "AND"
+regexTarget = "match"
+paths = ['''(?:^|[/\\])front[/\\]src[/\\]views[/\\]ConversationsView\.vue$''']
+regexes = ['''^this\.api,id=this\.conversation\.id\r?\n?$''']

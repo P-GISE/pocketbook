@@ -4,6 +4,8 @@
 
 현재 tracked HEAD 전체와 PR base/push before 이후 새 commit diff에서 Gitleaks 기본 규칙을 검사한다. 최초 branch·수동 실행은 최신 commit과 현재 tree만 검사한다. 저장소 ignore/allow 주석은 적용하지 않는다. 과거 전체 Git 기록·삭제된 ref·짧은 미지원 비밀번호를 안전으로 인증하지 않는다. 특히 과거 SMTP 키 R09의 폐기 여부는 별도 미해결 항목이며 이 CI 통과로 해결되지 않는다.
 
+`gitleaks.toml`은 기본 규칙을 유지하고 `generic-api-key`의 확인된 오탐만 정확한 파일 경로와 전체 match 구조의 AND 조건으로 제외한다. 대상은 Fullcomp의 공개 원문 증거 SHA-256 필드와 대화 화면의 정적 API-client/대화 ID 대입문이다. 스캐너 fragment가 자른 공개 해시 한 건은 확인된 정확한 접두값만 별도로 지정한다. 파일 전체·Git history·그 밖의 키는 제외하지 않는다. CI는 고정 스캐너로 회귀 테스트를 먼저 실행해 같은 파일의 생성된 가짜 자격증명과 다른 파일의 동일 문구가 계속 검출되는지 확인한다. 로컬 재현은 검증한 Gitleaks 8.30.1 경로를 `GITLEAKS_TEST_BINARY`에 지정하고 `python3 scripts/security/test_gitleaks_config.py`를 실행한다.
+
 Trivy는 tracked tree의 지원 manifest/lock에 개발 의존성까지 명시적으로 포함하고 High/Critical을 미수정 취약점까지 차단한다. telemetry/version check는 끄고 public DB를 내려받아 offline matching한다. ignorefile·baseline·VEX는 적용하지 않는다. 대상0개는 미판정으로 표시하며, Gradle resolved dependency·실제 JAR/APK·컨테이너 OS·XSS·권한 설계·실서비스 전체 안전을 증명하지 않는다. 그런 대상은 프로젝트별 build/platform 검사와 별도 배포 검토가 필요하다.
 
 raw secret report·diff·author metadata는 artifact나 로그에 올리지 않고 임시 디렉터리에서 삭제한다. 요약은 rule/file/line 및 의존성 대상별 개수만 출력한다. 스캐너 오류·DB 다운로드 실패도 성공으로 처리하지 않는다.
