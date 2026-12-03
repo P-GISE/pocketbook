@@ -69,6 +69,47 @@ test('busy retries POST once after retryAt then stops',async()=>{
     await done;assert.equal(calls.length,2);assert.ok(calls[1].at>=start+20)
     assert.deepEqual(calls.map(call=>call.method),['POST','POST']);assert.equal(updates.at(-1).status,'busy')
 })
+
+function earlyClock(t){
+    let now=1000
+    const timers=new Map()
+    t.mock.method(Date,'now',()=>now)
+    t.mock.method(globalThis,'setTimeout',(callback,delay)=>{const timer={callback,at:now+delay};timers.set(timer,timer);return timer})
+    t.mock.method(globalThis,'clearTimeout',timer=>timers.delete(timer))
+    t.after(()=>t.mock.restoreAll())
+    return {timers,advance:value=>{now=value},fire:timer=>{assert.ok(timer);timers.delete(timer);timer.callback()}}
+}
+
+test('a timer firing one millisecond early cannot POST before retryAt',async t=>{
+    const clock=earlyClock(t),calls=[],retryAt=1020
+    const {done}=run([],{fetchImpl:async(url,init)=>{calls.push({method:init.method,at:Date.now()});return {ok:true,json:async()=>result('busy',{retryAt:new Date(retryAt).toISOString()})}}})
+    await new Promise(setImmediate)
+    const firstDelay=[...clock.timers.values()].find(timer=>timer.at===retryAt)
+    clock.advance(retryAt-1);clock.fire(firstDelay)
+    await new Promise(setImmediate)
+    assert.equal(calls.length,1)
+    const remainingDelay=[...clock.timers.values()].find(timer=>timer.at===retryAt)
+    clock.advance(retryAt);clock.fire(remainingDelay)
+    await done
+    assert.deepEqual(calls,[{method:'POST',at:1000},{method:'POST',at:retryAt}])
+    assert.equal(clock.timers.size,0)
+})
+
+test('aborting after an early callback clears the remaining delay and prevents another retry',async t=>{
+    const clock=earlyClock(t),controller=new AbortController(),retryAt=1020
+    const {calls,done}=run([result('busy',{retryAt:new Date(retryAt).toISOString()})],{signal:controller.signal})
+    await new Promise(setImmediate)
+    const firstDelay=[...clock.timers.values()].find(timer=>timer.at===retryAt)
+    clock.advance(retryAt-1);clock.fire(firstDelay)
+    const remainingDelay=[...clock.timers.values()].find(timer=>timer.at===retryAt)
+    assert.ok(remainingDelay)
+    controller.abort();await done
+    clock.advance(retryAt);remainingDelay.callback()
+    await new Promise(setImmediate)
+    assert.equal(calls.length,1)
+    assert.equal(clock.timers.size,0)
+})
+
 test('pending never polls past its deadline and an aborted delay never polls again',async()=>{
     let calls=0
     const {done,updates}=run([],{timeoutMs:22,fetchImpl:async()=>{calls++;return {ok:true,json:async()=>result('pending')}}})

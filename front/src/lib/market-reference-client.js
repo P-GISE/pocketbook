@@ -22,7 +22,16 @@ export async function refreshMarketReference({key,ownerId,grade='raw',signal,isC
     let rejectAborted
     const aborted=new Promise((resolve,reject)=>{rejectAborted=()=>reject(new Error('aborted'))})
     controller.signal.addEventListener('abort',rejectAborted,{once:true})
-    const wait=ms=>Promise.race([new Promise(resolve=>{delayTimer=setTimeout(resolve,ms)}),aborted])
+    const wait=ms=>Promise.race([new Promise(resolve=>{
+        const due=Date.now()+ms
+        const check=()=>{
+            if(controller.signal.aborted)return
+            const remaining=due-Date.now()
+            if(remaining>0)delayTimer=setTimeout(check,remaining)
+            else resolve()
+        }
+        delayTimer=setTimeout(check,ms)
+    }),aborted])
     let method='POST',retriedBusy=false
     try {
         while(current()&&!controller.signal.aborted) {
