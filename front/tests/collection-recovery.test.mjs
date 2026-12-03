@@ -9,7 +9,7 @@ const {readCollection,newBinder,STORAGE_KEY,coverStyle,parseCollectionBackup,MAX
 const detailSource=await readFile(new URL('../src/lib/cardDetail.js',import.meta.url),'utf8')
 const {priceKey,preferredPrice}=await import(`data:text/javascript;base64,${Buffer.from(detailSource).toString('base64')}`)
 const viewSource=await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8')
-const script=`const BOOKMARK_COLORS=${JSON.stringify(BOOKMARK_COLORS)};\n`+viewSource.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CardInfoFields = {}; return')
+const script=`const BOOKMARK_COLORS=${JSON.stringify(BOOKMARK_COLORS)};\n`+viewSource.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CardInfoFields = {}, BinderShare = {}; return')
 
 function view(){
     const component=new Function('readCollection','newBinder','STORAGE_KEY','coverStyle','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','setInterval','parseCollectionBackup','MAX_BACKUP_BYTES','priceKey','preferredPrice',script)(readCollection,newBinder,STORAGE_KEY,coverStyle,{}, {},{}, {},()=>1,parseCollectionBackup,MAX_BACKUP_BYTES,priceKey,preferredPrice)

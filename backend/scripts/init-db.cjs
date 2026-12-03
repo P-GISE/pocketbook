@@ -7,6 +7,7 @@ async function initialize() {
         try {
             const sql = await fs.readFile(path.join(__dirname, '../sql/postgres/001-schema.sql'), 'utf8')
             await db.getPool().query(sql)
+            await db.getPool().query(await fs.readFile(path.join(__dirname, '../sql/postgres/002-community.sql'), 'utf8'))
             console.log(`Database ready: ${db.database}`)
         } finally { await db.close() }
         return
@@ -15,7 +16,7 @@ async function initialize() {
     try {
         await connection.query(`CREATE DATABASE IF NOT EXISTS \`${db.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`)
         await connection.query(`USE \`${db.database}\``)
-        for (const name of ['001-catalog.sql','002-import.sql','003-accounts.sql','004-personal-collections.sql']) {
+        for (const name of ['001-catalog.sql','002-import.sql','003-accounts.sql','004-personal-collections.sql','005-community.sql']) {
             const sql = await fs.readFile(path.join(__dirname, '../sql', name), 'utf8')
             for (const statement of sql.split(';').map(s => s.trim()).filter(Boolean)) await connection.query(statement)
         }

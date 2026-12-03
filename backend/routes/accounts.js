@@ -3,9 +3,10 @@ const {getPool}=require('../lib/db')
 const {createAccountStore,SESSION_MS}=require('../lib/account-store')
 const COOKIE='pocketbook_session'
 
-function createAccountRouter({store,collections,origins,now=Date.now,limit=30,secure=false}={}) {
+function createAccountRouter({store,collections,community,origins,now=Date.now,limit=30,secure=false}={}) {
     const router=express.Router(),allowed=new Set(origins),attempts=new Map()
     const token=req=>/(?:^|;\s*)pocketbook_session=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie||'')?.[1]
+    if(community)router.use('/community',require('./community').createCommunityRouter({accounts:store,community,origins,tokenForRequest:token}))
     if(collections)router.use('/collection',require('./personal-collections').createCollectionRouter({accounts:store,collections,origins,tokenForRequest:token}))
     router.use((req,res,next)=>{res.set('Cache-Control','no-store');next()})
     router.use(express.json({limit:'16kb',strict:true}))
@@ -72,7 +73,7 @@ function runtimeOptions(env=process.env) {
 let accountRouter
 function accounts(req,res,next) {
     try {
-        if(!accountRouter)accountRouter=createAccountRouter({...runtimeOptions(),store:createAccountStore({pool:getPool()}),collections:require('../lib/personal-collections').createCollectionStore({pool:getPool()})})
+        if(!accountRouter)accountRouter=createAccountRouter({...runtimeOptions(),community:require('../lib/community-store').createCommunityStore({pool:getPool()}),store:createAccountStore({pool:getPool()}),collections:require('../lib/personal-collections').createCollectionStore({pool:getPool()})})
         return accountRouter(req,res,next)
     } catch(error) {res.set('Cache-Control','no-store');next(error)}
 }

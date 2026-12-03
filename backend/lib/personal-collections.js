@@ -92,6 +92,7 @@ function createCollectionStore({pool,now=Date.now}){
                     if(!user||!session)throw fail(401,'다시 로그인해주세요.')
                     const [[current]]=await connection.execute('SELECT revision FROM user_collections WHERE user_id=? FOR UPDATE',[ownerId])
                     if(Number(current?.revision||0)!==revision)throw fail(409,'다른 곳에서 컬렉션이 변경됐어요. 최신 자료를 확인해주세요.')
+                    await require('./community-store').assertReservedCardsPresent(connection,ownerId,collection)
                     const next=revision+1
                     if(current)await connection.execute('UPDATE user_collections SET payload=?,revision=?,updated_at=? WHERE user_id=?',[raw,next,now(),ownerId])
                     else await connection.execute('INSERT INTO user_collections(user_id,revision,payload,updated_at) VALUES(?,?,?,?)',[ownerId,next,raw,now()])

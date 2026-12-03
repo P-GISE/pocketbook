@@ -12,7 +12,8 @@ var staticAssets = require('./lib/static-assets')
 
 var app = express()
 
-app.use(logger('dev'))
+logger.token('safe-path', req => req.path)
+app.use(logger(':method :safe-path :status :response-time ms - :res[content-length]', { skip: req => /^\/(?:api\/auth\/community\/shared|shared)(?:\/|%2f)/i.test(req.originalUrl) }))
 app.use('/api/auth', require('./routes/accounts').accounts)
 app.use(express.json({ limit: '3mb' }))
 
@@ -28,8 +29,8 @@ if (process.env.NODE_ENV === 'production') {
     var publicDir = path.join(__dirname, '../front/dist')
     fs.accessSync(path.join(publicDir, 'index.html'))
     app.use(staticAssets(publicDir))
-    app.get(['/', '/cards', '/catalog', '/login', '/signup', '/mypage'], function (req, res) {
-        res.sendFile(path.join(publicDir, 'index.html'), { headers: { 'Cache-Control': 'no-cache' } })
+    app.get(['/', '/cards', '/catalog', '/login', '/signup', '/mypage', '/shared/:token', '/conversations', '/conversations/:id'], function (req, res) {
+        res.sendFile(path.join(publicDir, 'index.html'), { headers: { 'Cache-Control': 'no-cache', 'Referrer-Policy': 'no-referrer' } })
     })
 } else {
     app.get('/', function (req, res) {

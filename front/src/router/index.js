@@ -4,6 +4,8 @@ import {accountState,refreshAccount} from '../lib/account-session'
 import {createAccountGuard} from '../lib/account-guard'
 
 const routes = [
+  { path: '/shared/:token', name: 'shared-binder', component: () => import('../views/SharedBinderView.vue') },
+  { path: '/conversations/:id?', name: 'conversations', meta: { requiresAuth: true }, component: () => import('../views/ConversationsView.vue') },
   { path: '/login', name: 'login', component: () => import('../views/AccountView.vue') },
   { path: '/signup', name: 'signup', component: () => import('../views/AccountView.vue') },
   { path: '/mypage', name: 'mypage', meta: { requiresAuth: true }, component: () => import('../views/AccountView.vue') },

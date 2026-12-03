@@ -66,6 +66,8 @@
             </div>
             </div>
             <div class="header-actions">
+            <BinderShare :binder="activeBinder" :adapter="collectionAdapter" :disabled="Boolean(storageError)" />
+            <router-link class="community-conversations-link" to="/conversations">카드 대화</router-link>
             <button
                 id="addBinder"
                 :disabled="Boolean(storageError)"
@@ -457,6 +459,7 @@
 
 <script>
 import BinderEditor from '@/components/pocketbook/BinderEditor.vue'
+import BinderShare from '@/components/pocketbook/BinderShare.vue'
 import CardInfoFields from '@/components/pocketbook/CardInfoFields.vue'
 import CardRegistration from '@/components/pocketbook/CardRegistration.vue'
 import CardReferenceEditor from '@/components/pocketbook/CardReferenceEditor.vue'
@@ -483,7 +486,7 @@ const BOOKMARK_COLOR_LABELS={rose:'로즈',sage:'세이지',sky:'스카이',lave
 export default {
     name: 'PocketbookView',
     props: { collectionAdapter: { type: Object, default: null } },
-    components: { BinderEditor, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker },
+    components: { BinderEditor, BinderShare, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker },
     data() {
         return {
             cards: [],
@@ -1526,4 +1529,15 @@ header a.logo {
 .collection .drawer-pagination { display:flex; align-items:center; justify-content:center; gap:8px; padding-top:10px; min-height:40px; flex-shrink:0; }
 .collection .drawer-pagination button { flex:0 0 auto; min-width:42px; min-height:44px; width:auto; padding:5px 8px; font-size:11px; line-height:1.2; white-space:nowrap; margin:0; }
 .collection .drawer-pagination > span { flex:0 0 auto; min-width:34px; font-size:11px; line-height:1.2; white-space:nowrap; text-align:center; }
+.pocketbook > header .header-actions { flex-wrap:wrap; min-width:0; max-width:100%; }
+@media(max-width:1179px) {
+    .pocketbook > header { flex-wrap:wrap; }
+    .pocketbook > header .header-actions { margin-left:auto; }
+}
+@media(min-width:1180px) {
+    .pocketbook > header { grid-template-columns:minmax(0,1fr) auto; }
+    .pocketbook > header .binder-toolbar-group { grid-column:1; }
+    .pocketbook > header .binder-toolbar-group .binder-view-controls { position:static; transform:none; margin-right:16px; }
+    .pocketbook > header .header-actions { grid-column:2; }
+}
 </style>

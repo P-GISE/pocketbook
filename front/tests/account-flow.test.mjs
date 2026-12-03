@@ -2,10 +2,12 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 const source=await readFile(new URL('../src/views/AccountView.vue',import.meta.url),'utf8')
+const communitySource=await readFile(new URL('../src/lib/community-api.js',import.meta.url),'utf8')
+const {communityReturnPath}=await import('data:text/javascript;base64,'+Buffer.from(communitySource).toString('base64'))
 const script=source.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace('export default','return')
 function accountContext(api,user=null){
     const calls=[],users=[],state={user}
-    const component=new Function('accountClient','accountState','refreshAccount','setAccount',script)(api,state,()=>{},value=>{state.user=value;users.push(value)})
+    const component=new Function('accountClient','accountState','refreshAccount','setAccount','communityReturnPath',script)(api,state,()=>{},value=>{state.user=value;users.push(value)},communityReturnPath)
     const context={...component.data(),...component.methods,mode:'mypage',
         $route:{query:{redirect:'/mypage'}},$router:{push:async path=>calls.push(path),replace:async path=>calls.push(path)},
         run(operation){this.pending=component.methods.run.call(this,operation);return this.pending}}
@@ -19,6 +21,15 @@ for(const mode of ['signup','login'])test(mode==='signup'?'signup completion ope
     assert.deepEqual(calls,[mode==='signup'?'/login':'/'])
     assert.deepEqual(users,[mode==='signup'?null:{id:'new'}])
     if(mode==='signup')assert.match(context.notice,/회원가입/)
+})
+test('login restores a selected shared card and signup preserves its return route',async()=>{
+    for(const mode of ['login','signup']){
+        const {context,calls}=accountContext({login:async()=>({user:{id:'new'}}),register:async()=>({user:{id:'new'}})})
+        Object.assign(context,{mode,password:'test-password',passwordConfirm:'test-password'})
+        context.$route.query.redirect='/shared/token?card=card-1'
+        context.submitAuth();await context.pending
+        assert.deepEqual(calls,[mode==='login'?'/shared/token?card=card-1':{path:'/login',query:{redirect:'/shared/token?card=card-1'}}])
+    }
 })
 
 test('profile sends the entered changes and adopts the server-confirmed user',async()=>{

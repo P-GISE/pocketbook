@@ -72,7 +72,7 @@
                 </template>
                 <template v-else>
                     <div class="account-tabs" aria-label="로그인 또는 회원가입">
-                        <router-link to="/login" :class="{active:mode==='login'}">로그인</router-link><router-link to="/signup" :class="{active:mode==='signup'}">회원가입</router-link>
+                        <router-link :to="{path:'/login',query:$route.query}" :class="{active:mode==='login'}">로그인</router-link><router-link :to="{path:'/signup',query:$route.query}" :class="{active:mode==='signup'}">회원가입</router-link>
                     </div>
                     <form @submit.prevent="submitAuth">
                         <fieldset :disabled="busy">
@@ -90,6 +90,7 @@
 </template>
 <script>
 import {accountClient,accountState,refreshAccount,setAccount} from '@/lib/account-session'
+import {communityReturnPath} from '@/lib/community-api'
 export default {
     name:'AccountView',
     data:()=>({state:accountState,email:'',nickname:'',password:'',passwordConfirm:'',profilePassword:'',currentPassword:'',newPassword:'',newPasswordConfirm:'',deletePassword:'',deleteConfirmation:'',showDelete:false,busy:false,error:'',notice:'',alive:true}),
@@ -114,15 +115,15 @@ export default {
         },
         submitAuth(){
             if(this.mode==='signup'&&this.password!==this.passwordConfirm){this.error='비밀번호가 일치하지 않습니다.';return}
-            const signup=this.mode==='signup',body={email:this.email,password:this.password,nickname:this.nickname}
+            const signup=this.mode==='signup',body={email:this.email,password:this.password,nickname:this.nickname},returnPath=communityReturnPath(this.$route.query.redirect)
             this.run(async()=>{
                 const data=await accountClient[signup?'register':'login'](body)
                 if(signup){
                     setAccount(null)
-                    if(this.alive){await this.$router.replace('/login');this.email=body.email;this.notice='회원가입이 완료됐어요. 로그인해주세요.'}
+                    if(this.alive){await this.$router.replace(returnPath==='/'?'/login':{path:'/login',query:{redirect:returnPath}});this.email=body.email;this.notice='회원가입이 완료됐어요. 로그인해주세요.'}
                 }else{
                     setAccount(data.user)
-                    if(this.alive)await this.$router.replace('/')
+                    if(this.alive)await this.$router.replace(returnPath)
                 }
             })
         },
