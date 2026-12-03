@@ -200,6 +200,7 @@
                             </div>
                         </div>
                         <div class="book-stage" role="region" aria-label="바인더 페이지 · 좁은 화면에서는 좌우로 이동할 수 있습니다" tabindex="0" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
+                        <CollectionSprite class="stage-companion" />
                         <button type="button" class="book-side-arrow book-side-prev" :disabled="bookPosition === -1 || !!pageTurn" aria-label="이전 페이지" @click="turnPage(-1)">‹</button>
                         <button type="button" class="book-side-arrow book-side-next" :disabled="bookPosition === spreadCount || !!pageTurn" aria-label="다음 페이지" @click="turnPage(1)">›</button>
                         <div
@@ -464,6 +465,7 @@ import CardInfoFields from '@/components/pocketbook/CardInfoFields.vue'
 import CardRegistration from '@/components/pocketbook/CardRegistration.vue'
 import CardReferenceEditor from '@/components/pocketbook/CardReferenceEditor.vue'
 import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
+import CollectionSprite from '@/components/CollectionSprite.vue'
 import {correctCardReference} from '@/lib/cardCatalog'
 import {catalogKey,copiesFor,locationsByCard} from '@/lib/collectionTools'
 import { catalogIdFor, priceKey, preferredPrice } from '@/lib/cardDetail'
@@ -486,7 +488,7 @@ const BOOKMARK_COLOR_LABELS={rose:'로즈',sage:'세이지',sky:'스카이',lave
 export default {
     name: 'PocketbookView',
     props: { collectionAdapter: { type: Object, default: null } },
-    components: { BinderEditor, BinderShare, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker },
+    components: { CollectionSprite, BinderEditor, BinderShare, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker },
     data() {
         return {
             cards: [],
@@ -1540,4 +1542,8 @@ header a.logo {
     .pocketbook > header .binder-toolbar-group .binder-view-controls { position:static; transform:none; margin-right:16px; }
     .pocketbook > header .header-actions { grid-column:2; }
 }
+</style>
+<style scoped>
+.book-stage > .stage-companion { position:absolute;right:18px;bottom:18px;z-index:5;width:clamp(66px,7vw,112px);height:clamp(72px,8vw,124px); }
+@media(max-width:900px){.book-stage > .stage-companion{right:2px;bottom:4px;width:56px;height:62px;}}
 </style>
