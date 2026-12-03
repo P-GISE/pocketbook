@@ -68,3 +68,65 @@ dataset/
 상태별 가격 근거가 확보되기 전에는 자체 추정가를 임의 숫자로 채우지 않는다.
 
 모델 후보와 확인되지 않은 항목은 [자체 서버 모델 조사](self-hosted-grading-readiness-20261203.md)에 정리했다.
+
+## 오프라인 반입 도구
+
+`backend/scripts/grading-dataset.cjs`는 외부 서비스·DB·모델을 사용하지 않고 명시한 로컬 폴더만 읽는다. 기존 백엔드 의존성을 설치한 환경에서 실행한다.
+
+```powershell
+# 아직 존재하지 않는 폴더를 지정한다. 사진이나 등급을 생성하지 않는다.
+node backend/scripts/grading-dataset.cjs init C:/card-dataset
+# 출력된 실물 ID 폴더에 실제 사진을 넣고 SHA-256·해상도를 확인한다.
+node backend/scripts/grading-dataset.cjs inspect C:/card-dataset card-실물ID/front.jpg
+# 작성 중인 구조 검사 / 사람 검수 후 반입 검사
+node backend/scripts/grading-dataset.cjs validate C:/card-dataset --draft
+node backend/scripts/grading-dataset.cjs validate C:/card-dataset
+```
+
+`init`은 새 폴더에 `dataset.json`과 실물 ID별 `labels.json` 초안만 만든다. 기존 폴더는 비어 있어도 덮어쓰지 않는다. `inspect`는 실제 JPEG/PNG/WebP 바이트의 해시·폭·높이·형식·메타데이터 존재 여부를 JSON으로 반환하며 사진을 수정하지 않는다. `validate`는 파일을 바꾸지 않고 결과 JSON을 표준 출력으로 내보내며, 오류가 있으면 종료 코드가 1이다. 원본 폴더를 다른 프로세스가 동시에 수정하지 않는 상태에서 실행한다.
+
+### 파일 계약 v1
+
+`dataset.json`은 `{"schemaVersion":1,"cards":["card-실물ID/labels.json"]}` 형식이다. 같은 실물 ID를 여러 라벨 파일로 나누지 않는다. 모든 사진은 해당 카드의 `split`을 공유한다. `labels.json`의 항목은 다음과 같다.
+
+| 항목 | 작성 기준 |
+|---|---|
+| `schemaVersion`, `physicalCardId`, `catalogId` | 버전 1, 실물 고유 ID, 판본 ID 또는 `null`. 실물 ID를 판본 ID로 재사용하지 않는다. |
+| `split` | 초안은 `unassigned`, 검수본은 `train` / `validation` / `test` 중 하나. 도구가 임의 분할하지 않는다. |
+| `rights` | `trainingAllowed: true`와 사진 사용·학습 권리 근거인 `basis`. 실제 권리 확인은 담당자가 한다. |
+| `review` | `status: reviewed`, 비어 있지 않은 `reviewerId`, `reviewedAt` 날짜 `YYYY-MM-DD`. 불확실한 판정은 `uncertain`으로 남기고 재검수한다. |
+| `capture` | `device`, `lighting`, `sleeve` (`none` / `sleeve` / `toploader` / `unknown`). |
+| `images` | 사진별 아래 계약을 담은 배열. 실제 사진이 없는 초안은 빈 배열이다. |
+
+사진별 항목:
+
+```json
+{
+  "imageId": "front-straight",
+  "side": "front",
+  "view": "straight",
+  "file": "front.jpg",
+  "sha256": "inspect가 반환한 실제 64자리 해시로 교체",
+  "width": 0,
+  "height": 0,
+  "wholeCardVisible": true,
+  "assessment": "uncertain",
+  "reason": "사람이 아직 판정하지 않은 초안",
+  "findings": []
+}
+```
+
+위 예시는 **유효한 검수 완료 표본이 아니다**. `width`·`height`·`sha256`은 `inspect` 결과를 그대로 옮기고 관측·판정 항목은 사람이 작성한다. `side`는 `front`/`back`, `view`는 `straight`/`angled`/`detail`이다. 확대 사진(`detail`)에는 같은 실물·같은 면의 전체 사진을 가리키는 `parentImageId`가 필요하다. `file`은 해당 `labels.json` 폴더 기준 상대 경로다.
+
+`assessment`는 `no_damage_observed`(관측 범위에서 손상 없음), `damage_observed`, `unobservable`, `uncertain`을 구분한다. 관측 불가·불확실에는 `reason`이 필요하며 관측 불가를 정상 카드로 바꾸지 않는다. `damage_observed`에는 하나 이상의 손상 영역이 필요하다. `findings` 예시는 `{"kind":"scratch","severity":"minor","region":{"box":[120,80,30,10]}}`이다. 좌표는 회전·리사이즈하지 않은 파일의 원본 픽셀 기준이며 `box`는 `[x,y,width,height]`, 다각형은 `{"polygon":[[x1,y1],[x2,y2],[x3,y3]]}`이다. 영역은 사진 범위 안에 있어야 한다. 종류는 `scratch`, `whitening`, `corner_damage`, `edge_wear`, `crease`, `stain`, `dent`, 심각도는 관측 기준을 합의한 `minor`/`moderate`/`severe`만 사용한다. 이는 가격이나 자체 등급이 아니다.
+
+### 반입 판정과 한계
+
+- 검수 모드는 앞·뒷면 정면과 적어도 한 장의 사광 사진, 권리·검수자·촬영 조건·분할을 요구한다. 정면 사진은 사람이 `wholeCardVisible`을 확인해야 한다. 사진 적합성 실패 사례도 `unobservable` 등으로 명시해 보존할 수 있다.
+- 실제 바이트의 SHA-256·해상도를 라벨과 비교하고, 같은 사진의 중복 사용·분할 간 유출, 중복 실물 ID, 잘못된 파일 형식·잘린 파일·범위 밖 영역을 거부한다. 서로 다른 사진에 찍힌 동일 실물을 자동 식별하지 못하므로 실물 ID 관리는 사람이 해야 한다.
+- EXIF/XMP/IPTC가 남은 파일은 검수 모드에서 거부한다. 위치정보 등이 있는 보관용 원본은 별도 비공개 위치에 보존하고, 불필요한 메타데이터를 제거한 학습 반입본의 실제 해시를 기록한다. 도구는 원본을 지우거나 재인코딩하지 않는다.
+- 심볼릭 링크·디렉터리 접합점·하드 링크, 절대 경로·`..`·드라이브/스트림 경로를 거부한다. 파일 하나당 JSON 1MiB·사진 25MiB/2천만 픽셀, 카드별 사진 12장/사진별 영역 200개, 매니페스트 1천 실물까지 처리한다. 더 큰 반입은 실물 분할 기준을 보존해 여러 배치로 나누고, 배치 간 중복도 별도로 확인한다.
+- `--draft`의 성공은 초안 구조 검사일 뿐이다. 검수 모드의 `readyForDatasetReview: true`도 **파일 계약을 만족했다는 뜻**이며 정답 라벨의 진실성·권리 자체·정확도·충분한 표본 수를 인증하지 않는다. `modelTrained`는 항상 `false`다. 중앙정렬 측정과 네 모서리·네 변 각각의 판정 일치도는 별도 사람이 검수해야 한다.
+- 경로·바이트 해시 검사는 한 번 실행한 매니페스트 범위다. 파일을 다시 인코딩한 근사 중복, 다른 촬영본의 동일 실물, 매니페스트 밖의 기존 학습 데이터와 중복은 현재 자동 검출하지 않는다. 검수된 데이터셋 전체를 한 매니페스트로 점검하는 것이 기본이다.
+
+도구 검증에는 임시 생성한 작은 JPEG만 사용했다. 실제 감정용 데이터 확보·모델 학습·가격 추정은 수행하지 않았다.
