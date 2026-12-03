@@ -1,5 +1,5 @@
 <template>
-    <div class="pocketbook">
+    <div class="pocketbook" :data-pocketbook-template="pocketbookTemplate">
         <Teleport to="body">
                 <span v-if="activeBinderLabel" class="binder-name-preview" :style="{ left: activeBinderLabel.left + 'px', top: activeBinderLabel.top + 'px' }" aria-hidden="true">{{ activeBinderLabel.name }}</span>
         </Teleport>
@@ -14,15 +14,15 @@
             <section class="champion-road" aria-labelledby="champion-road-title">
                 <div class="champion-road-hero">
                     <div class="champion-road-intro">
-                        <span class="champion-road-kicker">KANTO · TRAINER'S JOURNEY</span>
+                        <span class="champion-road-kicker">{{ themePresentation.kicker }}</span>
                         <div class="champion-road-heading">
-                            <h1 id="champion-road-title">챔피언 로드</h1>
-                            <p>카드를 모으며 관동의 체육관에 도전해요</p>
+                            <h1 id="champion-road-title">{{ themePresentation.title }}</h1>
+                            <p>{{ themePresentation.subtitle }}</p>
                         </div>
                         <div class="champion-road-cta-row">
                             <BinderShare :binder="activeBinder" :adapter="collectionAdapter" :disabled="Boolean(storageError)" />
                             <router-link class="community-conversations-link" to="/conversations">카드 대화</router-link>
-                            <button id="upload" type="button" class="champion-road-cta" :disabled="registrationPending || Boolean(storageError)" @click="$refs.registration.open()">카드 모으기 <span aria-hidden="true">↗</span></button>
+                            <button id="upload" type="button" class="champion-road-cta" :disabled="registrationPending || Boolean(storageError)" @click="$refs.registration.open()">{{ themePresentation.action }} <span aria-hidden="true">↗</span></button>
                             <button id="addBinder" type="button" class="champion-road-cta" :disabled="Boolean(storageError)" @click="$refs.editor.open()"><span aria-hidden="true">＋</span> 새 바인더</button>
                             <button type="button" class="champion-road-cta" :disabled="loading || Boolean(storageError)" @click="$refs.tracker.open()">수집 관리 <span aria-hidden="true">↗</span></button>
                         </div>
@@ -45,9 +45,12 @@
                     <div class="champion-road-artwork">
                         <span class="champion-road-count"><strong>{{ cards.length }}</strong><small>COLLECTED</small></span>
                         <div class="champion-art" aria-hidden="true">
+                            <template v-if="pocketbookTemplate === 'pokemon'">
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" />
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="" />
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="" />
+                            </template>
+                            <span v-else class="template-hero-art" :class="'template-hero-art-' + pocketbookTemplate"><i></i><i></i><i></i></span>
                         </div>
                     </div>
                     <span class="hero-orbit hero-orbit-one" aria-hidden="true">✦</span>
@@ -179,8 +182,8 @@
                             </div>
                         </div>
                         <div class="book-stage" role="region" aria-label="바인더 페이지 · 좁은 화면에서는 좌우로 이동할 수 있습니다" tabindex="0" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
-                        <JourneyBackdrop :card-count="cards.length" :closed="bookPosition === -1 || bookPosition === spreadCount" />
-                        <CollectionSprite class="stage-companion" />
+                        <JourneyBackdrop v-if="pocketbookTemplate === 'pokemon'" :card-count="cards.length" :closed="bookPosition === -1 || bookPosition === spreadCount" />
+                        <CollectionSprite v-if="pocketbookTemplate === 'pokemon'" class="stage-companion" />
                         <button type="button" class="book-side-arrow book-side-prev" :disabled="bookPosition === -1 || !!pageTurn" aria-label="이전 페이지" @click="turnPage(-1)">‹</button>
                         <button type="button" class="book-side-arrow book-side-next" :disabled="bookPosition === spreadCount || !!pageTurn" aria-label="다음 페이지" @click="turnPage(1)">›</button>
                         <div
@@ -301,7 +304,7 @@
                     </section>
                     <aside class="collection-sidebar" aria-label="카드 정보와 체육관 배지">
                         <CardDetailPanel :selected-card="selectedCard" @open-detail="openImageZoom" />
-                        <GymBadgePanel :gyms="gymRoad" :card-count="cards.length"
+                        <GymBadgePanel :collection-template="pocketbookTemplate" :gyms="gymRoad" :card-count="cards.length"
                             :next-gym="nextGym" :unlocked-gym-count="unlockedGymCount" />
                     </aside>
                 </div>
@@ -525,6 +528,7 @@ import { GYM_ROAD, getJourney } from '@/lib/trainerJourney'
 import BinderCover from '@/components/pocketbook/BinderCover.vue'
 import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
 import CollectionSprite from '@/components/CollectionSprite.vue'
+import {pocketbookTemplate,templatePresentation} from '@/lib/pocketbook-template'
 import {correctCardReference} from '@/lib/cardCatalog'
 import {catalogKey,copiesFor,locationsByCard} from '@/lib/collectionTools'
 import { auctionRegister, verifiedAuctions } from '@/lib/verifiedAuctions'
@@ -585,6 +589,8 @@ export default {
         }
     },
     computed: {
+        pocketbookTemplate() { return pocketbookTemplate.value },
+        themePresentation() { return templatePresentation(this.pocketbookTemplate) },
         marketOwnerId() { return accountState.user?.id || null },
         activeBinderLabel() { return this.hoveredBinder || this.focusedBinder },
         gymRoad() { return GYM_ROAD },

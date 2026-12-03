@@ -1,16 +1,17 @@
 <template>
     <section class="champion-road-route" aria-labelledby="gym-heading">
         <div class="road-topline">
-            <div><span class="road-kicker">YOUR KANTO ROUTE</span><h2 id="gym-heading">체육관 배지</h2></div>
-            <span class="road-progress" :aria-label="'체육관 배지 ' + unlockedGymCount + '개 획득'">{{ unlockedGymCount }} / {{ gyms.length }}</span>
+            <div><span class="road-kicker">{{ presentation.routeKicker }}</span><h2 id="gym-heading">{{ presentation.routeTitle }}</h2></div>
+            <span class="road-progress" :aria-label="presentation.routeTitle + ' ' + unlockedGymCount + '개 달성'">{{ unlockedGymCount }} / {{ gyms.length }}</span>
         </div>
-        <div class="sidebar-scroll gym-scroll" tabindex="0" role="region" aria-label="체육관 도전 진행 상황">
-            <div class="gym-route" role="list" aria-label="관동 체육관 배지 진행 상황">
-                <div v-for="gym in gyms" :key="gym.leader" role="listitem">
+        <div class="sidebar-scroll gym-scroll" tabindex="0" role="region" :aria-label="presentation.routeAriaLabel">
+            <div class="gym-route" role="list" :aria-label="presentation.routeAriaLabel">
+                <div v-for="gym in stops" :key="gym.leader" role="listitem">
                     <details class="gym-stop" :class="['gym-'+gym.type,{ 'is-cleared': cardCount >= gym.threshold }]">
-                        <summary :title="gym.leader + ' 체육관 · ' + gym.badge + ' · 카드 ' + gym.threshold + '장'" :aria-label="gym.leader + ' · ' + gym.badge + ' · 카드 ' + gym.threshold + '장 · ' + (cardCount >= gym.threshold ? '획득' : '미획득')">
+                        <summary :title="gym.leader + (collectionTemplate === 'pokemon' ? ' 체육관' : '') + ' · ' + gym.badge + ' · 카드 ' + gym.threshold + '장'" :aria-label="gym.leader + ' · ' + gym.badge + ' · 카드 ' + gym.threshold + '장 · ' + (cardCount >= gym.threshold ? '획득' : '미획득')">
                             <span class="gym-badge">
-                                <img :src="gym.sprite" alt="" loading="lazy" />
+                                <img v-if="collectionTemplate === 'pokemon'" :src="gym.sprite" alt="" loading="lazy" />
+                                <span v-else class="theme-route-symbol" aria-hidden="true">{{ gym.symbol }}</span>
                                 <i aria-hidden="true">{{ cardCount >= gym.threshold ? '✓' : '−' }}</i>
                             </span>
                             <strong>{{ gym.leader }}</strong>
@@ -20,16 +21,17 @@
                     </details>
                 </div>
             </div>
-            <p class="criteria-note">배지는 카드 {{ gyms[0]?.threshold }}장마다 · 챔피언은 {{ journey.championTarget }}장부터</p>
-            <p class="road-next"><template v-if="nextGym">다음 배지까지 {{ nextGym.threshold - cardCount }}장</template><template v-else>모든 체육관 배지 획득</template></p>
+            <p class="criteria-note">{{ collectionTemplate === 'pokemon' ? '배지는' : '단계는' }} 카드 {{ gyms[0]?.threshold }}장마다 · {{ presentation.finaleTitle }}은 {{ journey.championTarget }}장부터</p>
+            <p class="road-next"><template v-if="nextStop">다음 {{ collectionTemplate === 'pokemon' ? '배지' : '단계' }}까지 {{ nextStop.threshold - cardCount }}장</template><template v-else>{{ collectionTemplate === 'pokemon' ? '모든 체육관 배지 획득' : '모든 수집 단계 달성' }}</template></p>
             <div class="champion-finale" :class="{ 'is-cleared': journey.isChampion }">
                 <span class="finale-star" aria-hidden="true">✦</span>
                 <div class="finale-info">
-                    <small>FINAL BATTLE</small>
-                    <div class="finale-count"><strong>챔피언</strong><span>{{ cardCount }} / {{ journey.championTarget }}장</span></div>
-                    <small>{{ journey.isChampion ? '챔피언 달성' : '달성까지 ' + journey.championRemaining + '장' }}</small>
+                    <small>{{ presentation.finaleKicker }}</small>
+                    <div class="finale-count"><strong>{{ presentation.finaleTitle }}</strong><span>{{ cardCount }} / {{ journey.championTarget }}장</span></div>
+                    <small>{{ journey.isChampion ? presentation.finaleTitle + ' 달성' : '달성까지 ' + journey.championRemaining + '장' }}</small>
                 </div>
-                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png" alt="" loading="lazy" />
+                <img v-if="collectionTemplate === 'pokemon'" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png" alt="" loading="lazy" />
+                <span v-else class="finale-art" aria-hidden="true">{{ presentation.finaleMark }}</span>
             </div>
         </div>
     </section>
@@ -38,13 +40,18 @@
 <script setup>
 import { computed } from 'vue'
 import { getJourney } from '@/lib/trainerJourney'
+import {templatePresentation,templateRoute} from '@/lib/pocketbook-template'
 const props = defineProps({
     gyms: { type: Array, required: true },
     cardCount: { type: Number, required: true },
     nextGym: { type: Object, default: null },
-    unlockedGymCount: { type: Number, required: true }
+    unlockedGymCount: { type: Number, required: true },
+    collectionTemplate: { type: String, default: 'pokemon' }
 })
 const journey = computed(() => getJourney(props.cardCount))
+const presentation = computed(() => templatePresentation(props.collectionTemplate))
+const stops = computed(() => templateRoute(props.collectionTemplate,props.gyms))
+const nextStop = computed(() => stops.value.find(stop => props.cardCount < stop.threshold))
 </script>
 
 <style scoped>
