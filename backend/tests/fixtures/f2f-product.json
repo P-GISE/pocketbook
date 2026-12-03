@@ -1,0 +1,35 @@
+{
+  "id": "gid://shopify/Product/14998449553780",
+  "source": {
+    "title": "Gengar - 050/088 - Rare [me03-050] [Holo]",
+    "handle": "gengar-050088-rare-me03-050-holo",
+    "Language": "English",
+    "General_Card_Language": "English",
+    "product_type": "Singles",
+    "Game Type": [
+      "Pokémon"
+    ],
+    "Set": "Perfect Order",
+    "Card Name": "Gengar",
+    "Collector Number": "050/088",
+    "Finish": "Holo",
+    "Rarity": "Rare",
+    "Edition": [],
+    "publishedF2FSell": 1,
+    "variants": [
+      {
+        "id": "gid://shopify/ProductVariant/54153918284148",
+        "selectedOptions": [
+          {
+            "name": "Condition",
+            "value": "NM"
+          }
+        ],
+        "sellPrice": 1.23,
+        "price": 99.99,
+        "inventoryQuantity": 0
+      }
+    ],
+    "General_PreOrder_Availability": "Available"
+  }
+}

@@ -1,0 +1,238 @@
+[
+  {
+    "catalogKey": "tcgdex:en:swsh7-169",
+    "language": "en",
+    "name": "Flareon V",
+    "setCode": "swsh7",
+    "setName": "Evolving Skies",
+    "printedNumber": "169",
+    "printedTotal": "203",
+    "finish": "h",
+    "productId": 8334,
+    "conditionId": 1054,
+    "condition": "NM - Near Mint",
+    "sourceURL": "https://foilcitycards.com/products/flareon-v-full-art-169-203-evolving-skies/",
+    "sourceTitle": "Flareon V (Full Art) - 169/203 (Evolving Skies)",
+    "languageProof": {
+      "productUrl": "https://foilcitycards.com/products/flareon-v-full-art-169-203-evolving-skies/",
+      "merchantTitle": "Flareon V (Full Art) - 169/203 (Evolving Skies)",
+      "imageUrl": "https://foilcitycards.com/site/assets/files/8334/1600_-_2026-09-24t150439_884.600x0.jpg",
+      "imageAlt": "Flareon V (Full Art) - 169/203 (Evolving Skies)",
+      "observedAt": "2026-11-30T04:08:20.234621+00:00",
+      "productId": "8334",
+      "imageFile": "swsh7-169.jpg",
+      "language": "English",
+      "printedName": "Flareon V",
+      "printedCollectorNumber": "169/203",
+      "printedLanguageMark": "Evolving Skies set symbol; no EN mark",
+      "visualEnglishEvidence": "Flaming Breath; Scorching Column; V rule",
+      "status": "verified_match",
+      "productIdSource": "Public product-page button and const productId; not inferred from image path",
+      "expectedCollectorNumber": "169/203",
+      "productTitleMatchedToImageAlt": true,
+      "imageSha256": "41d3362de3a41f047a06743776784b165a9220a4036daaf69baf2d6c39f22eee"
+    },
+    "primary": {
+      "id": "swsh7-169",
+      "setId": "swsh7",
+      "localId": "169",
+      "sourcePath": "data/Sword & Shield/Evolving Skies/169.ts",
+      "sourceSha256": "7f46829ffd1a0f7378da1b2edb53bb1ce5c27f29a0eafd3765d1b2a30923da94",
+      "nativeLiteralNameEn": "Flareon V",
+      "nativeLiteralRarity": "Ultra Rare",
+      "category": "Pokemon",
+      "energyType": null,
+      "variantsLiteral": "[\n\t\t{\n\t\t\ttype: 'holo',\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 574227,\n\t\t\t\ttcgplayer: 246721\n\t\t\t}\n\t\t},\n\t]",
+      "variantEntries": [
+        {
+          "type": "holo",
+          "size": null,
+          "stampLiteral": null,
+          "foilLiteral": null,
+          "subtypeLiteral": null,
+          "propertyKeys": [
+            "type",
+            "thirdParty"
+          ]
+        }
+      ],
+      "legacyVariantFlags": null,
+      "variantModel": "typed-array",
+      "set": {
+        "path": "data/Sword & Shield/Evolving Skies.ts",
+        "sha256": "b1735a6ea5ad54a0f83c1bd746a813d63784949ebf600d33c99179a0eeefee2c",
+        "nameEn": "Evolving Skies",
+        "officialCountLiteral": "203"
+      },
+      "mapNameForComparisonOnly": "Flareon V",
+      "mapRarityForComparisonOnly": "Ultra Rare",
+      "mapVariantCodesForComparisonOnly": [
+        [
+          "h",
+          574227
+        ]
+      ]
+    },
+    "sourceObservation": {
+      "url": "https://foilcitycards.com/products/flareon-v-full-art-169-203-evolving-skies/",
+      "httpStatus": 200,
+      "requestedAt": "2026-11-30T04:08:12.617092+00:00",
+      "observedAt": "2026-11-30T04:08:13.719579+00:00",
+      "sha256": "775addedebdc06b0dfb0fdb2f50752537cc8f99eba9c838d689533961e6c5be3",
+      "file": "/home/ubuntu/pb-market-expand-c-en-20261130/foilcity-additional/details/swsh7-169.html"
+    },
+    "independentVisualReview": {
+      "reviewer": "foil_image_qa_c",
+      "scenarioId": "VIS-swsh7-169",
+      "reviewedAt": "2026-11-30T04:09:54.193435Z",
+      "verdict": "PASS_IDENTITY",
+      "imageSha256": "41d3362de3a41f047a06743776784b165a9220a4036daaf69baf2d6c39f22eee",
+      "caveats": [
+        "Image identity only; no authentication of physical item, condition, scale or measured foil response",
+        "Typed primary holo variant supplies finish evidence; photo appearance is not sufficient alone"
+      ]
+    },
+    "canonicalArtworkReview": {
+      "catalogKey": "tcgdex:en:swsh7-169",
+      "sourceReviewVerdict": "PASS_IDENTITY",
+      "sourceIdentityVerdict": "PASS_IDENTITY",
+      "verdict": "PASS_ARTWORK",
+      "reviewedAt": "2026-11-30T04:11:39.2130924Z",
+      "sourceImageSha256": "41d3362de3a41f047a06743776784b165a9220a4036daaf69baf2d6c39f22eee",
+      "canonicalThumbnailSha256": "52b2529be1272fc92911ce3416d3968be881bbaada083afa02aec6ac36e795c9",
+      "canonicalOriginalSourceSha256": "0c1f869cfc5bbeb6d71c0d9fca39fdd81804c6c9e3175b295b9d87e7becee38e",
+      "canonicalOriginalSourceURL": "https://assets.tcgdex.net/en/swsh/swsh7/169/high.webp",
+      "canonicalProvenance": "Existing readonly verified reference index; no fresh official GET",
+      "artifact": "contacts/contact-054.jpg",
+      "artifactSha256": "2b6a1d2059441b7157a199ab471e402d2ab359961d8f9fbe42f985e034eab871",
+      "exactInvocation": "view_image(path='C:\\Users\\HP\\.codex\\worktrees\\pocketbook-market-bulk-review\\pocketbook\\.omo\\evidence\\market-expansion-20261130c\\foil-visual/contacts/contact-054.jpg')",
+      "observedMatch": "Matching subject pose, composition, background artwork, border, English name and rules layout; no artwork or language mismatch seen",
+      "caveats": "Canonical thumbnail is lower resolution; fine collector-number proof comes from separately inspected source original and primary metadata. Not physical authenticity, size, finish-response or condition certification."
+    },
+    "literalSourceTitleReview": {
+      "review": "foilcity-source-title-finite-20261130",
+      "sourceTitle": "Flareon V (Full Art) - 169/203 (Evolving Skies)",
+      "canonicalName": "Flareon V",
+      "printedNumber": "169/203",
+      "imageSha256": "41d3362de3a41f047a06743776784b165a9220a4036daaf69baf2d6c39f22eee"
+    }
+  },
+  {
+    "catalogKey": "tcgdex:en:sv08.5-159",
+    "language": "en",
+    "name": "Sandy Shocks ex",
+    "setCode": "sv08.5",
+    "setName": "Prismatic Evolutions",
+    "printedNumber": "159",
+    "printedTotal": "131",
+    "finish": "h",
+    "productId": 9690,
+    "conditionId": 1054,
+    "condition": "NM - Near Mint",
+    "sourceURL": "https://foilcitycards.com/products/sandy-shock-ex-159-131-prismatic-evolutions/",
+    "sourceTitle": "Sandy Shock EX - 159/131 (Prismatic Evolutions)",
+    "languageProof": {
+      "productUrl": "https://foilcitycards.com/products/sandy-shock-ex-159-131-prismatic-evolutions/",
+      "merchantTitle": "Sandy Shock EX - 159/131 (Prismatic Evolutions)",
+      "imageUrl": "https://foilcitycards.com/site/assets/files/9690/images_-_2026-10-07t164055_301.600x0.jpeg",
+      "imageAlt": "Sandy Shock EX - 159/131 (Prismatic Evolutions)",
+      "observedAt": "2026-11-30T04:08:32.967559+00:00",
+      "productId": "9690",
+      "imageFile": "sv08.5-159.jpg",
+      "language": "English",
+      "printedName": "Sandy Shocks ex",
+      "printedCollectorNumber": "159/131",
+      "printedLanguageMark": "PRE EN",
+      "visualEnglishEvidence": "Magnetic Absorption; Earthen Spike",
+      "status": "verified_match",
+      "productIdSource": "Public product-page button and const productId; not inferred from image path",
+      "expectedCollectorNumber": "159/131",
+      "productTitleMatchedToImageAlt": true,
+      "imageSha256": "e55bb27689f2a41078304b2ee8762fdb0da65c978df2a553716db7d90c076ec8"
+    },
+    "primary": {
+      "id": "sv08.5-159",
+      "setId": "sv08.5",
+      "localId": "159",
+      "sourcePath": "data/Scarlet & Violet/Prismatic Evolutions/159.ts",
+      "sourceSha256": "bb80d5097eec85d772c167a4250dc1dc240f70a3d98b717fdf375fce2e258f95",
+      "nativeLiteralNameEn": "Sandy Shocks ex",
+      "nativeLiteralRarity": "Special illustration rare",
+      "category": "Pokemon",
+      "energyType": null,
+      "variantsLiteral": "[\n\t\t{\n\t\t\ttype: \"holo\",\n\t\t\tthirdParty: {\n\t\t\t\tcardmarket: 805553,\n\t\t\t\ttcgplayer: 610514\n\t\t\t}\n\t\t},\n\t]",
+      "variantEntries": [
+        {
+          "type": "holo",
+          "size": null,
+          "stampLiteral": null,
+          "foilLiteral": null,
+          "subtypeLiteral": null,
+          "propertyKeys": [
+            "type",
+            "thirdParty"
+          ]
+        }
+      ],
+      "legacyVariantFlags": null,
+      "variantModel": "typed-array",
+      "set": {
+        "path": "data/Scarlet & Violet/Prismatic Evolutions.ts",
+        "sha256": "3b8b43caf30872f188b5d8bd01c9ea520141f281de5f7fe044c4ec66419f2931",
+        "nameEn": "Prismatic Evolutions",
+        "officialCountLiteral": "131"
+      },
+      "mapNameForComparisonOnly": "Sandy Shocks ex",
+      "mapRarityForComparisonOnly": "Special illustration rare",
+      "mapVariantCodesForComparisonOnly": [
+        [
+          "h",
+          805553
+        ]
+      ]
+    },
+    "sourceObservation": {
+      "url": "https://foilcitycards.com/products/sandy-shock-ex-159-131-prismatic-evolutions/",
+      "httpStatus": 200,
+      "requestedAt": "2026-11-30T04:08:25.334522+00:00",
+      "observedAt": "2026-11-30T04:08:26.415292+00:00",
+      "sha256": "e1a45cf741f3900e321f8300431f3b9399b95c126ef52054e9e498335c5d4c4b",
+      "file": "/home/ubuntu/pb-market-expand-c-en-20261130/foilcity-additional/details/sv08.5-159.html"
+    },
+    "independentVisualReview": {
+      "reviewer": "foil_image_qa_c",
+      "scenarioId": "VIS-sv08.5-159",
+      "reviewedAt": "2026-11-30T04:09:54.1994311Z",
+      "verdict": "PASS_IDENTITY",
+      "imageSha256": "e55bb27689f2a41078304b2ee8762fdb0da65c978df2a553716db7d90c076ec8",
+      "caveats": [
+        "Image identity only; no authentication of physical item, condition, scale or measured foil response",
+        "Typed primary holo variant supplies finish evidence; photo appearance is not sufficient alone"
+      ]
+    },
+    "canonicalArtworkReview": {
+      "catalogKey": "tcgdex:en:sv08.5-159",
+      "sourceReviewVerdict": "PASS_IDENTITY",
+      "sourceIdentityVerdict": "PASS_IDENTITY",
+      "verdict": "PASS_ARTWORK",
+      "reviewedAt": "2026-11-30T04:11:39.2131246Z",
+      "sourceImageSha256": "e55bb27689f2a41078304b2ee8762fdb0da65c978df2a553716db7d90c076ec8",
+      "canonicalThumbnailSha256": "7dad05cf22e9b3f2718a0a284757a71977913d7c30dcf43b7f7d40b0db508902",
+      "canonicalOriginalSourceSha256": "1ba8e4a99f9ca1ca64fedf13fc7ebb5f65971a548ffdb5913aa38f63667f52c6",
+      "canonicalOriginalSourceURL": "https://assets.tcgdex.net/en/sv/sv08.5/159/high.webp",
+      "canonicalProvenance": "Existing readonly verified reference index; no fresh official GET",
+      "artifact": "contacts/contact-054.jpg",
+      "artifactSha256": "2b6a1d2059441b7157a199ab471e402d2ab359961d8f9fbe42f985e034eab871",
+      "exactInvocation": "view_image(path='C:\\Users\\HP\\.codex\\worktrees\\pocketbook-market-bulk-review\\pocketbook\\.omo\\evidence\\market-expansion-20261130c\\foil-visual/contacts/contact-054.jpg')",
+      "observedMatch": "Matching subject pose, composition, background artwork, border, English name and rules layout; no artwork or language mismatch seen",
+      "caveats": "Canonical thumbnail is lower resolution; fine collector-number proof comes from separately inspected source original and primary metadata. Not physical authenticity, size, finish-response or condition certification."
+    },
+    "literalSourceTitleReview": {
+      "review": "foilcity-source-title-finite-20261130",
+      "sourceTitle": "Sandy Shock EX - 159/131 (Prismatic Evolutions)",
+      "canonicalName": "Sandy Shocks ex",
+      "printedNumber": "159/131",
+      "imageSha256": "e55bb27689f2a41078304b2ee8762fdb0da65c978df2a553716db7d90c076ec8"
+    }
+  }
+]

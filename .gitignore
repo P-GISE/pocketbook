@@ -8,4 +8,5 @@ dist/
 backend/.catalog-qa/
 
 .tools/
-backend/data/
+backend/data/*
+!backend/data/pokewallet-source-names.json

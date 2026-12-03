@@ -9,7 +9,7 @@ const {catalogIdFor,preferredPrice,priceKey}=await import(`data:text/javascript;
 const pocketbookSource=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),'utf8')
 const {BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(pocketbookSource).toString('base64')}`)
 const parsed=parse(await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8'))
-const script=`const BOOKMARK_COLORS=${JSON.stringify(BOOKMARK_COLORS)};\n`+parsed.descriptor.script.content.replace(/^import[\s\S]*?from ['"][^'"]+['"]\r?$/gm,'').replace('export default','const CardInfoFields = {}, BinderShare = {}; return')
+const script=`const BOOKMARK_COLORS=${JSON.stringify(BOOKMARK_COLORS)};\n`+parsed.descriptor.script.content.replace(/^import[\s\S]*?from ['"][^'"]+['"]\r?$/gm,'').replace('export default','const CardInfoFields = {}, BinderShare = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}, CardShowcase = {}, JourneyBackdrop = {}, GYM_ROAD = []; return')
 test('price lookup uses stored catalog identity, never guessing by a user-edited name',()=>{
     assert.equal(catalogIdFor({catalogId:4,name:'내 리자몽'}),'4')
     assert.equal(catalogIdFor({image:'/api/cards/catalog/4/image?v=hash'}),'4')
@@ -23,7 +23,7 @@ test('detail component compiles with saved metadata, keyboard-accessible zoom an
     assert.match(parsed.descriptor.template.content,/selectedCard.person/)
     assert.match(parsed.descriptor.template.content,/selectedCard.clue/)
     assert.match(parsed.descriptor.template.content,/selectedCard.memo/)
-    assert.match(parsed.descriptor.template.content,/상세 보기/)
+    assert.match(parsed.descriptor.template.content,/<CardDetailPanel[^>]*@open-detail="openImageZoom"/)
     assert.ok(!parsed.descriptor.template.content.includes('currency(selectedCard.price)'))
 })
 test('prices use the encoded provider identity for API cards and numeric identity for older binders',async()=>{
@@ -179,4 +179,56 @@ test('dragging uses only the card image, holds the viewport and releases scroll 
         assert.equal(fakeWindow.scrollY,180)
         ctx.endDrag();assert.equal(ctx.drag,null);assert.equal(listeners.size,0)
     }finally{ctx.endDrag();globalThis.window=previous}
+})
+
+test('card gallery effects are opt in, mouse only, reset on exit and respect reduced motion',async()=>{
+    const parsedShowcase=parse(await readFile(new URL('../src/components/pocketbook/CardShowcase.vue',import.meta.url),'utf8'))
+    assert.deepEqual(compileTemplate({source:parsedShowcase.descriptor.template.content,filename:'CardShowcase.vue',id:'test'}).errors,[])
+    const script=parsedShowcase.descriptor.scriptSetup.content.replace(/^import .*$/gm,'')
+    let motion=true
+    const component=new Function('ref','onBeforeUnmount','defineProps','matchMedia',script+';return {effects,light,reflect,reset,viewer,openViewer,closeBackdrop}')(
+        value=>({value}),()=>{},()=>{},()=>({matches:motion}))
+    const event={pointerType:'mouse',clientX:100,clientY:0,currentTarget:{getBoundingClientRect:()=>({left:0,top:0,width:100,height:100})}}
+    component.reflect(event)
+    assert.deepEqual(component.light.value,{})
+    component.effects.value=true
+    component.reflect(event)
+    assert.equal(component.light.value['--tilt-x'],'2.5deg')
+    assert.equal(component.light.value['--tilt-y'],'2.5deg')
+    component.reset()
+    component.reflect({...event,pointerType:'touch'})
+    assert.deepEqual(component.light.value,{})
+    motion=false
+    component.reflect(event)
+    assert.deepEqual(component.light.value,{})
+    let opened=false,closed=false
+    component.viewer.value={showModal:()=>{opened=true},close:()=>{closed=true}}
+    component.light.value={'--tilt-x':'2deg'}
+    component.openViewer()
+    assert.equal(opened,true)
+    assert.deepEqual(component.light.value,{})
+    component.closeBackdrop({target:{}})
+    assert.equal(closed,false)
+    component.closeBackdrop({target:component.viewer.value})
+    assert.equal(closed,true)
+})
+
+test('gallery deletion uses existing confirmation and transaction and clears only that card placements',()=>{
+    const component=new Function('preferredPrice','priceKey','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','coverStyle',script)(preferredPrice,priceKey,{},{},{},{},()=>{})
+    const originalConfirm=globalThis.confirm
+    const first={id:'owned-first',name:'삭제 테스트'},other={id:'other',name:'보존 테스트'}
+    let closed=0
+    const ctx={cards:[first,other],selectedCard:first,selectedId:first.id,binders:[{pages:[[first.id,other.id],[null,first.id]]}],transaction:fn=>{fn();return true},endDrag:()=>{},notify:()=>{},$refs:{imageZoom:{close:()=>{closed++}}}}
+    try{
+        globalThis.confirm=()=>false
+        component.methods.deleteCard.call(ctx)
+        assert.deepEqual(ctx.cards,[first,other])
+        assert.equal(closed,0)
+        globalThis.confirm=()=>true
+        component.methods.deleteCard.call(ctx)
+        assert.deepEqual(ctx.cards,[other])
+        assert.deepEqual(ctx.binders[0].pages,[[null,other.id],[null,null]])
+        assert.equal(ctx.selectedId,other.id)
+        assert.equal(closed,1)
+    }finally{globalThis.confirm=originalConfirm}
 })

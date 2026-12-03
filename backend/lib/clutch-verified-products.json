@@ -1,0 +1,776 @@
+{
+  "tcgdex:en:sv06.5-066": [
+    "houndoom-066-064-holofoil-sv-shrouded-fable-illustration-rare",
+    "Houndoom - 066/064 - Illustration Rare",
+    "PKM-116-SFA-066-1",
+    46983667646708
+  ],
+  "tcgdex:en:sv03.5-201": [
+    "alakazam-ex-201-165-holofoil-sv-scarlet-violet-151-special-illustration-rare",
+    "Alakazam EX - 201/165 - Special Illustration Rare",
+    "PKM-111-MEW-201-1",
+    46622331470068
+  ],
+  "tcgdex:en:sv02-196": [
+    "sprigatito-196-193-holofoil-sv02-paldea-evolved-illustration-rare",
+    "Sprigatito - 196/193 - Illustration Rare",
+    "PKM-109-PAL-196-1",
+    46868739358964
+  ],
+  "tcgdex:en:sv05-166": [
+    "sawsbuck-166-162-holofoil-sv05-temporal-forces-illustration-rare",
+    "Sawsbuck - 166/162 - Illustration Rare",
+    "PKM-114-TEF-166-1",
+    46865045455092
+  ],
+  "tcgdex:en:sv10.5b-129": [
+    "dwebble-129-086-holofoil-sv-black-bolt-illustration-rare",
+    "Dwebble - 129/086 - Illustration Rare",
+    "PKM-122-BLK-129-1",
+    46819892527348
+  ],
+  "tcgdex:en:sv06-187": [
+    "chansey-187-167-holofoil-sv06-twilight-masquerade-illustration-rare",
+    "Chansey - 187/167 - Illustration Rare",
+    "PKM-115-TWM-187-1",
+    46733568803060
+  ],
+  "tcgdex:en:sv06-216": [
+    "bloodmoon-ursaluna-ex-216-167-holofoil-sv06-twilight-masquerade-special-illustration-rare",
+    "Bloodmoon Ursaluna EX - 216/167 - Special Illustration Rare",
+    "PKM-115-TWM-216-1",
+    47212638175476
+  ],
+  "tcgdex:en:sv04-193": [
+    "plusle-193-182-holofoil-sv04-paradox-rift-illustration-rare",
+    "Plusle - 193/182 - Illustration Rare",
+    "PKM-112-PAR-193-1",
+    47015648952564
+  ],
+  "tcgdex:en:sv09-187": [
+    "salamence-ex-187-159-holofoil-sv09-journey-together-special-illustration-rare",
+    "Salamence EX - 187/159 - Special Illustration Rare",
+    "PKM-120-JTG-187-1",
+    46605126238452
+  ],
+  "tcgdex:en:sv10-234": [
+    "team-rockets-crobat-ex-234-182-holofoil-sv10-destined-rivals-special-illustration-rare",
+    "Team Rocket's Crobat EX - 234/182 - Special Illustration Rare",
+    "PKM-121-DRI-234-1",
+    47210208166132
+  ],
+  "tcgdex:en:sv08.5-168": [
+    "bloodmoon-ursaluna-ex-168-131-holofoil-sv-prismatic-evolutions-special-illustration-rare",
+    "Bloodmoon Ursaluna EX - 168/131 - Special Illustration Rare",
+    "PKM-119-PRE-168-1",
+    46851583377652
+  ],
+  "tcgdex:en:sv08.5-151": [
+    "palafin-ex-151-131-holofoil-sv-prismatic-evolutions-special-illustration-rare",
+    "Palafin EX - 151/131 - Special Illustration Rare",
+    "PKM-119-PRE-151-1",
+    46733570310388
+  ],
+  "tcgdex:en:sv06.5-067": [
+    "horsea-067-064-holofoil-sv-shrouded-fable-illustration-rare",
+    "Horsea - 067/064 - Illustration Rare",
+    "PKM-116-SFA-067-1",
+    46691568484596
+  ],
+  "tcgdex:en:me02.5-226": [
+    "psyduck-226-217-holofoil-me-ascended-heroes-illustration-rare",
+    "Psyduck - 226/217 - Illustration Rare",
+    "PKM-125-ASC-226-1",
+    47555698721012
+  ],
+  "tcgdex:en:me02.5-272": [
+    "mega-meganium-ex-272-217-holofoil-me-ascended-heroes-special-illustration-rare",
+    "Mega Meganium EX - 272/217 - Special Illustration Rare",
+    "PKM-125-ASC-272-1",
+    47556171399412
+  ],
+  "tcgdex:en:me02.5-283": [
+    "mega-hawlucha-ex-283-217-holofoil-me-ascended-heroes-special-illustration-rare",
+    "Mega Hawlucha EX - 283/217 - Special Illustration Rare",
+    "PKM-125-ASC-283-1",
+    47557476548852
+  ],
+  "tcgdex:en:sv04-245": [
+    "garchomp-ex-245-182-holofoil-sv04-paradox-rift-special-illustration-rare",
+    "Garchomp EX - 245/182 - Special Illustration Rare",
+    "PKM-112-PAR-245-1",
+    46829134315764
+  ],
+  "tcgdex:en:sv03-199": [
+    "ninetales-199-197-holofoil-sv03-obsidian-flames-illustration-rare",
+    "Ninetales - 199/197 - Illustration Rare",
+    "PKM-110-OBF-199-1",
+    46745879249140
+  ],
+  "tcgdex:en:sv05-178": [
+    "metagross-178-162-holofoil-sv05-temporal-forces-illustration-rare",
+    "Metagross - 178/162 - Illustration Rare",
+    "PKM-114-TEF-178-1",
+    46985795797236
+  ],
+  "tcgdex:en:sv05-203": [
+    "iron-leaves-ex-203-162-holofoil-sv05-temporal-forces-special-illustration-rare",
+    "Iron Leaves EX - 203/162 - Special Illustration Rare",
+    "PKM-114-TEF-203-1",
+    46842769277172
+  ],
+  "tcgdex:en:sv03.5-176": [
+    "poliwhirl-176-165-holofoil-sv-scarlet-violet-151-illustration-rare",
+    "Poliwhirl - 176/165 - Illustration Rare",
+    "PKM-111-MEW-176-1",
+    46655571394804
+  ],
+  "tcgdex:en:sv10.5w-095": [
+    "virizion-095-086-holofoil-sv-white-flare-illustration-rare",
+    "Virizion - 095/086 - Illustration Rare",
+    "PKM-122.5-WHT-095-1",
+    47347107561716
+  ],
+  "tcgdex:en:sv08.5-163": [
+    "pecharunt-ex-163-131-holofoil-sv-prismatic-evolutions-special-illustration-rare",
+    "Pecharunt EX - 163/131 - Special Illustration Rare",
+    "PKM-119-PRE-163-1",
+    46605484654836
+  ],
+  "tcgdex:en:me02.5-273": [
+    "mega-emboar-ex-273-217-holofoil-me-ascended-heroes-special-illustration-rare",
+    "Mega Emboar EX - 273/217 - Special Illustration Rare",
+    "PKM-125-ASC-273-1",
+    47556103209204
+  ],
+  "tcgdex:en:sv05-176": [
+    "arbok-176-162-holofoil-sv05-temporal-forces-illustration-rare",
+    "Arbok - 176/162 - Illustration Rare",
+    "PKM-114-TEF-176-1",
+    46651561246964
+  ],
+  "tcgdex:en:sv05-184": [
+    "drampa-184-162-holofoil-sv05-temporal-forces-illustration-rare",
+    "Drampa - 184/162 - Illustration Rare",
+    "PKM-114-TEF-184-1",
+    46691583131892
+  ],
+  "tcgdex:en:sv03-202": [
+    "cleffa-202-197-holofoil-sv03-obsidian-flames-illustration-rare",
+    "Cleffa - 202/197 - Illustration Rare",
+    "PKM-110-OBF-202-1",
+    47050034348276
+  ],
+  "tcgdex:en:me01-183": [
+    "acerolas-mischief-183-132-holofoil-me01-mega-evolution-special-illustration-rare",
+    "Acerola's Mischief - 183/132 - Special Illustration Rare",
+    "PKM-123-MEG-183-1",
+    47245230244084
+  ],
+  "tcgdex:en:sv06.5-075": [
+    "zorua-075-064-holofoil-sv-shrouded-fable-illustration-rare",
+    "Zorua - 075/064 - Illustration Rare",
+    "PKM-116-SFA-075-1",
+    47182753267956
+  ],
+  "tcgdex:en:sv10.5w-165": [
+    "whimsicott-ex-165-086-holofoil-sv-white-flare-special-illustration-rare",
+    "Whimsicott EX - 165/086 - Special Illustration Rare",
+    "PKM-122.5-WHT-165-1",
+    46760151056628
+  ],
+  "tcgdex:en:sv10.5w-109": [
+    "ducklett-109-086-holofoil-sv-white-flare-illustration-rare",
+    "Ducklett - 109/086 - Illustration Rare",
+    "PKM-122.5-WHT-109-1",
+    46952436433140
+  ],
+  "tcgdex:en:sv10.5b-153": [
+    "cinccino-153-086-holofoil-sv-black-bolt-illustration-rare",
+    "Cinccino - 153/086 - Illustration Rare",
+    "PKM-122-BLK-153-1",
+    48486472548596
+  ],
+  "tcgdex:en:sv10.5w-115": [
+    "zebstrika-115-086-holofoil-sv-white-flare-illustration-rare-1",
+    "Zebstrika - 115/086 - Illustration Rare",
+    "PKM-122.5-WHT-115-1",
+    46985421783284
+  ],
+  "tcgdex:en:sv08.5-159": [
+    "sandy-shocks-ex-159-131-holofoil-sv-prismatic-evolutions-special-illustration-rare",
+    "Sandy Shocks EX - 159/131 - Special Illustration Rare",
+    "PKM-119-PRE-159-1",
+    47188006699252
+  ],
+  "tcgdex:en:sv10.5w-123": [
+    "cofagrigus-123-086-holofoil-sv-white-flare-illustration-rare",
+    "Cofagrigus - 123/086 - Illustration Rare",
+    "PKM-122.5-WHT-123-1",
+    48486552994036
+  ],
+  "tcgdex:en:sv04-249": [
+    "iron-valiant-ex-249-182-holofoil-sv04-paradox-rift-special-illustration-rare",
+    "Iron Valiant EX - 249/182 - Special Illustration Rare",
+    "PKM-112-PAR-249-1",
+    47050033987828
+  ],
+  "tcgdex:en:sv05-182": [
+    "minccino-182-162-holofoil-sv05-temporal-forces-illustration-rare",
+    "Minccino - 182/162 - Illustration Rare",
+    "PKM-114-TEF-182-1",
+    47262041735412
+  ],
+  "tcgdex:en:sv10.5b-168": [
+    "excadrill-ex-168-086-holofoil-sv-black-bolt-special-illustration-rare",
+    "Excadrill EX - 168/086 - Special Illustration Rare",
+    "PKM-122-BLK-168-1",
+    46869014610164
+  ],
+  "tcgdex:en:sv08.5-175": [
+    "lacey-175-131-holofoil-sv-prismatic-evolutions-special-illustration-rare",
+    "Lacey - 175/131 - Special Illustration Rare",
+    "PKM-119-PRE-175-1",
+    47182811431156
+  ],
+  "tcgdex:en:me01-186": [
+    "wallys-compassion-186-132-holofoil-me01-mega-evolution-special-illustration-rare",
+    "Wally's Compassion - 186/132 - Special Illustration Rare",
+    "PKM-123-MEG-186-1",
+    47368488321268
+  ],
+  "tcgdex:en:sv07-168": [
+    "galvantula-ex-168-142-holofoil-sv07-stellar-crown-special-illustration-rare",
+    "Galvantula EX - 168/142 - Special Illustration Rare",
+    "PKM-117-SCR-168-1",
+    46773047820532
+  ],
+  "tcgdex:en:sv04-207": [
+    "brute-bonnet-207-182-holofoil-sv04-paradox-rift-illustration-rare",
+    "Brute Bonnet - 207/182 - Illustration Rare",
+    "PKM-112-PAR-207-1",
+    46612260192500
+  ],
+  "tcgdex:en:sv10.5b-115": [
+    "eelektross-115-086-holofoil-sv-black-bolt-illustration-rare",
+    "Eelektross - 115/086 - Illustration Rare",
+    "PKM-122-BLK-115-1",
+    48486477988084
+  ],
+  "tcgdex:en:me01-138": [
+    "vulpix-138-132-holofoil-me01-mega-evolution-illustration-rare",
+    "Vulpix - 138/132 - Illustration Rare",
+    "PKM-123-MEG-138-1",
+    46983666565364
+  ],
+  "tcgdex:en:me02.5-291": [
+    "canari-291-217-holofoil-me-ascended-heroes-special-illustration-rare",
+    "Canari - 291/217 - Special Illustration Rare",
+    "PKM-125-ASC-291-1",
+    47556086497524
+  ],
+  "tcgdex:en:sv02-218": [
+    "paldean-tauros-218-193-holofoil-sv02-paldea-evolved-illustration-rare",
+    "Paldean Tauros - 218/193 - Illustration Rare",
+    "PKM-109-PAL-218-1",
+    46945358872820
+  ],
+  "tcgdex:en:sv02-265": [
+    "bosss-orders-265-193-holofoil-sv02-paldea-evolved-special-illustration-rare",
+    "Boss's Orders - 265/193 - Special Illustration Rare",
+    "PKM-109-PAL-265-1",
+    46868740047092
+  ],
+  "tcgdex:en:sv05-207": [
+    "iron-boulder-ex-207-162-holofoil-sv05-temporal-forces-special-illustration-rare",
+    "Iron Boulder EX - 207/162 - Special Illustration Rare",
+    "PKM-114-TEF-207-1",
+    46773045821684
+  ],
+  "tcgdex:en:sv08.5-174": [
+    "kieran-174-131-holofoil-sv-prismatic-evolutions-special-illustration-rare",
+    "Kieran - 174/131 - Special Illustration Rare",
+    "PKM-119-PRE-174-1",
+    46605083181300
+  ],
+  "tcgdex:en:sv10.5w-149": [
+    "ferrothorn-149-086-holofoil-sv-white-flare-illustration-rare",
+    "Ferrothorn - 149/086 - Illustration Rare",
+    "PKM-122.5-WHT-149-1",
+    47068515336436
+  ],
+  "tcgdex:en:sv10-235": [
+    "arvens-mabosstiff-ex-235-182-holofoil-sv10-destined-rivals-special-illustration-rare",
+    "Arven's Mabosstiff EX - 235/182 - Special Illustration Rare",
+    "PKM-121-DRI-235-1",
+    47351816126708
+  ],
+  "tcgdex:en:sv10.5w-129": [
+    "gigalith-129-086-holofoil-sv-white-flare-illustration-rare",
+    "Gigalith - 129/086 - Illustration Rare",
+    "PKM-122.5-WHT-129-1",
+    48486542344436
+  ],
+  "tcgdex:en:sv10.5w-087": [
+    "sewaddle-087-086-holofoil-sv-white-flare-illustration-rare",
+    "Sewaddle - 087/086 - Illustration Rare",
+    "PKM-122.5-WHT-087-1",
+    46733568377076
+  ],
+  "tcgdex:en:me01-133": [
+    "bulbasaur-133-132-holofoil-me01-mega-evolution-illustration-rare",
+    "Bulbasaur - 133/132 - Illustration Rare",
+    "PKM-123-MEG-133-1",
+    47007988580596
+  ],
+  "tcgdex:en:sv08.5-173": [
+    "janines-secret-art-173-131-holofoil-sv-prismatic-evolutions-special-illustration-rare",
+    "Janine's Secret Art - 173/131 - Special Illustration Rare",
+    "PKM-119-PRE-173-1",
+    46703768535284
+  ],
+  "tcgdex:en:me01-134": [
+    "ivysaur-134-132-holofoil-me01-mega-evolution-illustration-rare",
+    "Ivysaur - 134/132 - Illustration Rare",
+    "PKM-123-MEG-134-1",
+    47050062430452
+  ],
+  "tcgdex:en:sv03.5-172": [
+    "caterpie-172-165-holofoil-sv-scarlet-violet-151-illustration-rare",
+    "Caterpie - 172/165 - Illustration Rare",
+    "PKM-111-MEW-172-1",
+    46613855699188
+  ],
+  "tcgdex:en:sv08.5-160": [
+    "cornerstone-mask-ogerpon-ex-160-131-holofoil-sv-prismatic-evolutions-special-illustration-rare",
+    "Cornerstone Mask Ogerpon EX - 160/131 - Special Illustration Rare",
+    "PKM-119-PRE-160-1",
+    46733638762740
+  ],
+  "tcgdex:en:me02.5-293": [
+    "surfer-293-217-holofoil-me-ascended-heroes-special-illustration-rare",
+    "Surfer - 293/217 - Special Illustration Rare",
+    "PKM-125-ASC-293-1",
+    47555670540532
+  ],
+  "tcgdex:en:sv02-260": [
+    "quaquaval-ex-260-193-holofoil-sv02-paldea-evolved-special-illustration-rare",
+    "Quaquaval EX - 260/193 - Special Illustration Rare",
+    "PKM-109-PAL-260-1",
+    46773047984372
+  ],
+  "tcgdex:en:me03-094": [
+    "clefairy-094-088-holofoil-me03-perfect-order-shiny-rare",
+    "Clefairy - 094/088 - Illustration Rare",
+    "PKM-126-POR-094-1",
+    47900390818036
+  ],
+  "tcgdex:en:sv02-214": [
+    "sandygast-214-193-holofoil-sv02-paldea-evolved-illustration-rare",
+    "Sandygast - 214/193 - Illustration Rare",
+    "PKM-109-PAL-214-1",
+    46780276211956
+  ],
+  "tcgdex:en:sv04-248": [
+    "iron-hands-ex-248-182-holofoil-sv04-paradox-rift-special-illustration-rare",
+    "Iron Hands EX - 248/182 - Special Illustration Rare",
+    "PKM-112-PAR-248-1",
+    47880090190068
+  ],
+  "tcgdex:en:sv10.5w-133": [
+    "mienfoo-133-086-holofoil-sv-white-flare-illustration-rare",
+    "Mienfoo - 133/086 - Illustration Rare",
+    "PKM-122.5-WHT-133-1",
+    48486568296692
+  ],
+  "tcgdex:en:sv03.5-180": [
+    "omanyte-180-165-holofoil-sv-scarlet-violet-151-illustration-rare",
+    "Omanyte - 180/165 - Illustration Rare",
+    "PKM-111-MEW-180-1",
+    46630052888820
+  ],
+  "tcgdex:en:sv04-198": [
+    "gimmighoul-198-182-holofoil-sv04-paradox-rift-illustration-rare",
+    "Gimmighoul - 198/182 - Illustration Rare",
+    "PKM-112-PAR-198-1",
+    46655569297652
+  ],
+  "tcgdex:en:me02-128": [
+    "mega-lopunny-ex-128-094-holofoil-me02-phantasmal-flames-special-illustration-rare",
+    "Mega Lopunny EX - 128/094 - Special Illustration Rare",
+    "PKM-124-PFL-128-1",
+    47210209116404
+  ],
+  "tcgdex:en:sv08.5-172": [
+    "drayton-172-131-holofoil-sv-prismatic-evolutions-special-illustration-rare",
+    "Drayton - 172/131 - Special Illustration Rare",
+    "PKM-119-PRE-172-1",
+    47188011221236
+  ],
+  "tcgdex:en:sv10.5b-094": [
+    "karrablast-094-086-holofoil-sv-black-bolt-illustration-rare",
+    "Karrablast - 094/086 - Illustration Rare",
+    "PKM-122-BLK-094-1",
+    46736391799028
+  ],
+  "tcgdex:en:sv08.5-170": [
+    "amarys-170-131-holofoil-sv-prismatic-evolutions-special-illustration-rare",
+    "Amarys - 170/131 - Special Illustration Rare",
+    "PKM-119-PRE-170-1",
+    46860278300916
+  ],
+  "tcgdex:en:sv10.5b-125": [
+    "timburr-125-086-holofoil-sv-black-bolt-illustration-rare",
+    "Timburr - 125/086 - Illustration Rare",
+    "PKM-122-BLK-125-1",
+    48486514131188
+  ],
+  "tcgdex:en:sv05-175": [
+    "mudsdale-175-162-holofoil-sv05-temporal-forces-illustration-rare",
+    "Mudsdale - 175/162 - Illustration Rare",
+    "PKM-114-TEF-175-1",
+    46772972716276
+  ],
+  "tcgdex:en:me02-098": [
+    "piplup-098-094-holofoil-me02-phantasmal-flames-illustration-rare",
+    "Piplup - 098/094 - Illustration Rare",
+    "PKM-124-PFL-098-1",
+    47182987952372
+  ],
+  "tcgdex:en:sv07-151": [
+    "zeraora-151-142-holofoil-sv07-stellar-crown-illustration-rare",
+    "Zeraora - 151/142 - Illustration Rare",
+    "PKM-117-SCR-151-1",
+    46772980580596
+  ],
+  "tcgdex:en:sv04-216": [
+    "iron-jugulis-216-182-holofoil-sv04-paradox-rift-illustration-rare",
+    "Iron Jugulis - 216/182 - Illustration Rare",
+    "PKM-112-PAR-216-1",
+    46691583328500
+  ],
+  "tcgdex:en:sv03-209": [
+    "lechonk-209-197-holofoil-sv03-obsidian-flames-illustration-rare",
+    "Lechonk - 209/197 - Illustration Rare",
+    "PKM-110-OBF-209-1",
+    46655567331572
+  ],
+  "tcgdex:en:sv10.5w-099": [
+    "pansear-099-086-holofoil-sv-white-flare-illustration-rare",
+    "Pansear - 099/086 - Illustration Rare",
+    "PKM-122.5-WHT-099-1",
+    46819893149940
+  ],
+  "tcgdex:en:sv05-173": [
+    "relicanth-173-162-holofoil-sv05-temporal-forces-illustration-rare",
+    "Relicanth - 173/162 - Illustration Rare",
+    "PKM-114-TEF-173-1",
+    46683356004596
+  ],
+  "tcgdex:en:sv10.5w-114": [
+    "blitzle-114-086-holofoil-sv-white-flare-illustration-rare",
+    "Blitzle - 114/086 - Illustration Rare",
+    "PKM-122.5-WHT-114-1",
+    46943177638132
+  ],
+  "tcgdex:en:sv10.5w-100": [
+    "simisear-100-086-holofoil-sv-white-flare-illustration-rare",
+    "Simisear - 100/086 - Illustration Rare",
+    "PKM-122.5-WHT-100-1",
+    46819837083892
+  ],
+  "tcgdex:en:sv08-199": [
+    "spheal-199-191-holofoil-sv08-surging-sparks-illustration-rare",
+    "Spheal - 199/191 - Illustration Rare",
+    "PKM-118-SSP-199-1",
+    46691581722868
+  ],
+  "tcgdex:en:sv10.5b-126": [
+    "gurdurr-126-086-holofoil-sv-black-bolt-illustration-rare",
+    "Gurdurr - 126/086 - Illustration Rare",
+    "PKM-122-BLK-126-1",
+    46875592622324
+  ],
+  "tcgdex:en:sv02-223": [
+    "grafaiai-223-193-holofoil-sv02-paldea-evolved-illustration-rare",
+    "Grafaiai - 223/193 - Illustration Rare",
+    "PKM-109-PAL-223-1",
+    46780277620980
+  ],
+  "tcgdex:en:sv07-147": [
+    "raboot-147-142-holofoil-sv07-stellar-crown-illustration-rare",
+    "Raboot - 147/142 - Illustration Rare",
+    "PKM-117-SCR-147-1",
+    46655000019188
+  ],
+  "tcgdex:en:sv02-224": [
+    "orthworm-224-193-holofoil-sv02-paldea-evolved-illustration-rare",
+    "Orthworm - 224/193 - Illustration Rare",
+    "PKM-109-PAL-224-1",
+    46952312504564
+  ],
+  "tcgdex:en:sv10.5w-108": [
+    "basculin-108-086-holofoil-sv-white-flare-illustration-rare",
+    "Basculin - 108/086 - Illustration Rare",
+    "PKM-122.5-WHT-108-1",
+    46792409678068
+  ],
+  "tcgdex:en:sv07-150": [
+    "joltik-150-142-holofoil-sv07-stellar-crown-illustration-rare",
+    "Joltik - 150/142 - Illustration Rare",
+    "PKM-117-SCR-150-1",
+    46691572777204
+  ],
+  "tcgdex:en:sv10.5b-111": [
+    "cryogonal-111-086-holofoil-sv-black-bolt-illustration-rare",
+    "Cryogonal - 111/086 - Illustration Rare",
+    "PKM-122-BLK-111-1",
+    48486521962740
+  ],
+  "tcgdex:en:sv10.5b-132": [
+    "venipede-132-086-holofoil-sv-black-bolt-illustration-rare",
+    "Venipede - 132/086 - Illustration Rare",
+    "PKM-122-BLK-132-1",
+    46801860133108
+  ],
+  "tcgdex:en:sv10.5w-145": [
+    "mandibuzz-145-086-holofoil-sv-white-flare-illustration-rare",
+    "Mandibuzz - 145/086 - Illustration Rare",
+    "PKM-122.5-WHT-145-1",
+    47050044965108
+  ],
+  "tcgdex:en:me01-154": [
+    "stufful-154-132-holofoil-me01-mega-evolution-illustration-rare",
+    "Stufful - 154/132 - Illustration Rare",
+    "PKM-123-MEG-154-1",
+    46983677739252
+  ],
+  "tcgdex:en:sv10.5w-104": [
+    "heatmor-104-086-holofoil-sv-white-flare-illustration-rare",
+    "Heatmor - 104/086 - Illustration Rare",
+    "PKM-122.5-WHT-104-1",
+    47015648526580
+  ],
+  "tcgdex:en:sv10.5b-128": [
+    "throh-128-086-holofoil-sv-black-bolt-illustration-rare",
+    "Throh - 128/086 - Illustration Rare",
+    "PKM-122-BLK-128-1",
+    46756516954356
+  ],
+  "tcgdex:en:sv04-185": [
+    "toedscruel-185-182-holofoil-sv04-paradox-rift-illustration-rare",
+    "Toedscruel - 185/182 - Illustration Rare",
+    "PKM-112-PAR-185-1",
+    46691575103732
+  ],
+  "tcgdex:en:sv10.5w-093": [
+    "shelmet-093-086-holofoil-sv-white-flare-illustration-rare",
+    "Shelmet - 093/086 - Illustration Rare",
+    "PKM-122.5-WHT-093-1",
+    46973882073332
+  ],
+  "tcgdex:en:sv04-209": [
+    "ferrothorn-209-182-holofoil-sv04-paradox-rift-illustration-rare",
+    "Ferrothorn - 209/182 - Illustration Rare",
+    "PKM-112-PAR-209-1",
+    46696816574708
+  ],
+  "tcgdex:en:sv04.5-238": [
+    "nemona-238-091-holofoil-sv-paldean-fates-special-illustration-rare",
+    "Nemona - 238/091 - Special Illustration Rare",
+    "PKM-113-PAF-238-1",
+    46651557544180
+  ],
+  "tcgdex:en:sv04-203": [
+    "slither-wing-203-182-holofoil-sv04-paradox-rift-illustration-rare",
+    "Slither Wing - 203/182 - Illustration Rare",
+    "PKM-112-PAR-203-1",
+    46773047034100
+  ],
+  "tcgdex:en:sv04-184": [
+    "dottler-184-182-holofoil-sv04-paradox-rift-illustration-rare",
+    "Dottler - 184/182 - Illustration Rare",
+    "PKM-112-PAR-184-1",
+    46691577823476
+  ],
+  "tcgdex:en:sv04-257": [
+    "professor-turos-scenario-257-182-holofoil-sv04-paradox-rift-special-illustration-rare",
+    "Professor Turo's Scenario - 257/182 - Special Illustration Rare",
+    "PKM-112-PAR-257-1",
+    47389081698548
+  ],
+  "tcgdex:en:sv10.5b-130": [
+    "crustle-130-086-holofoil-sv-black-bolt-illustration-rare",
+    "Crustle - 130/086 - Illustration Rare",
+    "PKM-122-BLK-130-1",
+    46703770665204
+  ],
+  "tcgdex:en:sv10.5w-128": [
+    "boldore-128-086-holofoil-sv-white-flare-illustration-rare",
+    "Boldore - 128/086 - Illustration Rare",
+    "PKM-122.5-WHT-128-1",
+    46772974715124
+  ],
+  "tcgdex:en:sv03-203": [
+    "larvitar-203-197-holofoil-sv03-obsidian-flames-illustration-rare",
+    "Larvitar - 203/197 - Illustration Rare",
+    "PKM-110-OBF-203-1",
+    46683355644148
+  ],
+  "tcgdex:en:sv10.5w-148": [
+    "ferroseed-148-086-holofoil-sv-white-flare-illustration-rare",
+    "Ferroseed - 148/086 - Illustration Rare",
+    "PKM-122.5-WHT-148-1",
+    46973881123060
+  ],
+  "tcgdex:en:me01-139": [
+    "litleo-139-132-holofoil-me01-mega-evolution-illustration-rare",
+    "Litleo - 139/132 - Illustration Rare",
+    "PKM-123-MEG-139-1",
+    47033552961780
+  ],
+  "tcgdex:en:sv03-224": [
+    "revavroom-ex-224-197-holofoil-sv03-obsidian-flames-special-illustration-rare",
+    "Revavroom EX - 224/197 - Special Illustration Rare",
+    "PKM-110-OBF-224-1",
+    46691587227892
+  ],
+  "tcgdex:en:me02.5-227": [
+    "snorunt-227-217-holofoil-me-ascended-heroes-illustration-rare",
+    "Snorunt - 227/217 - Illustration Rare",
+    "PKM-125-ASC-227-1",
+    47556363419892
+  ],
+  "tcgdex:en:me02.5-233": [
+    "misdreavus-233-217-holofoil-me-ascended-heroes-illustration-rare",
+    "Misdreavus - 233/217 - Illustration Rare",
+    "PKM-125-ASC-233-1",
+    47556500226292
+  ],
+  "tcgdex:en:sv06-177": [
+    "heliolisk-177-167-holofoil-sv06-twilight-masquerade-illustration-rare",
+    "Heliolisk - 177/167 - Illustration Rare",
+    "PKM-115-TWM-177-1",
+    46792482619636
+  ],
+  "tcgdex:en:me02.5-248": [
+    "drakloak-248-217-holofoil-me-ascended-heroes-illustration-rare",
+    "Drakloak - 248/217 - Illustration Rare",
+    "PKM-125-ASC-248-1",
+    47555687907572
+  ],
+  "tcgdex:en:me02-102": [
+    "paldean-wooper-102-holofoil-me02-phantasmal-flames-illustration-rare",
+    "Paldean Wooper - 102/094 - Illustration Rare",
+    "PKM-124-PFL-102-1",
+    47182989328628
+  ],
+  "tcgdex:en:me01-142": [
+    "inteleon-142-132-holofoil-me01-mega-evolution-illustration-rare",
+    "Inteleon - 142/132 - Illustration Rare",
+    "PKM-123-MEG-142-1",
+    47050045194484
+  ],
+  "tcgdex:en:sv10-201": [
+    "zamazenta-201-182-holofoil-sv10-destined-rivals-illustration-rare",
+    "Zamazenta - 201/182 - Illustration Rare",
+    "PKM-121-DRI-201-1",
+    46783151276276
+  ],
+  "tcgdex:en:sv08-194": [
+    "shiinotic-194-191-holofoil-sv08-surging-sparks-illustration-rare",
+    "Shiinotic - 194/191 - Illustration Rare",
+    "PKM-118-SSP-194-1",
+    46691583590644
+  ],
+  "tcgdex:en:me01-145": [
+    "houndstone-145-132-holofoil-me01-mega-evolution-illustration-rare",
+    "Houndstone - 145/132 - Illustration Rare",
+    "PKM-123-MEG-145-1",
+    47068425912564
+  ],
+  "tcgdex:en:sv09-165": [
+    "swinub-165-159-holofoil-sv09-journey-together-illustration-rare",
+    "Swinub - 165/159 - Illustration Rare",
+    "PKM-120-JTG-165-1",
+    46683365114100
+  ],
+  "tcgdex:en:me02.5-241": [
+    "medicham-241-217-holofoil-me-ascended-heroes-illustration-rare",
+    "Medicham - 241/217 - Illustration Rare",
+    "PKM-125-ASC-241-1",
+    47555917512948
+  ],
+  "tcgdex:en:me02-099": [
+    "yamper-099-094-holofoil-me02-phantasmal-flames-illustration-rare",
+    "Yamper - 099/094 - Illustration Rare",
+    "PKM-124-PFL-099-1",
+    47214788182260
+  ],
+  "tcgdex:en:sv04.5-226": [
+    "pawmi-226-091-holofoil-sv-paldean-fates-illustration-rare",
+    "Pawmi - 226/091 - Illustration Rare",
+    "PKM-113-PAF-226-1",
+    46691576938740
+  ],
+  "tcgdex:en:me01-148": [
+    "spiritomb-148-132-holofoil-me01-mega-evolution-illustration-rare",
+    "Spiritomb - 148/132 - Illustration Rare",
+    "PKM-123-MEG-148-1",
+    47169036026100
+  ],
+  "tcgdex:en:me02.5-220": [
+    "dustox-220-217-holofoil-me-ascended-heroes-illustration-rare",
+    "Dustox - 220/217 - Illustration Rare",
+    "PKM-125-ASC-220-1",
+    47557827559668
+  ],
+  "tcgdex:en:me01-140": [
+    "snover-140-132-holofoil-me01-mega-evolution-illustration-rare",
+    "Snover - 140/132 - Illustration Rare",
+    "PKM-123-MEG-140-1",
+    47068418343156
+  ],
+  "tcgdex:en:me02-103": [
+    "toxtricity-103-094-holofoil-me02-phantasmal-flames-illustration-rare",
+    "Toxtricity - 103/094 - Illustration Rare",
+    "PKM-124-PFL-103-1",
+    47214787395828
+  ],
+  "tcgdex:en:sv09-160": [
+    "maractus-160-159-holofoil-sv09-journey-together-illustration-rare",
+    "Maractus - 160/159 - Illustration Rare",
+    "PKM-120-JTG-160-1",
+    46609865834740
+  ],
+  "tcgdex:en:sv04.5-225": [
+    "palafin-225-091-holofoil-sv-paldean-fates-illustration-rare",
+    "Palafin - 225/091 - Illustration Rare",
+    "PKM-113-PAF-225-1",
+    46655566119156
+  ],
+  "tcgdex:en:me05-091": [
+    "dhelmise-091-084-holofoil-illustration-rare",
+    "Dhelmise - 091/084 - Illustration Rare",
+    "PKM-128-PBL-091-1",
+    48834756083956
+  ],
+  "tcgdex:en:me05-085": [
+    "fomantis-085-084-holofoil-illustration-rare",
+    "Fomantis - 085/084 - Illustration Rare",
+    "PKM-128-PBL-085-1",
+    48834822996212
+  ],
+  "tcgdex:en:me02-107": [
+    "ambipom-107-094-holofoil-me02-phantasmal-flames-illustration-rare",
+    "Ambipom - 107/094 - Illustration Rare",
+    "PKM-124-PFL-107-1",
+    47214769012980
+  ],
+  "tcgdex:en:sv08.5-154": [
+    "iron-hands-ex-154-131-holofoil-sv-prismatic-evolutions-special-illustration-rare",
+    "Iron Hands EX - 154/131 - Special Illustration Rare",
+    "PKM-119-PRE-154-1",
+    47554452717812
+  ]
+}

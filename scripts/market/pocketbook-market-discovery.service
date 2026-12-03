@@ -1,0 +1,26 @@
+[Unit]
+Description=Pocketbook reviewed public-source candidate discovery (QA only)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/pocketbook-market-discovery-code
+ExecStart=/usr/bin/python3 /home/ubuntu/pocketbook-market-discovery-code/run-discovery.py --workspace /home/ubuntu/pocketbook-market-discovery --coverage /home/ubuntu/pocketbook-market-discovery/input/coverage.csv --pocket-exclusion /home/ubuntu/pocketbook-market-discovery/input/pocket.json
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+Nice=10
+CPUQuota=50%
+MemoryMax=384M
+TasksMax=32
+LimitFSIZE=32M
+TimeoutStartSec=65min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/pocketbook-market-discovery
+StandardOutput=journal
+StandardError=journal

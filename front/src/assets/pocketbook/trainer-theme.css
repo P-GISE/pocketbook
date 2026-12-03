@@ -1,0 +1,21 @@
+:root {
+    --trainer-navy:#263c5d;
+    --trainer-hover:#172b49;
+    --trainer-muted:#687898;
+    --trainer-line:#dce5f4;
+    --trainer-gold:#fff8d2;
+    --trainer-warm:linear-gradient(118deg,#ffd354 0%,#ffb45d 48%,#ff887d 100%);
+    --trainer-pastel:linear-gradient(115deg,#e4f8ff 0%,#f2edff 52%,#fff0dc 100%);
+    --trainer-shadow:0 3px 8px #263c5d1f;
+    --trainer-duration:180ms;
+}
+.trainer-kicker { color:var(--trainer-muted); font-size:10px; font-weight:800; letter-spacing:.14em; line-height:1.4; }
+.trainer-button { display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; min-height:34px; margin:0; padding:6px 14px; border:1px solid transparent; border-radius:999px; background:var(--trainer-navy); color:#fff; box-shadow:var(--trainer-shadow); font:inherit; font-size:13px; text-decoration:none; cursor:pointer; transition:transform var(--trainer-duration); }
+.trainer-button:not(:disabled):hover { color:#fff; background:var(--trainer-hover); }
+.trainer-button:not(:disabled):active { transform:translateY(1px); }
+.trainer-button:disabled { background:#dce5f4; color:var(--trainer-muted); box-shadow:none; cursor:default; }
+.trainer-button:focus-visible { outline:2px solid var(--trainer-navy); outline-offset:3px; }
+.trainer-button.secondary { background:#fff; color:var(--trainer-navy); border-color:var(--trainer-line); box-shadow:none; }
+.trainer-button.secondary:not(:disabled):hover { background:#f2edff; color:var(--trainer-navy); }
+@media(pointer:coarse) { .trainer-button { min-height:44px; } }
+@media(prefers-reduced-motion:reduce) { .trainer-button { transition:none; } }

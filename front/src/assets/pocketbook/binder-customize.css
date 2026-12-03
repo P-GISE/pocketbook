@@ -53,7 +53,7 @@
 }
 
 .custom-cover[data-font='sans'] {
-    font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
+    font-family: var(--ui-font);
 }
 
 #coverPreview {

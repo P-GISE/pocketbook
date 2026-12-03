@@ -1,91 +1,5 @@
 <template>
     <div class="pocketbook">
-        <header>
-            <div class="binder-toolbar-group">
-            <div class="binder-view-controls">
-                    <div class="shelf-heading">
-                        <div>
-                            <span class="eyebrow">MY BINDERS</span>
-                            <h2>
-                                나의 바인더
-                                <small>{{ binders.length }}개</small>
-                            </h2>
-                        </div>
-                    </div>
-            </div>
-            <div v-if="activeBinder" class="header-binders">
-                <div class="collection-overview">
-                <section class="binder-shelf shelf-spines">
-                    <div
-                        id="binderTabs"
-                        role="group"
-                        aria-label="바인더 선택"
-                    >
-                        <button
-                            v-for="b in binders"
-                            :key="b.id"
-                            class="binder-tab"
-                            :data-binder-id="b.id"
-                            :class="{ active: b.id === activeBinderId }"
-                            :style="{ backgroundColor: b.theme.cover, color: contrastColor(b.theme.cover), height: binderSpineHeight(b) + 'px' }"
-                            :aria-pressed="b.id === activeBinderId"
-                            :aria-label="b.name"
-                            @mouseenter="hoveredBinder = binderLabel($event, b)"
-                            @mouseleave="hoveredBinder = null"
-                            @focus="focusedBinder = binderLabel($event, b)"
-                            @blur="focusedBinder = null"
-                            @keydown.esc="hoveredBinder = focusedBinder = null"
-                            @click="openBinderReader(b.id)"
-                        >
-                            <span
-                                class="binder-icon custom-cover"
-                                :style="coverStyle(b.theme)"
-                            >
-                                <span v-if="!b.theme.image">✧</span>
-                                <span
-                                    v-for="(s, i) in b.theme.stickers"
-                                    :key="i"
-                                    class="cover-sticker"
-                                    :style="{ left: s.x + '%', top: s.y + '%' }"
-                                >
-                                    {{ s.symbol }}
-                                </span>
-                            </span>
-                            <span>
-                                <strong>{{ b.name }}</strong>
-                                <small>
-                                    {{ b.cols }} × {{ b.rows }} ·
-                                    {{ b.pages.flat().filter(Boolean).length }}장
-                                </small>
-                            </span>
-                        </button>
-                    </div>
-                </section>
-                </div>
-
-            </div>
-            </div>
-            <div class="header-actions">
-            <BinderShare :binder="activeBinder" :adapter="collectionAdapter" :disabled="Boolean(storageError)" />
-            <router-link class="community-conversations-link" to="/conversations">카드 대화</router-link>
-            <button
-                id="addBinder"
-                :disabled="Boolean(storageError)"
-                @click="$refs.editor.open()"
-            >
-                ＋ 새 바인더
-            </button>
-            <button
-                id="upload"
-                class="primary"
-                :disabled="Boolean(storageError)"
-                @click="$refs.registration.open()"
-            >
-                ＋ 카드 등록
-            </button>
-            <button type="button" :disabled="loading || Boolean(storageError)" @click="$refs.tracker.open()">수집 관리</button>
-            </div>
-        </header>
         <Teleport to="body">
                 <span v-if="activeBinderLabel" class="binder-name-preview" :style="{ left: activeBinderLabel.left + 'px', top: activeBinderLabel.top + 'px' }" aria-hidden="true">{{ activeBinderLabel.name }}</span>
         </Teleport>
@@ -97,6 +11,49 @@
             >
                 카드 서랍을 준비하는 중…
             </p>
+            <section class="champion-road" aria-labelledby="champion-road-title">
+                <div class="champion-road-hero">
+                    <div class="champion-road-intro">
+                        <span class="champion-road-kicker">KANTO · TRAINER'S JOURNEY</span>
+                        <div class="champion-road-heading">
+                            <h1 id="champion-road-title">챔피언 로드</h1>
+                            <p>카드를 모으며 관동의 체육관에 도전해요</p>
+                        </div>
+                        <div class="champion-road-cta-row">
+                            <BinderShare :binder="activeBinder" :adapter="collectionAdapter" :disabled="Boolean(storageError)" />
+                            <router-link class="community-conversations-link" to="/conversations">카드 대화</router-link>
+                            <button id="upload" type="button" class="champion-road-cta" :disabled="registrationPending || Boolean(storageError)" @click="$refs.registration.open()">카드 모으기 <span aria-hidden="true">↗</span></button>
+                            <button id="addBinder" type="button" class="champion-road-cta" :disabled="Boolean(storageError)" @click="$refs.editor.open()"><span aria-hidden="true">＋</span> 새 바인더</button>
+                            <button type="button" class="champion-road-cta" :disabled="loading || Boolean(storageError)" @click="$refs.tracker.open()">수집 관리 <span aria-hidden="true">↗</span></button>
+                        </div>
+                    </div>
+                    <section class="champion-binders" aria-labelledby="champion-binders-title">
+                        <h2 id="champion-binders-title" class="champion-road-kicker">MY BINDERS <span>{{ binders.length }}개</span></h2>
+                        <div ref="binderTabs" class="champion-binders-scroll" @scroll="hoveredBinder = focusedBinder = null">
+                            <TransitionGroup id="binderTabs" tag="div" name="mini-binder" role="group" aria-label="바인더 선택">
+                                <button v-for="b in [...binders].reverse()" :key="b.id" type="button"
+                                    class="mini-binder" :data-binder-id="b.id" :data-closure="b.theme.closure" :data-shape="b.theme.shape"
+                                    :style="{'--binder-cover':b.theme.cover}" :aria-label="b.name" :aria-pressed="b.id === activeBinderId"
+                                    @mouseenter="hoveredBinder = binderLabel($event, b)" @mouseleave="hoveredBinder = null"
+                                    @focus="focusedBinder = binderLabel($event, b)" @blur="focusedBinder = null"
+                                    @keydown.esc="hoveredBinder = focusedBinder = null" @click="openBinderReader(b.id)">
+                                    <BinderCover :binder="b" miniature :style="coverStyle(b.theme)" />
+                                </button>
+                            </TransitionGroup>
+                        </div>
+                    </section>
+                    <div class="champion-road-artwork">
+                        <span class="champion-road-count"><strong>{{ cards.length }}</strong><small>COLLECTED</small></span>
+                        <div class="champion-art" aria-hidden="true">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" />
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="" />
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="" />
+                        </div>
+                    </div>
+                    <span class="hero-orbit hero-orbit-one" aria-hidden="true">✦</span>
+                    <span class="hero-orbit hero-orbit-two" aria-hidden="true">✧</span>
+                </div>
+            </section>
             <template v-if="activeBinder">
                 <div class="workspace">
                     <aside
@@ -116,40 +73,61 @@
                             ↙ 여기에 놓으면 서랍으로 꺼내집니다
                         </div>
                         <div class="sectiontitle">
-                            <h2>내 카드 서랍</h2>
+                            <div>
+                                <span class="collection-kicker">MY CARD COLLECTION</span>
+                                <h2><span class="trainer-mark" aria-hidden="true"></span>내 카드 서랍</h2>
+                            </div>
                             <span id="count">{{ drawerCards.length }}장</span>
                         </div>
+                        <div class="drawer-search">
                         <input
                             id="search"
                             v-model="search"
                             placeholder="⌕  카드 이름 검색"
                             aria-label="카드 이름 검색"
                         />
-                        <div id="library">
+                        <details class="drawer-help">
+                        <summary aria-label="카드 서랍 사용 방법">?</summary>
+                        <p class="hint">
+                            카드를 북으로 끌어 넣어보세요.
+                            <br />
+                            북에서 이 서랍으로 끌어오면 꺼낼 수 있어요.
+                            <br />
+                            or 터치하고 카드 선택 → 빈 포켓 선택
+                        </p>
+                        </details>
+                        </div>
+                        <div id="library" ref="drawerLibrary" :style="{ '--drawer-rows': drawerPageSize / 2 }">
                             <button
                                 v-for="c in drawerPageCards"
                                 :key="c.id"
                                 class="librarycard"
-                                :class="{ active: selectedId === c.id, registered: placedCardIds.has(c.id) }"
+                                :aria-pressed="selectedId === c.id"
+                                :title="c.name + (placedCardIds.has(c.id) ? ' · 바인더에 배치됨' : '')"
+                                :class="{ active: selectedId === c.id, registered: placedCardIds.has(c.id), dragging: drag?.id === c.id }"
                                 draggable="true"
                                 @click="selectedId = c.id"
                                 @dblclick="placeFromDrawer(c.id)"
                                 @dragstart="startDrag($event, { id: c.id })"
                                 @dragend="endDrag"
                             >
-                                <img
+                                <span class="drawer-artwork"><img
                                     :src="c.image"
                                     :alt="c.name"
                                     draggable="false"
                                 />
-                                <strong>{{ c.name }}</strong>
-                                <small v-if="c.person">{{ c.person }}</small>
+                                <span class="drawer-card-sheen" aria-hidden="true"></span></span>
+                                <strong :title="c.name">{{ c.name }}</strong>
+                                <span v-if="placedCardIds.has(c.id)" class="drawer-card-status" aria-label="바인더에 배치됨">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 3v18M12 7h4M12 11h4" /></svg>
+                                    <span class="drawer-status-label">바인더에 배치됨</span>
+                                </span>
                             </button>
                         </div>
-                        <nav v-if="drawerPageCount > 1" class="drawer-pagination" aria-label="카드 서랍 페이지">
-                            <button type="button" :disabled="drawerPage === 1" @click="drawerPage--">이전</button>
-                            <span role="status">{{ drawerPage }} / {{ drawerPageCount }}</span>
-                            <button type="button" :disabled="drawerPage === drawerPageCount" @click="drawerPage++">다음</button>
+                        <nav class="drawer-pagination" aria-label="카드 서랍 페이지">
+                            <button type="button" :disabled="drawerPage === 1" @click="drawerPage--">‹ 이전</button>
+                            <span role="status">{{ String(drawerPage).padStart(2, '0') }} / {{ String(drawerPageCount).padStart(2, '0') }}</span>
+                            <button type="button" :disabled="drawerPage === drawerPageCount" @click="drawerPage++">다음 ›</button>
                         </nav>
                         <p
                             v-if="!filteredCards.length"
@@ -162,11 +140,12 @@
                             }}
                         </p>
                     </aside>
-                    <section class="binderarea">
+                    <section class="binderarea" :class="{ 'placing-card': drag || selectedId && drawerCards.some(card => card.id === selectedId) && !placedCardIds.has(selectedId) }">
                         <div class="toolbar">
                             <div class="toolbar-title">
+                                <span class="collection-kicker">TRAINER’S COLLECTION</span>
                                 <b>{{ activeBinder.name }}</b>
-
+                                <span>나만의 아카이브 · 바인더별 자동 저장</span>
                             </div>
                             <div class="toolbar-actions" role="group" aria-label="바인더 도구">
                                 <button v-if="selectedPocket || drawerCards.some(c => c.id === selectedId)" type="button" class="toolbar-button card-move" :disabled="Boolean(storageError)" @click="moveSelectedCard">
@@ -200,6 +179,7 @@
                             </div>
                         </div>
                         <div class="book-stage" role="region" aria-label="바인더 페이지 · 좁은 화면에서는 좌우로 이동할 수 있습니다" tabindex="0" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
+                        <JourneyBackdrop :card-count="cards.length" :closed="bookPosition === -1 || bookPosition === spreadCount" />
                         <button type="button" class="book-side-arrow book-side-prev" :disabled="bookPosition === -1 || !!pageTurn" aria-label="이전 페이지" @click="turnPage(-1)">‹</button>
                         <button type="button" class="book-side-arrow book-side-next" :disabled="bookPosition === spreadCount || !!pageTurn" aria-label="다음 페이지" @click="turnPage(1)">›</button>
                         <div
@@ -224,14 +204,9 @@
                                 :aria-current="visibleSheets[j].kind==='page' && bookmarkTargetPage===displayPageNumbers[j] ? 'page' : null"
                                 :tabindex="visibleSheets[j].kind==='page' ? -1 : null"
                             >
-                                <button v-if="visibleSheets[j].kind === 'cover'" class="cover-content" :class="{'serif-cover':activeBinder.theme.font==='serif'}" @click="turnPage(bookPosition===-1?1:-1)" :disabled="!!pageTurn" :aria-label="visibleSheets[j].back ? '뒤표지 열기' : '앞표지 열기'">
-                                    <span class="cover-kicker">{{ visibleSheets[j].back ? 'COLLECT LITTLE JOYS' : 'MY COLLECTION' }}</span>
-                                    <strong>{{ activeBinder.name }}</strong>
-                                    <span class="cover-caption">{{ visibleSheets[j].back ? '다시 펼쳐보기 ←' : '표지를 눌러 펼치기 →' }}</span>
-                                    <img v-for="(layer,i) in activeBinder.theme.imageLayers" :key="'photo'+i" class="cover-photo-layer" :src="layer.src" alt="" :style="layerStyle(layer)" />
-                                    <span v-if="activeBinder.theme.closure!=='none'" class="cover-closure" :class="activeBinder.theme.closure" aria-hidden="true"></span>
-                                    <span v-for="(sticker,i) in activeBinder.theme.stickers" :key="i" class="book-sticker" :style="{left:sticker.x+'%',top:sticker.y+'%'}">{{ sticker.symbol }}</span>
-                                </button>
+                                <BinderCover v-if="visibleSheets[j].kind === 'cover'" :binder="activeBinder"
+                                    :back="visibleSheets[j].back" interactive :disabled="!!pageTurn"
+                                    @click="turnPage(bookPosition === -1 ? 1 : -1)" />
                                 <div v-if="visibleSheets[j].kind === 'page'" class="pagetop">
                                     page
                                     {{ String(displayPageNumbers[j]).padStart(2, '0') }}
@@ -308,7 +283,7 @@
                             </div>
                             <div v-if="pageTurn" class="turn-leaf" :class="[pageTurn.direction > 0 ? 'turn-forward' : 'turn-backward',{'turn-preparing':!pageTurn.started}]" aria-hidden="true" @animationend.self="finishPageTurn">
                                 <div v-for="(face,k) in turnFaces" :key="k" class="turn-face page" :class="{ 'turn-face-back': k===1, 'cover-page': face.kind==='cover', 'blank-page':face.kind==='blank' }" :style="face.kind==='cover'?coverStyle(activeBinder.theme):null">
-                                    <div v-if="face.kind==='cover'" class="cover-content" :class="{'serif-cover':activeBinder.theme.font==='serif'}"><span class="cover-kicker">{{face.back?'COLLECT LITTLE JOYS':'MY COLLECTION'}}</span><strong>{{activeBinder.name}}</strong><span class="cover-caption">{{face.back?'다시 펼쳐보기 ←':'표지를 눌러 펼치기 →'}}</span><img v-for="(layer,i) in activeBinder.theme.imageLayers" :key="'photo'+i" class="cover-photo-layer" :src="layer.src" alt="" :style="layerStyle(layer)" /><span v-if="activeBinder.theme.closure!=='none'" class="cover-closure" :class="activeBinder.theme.closure" aria-hidden="true"></span><span v-for="(sticker,i) in activeBinder.theme.stickers" :key="i" class="book-sticker" :style="{left:sticker.x+'%',top:sticker.y+'%'}">{{sticker.symbol}}</span></div>
+                                    <BinderCover v-if="face.kind === 'cover'" :binder="activeBinder" :back="face.back" />
                                     <div v-if="face.kind==='page'" class="pagetop">page {{ String(face.number).padStart(2,'0') }}</div>
                                     <div v-if="face.kind==='page'" class="pockets" :style="{gridTemplateColumns:'repeat('+activeBinder.cols+',1fr)'}">
                                         <div v-for="(id,i) in face.cards.slice(0,pocketCount)" :key="i" class="pocket" :class="{empty:!cardById[id]}"><img v-if="cardById[id]" :src="cardById[id].image" alt="" /></div>
@@ -323,26 +298,10 @@
                         </div>
                         <p class="book-scroll-hint">바인더를 좌우로 움직이면 양쪽 페이지를 볼 수 있어요.</p>
                     </section>
-                    <aside
-                        id="detail"
-                        class="detail"
-                    >
-                        <template v-if="selectedCard">
-                            <div class="card-preview-heading"><h2>{{ selectedCard.name }}</h2></div>
-                            <button type="button" class="preview-button" :aria-label="selectedCard.name + ' 상세 보기'" @click="openImageZoom">
-                                <img class="preview" :src="selectedCard.image" :alt="selectedCard.name" />
-                                <span>카드 상세보기 ↗</span>
-                            </button>
-                            <dl class="detail-fields">
-                                <div><dt>인물·그룹·캐릭터</dt><dd>{{ selectedCard.person || '미입력' }}</dd></div>
-                                <div><dt>앨범·특전·세트</dt><dd>{{ selectedCard.clue || '미입력' }}</dd></div>
-                                <div><dt>메모</dt><dd>{{ selectedCard.memo || '미입력' }}</dd></div>
-                            </dl>
-                        </template>
-                        <template v-else>
-                            <h2>나의 카드</h2>
-                            <p>카드를 등록하거나 서랍에서 선택해보세요.</p>
-                        </template>
+                    <aside class="collection-sidebar" aria-label="카드 정보와 체육관 배지">
+                        <CardDetailPanel :selected-card="selectedCard" @open-detail="openImageZoom" />
+                        <GymBadgePanel :gyms="gymRoad" :card-count="cards.length"
+                            :next-gym="nextGym" :unlocked-gym-count="unlockedGymCount" />
                     </aside>
                 </div>
             </template>
@@ -365,35 +324,125 @@
             @register="registerCard"
             @notice="notify"
         />
-        <dialog ref="imageZoom" class="image-zoom" aria-labelledby="zoom-title" @click="onZoomBackdrop" @close="zoomOpen = false; detailDraft = null">
+        <dialog ref="imageZoom" class="image-zoom" aria-labelledby="zoom-title" @click="onZoomBackdrop" @close="onImageZoomClose">
             <div class="zoom-heading">
-                <h2 id="zoom-title">카드 상세보기</h2>
+                <div><span class="trainer-kicker">TRAINER’S CARD GALLERY</span><h2 id="zoom-title"><span class="trainer-mark" aria-hidden="true"></span> 나의 소중한 카드</h2><p>한 장 한 장 모아온 나만의 컬렉션</p></div>
                 <button type="button" aria-label="카드 상세보기 닫기" @click="$refs.imageZoom.close()">✕</button>
             </div>
             <div v-if="zoomOpen && selectedCard" class="card-detail-grid">
-                <div class="card-detail-photo">
-                    <img :src="selectedCard.image" :alt="selectedCard.name" />
-                </div>
-                <div class="card-detail-info">
+                <div class="card-detail-photo"><CardShowcase :key="selectedCard.id" :image="selectedCard.image" :name="selectedCard.name" /></div>
+                <div class="card-detail-info" tabindex="0" role="region" aria-label="카드 기록과 마켓 정보">
+                    <div class="gallery-info-heading"><div><span class="trainer-kicker">COLLECTION FILE</span><h3>{{ selectedCard.name }}</h3></div><button v-if="!detailDraft" type="button" class="trainer-button secondary" :disabled="Boolean(storageError)" @click="startDetailEdit">정보 수정</button></div>
                     <form v-if="detailDraft" class="detail-edit" @submit.prevent="saveDetailEdit">
                         <CardInfoFields :form="detailDraft" id-prefix="detail-" />
                         <div class="detail-edit-actions">
-                            <button type="button" @click="detailDraft = null">취소</button>
-                            <button type="submit" class="primary">저장</button>
+                            <button type="button" class="trainer-button secondary" @click="detailDraft = null">취소</button>
+                            <button type="submit" class="primary trainer-button">저장</button>
                         </div>
                     </form>
                     <template v-else>
                         <dl class="detail-fields detail-summary">
-                            <div><dt>카드 이름</dt><dd>{{ selectedCard.name }}</dd></div>
-                            <div><dt>인물·그룹</dt><dd>{{ selectedCard.person || '등록 정보 없음' }}</dd></div>
-                            <div><dt>앨범·세트</dt><dd>{{ selectedCard.clue || '등록 정보 없음' }}</dd></div>
-                            <div><dt>메모</dt><dd>{{ selectedCard.memo || '등록 정보 없음' }}</dd></div>
+                            <div><dt>인물·그룹·캐릭터</dt><dd :class="{ unfilled: !selectedCard.person }">{{ selectedCard.person || '등록 정보 없음' }}</dd></div>
+                            <div><dt>{{ selectedCard.cardType === 'pokemon' ? '확장팩' : '앨범·세트' }}</dt><dd :class="{ unfilled: !selectedCard.clue }">{{ selectedCard.clue || '등록 정보 없음' }}</dd></div>
+                            <div><dt>메모</dt><dd :class="{ unfilled: !selectedCard.memo }">{{ selectedCard.memo || '등록 정보 없음' }}</dd></div>
                         </dl>
-                        <button type="button" :disabled="Boolean(storageError)" @click="startDetailEdit">수정하기</button>
+
                     </template>
-                <div class="pricebox">
+                <section class="gallery-market" aria-labelledby="gallery-market-title">
+                    <div class="market-heading"><span class="trainer-kicker">CARD MARKET</span><h3 id="gallery-market-title">카드 마켓</h3></div>
+                <section v-if="auctionSales.length" class="pricebox auction-sales" aria-labelledby="auction-sales-title">
+                    <h3 id="auction-sales-title" class="price-heading">확인된 경매 거래</h3>
+                    <p>과거 낙찰 기록 · 구매자 수수료 포함</p>
+                    <ul>
+                        <li v-for="sale in auctionSales" :key="sale.url">
+                            <b>{{ sale.grade }}</b> · {{ formatOffer(sale) }}
+                            <small>{{ sale.printing }}</small>
+                            <small>{{ sale.date }} · {{ sale.venue }}</small>
+                            <a :href="sale.url" target="_blank" rel="noopener noreferrer">경매 원문 보기 ↗</a>
+                        </li>
+                    </ul>
+                    <small v-if="auctionSales.some(sale => sale.fromCardTrack)">출처 <a :href="auctionRegister" target="_blank" rel="noopener noreferrer">CardTrack</a> ·
+                        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small>
+                </section>
+                <div v-if="selectedCatalogId" class="pricebox market-offers">
+                    <div class="price-heading">구매 가능 최저가</div>
+                    <div class="market-settings"><label class="price-selector">배송 국가 코드
+                        <input v-model.trim="offerCountry" maxlength="2" placeholder="KR, JP, US" @change="loadOffers">
+                    </label>
+                    <label class="price-selector">등급
+                        <select v-model="offerGrade" @change="loadOffers">
+                            <option v-for="[value,label] in offerGrades" :key="value" :value="value">{{ label }}</option>
+                        </select>
+                    </label>
+                    </div>
+                    <p role="status" v-if="offerBusy">매물을 확인하고 있어요.</p>
+                    <p role="status" v-else-if="!offers.totals.length && !offers.shippingUnknown.length">{{ offerMessage }}</p>
+                    <template v-for="offer in offers.totals" :key="offer.currency">
+                        <strong>{{ formatOffer(offer) }} · 배송비 포함</strong>
+                        <small v-if="offer.previousDay">{{ formatPriceChange(offer) }}</small>
+                        <a class="purchase-link" :href="offer.url" target="_blank" rel="noopener noreferrer">{{ offer.seller }}에서 구매하기 ↗</a>
+                    </template>
+                    <template v-for="offer in offers.shippingUnknown" :key="'unknown-'+offer.currency">
+                        <small>{{ formatOffer(offer) }} · 카드값만 · 배송비 미확인</small>
+                        <a :href="offer.url" target="_blank" rel="noopener noreferrer">{{ offer.seller }} 매물 확인 ↗</a>
+                    </template>
+                    <small v-if="offers.totals.length>1">통화별 최저가 · 세금·추가비용은 판매처에서 확인</small>
+                    <small v-else-if="offers.totals.length">세금·추가비용은 판매처에서 확인</small>
+                    <template v-for="product in offers.productLinks" :key="product.url">
+                        <a class="purchase-link" :href="product.url" target="_blank" rel="noopener noreferrer">{{ product.seller }}에서 상품 보기 ↗</a>
+                        <small>구매가와 배송 가능 여부는 상품 페이지에서 확인해주세요.</small>
+                    </template>
+                </div>
+                <section v-if="offers.cashReferences?.length" class="pricebox" aria-label="검수 전 현금 매입 기준가">
+                    <h3 class="price-heading">검수 전 현금 매입 기준가</h3>
+                    <div v-for="quote in offers.cashReferences" :key="quote.source + quote.url">
+                        <strong>{{ formatOffer(quote) }}</strong>
+                        <small>{{ quote.conditionNote }}</small>
+                        <small>{{ formatPriceTime(quote.observedAt) }} 확인 · 일일 갱신</small>
+                        <a class="purchase-link" :href="quote.url" target="_blank" rel="noopener noreferrer">{{ quote.seller }} 매입 조건 보기 ↗</a>
+                    </div>
+                </section>
+                <section v-if="offers.referenceQuotes?.length" class="pricebox" aria-label="Cardmarket 시장 참고가">
+                    <h3 class="price-heading">Cardmarket 시장 참고가</h3>
+                    <p>거래 언어 혼합 · 배송비·등급 미포함</p>
+                    <ul>
+                        <li v-for="quote in offers.referenceQuotes" :key="quote.productId + quote.finish">
+                            <strong>{{ quote.finish }} · {{ formatOffer(quote) }}</strong>
+                            <small>{{ formatPriceTime(quote.observedAt) }} 가격 기준</small>
+                            <a :href="quote.url" target="_blank" rel="noopener noreferrer">Cardmarket 상품 확인 ↗</a>
+                        </li>
+                    </ul>
+                    <small>상품별 시장 참고가이며 구매 가능한 매물 가격은 판매처에서 확인해주세요.</small>
+                </section>
+                <p v-if="offerGrade==='raw' && marketReferenceStatus" class="hint price-info" role="status" :aria-busy="marketReferenceBusy">{{ marketReferenceStatus }}</p>
+                <section v-if="offerGrade==='raw' && offers.apiReferenceQuotes?.length" class="pricebox" aria-label="외부 API 시장 참고가">
+                    <h3 class="price-heading">외부 API 시장 참고가</h3>
+                    <p>미등급 카드 참고가 · 배송비 미포함</p>
+                    <ul>
+                        <li v-for="quote in offers.apiReferenceQuotes" :key="[quote.provider,quote.sourceProductId,quote.finish,quote.field,quote.currency].join(':')">
+                            <strong>{{ quote.provider }} · {{ quote.finish }} · {{ formatOffer(quote) }}</strong>
+                            <small>{{ formatPriceTime(quote.observedAt) }} 가격 기준</small>
+                            <small>{{ quote.languageNote }}</small>
+                            <a :href="quote.url" target="_blank" rel="noopener noreferrer">{{ quote.provider }} 상품 확인 ↗</a>
+                        </li>
+                    </ul>
+                    <small>구매 가능한 매물 가격, 등급 10 가격 또는 완료 거래 가격이 아닙니다.</small>
+                    <a href="https://pokewallet.io" target="_blank" rel="noopener noreferrer">Data by PokéWallet</a>
+                </section>
+                <div v-if="offers.buyback" class="pricebox">
+                    <div class="price-heading">판매가 · 매입처 공시 가격</div>
+                    <strong>{{ formatOffer(offers.buyback) }}</strong>
+                    <small v-if="offers.buyback.previousDay">{{ formatPriceChange(offers.buyback) }}</small>
+                    <a class="purchase-link" :href="offers.buyback.url" target="_blank" rel="noopener noreferrer">{{ offers.buyback.seller }} 매입 조건 보기 ↗</a>
+                    <small>매입처 기준이며 카드 상태에 따라 감액될 수 있어요.</small>
+                </div>
+                <div v-else-if="offers.buybackLink" class="pricebox">
+                    <div class="price-heading">판매가</div>
+                    <a class="purchase-link" :href="offers.buybackLink.url" target="_blank" rel="noopener noreferrer">{{ offers.buybackLink.seller }}에서 현금 매입가 확인 ↗</a>
+                </div>
+                <div class="market-quotes"><div class="pricebox">
                     <div class="price-heading"><span>해외 시세</span><span>{{ providerLabel(currentQuote?.provider) }}</span></div>
-                    <strong>{{ currentQuote ? formatQuote(currentQuote) : priceBusy ? '가격 조회 중…' : '가격 정보 없음' }}</strong>
+                    <strong :class="{ 'market-empty': !currentQuote }">{{ currentQuote ? formatQuote(currentQuote) : priceBusy ? '가격 조회 중…' : '가격 정보 없음' }}</strong>
                     <template v-if="currentQuote">
                         <div class="quote-controls">
                             <label v-if="quoteProviders.length>1" class="price-selector provider-selector">거래처<select :value="currentQuote.provider" aria-label="시세 거래처" @change="selectQuote('provider',$event.target.value)"><option v-for="provider in quoteProviders" :key="provider" :value="provider">{{ providerLabel(provider) }}</option></select></label>
@@ -409,8 +458,10 @@
                 </div>
                 <div class="pricebox">
                     <div class="price-heading">국내 시세</div>
-                    <strong>가격 정보 없음</strong>
-                </div>
+                    <p class="price-status">아직 제공되는 시세 정보가 없어요.</p>
+                </div></div>
+                </section>
+                <div class="gallery-danger"><button type="button" :disabled="Boolean(storageError)" @click="deleteCard">카드 삭제</button><span>모든 바인더에서도 제거됩니다.</span></div>
                 </div>
             </div>
         </dialog>
@@ -425,6 +476,7 @@
                 </div>
                 <div class="bookmark-dialog-body">
                     <p id="bookmark-description" class="hint">페이지에 이름을 붙여 원하는 컬렉션을 빠르게 다시 열 수 있어요.</p>
+                    <div class="bookmark-live-preview" :style="bookmarkStyle(bookmarkForm.color)" aria-label="북마크 미리보기"><span class="trainer-kicker">LIVE PREVIEW</span><strong>{{ bookmarkForm.label.trim() || bookmarkForm.page + '쪽 컬렉션' }}</strong><span>{{ bookmarkForm.page }}쪽 · {{ bookmarkColors.find(color => color.key === bookmarkForm.color)?.label }}</span></div>
                     <div class="bookmark-fields">
                         <label><span>페이지</span><select :value="bookmarkForm.page" @change="openBookmark(Number($event.target.value))"><option v-for="page in activeBinder?.pages.length || 0" :key="page" :value="page">{{ page }}쪽</option></select></label>
                         <label><span>북마크 이름</span><input ref="bookmarkLabel" v-model="bookmarkForm.label" maxlength="32" :placeholder="bookmarkForm.page+'쪽 컬렉션'" /></label>
@@ -451,6 +503,7 @@
             id="toast"
             role="status"
             :style="{ opacity: toast ? 1 : 0 }"
+            :class="{ 'collection-celebration': toast && celebrating }"
         >
             {{ toast }}
         </div>
@@ -463,10 +516,19 @@ import BinderShare from '@/components/pocketbook/BinderShare.vue'
 import CardInfoFields from '@/components/pocketbook/CardInfoFields.vue'
 import CardRegistration from '@/components/pocketbook/CardRegistration.vue'
 import CardReferenceEditor from '@/components/pocketbook/CardReferenceEditor.vue'
+import CardDetailPanel from '@/components/pocketbook/CardDetailPanel.vue'
+import GymBadgePanel from '@/components/pocketbook/GymBadgePanel.vue'
+import CardShowcase from '@/components/pocketbook/CardShowcase.vue'
+import JourneyBackdrop from '@/components/pocketbook/JourneyBackdrop.vue'
+import { GYM_ROAD, getJourney } from '@/lib/trainerJourney'
+import BinderCover from '@/components/pocketbook/BinderCover.vue'
 import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
 import {correctCardReference} from '@/lib/cardCatalog'
 import {catalogKey,copiesFor,locationsByCard} from '@/lib/collectionTools'
+import { auctionRegister, verifiedAuctions } from '@/lib/verifiedAuctions'
 import { catalogIdFor, priceKey, preferredPrice } from '@/lib/cardDetail'
+import { accountState } from '@/lib/account-session'
+import { refreshMarketReference, marketReferenceMessage } from '@/lib/market-reference-client'
 import {
     STORAGE_KEY,
     BOOKMARK_COLORS,
@@ -479,19 +541,18 @@ import {
     coverStyle,
     contrastColor,
     patternBackground
-    ,imageLayerStyle,binderStacks
+    ,binderStacks
 } from '@/lib/pocketbook'
-const DRAWER_PAGE_SIZE=8
 const BOOKMARK_COLOR_LABELS={rose:'로즈',sage:'세이지',sky:'스카이',lavender:'라벤더',yellow:'옐로'}
 export default {
     name: 'PocketbookView',
     props: { collectionAdapter: { type: Object, default: null } },
-    components: { BinderEditor, BinderShare, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker },
+    components: { BinderEditor, BinderShare, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker, BinderCover, CardDetailPanel, GymBadgePanel, CardShowcase, JourneyBackdrop },
     data() {
         return {
             cards: [],
             wishlist: [], trackedSets: [],
-            hoveredBinder: null, focusedBinder: null, drawerPage: 1,
+            hoveredBinder: null, focusedBinder: null, drawerPage: 1, drawerPageSize: 4,
             pageTurn:null, pageTurnTimer:null, pageTurnFrame:null, bookPosition:-1,
             bookmarkForm:{binderId:null,page:1,label:'',color:'rose'},
             bookmarkColors:Object.entries(BOOKMARK_COLORS).map(([key,value])=>({key,value,label:BOOKMARK_COLOR_LABELS[key]})),
@@ -504,25 +565,37 @@ export default {
             dragScrollCleanup:null,
             drawerHover: false,
             hoverPocket: null,
-            toast: '',
+            toast: '', celebrating: false, registrationPending: false, registrationToken: 0, registrationAlive: true,
             toastTimer: null,
             loading: true,
             storageError: '',
             backupBusy: false,
             detailDraft: null,
+            offerCountry:'KR',offerGrade:'raw',offerJob:0,offerBusy:false,offerMessage:'',
+            marketReferenceAbort:null,marketReferenceBusy:false,marketReferenceStatus:'',
+            offers:{totals:[],shippingUnknown:[],cashReferences:[],apiReferenceQuotes:[]},
+            offerGrades:[['raw','미등급'],['psa-10','PSA 10'],['bgs-10','BGS 10'],
+                ['bgs-black-label-10','BGS Black Label 10'],['cgc-10','CGC 10'],['cgc-pristine-10','CGC Pristine 10'],
+                ['sgc-10','SGC 10'],['tag-10','TAG 10'],['ace-10','ACE 10']],
             livePrices: [], selectedPriceKey: '', priceBusy: false, priceMessage: '', priceStale:false,
             priceCheckedAt: null, priceJob: 0, priceTimer: null, zoomOpen: false,
             priceStatus: '', priceCached: false, unsupportedPriceId: null, priceLoadingId: null, priceLoadingSelection: null
         }
     },
     computed: {
+        marketOwnerId() { return accountState.user?.id || null },
         activeBinderLabel() { return this.hoveredBinder || this.focusedBinder },
+        gymRoad() { return GYM_ROAD },
+        nextGym() { return this.gymRoad.find(gym => this.cards.length < gym.threshold) },
+        unlockedGymCount() { return this.gymRoad.filter(gym => this.cards.length >= gym.threshold).length },
         activeBinder() {
             return this.binders.find(b => b.id === this.activeBinderId)
         },
         selectedCard() {
             return this.cards.find(c => c.id === this.selectedId)
         },
+        auctionRegister() { return auctionRegister },
+        auctionSales() { return Object.hasOwn(verifiedAuctions,this.selectedCatalogId) ? verifiedAuctions[this.selectedCatalogId] : [] },
         selectedCatalogId() { return catalogIdFor(this.selectedCard) },
         selectedCopies() {
             const copies=copiesFor(this.cards,this.selectedCard)
@@ -546,11 +619,11 @@ export default {
             return this.drawerCards.filter(c => c.name.includes(this.search.trim()))
         },
         drawerPageCount() {
-            return Math.max(1, Math.ceil(this.filteredCards.length / DRAWER_PAGE_SIZE))
+            return Math.max(1, Math.ceil(this.filteredCards.length / this.drawerPageSize))
         },
         drawerPageCards() {
-            const start = (this.drawerPage - 1) * DRAWER_PAGE_SIZE
-            return this.filteredCards.slice(start, start + DRAWER_PAGE_SIZE)
+            const start = (this.drawerPage - 1) * this.drawerPageSize
+            return this.filteredCards.slice(start, start + this.drawerPageSize)
         },
         selectedPocket() {
             if (this.pageTurn || this.bookPosition < 0 || this.bookPosition >= this.spreadCount) return null
@@ -599,10 +672,16 @@ export default {
         },
     },
     watch: {
+        marketOwnerId(){this.resetOffers()},
+        offerGrade(){this.cancelMarketReference();this.offers.apiReferenceQuotes=[]},
+        offerCountry(){this.cancelMarketReference();this.offers.apiReferenceQuotes=[]},
         search() { this.drawerPage = 1 },
         drawerPageCount(count) { this.drawerPage = Math.min(this.drawerPage, count) },
         activeBinderId(){this.cancelPageTurn();this.bookPosition=-1;this.bookmarkTargetPage=null;this.$refs?.bookmarkDialog?.close()},
+        collectionAdapter(){this.resetOffers()},
+        selectedCatalogId(){this.resetOffers()},
         selectedId() {
+            this.resetOffers()
             this.$refs.imageZoom?.close()
             this.zoomOpen=false
             this.priceJob++
@@ -633,19 +712,35 @@ export default {
         }
         this.selectedId = this.cards[10]?.id || this.cards[0]?.id || null
         this.loading = false
+        await this.$nextTick()
+        if (typeof ResizeObserver !== 'undefined' && this.$refs.drawerLibrary) {
+            this.drawerSizeObserver = new ResizeObserver(entries => {
+                const height = entries[0].contentRect.height
+                const size = 2 * Math.max(2, Math.min(4, Math.floor((height + 10) / 158)))
+                if (size !== this.drawerPageSize) {
+                    const first = (this.drawerPage - 1) * this.drawerPageSize
+                    this.drawerPageSize = size
+                    this.drawerPage = Math.floor(first / size) + 1
+                }
+            })
+            this.drawerSizeObserver.observe(this.$refs.drawerLibrary)
+        }
         if (!this.storageError) this.save()
         this.priceTimer=setInterval(()=>{if(this.zoomOpen && !document.hidden)this.loadSelectedPrices()},60000)
     },
     beforeUnmount() {
+        this.registrationAlive = false
+        this.registrationToken++
         this.accountNavObserver?.disconnect()
+        this.drawerSizeObserver?.disconnect()
         this.cancelPageTurn()
         clearTimeout(this.toastTimer)
         clearInterval(this.priceTimer)
         this.priceJob++
+        this.resetOffers()
         this.endDrag()
     },
     methods: {
-        layerStyle(layer){return imageLayerStyle(layer)},
         sheetsAt(position){const blank={kind:'blank',cards:[]};if(position<0)return [blank,{kind:'cover',back:false,cards:[]}];if(position>=Math.ceil(this.activeBinder.pages.length/2))return [{kind:'cover',back:true,cards:[]},blank];return [0,1].map(side=>({kind:'page',cards:this.activeBinder.pages[position*2+side]||[],number:position*2+side+1}))},
         providerLabel(value){return ({cardmarket:'Cardmarket',tcgplayer:'TCGplayer'})[value]||''},
         compactPriceTime(value){return new Date(value).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})},
@@ -659,6 +754,64 @@ export default {
         variantLabel(value) { return ({unspecified:'미지정',holo:'홀로',holofoil:'홀로',normal:'일반','reverse-holofoil':'리버스 홀로',reverse:'리버스 홀로'})[value]||value },
         priceTypeLabel(value) { return ({trend:'추세가',marketPrice:'시장가',low:'최저가',lowPrice:'최저가',midPrice:'중간가',highPrice:'최고가',directLowPrice:'Direct 최저가',avg:'평균가',avg1:'1일 평균',avg7:'7일 평균',avg30:'30일 평균'})[value]||value },
         formatQuote(quote) { return new Intl.NumberFormat('ko-KR',{style:'currency',currency:quote.currency}).format(quote.amount) },
+        formatPriceChange(offer) {
+            const previous=this.formatOffer({...offer,amountMinor:offer.previousAmountMinor})
+            if(!offer.changeMinor)return `${offer.previousDay} 대비 변동 없음`
+            const change=this.formatOffer({...offer,amountMinor:Math.abs(offer.changeMinor)})
+            return `${offer.previousDay} ${previous} 대비 ${change} ${offer.changeMinor>0?'상승':'하락'}`
+        },
+        formatOffer(offer) {
+            const formatter=new Intl.NumberFormat('ko-KR',{style:'currency',currency:offer.currency})
+            return formatter.format(offer.amountMinor/10**formatter.resolvedOptions().maximumFractionDigits)
+        },
+        resetOffers(){
+            this.cancelMarketReference()
+            this.offerJob++
+            this.offers={totals:[],shippingUnknown:[],cashReferences:[],apiReferenceQuotes:[]}
+            this.offerBusy=false
+        },
+        async loadOffers(){
+            const key=this.selectedCatalogId,country=this.offerCountry.toUpperCase(),grade=this.offerGrade
+            const selected=this.selectedId,adapter=this.collectionAdapter,ownerId=this.marketOwnerId
+            this.resetOffers()
+            const job=this.offerJob
+            if(!key||!(/^[A-Z]{2}$/).test(country)){
+                this.offerMessage='배송 국가 코드 두 글자를 입력해주세요.'
+                return
+            }
+            this.offerBusy=true
+            const current=()=>job===this.offerJob&&key===this.selectedCatalogId&&selected===this.selectedId&&adapter===this.collectionAdapter&&ownerId===this.marketOwnerId&&grade===this.offerGrade&&country===this.offerCountry.toUpperCase()
+            try{
+                const {data}=await this.$axios.get('/cards/catalog/offers/'+encodeURIComponent(key),
+                    {params:{country,grade},timeout:10000})
+                if(!current())return
+                this.offers={...data,apiReferenceQuotes:grade==='raw'&&Array.isArray(data.apiReferenceQuotes)?data.apiReferenceQuotes:[]}
+                this.offerMessage=data.status==='available'?'이 조건으로 구매 가능한 매물이 없습니다.':'매물 정보를 확인할 수 없습니다.'
+                if(grade==='raw'&&!this.offers.apiReferenceQuotes.length)this.loadMarketReference(key,current)
+            }catch{if(current())this.offerMessage='매물 정보를 불러오지 못했습니다.'}
+            finally{if(current())this.offerBusy=false}
+        },
+        cancelMarketReference(){
+            this.marketReferenceAbort?.abort()
+            this.marketReferenceAbort=null
+            this.marketReferenceBusy=false
+            this.marketReferenceStatus=''
+        },
+        async loadMarketReference(key,offersCurrent){
+            const ownerId=this.marketOwnerId
+            if(!ownerId||!this.zoomOpen)return
+            const controller=new AbortController()
+            this.marketReferenceAbort=controller
+            const current=()=>!controller.signal.aborted&&this.marketReferenceAbort===controller&&ownerId===this.marketOwnerId&&this.zoomOpen&&this.offerGrade==='raw'&&offersCurrent()
+            this.marketReferenceBusy=true
+            this.marketReferenceStatus=marketReferenceMessage({status:'pending'})
+            await refreshMarketReference({key,ownerId,signal:controller.signal,isCurrent:current,onUpdate:result=>{
+                if(!current())return
+                if(result.quotes?.length)this.offers.apiReferenceQuotes=result.quotes
+                this.marketReferenceStatus=marketReferenceMessage(result)
+            }})
+            if(current()){this.marketReferenceBusy=false;this.marketReferenceAbort=null}
+        },
         formatPriceTime(value) { const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('ko-KR'):'기준 시각 없음' },
         async loadSelectedPrices(force=false) {
             const id=this.selectedCatalogId,selected=this.selectedId
@@ -704,7 +857,14 @@ export default {
                 this.notify('카드 정보를 수정했어요.')
             }
         },
-        openImageZoom() { this.$refs.imageZoom.showModal();this.zoomOpen=true;this.loadSelectedPrices() },
+        onImageZoomClose() {
+            // A queued close event can arrive after the dialog has reopened.
+            if(this.$refs.imageZoom?.open)return
+            this.resetOffers()
+            this.zoomOpen=false
+            this.detailDraft=null
+        },
+        openImageZoom() { this.detailDraft=null;this.$refs.imageZoom.showModal();this.zoomOpen=true;this.loadSelectedPrices();this.loadOffers() },
         onZoomBackdrop(event) { if(event.target===this.$refs.imageZoom){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close()} },
         coverStyle,
         bookmarkStyle(color){return {'--bookmark-color':BOOKMARK_COLORS[color] || BOOKMARK_COLORS.rose}},
@@ -712,7 +872,8 @@ export default {
         currency(n) {
             return '₩' + Number(n || 0).toLocaleString('ko-KR')
         },
-        notify(text) {
+        notify(text, celebrating = false) {
+            this.celebrating = celebrating
             this.toast = text
             clearTimeout(this.toastTimer)
             this.toastTimer = setTimeout(() => (this.toast = ''), 2800)
@@ -824,11 +985,6 @@ export default {
                 top: rect.bottom + 8
             }
         },
-        binderSpineHeight(binder) {
-            const shapeScale = binder.theme.shape === 'slim' ? .82 : 1
-            const coverRatio = binder.cols / (binder.rows / .715 + .55) * shapeScale
-            return Math.round(32 / coverRatio)
-        },
         openBinderReader(id) {
             this.switchBinder(id)
             this.$nextTick(() => {
@@ -913,23 +1069,35 @@ export default {
                 this.bookmarkTargetPage = null
                 this.$refs.editor.close()
                 this.$nextTick(() => {
-                    const tabs = this.$el?.querySelector('#binderTabs')
-                    const item = Array.from(tabs?.children || []).find(node => node.dataset.binderId === this.activeBinderId)
-                    if (item) tabs.scrollLeft = Math.max(0, item.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - item.offsetWidth) / 2)
+                    const tabs = this.$refs.binderTabs
+                    const item = Array.from(tabs?.querySelectorAll('.mini-binder') || [])
+                        .find(node => node.dataset.binderId === this.activeBinderId)
+                    if (item && tabs.scrollWidth > tabs.clientWidth) {
+                        const shelf = tabs.getBoundingClientRect()
+                        const cover = item.getBoundingClientRect()
+                        tabs.scrollLeft += Math.min(0, cover.left - shelf.left) + Math.max(0, cover.right - shelf.right)
+                    }
                 })
                 this.notify('바인더를 저장했어요.')
             }
         },
-        registerCard(card) {
-            if (!card.name.trim()) return
-            if (
-                this.transaction(() => {
-                    this.cards.push(card)
-                    this.selectedId = card.id
-                })
-            ) {
-                this.$refs.registration.finish()
-                this.notify('새 카드를 등록했어요.')
+        async registerCard(card) {
+            if (!card.name.trim() || this.registrationPending) return
+            const before = getJourney(this.cards.length)
+            if (!this.transaction(() => { this.cards.push(card); this.selectedId = card.id })) return
+            const adapter = this.collectionAdapter, token = ++this.registrationToken
+            this.registrationPending = true
+            this.$refs.registration.finish()
+            try {
+                if (typeof adapter?.flush === 'function') await adapter.flush()
+                if (!this.registrationAlive || token !== this.registrationToken || adapter !== this.collectionAdapter) return
+                const after = getJourney(this.cards.length)
+                const message = after.isChampion && !before.isChampion ? '챔피언 달성! 나만의 모험을 완성했어요.' : after.unlockedGymCount > before.unlockedGymCount ? '새로운 체육관 배지를 획득했어요!' : '소중한 한 장이 추가되었어요.'
+                this.notify(message, true)
+            } catch {
+                if (this.registrationAlive && token === this.registrationToken && adapter === this.collectionAdapter) this.notify('서버 저장을 완료하지 못했어요. 저장 상태를 확인해주세요.')
+            } finally {
+                if (token === this.registrationToken) this.registrationPending = false
             }
         },
         addCopy() {
@@ -994,6 +1162,7 @@ export default {
                 })
             ) {
                 this.endDrag()
+                this.$refs?.imageZoom?.close()
                 this.notify('카드를 삭제했어요.')
             }
         },
@@ -1044,7 +1213,7 @@ export default {
                     this.selectedId = data.id
                 })
             )
-                this.notify('포켓에 정리했어요.')
+                this.notify('포켓에 정리했어요.', true)
         },
         removeFromBinder(id, binderId = this.activeBinderId, slot) {
             const b = this.binders.find(b => b.id === binderId)
@@ -1147,7 +1316,7 @@ export default {
 <style scoped src="@/assets/pocketbook/binder-customize.css"></style>
 <style scoped src="@/assets/pocketbook/book-motion.css"></style>
 <style scoped>
-.collection-overview { display:flex; align-items:center; min-height:24px; margin-bottom:6px; }
+.collection-overview { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:12px; margin-bottom:10px; min-height:48px; }
 .collection-backup { display:flex; align-items:center; gap:5px; min-width:0; }
 .collection-backup button { display:inline-flex; align-items:center; gap:4px; min-height:24px; padding:3px 8px; border:1px solid #e8e8e8; border-radius:6px; background:#fff; color:#171a18; font-size:11px; line-height:1; box-shadow:none; white-space:nowrap; }
 .collection-backup button:hover { background:#f7f8f7; }
@@ -1158,10 +1327,6 @@ export default {
 .edition-copies li button { width:100%; text-align:left; overflow-wrap:anywhere; }
 .edition-copies [aria-current="true"] { border-color:var(--line); background:var(--surface-muted); font-weight:700; }
 .edition-copies small { color:#536951; }
-.detail .preview-button { display:block; border:0; background:transparent; padding:0; margin:0; cursor:zoom-in; }
-.detail .preview-button .preview { float:none; width:min(100%,180px); max-height:280px; margin:16px auto; object-fit:contain; transition:transform 160ms ease; }
-.detail .preview-button:hover .preview { transform:scale(1.035); }
-.detail .preview-button span { display:block; font-size:13px; color:#536951; }
 .detail-fields { margin:16px 0; display:grid; gap:14px; }
 .detail-fields dt { font-size:13px; color:#64725f; margin-bottom:4px; }
 .detail-fields dd { margin:0; font-size:15px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
@@ -1201,7 +1366,7 @@ dialog.image-zoom { position:fixed; inset:0; margin:auto; width:min(1120px, calc
 }
 :global(html:has(dialog.image-zoom[open])), :global(body:has(dialog.image-zoom[open])) { overflow:hidden !important; }
 @keyframes card-enlarge { from { opacity:0; transform:scale(.95); } to { opacity:1; transform:scale(1); } }
-@media(prefers-reduced-motion:reduce) { .image-zoom > img { animation:none; } .detail .preview-button .preview { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .image-zoom > img { animation:none; } }
 .pocketbook {
     --ink: #171a18;
     --muted: #707572;
@@ -1216,7 +1381,7 @@ dialog.image-zoom { position:fixed; inset:0; margin:auto; width:min(1120px, calc
     min-height: calc(100dvh - 33px);
     background: var(--paper);
     color: var(--ink);
-    font: 14px 'DM Sans', 'Noto Sans KR', sans-serif;
+    font: var(--ui-text)/1.5 var(--ui-font);
 }
 .drawer-drop-cue {
     display: block;
@@ -1303,8 +1468,6 @@ header a.logo {
     .bookmark-delete { flex-basis:auto !important; }
 }
 @media(prefers-reduced-motion:reduce) { .bookmark-tab { transition:none; } }
-.card-preview-heading { display:flex; justify-content:center; padding:4px 0 18px; margin:0 0 20px; border-bottom:1px solid #e5e9e1; }
-.card-preview-heading h2 { margin:0; max-width:100%; color:#293d36; font-size:clamp(16px,1.2vw,20px); font-weight:700; line-height:1.4; letter-spacing:-.035em; text-align:center; overflow-wrap:anywhere; }
 .binderarea .toolbar-actions { display:flex; align-items:center; gap:8px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
 .binderarea .layout-control { display:flex; align-items:center; gap:8px; margin:0 4px 0 0; padding:0; border:0; }
 .binderarea .layout-control > span { color:#858a85; font-size:11px; font-weight:400; }
@@ -1319,99 +1482,31 @@ header a.logo {
     .binderarea .toolbar-button { padding:7px 8px; }
 }
 
-.collection-overview:has(.binder-shelf) { display:flex; justify-content:center; }
-.binder-shelf.shelf-spines,.binder-shelf.shelf-covers { display:flex; align-items:center; gap:16px; padding:0; margin-inline:auto; justify-content:center; }
-.shelf-view-switch { display:flex; gap:2px; flex-shrink:0; }
-.shelf-view-switch button { padding:4px 6px; min-height:26px; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; font-size:10px; color:#868b83; }
-.shelf-view-switch button[aria-pressed="true"] { color:#293d36; border-bottom-color:#536951; }
-.shelf-spines #binderTabs { display:flex; align-items:flex-end; justify-content:center; gap:3px; min-height:0; padding:7px 12px 0; border-bottom:5px solid #bca481; background:linear-gradient(180deg,#f5f1e8,#e9e1cf); box-shadow:0 4px 6px #59462714; overflow-x:auto; }
-.shelf-spines .binder-tab { position:relative; display:block; flex:0 0 34px; width:34px; min-width:34px; height:72px; margin:0; padding:4px 3px; border:1px solid #0002; border-radius:2px 3px 1px 1px; background:var(--spine-color); color:var(--spine-ink); box-shadow:inset 2px 0 3px #fff4,inset -2px 0 3px #0002,2px 0 2px #0002; transition:transform .25s; }
 
 
-.shelf-spines .binder-tab:hover { transform:translateY(-4px); }
-.shelf-spines .binder-icon { display:none; }
-.shelf-spines .binder-tab > span:last-child { display:flex; flex-direction:column; align-items:center; height:100%; width:100%; }
-.shelf-spines .binder-tab strong { writing-mode:vertical-rl; flex:1; min-height:0; overflow:hidden; letter-spacing:.08em; font-size:10px; padding:2px 0; color:inherit; }
-.shelf-spines .binder-tab small { display:block; font-size:6px; line-height:1.3; white-space:normal; background:#fff9; color:#4b493e; padding:2px 1px; border-radius:2px; }
-.shelf-covers #binderTabs { display:flex; justify-content:center; gap:18px; padding:4px 8px; overflow-x:auto; align-items:flex-start; background:transparent; border:0; }
-.shelf-covers .binder-tab { display:flex; flex-direction:column; align-items:center; flex:0 0 58px; width:58px; min-width:58px; height:auto; padding:0; background:transparent; border:0; box-shadow:none; text-align:center; gap:5px; }
-.shelf-covers .binder-icon { display:block; width:48px; min-width:48px; height:66px; border-radius:1px 3px 3px 1px; box-shadow:inset 3px 0 4px #0002,2px 3px 5px #0002; transition:transform .25s; }
-.shelf-covers .binder-tab:hover .binder-icon { transform:translateY(-3px) rotate(-2deg); }
-.shelf-covers .binder-tab strong { display:block; font-size:10px; line-height:1.3; margin-bottom:2px; }
-.shelf-covers .binder-tab small { display:block; color:#858d82; font-size:7px; line-height:1.3; }
-@media(max-width:680px) { .binder-shelf.shelf-spines,.binder-shelf.shelf-covers { flex-wrap:wrap; gap:8px; } }
-/* Keep the binder collection centered independently of its heading. */
-.collection-overview:has(.binder-shelf) { display:block; }
-.binder-shelf.shelf-spines,.binder-shelf.shelf-covers { display:grid; grid-template-columns:1fr; justify-items:center; gap:10px; width:100%; min-width:0; margin:0; }
-.binder-shelf .shelf-view-switch { grid-row:1; margin:0; }
-.binder-shelf .shelf-heading { grid-row:2; margin:0; }
-.binder-shelf.shelf-spines #binderTabs,.binder-shelf.shelf-covers #binderTabs { grid-row:3; box-sizing:border-box; width:max-content; max-width:100%; min-width:0; justify-content:flex-start; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#b4bba9 transparent; }
-.binder-shelf.shelf-spines #binderTabs { max-width:min(100%,391px); }
-.binder-shelf.shelf-covers #binderTabs { max-width:min(100%,758px); }
 .binder-shelf #binderTabs .binder-tab { flex-shrink:0; }
 .binder-shelf #binderTabs::-webkit-scrollbar { height:5px; }
 .binder-shelf #binderTabs::-webkit-scrollbar-thumb { border-radius:5px; background:#b4bba9; }
-.header-binders { min-width:0; width:100%; }
-.header-binders .collection-overview { padding:0; margin:0; border:0; }
-.header-binders .binder-shelf { gap:6px; }
-.pocketbook > header { align-items:center; }
-@media(min-width:1100px) { .pocketbook > header { grid-template-columns:minmax(180px,1fr) minmax(0,758px) minmax(260px,1fr); } }
-@media(max-width:1099px) { .header-binders { grid-column:1/-1; order:3; margin-top:14px; } }
-.pocketbook > header .header-binders { grid-column:2; }
 
 @media (min-width:1180px) {
     .pocketbook { height:calc(100dvh - var(--account-nav-height, 150px)); min-height:0; display:flex; flex-direction:column; overflow:hidden; }
-    .pocketbook > header { flex:0 0 auto; min-height:0; padding-top:8px; padding-bottom:8px; gap:12px; }
     .pocketbook > main { flex:1; min-height:0; display:flex; flex-direction:column; padding-top:10px; padding-bottom:12px; }
     .pocketbook > main > .workspace { flex:1; min-height:0; height:auto; margin:0; }
-    .workspace > .collection,.workspace > .binderarea,.workspace > .detail { height:100%; min-height:0; padding:14px; }
+    .workspace > .collection,.workspace > .binderarea { height:100%; min-height:0; padding:14px; }
     .workspace > .binderarea .book-stage { box-sizing:border-box; padding-top:18px; padding-bottom:26px; }
     .workspace > .binderarea .book { width:min(100%,calc((100cqh - 44px) * var(--book-ratio))); }
     .workspace > .binderarea .toolbar { margin-bottom:6px; padding-bottom:8px; }
     .workspace > .binderarea > .hint { margin:6px 0 0; font-size:10px; }
     .pocketbook > main > footer { display:none; }
-    .header-binders .binder-shelf { grid-template-columns:auto minmax(0,max-content); gap:4px 12px; justify-content:center; }
-    .header-binders .shelf-view-switch { grid-row:1; grid-column:1; align-self:end; }
-    .header-binders .shelf-heading { grid-row:2; grid-column:1; align-self:start; }
-    .header-binders #binderTabs { grid-column:2; grid-row:1 / 3; }
-    .header-binders .shelf-heading h2 { font-size:13px; }
-    .header-actions { flex-wrap:nowrap; gap:6px; }
-    .header-actions button { padding:8px 10px; min-height:36px; font-size:12px; white-space:nowrap; }
-    .header-binders .shelf-spines #binderTabs { zoom:.8; }
-    .header-binders .shelf-covers #binderTabs { zoom:.8; }
-    .card-preview-heading { margin-bottom:10px; padding-bottom:10px; }
 }
-.header-binders .binder-shelf { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:12px; }
-.header-binders .shelf-heading { margin:0; }
-.header-binders .shelf-view-switch { flex-direction:column; }
-@media(min-width:1180px) { .pocketbook > header { display:flex; justify-content:flex-end; padding-top:6px; padding-bottom:6px; } }
-.binder-view-controls { display:flex; align-items:center; gap:20px; margin-right:auto; }
-.binder-view-controls .shelf-heading { order:-1; }
-.binder-view-controls .shelf-heading h2 { margin:0; font-size:15px; }
-.binder-view-controls .shelf-view-switch { display:flex; flex-direction:row; gap:6px; }
-@media(min-width:1180px) { .pocketbook > header { justify-content:space-between; } }
-@media(min-width:1180px) {
-    .pocketbook > header { position:relative; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
-    .pocketbook > header .binder-view-controls { grid-column:2; grid-row:1; margin:0; justify-content:center; }
-    .pocketbook > header .header-actions { grid-column:3; grid-row:1; justify-self:end; }
-}
-@media(max-width:1179px) {
-    .binder-view-controls { margin-inline:auto; justify-content:center; }
-}
-.pocketbook > header { border-top:0; border-bottom:0; box-shadow:none; }
-.header-binders .collection-overview { border:0; }
 @media(min-width:1180px) {
     .pocketbook > main { padding-top:12px; padding-bottom:12px; }
 }
 @media(min-width:1180px) {
-    .pocketbook > header { padding-top:8px; padding-bottom:8px; min-height:0; }
     .pocketbook > main { padding-top:0; margin-top:0; }
 }
 
 @media(min-width:1180px) {
-    .header-binders .shelf-spines #binderTabs,.header-binders .shelf-covers #binderTabs { zoom:.6; }
-    .pocketbook > header { padding-top:4px; padding-bottom:4px; }
-    .header-actions button { min-height:30px; padding:6px 10px; }
     .workspace > .binderarea { padding:10px; }
     .workspace > .binderarea .toolbar { min-height:0; padding:0 0 6px; margin-bottom:0; }
     .workspace > .binderarea .book-stage { padding:8px 0 14px; max-width:none; }
@@ -1427,20 +1522,10 @@ header a.logo {
 .book-side-arrow:hover { background:#e9ede5; }
 .book-side-arrow:disabled { opacity:.2; cursor:default; }
 @media(min-width:1180px) { .workspace > .binderarea .book-stage { padding-left:44px; padding-right:44px; } }
-.pocketbook > header { border-bottom:1px solid #e3e5e1; }
-.pocketbook > header { padding-top:10px; padding-bottom:10px; }
 .pocketbook > main { padding-top:14px; }
 
 
-.header-binders { box-sizing:border-box; display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:8px 12px; border:1px solid #dfe3dc; border-radius:10px; background:#fff; }
-.header-binders .binder-view-controls { display:flex; flex-direction:row; align-items:center; justify-content:space-between; width:100%; margin:0; gap:12px; }
-.header-binders .shelf-view-switch { flex-direction:row; }
-.header-binders .shelf-heading { order:-1; }
-.header-binders .shelf-heading h2 { font-size:12px; margin:0; }
-.header-binders .collection-overview { border:0; padding:0; margin:0; }
-.header-binders .binder-shelf { width:100%; justify-content:center; }
 @media(min-width:1180px) {
-    .pocketbook > header { display:flex; justify-content:flex-end; }
     .workspace { grid-template-columns:minmax(170px,190px) minmax(0,1fr) minmax(170px,190px); gap:16px; }
     .workspace > .binderarea { padding:0; min-width:0; }
     .workspace > .binderarea .book-stage { padding:8px 38px 14px; width:100%; max-width:none; }
@@ -1449,44 +1534,63 @@ header a.logo {
 }
 
 @media(min-width:1180px) {
-    .pocketbook > header { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:center; }
-    .pocketbook > header .header-binders { grid-column:1; grid-row:1; width:100%; max-width:none; display:flex; flex-direction:row; align-items:center; gap:16px; padding:6px 10px; }
-    .header-binders .binder-view-controls { width:auto; flex:0 0 auto; flex-direction:column; align-items:flex-start; gap:4px; }
-    .header-binders .collection-overview { flex:1; min-width:0; }
-    .header-binders .binder-shelf { justify-content:flex-start; }
-    .header-binders .shelf-spines #binderTabs,.header-binders .shelf-covers #binderTabs { margin:0; max-width:100%; }
-    .pocketbook > header .header-actions { grid-column:2; grid-row:1; }
     .workspace > .binderarea .book-stage { padding:10px 40px 18px; }
     .workspace > .binderarea .book.custom-book { width:min(100%,calc((100cqh - 24px) * var(--book-ratio))); height:auto; max-width:none; aspect-ratio:var(--book-ratio); box-sizing:border-box; }
     .workspace > .binderarea .book .page { min-height:0; }
     .workspace > .binderarea .book .pockets { min-height:0; }
 }
-.account-binder-slot .binder-view-controls { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; margin:0; }
-.account-binder-slot .binder-view-controls .shelf-heading { order:-1; }
-.account-binder-slot .shelf-view-switch { flex-direction:row; }
 @media(min-width:1180px) {
-    .pocketbook > header { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
-    .pocketbook > header .header-binders { grid-column:2; width:auto; max-width:758px; margin:0; }
-    .pocketbook > header .header-actions { grid-column:3; justify-self:end; }
-    .header-binders .collection-overview { width:100%; }
-    .header-binders .binder-shelf { justify-content:center; }
     .workspace > .binderarea .pocket img { object-fit:contain; }
 }
-.header-binders > .shelf-view-switch { display:flex; flex-direction:row; justify-content:center; align-self:center; gap:6px; margin:3px 0 0; }
-@media(min-width:1180px) { .pocketbook > header .header-binders { flex-direction:column; gap:4px; } }
-.pocketbook > header .header-binders { position:relative; overflow:visible; }
-.header-binders > .shelf-view-switch { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:6px; white-space:nowrap; }
-.pocketbook > header { padding-bottom:42px; }
+
+/* Kanto Champion Road: a colorful event banner that keeps collection controls intact. */
+.pocketbook > main { display:flex; flex-direction:column; gap:12px; }
+.champion-road-hero,.champion-road-route { position:relative; min-width:0; min-height:100px; overflow:hidden; border-radius:18px; }
+.champion-road-hero { isolation:isolate; padding:11px 16px; color:#202b38; background:radial-gradient(circle at 91% 19%,#fff18c 0 8%,transparent 8.5%),radial-gradient(circle at 78% 112%,#ffed9b 0 17%,transparent 17.5%),linear-gradient(118deg,#ffd354 0%,#ffb45d 48%,#ff887d 100%); box-shadow:0 8px 18px #f29b5140; }
+.champion-road-hero::before { content:""; position:absolute; z-index:-1; width:190px; height:190px; right:20px; top:-85px; border:1px solid #ffffff80; border-radius:50%; box-shadow:0 0 0 15px #ffffff24,0 0 0 31px #ffffff1c; }
+.champion-road-kicker,.road-kicker { display:block; color:#684e45; font-size:9px; font-weight:800; letter-spacing:1.8px; }
+.champion-road-heading { position:relative; z-index:2; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-top:4px; }
+.champion-road-heading h1 { margin:0; font-size:clamp(21px,2vw,28px); line-height:1.1; letter-spacing:-.8px; }
+.champion-road-heading p { margin:6px 0 0; font-size:11px; color:#554b45; }
+.champion-road-count { display:grid; place-items:center; width:48px; height:48px; flex:0 0 48px; border:2px solid #fff9; border-radius:50%; background:#fff9; box-shadow:0 3px 8px #8c50202b; }
+.champion-road-count strong { font-size:19px; line-height:1; }
+.champion-road-count small { margin-top:-8px; font-size:6px; font-weight:800; letter-spacing:.6px; }
+.champion-road-cta-row { position:relative; z-index:2; display:flex; align-items:center; gap:10px; margin-top:7px; }
+.champion-road-cta { min-height:29px; padding:5px 11px; border:0; border-radius:999px; background:#263c5d; color:#fff; font-size:10px; font-weight:700; box-shadow:0 3px 8px #52341f25; }
+.champion-road-cta:hover { background:#172b49; }
+.champion-road-cta span { margin-left:5px; }
+.champion-art { position:absolute; right:8px; bottom:-3px; z-index:1; display:flex; align-items:flex-end; height:78px; pointer-events:none; }
+.champion-art img { width:62px; height:62px; object-fit:contain; filter:drop-shadow(0 5px 3px #65442532); }
+.champion-art img:nth-child(2) { width:52px; height:52px; margin:0 -14px 1px -12px; z-index:1; }
+.champion-art img:nth-child(3) { width:76px; height:76px; }
+.hero-orbit { position:absolute; z-index:0; color:#fff9c9; text-shadow:0 1px 4px #b95d4460; }
+.hero-orbit-one { top:24px; right:42%; font-size:22px; }.hero-orbit-two { bottom:27px; right:27%; font-size:15px; }
+@media(min-width:1180px) {
+    .pocketbook > main { min-height:0; overflow:hidden; }
+    .workspace { flex:1 1 auto; height:auto !important; min-height:0; }
+    .workspace > .collection,.workspace > .binderarea { height:100%; min-height:0; }
+}
+@media(max-width:640px) {
+    .pocketbook > main { gap:9px; padding:8px 10px 12px; }
+    .champion-road-heading h1 { font-size:22px; }.champion-road-heading p { max-width:210px; font-size:10px; }
+    .champion-art { right:-8px; transform:scale(.82); transform-origin:bottom right; }
+}
+
+/* Keep drawer card artwork readable across image sources with inconsistent intrinsic sizes. */
+.workspace > .collection #library { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:max-content; align-items:start; }
+.workspace > .collection .librarycard { align-self:start; height:auto; min-height:0; }
+.workspace > .collection .librarycard img { display:block; width:100%; height:clamp(112px,7.5vw,126px); aspect-ratio:auto; object-fit:contain; }
+@media(min-width:1180px) {
+    /* Give the binder a little more of the available center stage. */
+    .workspace > .binderarea .book { width:min(100%,calc((100cqh - 24px) * var(--book-ratio) * 1.06)); }
+}
+
 </style>
 
 <style scoped src="@/assets/pocketbook/workspace-layout.css"></style>
 <style scoped>
 .librarycard { position:relative; }
-.librarycard.registered img { opacity:.45; }
 .drawer-card-status { display:block; color:#52614e; font-size:10px; line-height:1.5; margin-top:4px; }
-.header-binders .shelf-spines .binder-tab { transition:opacity .16s,box-shadow .16s; }
-.header-binders .shelf-spines .binder-tab:hover,.header-binders .shelf-spines .binder-tab:focus-visible { opacity:.65; box-shadow:0 2px 8px #27382930; }
-.header-binders .shelf-spines .binder-tab strong { visibility:hidden; }
 .binder-name-preview { position:fixed; z-index:2000; box-sizing:border-box; max-width:min(270px,calc(100vw - 16px)); border-color:#e3e5e1; white-space:normal; line-height:1.5; }
 @media(min-width:1180px) {
     .workspace > .collection #library { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr)); grid-auto-rows:auto; gap:10px; overflow:hidden; }
@@ -1495,21 +1599,6 @@ header a.logo {
     .workspace > .collection #library .librarycard strong,.workspace > .collection #library .librarycard small { flex-shrink:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .drawer-card-status { flex-shrink:0; font-size:9px; }
 }
-.header-binders #binderTabs { padding-top:8px; padding-bottom:4px; }
-.header-binders #binderTabs .binder-tab { transition:transform .2s ease,opacity .2s ease,box-shadow .2s ease; transform:translateY(0); }
-.header-binders #binderTabs .binder-tab:hover,
-.header-binders #binderTabs .binder-tab:focus-visible { transform:translateY(-6px); opacity:.72; box-shadow:0 6px 10px #22352930; }
-.header-binders #binderTabs .binder-tab:hover strong,
-.header-binders #binderTabs .binder-tab:focus-visible strong { transform:none; }
-@media(prefers-reduced-motion:reduce) { .header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab { transition:none; } }
-.header-binders .binder-shelf.shelf-spines { box-sizing:border-box; height:76px; min-height:76px; padding:0; overflow:visible; align-items:center; }
-.header-binders .binder-shelf.shelf-spines #binderTabs { box-sizing:border-box; height:76px; min-height:76px; padding:12px 6px 6px; align-items:flex-end; overflow-x:auto; overflow-y:hidden; }
-.header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab { box-sizing:border-box; min-height:0; max-height:52px; flex-shrink:0; transform:translateY(0); }
-.header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab:hover,
-.header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab:focus-visible { transform:translateY(-7px); opacity:.72; box-shadow:0 6px 10px #22352930; }
-.header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab strong { transform:none; }
-.workspace > .collection #library .librarycard.registered { opacity:.4; }
-.workspace > .collection #library .librarycard.registered img { opacity:1; }
 .workspace > .collection { overflow:hidden; }
 @media(max-width:1179px) {
     .workspace > .collection #library { max-height:none; overflow:visible; }
@@ -1519,25 +1608,34 @@ header a.logo {
     .workspace > .collection #library .librarycard { width:100%; min-width:0; }
 }
 .drawer-pagination { flex-shrink:0; }
-@media(min-width:1180px) {
-    .pocketbook > header .binder-toolbar-group .header-binders { height:64px; padding:0; align-self:center; }
-    .header-binders .collection-overview { height:64px; }
-    .header-binders .binder-shelf.shelf-spines { height:64px; min-height:64px; width:auto; padding:0; align-items:center; overflow:hidden; }
-    .header-binders .binder-shelf.shelf-spines #binderTabs { height:62px; min-height:62px; padding:10px 6px 4px; align-items:flex-end; }
-    .header-binders .binder-shelf.shelf-spines #binderTabs .binder-tab { max-height:46px; min-height:0; }
-}
 .collection .drawer-pagination { display:flex; align-items:center; justify-content:center; gap:8px; padding-top:10px; min-height:40px; flex-shrink:0; }
 .collection .drawer-pagination button { flex:0 0 auto; min-width:42px; min-height:44px; width:auto; padding:5px 8px; font-size:11px; line-height:1.2; white-space:nowrap; margin:0; }
 .collection .drawer-pagination > span { flex:0 0 auto; min-width:34px; font-size:11px; line-height:1.2; white-space:nowrap; text-align:center; }
-.pocketbook > header .header-actions { flex-wrap:wrap; min-width:0; max-width:100%; }
-@media(max-width:1179px) {
-    .pocketbook > header { flex-wrap:wrap; }
-    .pocketbook > header .header-actions { margin-left:auto; }
-}
+
+.workspace { gap:var(--ui-gap); }
+.workspace > :is(.collection,.binderarea,.detail) { min-width:0; }
+.workspace > :is(.collection,.detail) { padding:clamp(12px,1.1vw,20px); }
+.workspace h2,.zoom-heading h2 { font-size:var(--ui-heading); line-height:1.3; letter-spacing:-.025em; }
+.detail-fields :is(dt,dd) { overflow-wrap:anywhere; }
+.detail-fields dt,.pricebox small,.drawer-card-status { font-size:var(--ui-label); }
+.pricebox { padding:clamp(12px,1.5vw,20px); min-width:0; overflow-wrap:anywhere; }
+.auction-sales h3 { margin:0; }
+.auction-sales ul { list-style:none; padding:0; margin:8px 0; }
+.auction-sales li { padding:8px 0; border-block:1px solid var(--line); }
+.auction-sales li small { display:block; }
+.pricebox strong { font-variant-numeric:tabular-nums; }
+.collection .drawer-pagination :is(button,span) { font-size:var(--ui-label); }
 @media(min-width:1180px) {
-    .pocketbook > header { grid-template-columns:minmax(0,1fr) auto; }
-    .pocketbook > header .binder-toolbar-group { grid-column:1; }
-    .pocketbook > header .binder-toolbar-group .binder-view-controls { position:static; transform:none; margin-right:16px; }
-    .pocketbook > header .header-actions { grid-column:2; }
+    .workspace { grid-template-columns:minmax(180px,clamp(185px,15vw,244px)) minmax(0,1fr) minmax(180px,clamp(185px,15vw,244px)); }
+}
+@media(max-width:700px) {
+    .workspace > .collection #library { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .workspace > .collection #library .librarycard img { height:clamp(118px,35vw,176px); }
+    dialog.image-zoom { width:calc(100% - 20px); max-height:calc(100dvh - 20px); padding:14px; }
+}
+@media(min-width:520px) and (max-width:700px) {
+    .workspace > .collection #library { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 </style>
+
+<style scoped src="@/assets/pocketbook/card-gallery.css"></style>

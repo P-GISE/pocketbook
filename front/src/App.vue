@@ -12,6 +12,7 @@
 <script>
 import AccountNav from '@/components/account/AccountNav.vue'
 import {accountState} from '@/lib/account-session'
+import '@/assets/pocketbook/trainer-theme.css'
 
 export default {
   name: 'App',
@@ -25,5 +26,25 @@ export default {
 </script>
 
 <style>
+@font-face {
+    font-family:Pretendard;
+    src:url('/fonts/PretendardVariable.woff2') format('woff2');
+    font-weight:45 920;
+    font-style:normal;
+    font-display:swap;
+}
+:root {
+    --ui-font:Pretendard,system-ui,-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+    --ui-text:clamp(.875rem,.85rem + .12vw,.9375rem);
+    --ui-label:.8125rem;
+    --ui-heading:clamp(1rem,.9rem + .4vw,1.25rem);
+    --ui-gap:clamp(10px,1.2vw,20px);
+}
+body, #app .v-application {
+    font-family:var(--ui-font);
+    font-size:var(--ui-text);
+    line-height:1.5;
+}
 #app .v-application { background:var(--paper,#fcfdfb);color:var(--ink,#171a18); }
+#app :where(button,input,select,textarea) { font-family:inherit; }
 </style>

@@ -10,10 +10,17 @@
 !backend/routes/**
 !backend/lib/
 !backend/lib/**
+!backend/data/
+backend/data/*
+!backend/data/pokewallet-source-names.json
 !backend/scripts/
 !backend/scripts/**
 !backend/sql/
 !backend/sql/**
+!scripts/
+!scripts/market/
+!scripts/market/pokewallet-collect.cjs
+!scripts/market/pokewallet-ingest-demand.cjs
 !front/
 !front/package.json
 !front/package-lock.json

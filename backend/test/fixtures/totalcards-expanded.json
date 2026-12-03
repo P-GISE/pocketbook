@@ -1,0 +1,142 @@
+[
+  {
+    "reference": {
+      "key": "tcgdex:en:swsh4-138",
+      "id": 7482043859044,
+      "handle": "pokemon-sword-shield-vivid-voltage-rayquaza-138-185",
+      "title": "Pokemon - Sword & Shield - Vivid Voltage - Rayquaza - 138/185",
+      "vendor": "Pokemon",
+      "variantIds": [
+        {
+          "id": 43178021159012,
+          "title": "Default Title",
+          "sku": "PKMSCVIV-138"
+        }
+      ],
+      "descriptionSha256": "64e45dfbf7f9a8cd013ab0758cc3536ae81ea61c5f67f7053a08627ed2425713",
+      "imagesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "nativeProof": {
+        "id": "swsh4-138",
+        "name": "Rayquaza",
+        "setName": "Vivid Voltage",
+        "number": "138",
+        "denominator": "185",
+        "sourcePath": "data/Sword & Shield/Vivid Voltage/138.ts",
+        "sourceSha256": "1489f94dcc27c4982fabcb575a34e4304c80e082cc4fd28d2589c5d09810a877",
+        "setPath": "data/Sword & Shield/Vivid Voltage.ts",
+        "setSha256": "d2d65f1f55b04c86c823707670b5ad4eaf788862582a69ac5c999c746fe0357c",
+        "variantType": "holo",
+        "variantsLiteralSha256": "23c7c25d425d02aeaed28c42c97b8ea05bf6fedd5aa19cd656a8a876242467bf",
+        "physicalTypeCount": 1,
+        "size": "standard",
+        "stamp": null,
+        "foilSubtype": null
+      },
+      "verification": {
+        "htmlUrl": "https://totalcards.net/products/pokemon-sword-shield-vivid-voltage-rayquaza-138-185?variant=43178021159012",
+        "observedAt": "2026-11-29T16:00:07.849098+00:00",
+        "htmlSha256": "662a4ea5d57ed2e147f732ab9e18c8d9db09da529b548a565baf1727780d26e9",
+        "productSha256": "2912027f6cacf67654a70462875b3b5fe6b7ea5de5db2d3957a99efe6e66ebbd",
+        "language": "English Print",
+        "condition": "This card is in Near Mint Condition!",
+        "country": "GB",
+        "currency": "GBP",
+        "shippingMinor": null,
+        "basePriceNoCoupon": true
+      }
+    },
+    "product": {
+      "id": 7482043859044,
+      "handle": "pokemon-sword-shield-vivid-voltage-rayquaza-138-185",
+      "title": "Pokemon - Sword & Shield - Vivid Voltage - Rayquaza - 138/185",
+      "vendor": "Pokemon",
+      "type": "Single Card",
+      "tags": [],
+      "description": "Identity fixture for tcgdex:en:swsh4-138",
+      "images": [],
+      "variants": [
+        {
+          "id": 43178021159012,
+          "title": "Default Title",
+          "option1": "Default Title",
+          "option2": null,
+          "option3": null,
+          "sku": "PKMSCVIV-138",
+          "requires_shipping": true,
+          "available": true,
+          "price": 4595
+        }
+      ]
+    }
+  },
+  {
+    "reference": {
+      "key": "tcgdex:en:sv06.5-094",
+      "id": 7856453582948,
+      "handle": "pokemon-scarlet-violet-shrouded-fable-cassiopeia-094-64",
+      "title": "Pokemon - Scarlet & Violet - Shrouded Fable - Cassiopeia - 094/64",
+      "vendor": "Pokemon",
+      "variantIds": [
+        {
+          "id": 57543399932285,
+          "title": "NM",
+          "sku": "PKMSCSFA-094-NM"
+        }
+      ],
+      "descriptionSha256": "8b21b05cf1ce7e7c8e1b3d201d5692559a3e80ca8d1c28d7ebbccc57446c964a",
+      "imagesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "nativeProof": {
+        "id": "sv06.5-094",
+        "name": "Cassiopeia",
+        "setName": "Shrouded Fable",
+        "number": "094",
+        "denominator": "64",
+        "sourcePath": "data/Scarlet & Violet/Shrouded Fable/094.ts",
+        "sourceSha256": "ceff3a9c39bec7494dfcfe6782e3b9a60734380a2c8e4952c531aaad226af343",
+        "setPath": "data/Scarlet & Violet/Shrouded Fable.ts",
+        "setSha256": "1e1a76f6713a2d8fc66015ad4ae7c2d241123cde5cb5fcc9eda3e8f0d71d5c67",
+        "variantType": "holo",
+        "variantsLiteralSha256": "58e7a063d71bdede4cf34e845259ccfcd54c2dfd5e09f1793df5032ff0a5ffe0",
+        "physicalTypeCount": 1,
+        "size": "standard",
+        "stamp": null,
+        "foilSubtype": null
+      },
+      "verification": {
+        "htmlUrl": "https://totalcards.net/products/pokemon-scarlet-violet-shrouded-fable-cassiopeia-094-64?variant=57543399932285",
+        "observedAt": "2026-11-29T16:00:14.548919+00:00",
+        "htmlSha256": "0b82eda4ad8cfdaa1fb2de7a5d8ca0b1b346a59d1578382c3b8d9e800218eb9a",
+        "productSha256": "723e96ddb6291690c00d16ce2f01cc02137f12d3adc310ab6ca6304e85de7d45",
+        "language": "English Print",
+        "condition": "This card is in Near Mint Condition!",
+        "country": "GB",
+        "currency": "GBP",
+        "shippingMinor": null,
+        "basePriceNoCoupon": true
+      }
+    },
+    "product": {
+      "id": 7856453582948,
+      "handle": "pokemon-scarlet-violet-shrouded-fable-cassiopeia-094-64",
+      "title": "Pokemon - Scarlet & Violet - Shrouded Fable - Cassiopeia - 094/64",
+      "vendor": "Pokemon",
+      "type": "Single Card",
+      "tags": [],
+      "description": "Identity fixture for tcgdex:en:sv06.5-094",
+      "images": [],
+      "variants": [
+        {
+          "id": 57543399932285,
+          "title": "NM",
+          "option1": "NM",
+          "option2": null,
+          "option3": null,
+          "sku": "PKMSCSFA-094-NM",
+          "requires_shipping": true,
+          "available": true,
+          "price": 3495
+        }
+      ]
+    }
+  }
+]

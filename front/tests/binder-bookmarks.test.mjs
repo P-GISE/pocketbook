@@ -8,11 +8,11 @@ const source=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),
 const {newBinder,readCollection,parseCollectionBackup,STORAGE_KEY,MAX_BACKUP_BYTES,coverStyle,BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 const viewSource=await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8')
 const parsed=parse(viewSource)
-const script=parsed.descriptor.script.content.replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CardInfoFields = {}, BinderShare = {}; return')
+const script=parsed.descriptor.script.content.replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CardInfoFields = {}, BinderShare = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}, JourneyBackdrop = {}, CardShowcase = {}, GYM_ROAD = []; return')
 const collection=binder=>({version:2,cards:[],binders:[binder],activeBinderId:binder.id})
 function fixture(){
- const component=new Function('BinderEditor','CardRegistration','CardReferenceEditor','CollectionTracker','coverStyle','BOOKMARK_COLORS','parseCollectionBackup','MAX_BACKUP_BYTES','STORAGE_KEY',script)({}, {}, {}, {},coverStyle,BOOKMARK_COLORS,parseCollectionBackup,MAX_BACKUP_BYTES,STORAGE_KEY)
- const binder=newBinder('북마크 바인더'),next=newBinder('다른 바인더'),ctx={...component.data(),binders:[binder,next],activeBinderId:binder.id,notices:[],$refs:{bookmarkDialog:{open:false,showModal(){this.open=true},close(){this.open=false}},editor:{close(){}}},$nextTick:fn=>fn()}
+ const component=new Function('BinderEditor','CardRegistration','CardReferenceEditor','CollectionTracker','coverStyle','BOOKMARK_COLORS','parseCollectionBackup','MAX_BACKUP_BYTES','STORAGE_KEY','readCollection','newBinder','setInterval',script)({}, {}, {}, {},coverStyle,BOOKMARK_COLORS,parseCollectionBackup,MAX_BACKUP_BYTES,STORAGE_KEY,readCollection,newBinder,()=>1)
+ const binder=newBinder('북마크 바인더'),next=newBinder('다른 바인더'),ctx={...component.data(),binders:[binder,next],activeBinderId:binder.id,notices:[],$refs:{bookmarkDialog:{open:false,showModal(){this.open=true},close(){this.open=false}},editor:{close(){}}},$nextTick:fn=>fn?.()}
  for(const [name,method] of Object.entries(component.methods))ctx[name]=method.bind(ctx)
  Object.defineProperty(ctx,'activeBinder',{get:()=>component.computed.activeBinder.call(ctx)})
  ctx.notify=message=>ctx.notices.push(message);ctx.endDrag=()=>{}
@@ -193,16 +193,16 @@ test('bookmark controls coexist with the complete binder template',()=>{
  assert.deepEqual(compileTemplate({source:parsed.descriptor.template.content,filename:'PocketbookView.vue',id:'bookmarks'}).errors,[])
 })
 
-test('drawer retains registered copies with per-binder state and eight cards per page',()=>{
+test('drawer retains registered copies with per-binder state and adaptive page sizes',()=>{
  const {component,ctx,binder,next}=fixture()
  for(const name of ['drawerCards','placedCardIds','filteredCards','drawerPageCount','drawerPageCards'])Object.defineProperty(ctx,name,{get:()=>component.computed[name].call(ctx)})
  ctx.cards=Array.from({length:11},(_,i)=>({id:'copy-'+i,name:'같은 이름'}))
  binder.pages[0][0]='copy-0'
  next.pages[0][0]='copy-1'
- assert.equal(ctx.drawerPageCount,2)
- assert.equal(ctx.drawerPageCards.length,8)
+ assert.equal(ctx.drawerPageCount,3)
+ assert.equal(ctx.drawerPageCards.length,4)
  ctx.drawerPage=2
- assert.deepEqual(ctx.drawerPageCards.map(card=>card.id),['copy-8','copy-9','copy-10'])
+ assert.deepEqual(ctx.drawerPageCards.map(card=>card.id),['copy-4','copy-5','copy-6','copy-7'])
  assert(ctx.placedCardIds.has('copy-0'))
  assert(!ctx.placedCardIds.has('copy-1'))
  const nextState=component.computed.placedCardIds.call({activeBinder:next})
@@ -239,4 +239,47 @@ test('drawer shortcut uses the first visible empty pocket and returns only the s
  assert.equal(ctx.notices.at(-1),'이 페이지에 빈 포켓이 없습니다.')
  assert.deepEqual(ctx.drawerCards.map(card=>card.id),['first','second'])
  assert(!ctx.placedCardIds.has('second'))
+})
+
+test('drawer adapts to available height, retains the visible card range and disconnects on unmount',async()=>{
+ const {component,ctx,binder}=fixture()
+ const previousObserver=globalThis.ResizeObserver,previousDocument=globalThis.document
+ const observers=[]
+ globalThis.ResizeObserver=class {
+  constructor(callback){this.callback=callback;this.targets=[];this.disconnected=false;observers.push(this)}
+  observe(target){this.targets.push(target)}
+  disconnect(){this.disconnected=true}
+ }
+ globalThis.document={title:'',querySelector:()=>null}
+ const library={}
+ ctx.$refs.drawerLibrary=library
+ const saved=collection(binder)
+ saved.cards=Array.from({length:17},(_,i)=>({id:'card-'+i,name:'카드 '+i}))
+ ctx.collectionAdapter={getItem:()=>JSON.stringify(saved)}
+ for(const name of ['drawerCards','placedCardIds','filteredCards','drawerPageCount','drawerPageCards'])Object.defineProperty(ctx,name,{get:()=>component.computed[name].call(ctx)})
+ try {
+  await component.mounted.call(ctx)
+  const observer=observers.find(value=>value.targets.includes(library))
+  assert.ok(observer)
+  for(const [height,size] of [[200,4],[464,6],[622,8],[1200,8],[100,4]]) {
+   observer.callback([{contentRect:{height}}])
+   assert.equal(ctx.drawerPageSize,size)
+   assert.equal(ctx.drawerPageCards.length,size)
+   assert.equal(ctx.drawerPageCount,Math.ceil(17/size))
+  }
+  ctx.drawerPage=4
+  const first=ctx.drawerPageCards[0].id
+  observer.callback([{contentRect:{height:622}}])
+  assert.equal(ctx.drawerPage,2)
+  assert.ok(ctx.drawerPageCards.some(card=>card.id===first))
+  ctx.cards=ctx.cards.slice(0,3)
+  component.watch.drawerPageCount.call(ctx,ctx.drawerPageCount)
+  assert.equal(ctx.drawerPage,1)
+  assert.equal(ctx.drawerPageCards.length,3)
+  component.beforeUnmount.call(ctx)
+  assert.ok(observers.every(value=>value.disconnected))
+ } finally {
+  globalThis.ResizeObserver=previousObserver
+  globalThis.document=previousDocument
+ }
 })

@@ -17,6 +17,8 @@ function conflictingKorean(provider,language,id) {
 function fail(status, message) { return Object.assign(new Error(message), {status}) }
 
 function parseKey(key) {
+    if (key === 'tcgdex:en:exu-!' || key === 'tcgdex:en:exu-%3F')
+        return {provider:'tcgdex',language:'en',externalId:key.slice('tcgdex:en:'.length)}
     const parts = typeof key === 'string' && /^(tcgdex|pokemon-korea):(en|ja|ko):([\p{L}\p{N}][\p{L}\p{N}_.-]{0,119})$/u.exec(key)
     if (!parts || (parts[1] === 'pokemon-korea' && (parts[2] !== 'ko' || !/^[A-Z]{1,5}\d{9,12}[a-zA-Z]?$/.test(parts[3]))))
         throw fail(400, '지원하지 않는 카드 식별자입니다.')
@@ -114,7 +116,7 @@ async function physicalCard(raw,language,signal) {
 
 async function getRemoteCard(key, {signal,refresh=false,withCacheInfo=false} = {}) {
     const {provider,language,externalId} = parseKey(key)
-    return cached('detail:'+key,signal,async () => {
+    const result = await cached('detail:'+key,signal,async () => {
         try {
             const raw = provider === 'tcgdex'
                 ? await tcgJson(API+language+'/cards/'+encodeURIComponent(externalId),signal)
@@ -146,6 +148,8 @@ async function getRemoteCard(key, {signal,refresh=false,withCacheInfo=false} = {
             throw error.status ? error : fail(502,'원본 카드 조회에 실패했습니다.')
         }
     },{refresh,withCacheInfo})
+    const {sanitizeCardmarketCard}=require('./cardmarket-price-holds')
+    return withCacheInfo?{...result,value:sanitizeCardmarketCard(key,result.value)}:sanitizeCardmarketCard(key,result)
 }
 
 async function tcgPage(language,q,count,signal,page=1,number='') {

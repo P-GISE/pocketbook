@@ -1,8 +1,8 @@
 <template>
     <main class="catalog-page">
         <router-link to="/">← 바인더로 돌아가기</router-link>
-        <h1>포켓몬 카드 검색 · 사진 비교</h1>
-        <p>TCGdex와 포켓몬코리아에서 카드를 검색합니다. 사진 인식에는 기준 이미지와 이미지 색인을 사용합니다.</p>
+        <div class="catalog-title-row"><span class="catalog-pokeball" aria-hidden="true">◉</span><div><span class="catalog-eyebrow">POKÉDEX · CARD ARCHIVE</span><h1>포켓몬 카드 검색 · 사진 비교</h1></div><span class="catalog-sparkle" aria-hidden="true">✦</span></div>
+        <p>좋아하는 카드를 도감에서 찾고, 내 사진과 나란히 비교해 컬렉션에 기록해요.</p>
         <form @submit.prevent="load(true)">
             <input v-model="query" placeholder="카드 이름·번호·세트 검색" aria-label="카드 검색어" />
             <select v-model="language" aria-label="카드 언어" @change="load(true)">
@@ -148,16 +148,23 @@ export default {
 .catalog-page input{width:100%;background:#fff}
 .catalog-page button:focus-visible,.catalog-page input:focus-visible,.catalog-page select:focus-visible{outline:2px solid #315b47;outline-offset:3px}
 .catalog-page .upload input{display:block;margin-top:8px;max-width:100%}
+.catalog-title-row{display:flex;align-items:center;gap:14px;margin:14px 0}.catalog-title-row h1{margin:0}.catalog-eyebrow{display:block;margin-bottom:4px;color:#788b68;font-size:9px;font-weight:700;letter-spacing:.2em}.catalog-pokeball{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border:2px solid #28332d;border-radius:50%;background:linear-gradient(#e66c65 0 46%,#28332d 46% 54%,#fff 54%);color:#28332d;font-size:17px;box-shadow:0 3px 8px #26352b19}.catalog-sparkle{margin-left:auto;color:#c99c40;font-size:22px;animation:catalog-glimmer 2.6s ease-in-out infinite}@keyframes catalog-glimmer{50%{transform:rotate(18deg) scale(1.2);opacity:.62}}
 .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:var(--layout-gap,16px)}
 .cards article{min-width:0;padding:12px;border:1px solid #e5e6dd;border-radius:12px;background:#fff}
 .cards article>button{margin-top:auto}
 .comparison{justify-content:center;gap:16px}
 .comparison figure{min-width:min(100%,150px);overflow-wrap:anywhere}
 .edge-proof{justify-content:center}
+.catalog-page { padding-block:clamp(20px,3vw,40px); }
+.catalog-title-row h1 { font-size:clamp(1.5rem,1.2rem + 1vw,2rem); line-height:1.25; letter-spacing:-.03em; }
+.cards { gap:var(--ui-gap); }
+.cards small,.comparison figcaption,.edge-proof figcaption { font-size:var(--ui-label); }
 @media(max-width:600px){
     .catalog-page form{grid-template-columns:minmax(0,1fr) auto}
     .catalog-page form>input{grid-column:1/-1}
     .catalog-page select{width:100%}
     .catalog-page input,.catalog-page select{font-size:16px}
+    .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .cards article { padding:10px; }
 }
 </style>

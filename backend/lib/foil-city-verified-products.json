@@ -1,0 +1,1382 @@
+{
+  "tcgdex:en:sv03.5-198": {
+    "slug": "venusaur-ex-198-165-pokemon-151",
+    "name": "Venusaur EX - 198/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/9345/images_-_2026-10-04t144002_194.600x0.jpeg"
+  },
+  "tcgdex:en:sv03.5-168": {
+    "slug": "charmander-168-165-pokemon-151",
+    "name": "Charmander - 168/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/12595/1600_-_2026-11-09t165108_173.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-170": {
+    "slug": "squirtle-170-165",
+    "name": "Squirtle - 170/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/5027/71nzvkxz01l__ac_uf894-1000_ql80.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-169": {
+    "slug": "hydreigon-ex-169-086-white-flare",
+    "name": "Hydreigon EX - 169/086 (White Flare)",
+    "image": "/site/assets/files/7315/642286_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-202": {
+    "slug": "zapdos-ex-202-165-pokemon-151",
+    "name": "Zapdos EX - 202/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/9342/images_-_2026-10-04t143852_345.600x0.jpeg"
+  },
+  "tcgdex:en:sv05-208": {
+    "slug": "raging-bolt-ex-208-162-temporal-forces",
+    "name": "Raging Bolt EX - 208/162 (Temporal Forces)",
+    "image": "/site/assets/files/10247/1600_-_2026-10-12t114220_474.600x0.jpg"
+  },
+  "tcgdex:en:sv04.5-160": {
+    "slug": "mimikyu-160-091-paldean-fates",
+    "name": "Mimikyu - 160/091 (Paldean Fates)",
+    "image": "/site/assets/files/10603/images_-_2026-10-17t175225_448.600x0.jpeg"
+  },
+  "tcgdex:en:sv08.5-157": {
+    "slug": "iron-valiant-ex-157-131-prismatic-evolutions",
+    "name": "Iron Valiant EX - 157/131 (Prismatic Evolutions)",
+    "image": "/site/assets/files/9548/1600_-_2026-10-06t174528_636.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-171": {
+    "slug": "wartortle-171-165",
+    "name": "Wartortle - 171/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/5031/1600_15.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5b-092": {
+    "slug": "lilligant-092-086-black-bolt",
+    "name": "Lilligant - 092/086 (Black Bolt)",
+    "image": "/site/assets/files/7318/642541_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me01-180": {
+    "slug": "mega-absol-ex-180-132-mega-evolution",
+    "name": "Mega Absol EX - 180/132 (Mega Evolution)",
+    "image": "/site/assets/files/8237/654519_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5b-151": {
+    "slug": "audino-151-086-black-bolt",
+    "name": "Audino - 151/086 (Black Bolt)",
+    "image": "/site/assets/files/10826/1600_-_2026-10-20t141526_422.600x0.jpg"
+  },
+  "tcgdex:en:sv05-165": {
+    "slug": "deerling-165-162-temporal-forces",
+    "name": "Deerling - 165/162 (Temporal Forces)",
+    "image": "/site/assets/files/11473/542886_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv08.5-164": {
+    "slug": "gholdengo-ex-164-131-prismatic-evolutions",
+    "name": "Gholdengo EX - 164/131 (Prismatic Evolutions)",
+    "image": "/site/assets/files/9498/1600_-_2026-10-06t153103_503.600x0.jpg"
+  },
+  "tcgdex:en:swsh6-203": {
+    "slug": "ice-rider-calyrex-vmax-203-198-chilling-reign",
+    "name": "Ice Rider Calyrex VMAX - 203/198 (Chilling Reign)",
+    "image": "/site/assets/files/13275/1600_36.600x0.jpg"
+  },
+  "tcgdex:en:swsh7-208": {
+    "slug": "glaceon-vmax-208-203",
+    "name": "Glaceon VMAX (Secret) - 208/203 (Evolving Skies)",
+    "image": "/site/assets/files/6324/1600_-_2026-09-09t161542_237.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-183": {
+    "slug": "charizard-ex-183-165",
+    "name": "Charizard EX - 183/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/5866/1600_-_2026-09-08t161637_716.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-098": {
+    "slug": "emboar-098-086-white-flare",
+    "name": "Emboar - 098/086 (White Flare)",
+    "image": "/site/assets/files/9339/images_-_2026-10-04t143724_138.600x0.jpeg"
+  },
+  "tcgdex:en:sv10.5w-113": {
+    "slug": "vanilluxe-113-086-white-flare",
+    "name": "Vanilluxe - 113/086 (White Flare)",
+    "image": "/site/assets/files/11259/1600_-_2026-10-23t153700_822.600x0.jpg"
+  },
+  "tcgdex:en:sv04-208": {
+    "slug": "steelix-208-182",
+    "name": "Steelix - 208/182 (Paradox Rift)",
+    "image": "/site/assets/files/5689/1600_-_2026-09-08t135222_235.600x0.jpg"
+  },
+  "tcgdex:en:sv04-189": {
+    "slug": "mantyke-189-182",
+    "name": "Mantyke - 189/182 (Paradox Rift)",
+    "image": "/site/assets/files/5634/1600_-_2026-09-08t131156_331.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-096": {
+    "slug": "tepig-096-086",
+    "name": "Tepig - 096/086 (White Flare)",
+    "image": "/site/assets/files/7309/1600_-_2026-09-16t134448_220.600x0.jpg"
+  },
+  "tcgdex:en:swsh11-201": {
+    "slug": "giratina-vstar-201-196",
+    "name": "Giratina VSTAR (Secret) - 201/196 (Lost Origin)",
+    "image": "/site/assets/files/6327/1600_-_2026-09-09t161712_440.600x0.jpg"
+  },
+  "tcgdex:en:me05-119": {
+    "slug": "gwynn-119-084",
+    "name": "Gwynn - 119/084 (Pitch Black)",
+    "image": "/site/assets/files/6541/704876_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5b-131": {
+    "slug": "landorus-131-086",
+    "name": "Landorus - 131/086 (Black Bolt)",
+    "image": "/site/assets/files/5701/1600_-_2026-09-08t135827_159.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-092": {
+    "slug": "sawsbuck-092-086-white-flare",
+    "name": "Sawsbuck - 092/086 (White Flare)",
+    "image": "/site/assets/files/7943/1600_-_2026-09-20t162743_089.600x0.jpg"
+  },
+  "tcgdex:en:sv08.5-169": {
+    "slug": "terapagos-ex-169-131",
+    "name": "Terapagos EX - 169/131 (Prismatic Evolutions)",
+    "image": "/site/assets/files/5628/1600_-_2026-09-08t130143_735.600x0.jpg"
+  },
+  "tcgdex:en:sv04-205": {
+    "slug": "yveltal-205-182-paradox-rift",
+    "name": "Yveltal - 205/182 (Paradox Rift)",
+    "image": "/site/assets/files/12794/1600_18.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5b-118": {
+    "slug": "solosis-118-086-black-bolt",
+    "name": "Solosis - 118/086 (Black Bolt)",
+    "image": "/site/assets/files/12779/1600_16.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5b-106": {
+    "slug": "tirtouga-106-086-black-bolt",
+    "name": "Tirtouga - 106/086 (Black Bolt)",
+    "image": "/site/assets/files/12449/1600_-_2026-11-06t134250_523.600x0.jpg"
+  },
+  "tcgdex:en:sv02-261": {
+    "slug": "chien-pao-ex-261-193",
+    "name": "Chien-Pao EX - 261/193 (Paldea Evolved)",
+    "image": "/site/assets/files/5803/497680_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-205": {
+    "slug": "mew-ex-205-165",
+    "name": "Mew EX - 205/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/5619/1600_-_2026-09-08t125630_933.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5b-134": {
+    "slug": "scolipede-134-086-black-bolt",
+    "name": "Scolipede - 134/086 (Black Bolt)",
+    "image": "/site/assets/files/12452/1600_-_2026-11-06t134531_432.600x0.jpg"
+  },
+  "tcgdex:en:sv09-186": {
+    "slug": "hops-zacian-ex-186-159-journey-together",
+    "name": "Hop&#039;s Zacian EX - 186/159 (Journey Together)",
+    "image": "/site/assets/files/11276/images_-_2026-10-23t155029_762.600x0.jpeg"
+  },
+  "tcgdex:en:sv06.5-072": {
+    "slug": "munkidori-072-064",
+    "name": "Munkidori - 072/064 (Shrouded Fable)",
+    "image": "/site/assets/files/5684/1600_-_2026-09-08t134021_939.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-271": {
+    "slug": "mega-dragonite-ex-271-217",
+    "name": "Mega Dragonite EX - 271/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5299/1600_71.600x0.jpg"
+  },
+  "tcgdex:en:sv08-242": {
+    "slug": "alolan-exeggutor-ex-242-191-surging-sparks",
+    "name": "Alolan Exeggutor EX - 242/191 (Surging Sparks)",
+    "image": "/site/assets/files/8516/51ss9vddeql__ac_uf894-1000_ql80.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-184": {
+    "slug": "blastoise-ex-184-165-pokemon-151",
+    "name": "Blastoise EX - 184/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/7414/1600_-_2026-09-16t145434_219.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-101": {
+    "slug": "litwick-101-086",
+    "name": "Litwick - 101/086 (White Flare)",
+    "image": "/site/assets/files/5663/1600_-_2026-09-08t132919_845.600x0.jpg"
+  },
+  "tcgdex:en:me02-109": {
+    "slug": "mega-charizard-x-ex-109-094",
+    "name": "Mega Charizard X EX - 109/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/5302/71yv9_v_l_l__ac_uf894-1000_ql80.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-135": {
+    "slug": "terrakion-135-086-white-flare",
+    "name": "Terrakion - 135/086 (White Flare)",
+    "image": "/site/assets/files/7907/642248_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv03-215": {
+    "slug": "charizard-ex-215-197-obsidian-flames",
+    "name": "Charizard EX - 215/197 (Obsidian Flames)",
+    "image": "/site/assets/files/7934/1600_-_2026-09-20t162126_130.600x0.jpg"
+  },
+  "tcgdex:en:sv10-237": {
+    "slug": "team-rockets-ariana-237-182",
+    "name": "Team Rocket&#039;s Ariana - 237/182 (Destined Rivals)",
+    "image": "/site/assets/files/6532/1600_-_2026-09-11t130431_595.600x0.jpg"
+  },
+  "tcgdex:en:swsh9-184": {
+    "slug": "arceus-vstar-184-172",
+    "name": "Arceus VSTAR (Secret) - 184/172 (Brilliant Stars)",
+    "image": "/site/assets/files/6273/263904_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv06.5-090": {
+    "slug": "okidogi-ex-090-064-shrouded-fable",
+    "name": "Okidogi EX - 090/064 (shrouded Fable)",
+    "image": "/site/assets/files/10668/img_0513.600x0.jpeg"
+  },
+  "tcgdex:en:me04-120": {
+    "slug": "azs-tranquility-120-086",
+    "name": "Az&#039;s Tranquility - 120/086 (Chaos Rising)",
+    "image": "/site/assets/files/6538/693451_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-117": {
+    "slug": "galvantula-117-086-white-flare",
+    "name": "Galvantula - 117/086 (White Flare)",
+    "image": "/site/assets/files/11179/images_-_2026-10-23t123134_564.600x0.jpeg"
+  },
+  "tcgdex:en:sv04-204": {
+    "slug": "garbodor-204-182-paradox-rift",
+    "name": "Garbodor - 204/182 (Paradox Rift)",
+    "image": "/site/assets/files/12253/1600_-_2026-11-03t114151_451.600x0.jpg"
+  },
+  "tcgdex:en:swsh10-194": {
+    "slug": "machamp-vmax-secret-194-189-astral-radiance",
+    "name": "Machamp VMAX (Secret) - 194/189 (Astral Radiance)",
+    "image": "/site/assets/files/10848/272448_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-177": {
+    "slug": "machoke-177-165-pokemon-151",
+    "name": "Machoke - 177/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/9149/1600_89.600x0.jpg"
+  },
+  "tcgdex:en:swsh9-176": {
+    "slug": "arceus-vstar-176-172",
+    "name": "Arceus VSTAR (Secret) - 176/172 (Brilliant Stars)",
+    "image": "/site/assets/files/6330/1600_-_2026-09-09t161911_778.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-203": {
+    "slug": "erikas-invitation-203-165",
+    "name": "Erika&#039;s Invitation - 203/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/6553/517049_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:swsh9-182": {
+    "slug": "galarian-zapdos-v-secret-182-172-brilliant-stars",
+    "name": "Galarian Zapdos V (Secret) - 182/172 (Brilliant Stars)",
+    "image": "/site/assets/files/8216/61uczjjuvul__ac_uf894-1000_ql80.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-174": {
+    "slug": "nidoking-174-165",
+    "name": "Nidoking - 174/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/5643/51c298gslvl.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-204": {
+    "slug": "giovannis-charisma-204-165-pokemon-151",
+    "name": "Giovanni&#039;s Charisma - 204/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/7880/1600_-_2026-09-20t143648_299.600x0.jpg"
+  },
+  "tcgdex:en:sv06-198": {
+    "slug": "greninja-ex-198-167-twilight-masquerade",
+    "name": "Greninja EX - 198/167 (Twilight Masquerade)",
+    "image": "/site/assets/files/11569/550242_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:swsh6-208": {
+    "slug": "metagross-vmax-secret-208-198-chilling-reign",
+    "name": "Metagross VMAX (Secret) - 208/198 (Chilling Reign)",
+    "image": "/site/assets/files/9398/images_-_2026-10-06t113737_559.600x0.jpeg"
+  },
+  "tcgdex:en:sv10.5b-116": {
+    "slug": "munna-116-086-black-bolt",
+    "name": "Munna - 116/086 (Black Bolt)",
+    "image": "/site/assets/files/11051/1600_-_2026-10-21t182059_352.600x0.jpg"
+  },
+  "tcgdex:en:swsh2-195": {
+    "slug": "inteleon-vmax-secret-195-192-rebel-clash",
+    "name": "Inteleon VMAX - 195/192 (Rebel Clash)",
+    "image": "/site/assets/files/13541/1600_53.600x0.jpg"
+  },
+  "tcgdex:en:me02-106": {
+    "slug": "meowth-106-094",
+    "name": "Meowth - 106/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/5369/s-l1200.600x0.png"
+  },
+  "tcgdex:en:sv03.5-182": {
+    "slug": "venusaur-ex-182-165-pokemon-151",
+    "name": "Venusaur EX - 182/165 (Pok&egrave;mon 151)",
+    "image": "/site/assets/files/11308/images_-_2026-10-23t165340_288.600x0.jpeg"
+  },
+  "tcgdex:en:sv09-182": {
+    "slug": "volcanion-ex-182-159-journey-together",
+    "name": "Volcanion EX - 182/159 (Journey Together)",
+    "image": "/site/assets/files/12939/1600_22.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-119": {
+    "slug": "woobat-119-086-white-flare",
+    "name": "Woobat - 119/086 (White Flare)",
+    "image": "/site/assets/files/11235/642231_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv08-250": {
+    "slug": "gravity-mountain-250-191-surging-sparks",
+    "name": "Gravity Mountain - 250/191 (Surging Sparks)",
+    "image": "/site/assets/files/13764/593857_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv09-167": {
+    "slug": "ns-reshiram-167-159-journey-together",
+    "name": "N&#039;s Reshiram - 167/159 (Journey Together)",
+    "image": "/site/assets/files/11238/images_-_2026-10-23t143436_355.600x0.jpeg"
+  },
+  "tcgdex:en:sv10.5w-111": {
+    "slug": "vanillite-111-086",
+    "name": "Vanillite - 111/086 (White Flare)",
+    "image": "/site/assets/files/5681/1600_-_2026-09-08t133858_928.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-097": {
+    "slug": "pignite-097-086-white-flare",
+    "name": "Pignite - 097/086 (White Flare)",
+    "image": "/site/assets/files/7913/642212_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv04-195": {
+    "slug": "blitzle-195-182-paradox-rift",
+    "name": "Blitzle - 195/182 (Paradox Rift)",
+    "image": "/site/assets/files/13999/images_56.600x0.jpeg"
+  },
+  "tcgdex:en:sv03.5-179": {
+    "slug": "mr-mime-179-165-pokemon-151",
+    "name": "Mr. Mime - 179/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/13518/1600_50.600x0.jpg"
+  },
+  "tcgdex:en:sv04.5-153": {
+    "slug": "ralts-153-091-paldean-fates",
+    "name": "Ralts - 153/091 (Paldean Fates)",
+    "image": "/site/assets/files/10974/images_-_2026-10-21t121409_489.600x0.jpeg"
+  },
+  "tcgdex:en:me02-126": {
+    "slug": "rotom-ex-126-094-phantasmal-flames",
+    "name": "Rotom EX - 126/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/11451/img_0593.600x0.jpeg"
+  },
+  "tcgdex:en:sv10.5b-107": {
+    "slug": "carracosta-107-086-black-bolt",
+    "name": "Carracosta - 107/086 (Black Bolt)",
+    "image": "/site/assets/files/7324/642560_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv10-184": {
+    "slug": "cynthias-roserade-184-182-destined-rivals",
+    "name": "Cynthia&#039;s Roserade - 184/182 (Destined Rivals)",
+    "image": "/site/assets/files/7312/1600_-_2026-09-16t134741_327.600x0.jpg"
+  },
+  "tcgdex:en:sv04-258": {
+    "slug": "rika-258-182-paradox-rift",
+    "name": "Rika - 258/182 (Paradox Rift)",
+    "image": "/site/assets/files/9531/images_-_2026-10-06t171926_444.600x0.jpeg"
+  },
+  "tcgdex:en:sv10.5w-147": {
+    "slug": "zweilous-zweilous-white-flare",
+    "name": "Zweilous - 147/086 (White Flare)",
+    "image": "/site/assets/files/12549/images_-_2026-11-09t123415_193.600x0.jpeg"
+  },
+  "tcgdex:en:sv10.5b-110": {
+    "slug": "beartic-110-086-black-bolt",
+    "name": "Beartic - 110/086 (Black Bolt)",
+    "image": "/site/assets/files/11193/images_-_2026-10-23t124808_079.600x0.jpeg"
+  },
+  "tcgdex:en:sv02-266": {
+    "slug": "dendra-266-193-paldea-evolved",
+    "name": "Dendra - 266/193 (Paldea Evolved)",
+    "image": "/site/assets/files/11551/1600_-_2026-10-26t152027_939.600x0.jpg"
+  },
+  "tcgdex:en:me01-146": {
+    "slug": "marshadow-146-142",
+    "name": "Marshadow - 146/132 (Mega Evolution)",
+    "image": "/site/assets/files/5399/1600_92.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-152": {
+    "slug": "patrat-152-086-white-flare",
+    "name": "Patrat - 152/086 (White Flare)",
+    "image": "/site/assets/files/7360/1600_-_2026-09-16t141350_141.600x0.jpg"
+  },
+  "tcgdex:en:swsh5-175": {
+    "slug": "phoebe-secret-175-163-battle-styles",
+    "name": "Phoebe (Secret) - 175/163 (Battle Styles)",
+    "image": "/site/assets/files/12282/234099_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5b-103": {
+    "slug": "tympole-103-086-black-bolt",
+    "name": "Tympole - 103/086 (Black Bolt)",
+    "image": "/site/assets/files/11601/images_-_2026-10-26t170641_143.600x0.jpeg"
+  },
+  "tcgdex:en:swsh2-198": {
+    "slug": "malamar-vmax-secret-198-192-rebel-clash",
+    "name": "Malamar VMAX (Secret) - 198/192 (Rebel Clash)",
+    "image": "/site/assets/files/10869/images_-_2026-10-20t180450_203.600x0.jpeg"
+  },
+  "tcgdex:en:sv02-207": {
+    "slug": "quaxwell-207-193-paldea-evolved",
+    "name": "Quaxwell - 207/193 (Paldea Evolved)",
+    "image": "/site/assets/files/7375/images_25.600x0.jpeg"
+  },
+  "tcgdex:en:sv09-162": {
+    "slug": "wailord-162-159",
+    "name": "Wailord - 162/159 (Journey Together)",
+    "image": "/site/assets/files/5678/1600_-_2026-09-08t133743_602.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-122": {
+    "slug": "yamask-122-086-white-flare",
+    "name": "Yamask - 122/086 (White Flare)",
+    "image": "/site/assets/files/7922/1600_-_2026-09-20t161322_630.600x0.jpg"
+  },
+  "tcgdex:en:swsh8-272": {
+    "slug": "greedent-vmax-272-264",
+    "name": "Greedent VMAX (Secret) - 272/264 (Fusion Strike)",
+    "image": "/site/assets/files/6333/51otbbh-72l__ac_uf894-1000_ql80.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-134": {
+    "slug": "mienshao-134-086",
+    "name": "Mienshao - 134/086 (White Flare)",
+    "image": "/site/assets/files/5782/1600_-_2026-09-08t143741_902.600x0.jpg"
+  },
+  "tcgdex:en:me01-136": {
+    "slug": "shuckle-136-132-mega-evolution",
+    "name": "Shuckle - 136/132 (Mega Evolution)",
+    "image": "/site/assets/files/7202/1600_-_2026-09-15t162720_045.600x0.jpg"
+  },
+  "tcgdex:en:sv04-259": {
+    "slug": "tulip-259-182-paradox-rift",
+    "name": "Tulip - 259/182 (Paradox Rift)",
+    "image": "/site/assets/files/11554/523940_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-187": {
+    "slug": "wigglytuff-ex-187-165-pokemon-151",
+    "name": "Wigglytuff EX - 187/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/7417/61orb0hgtol.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-185": {
+    "slug": "arbok-ex-185-165-pokemon-151",
+    "name": "Arbok EX - 185/165 (Pok&egrave;mon 151)",
+    "image": "/site/assets/files/11232/images_-_2026-10-23t142742_006.600x0.jpeg"
+  },
+  "tcgdex:en:sv08-195": {
+    "slug": "castform-sunny-form-195-191-surging-sparks",
+    "name": "Castform Sunny Form - 195/191 (Surging Sparks)",
+    "image": "/site/assets/files/10347/images_-_2026-10-13t124329_043.600x0.jpeg"
+  },
+  "tcgdex:en:sv04-215": {
+    "slug": "cyclizar-215-182-paradox-rift",
+    "name": "Cyclizar - 215/182 (Paradox Rift)",
+    "image": "/site/assets/files/13992/523896_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-244": {
+    "slug": "cynthias-spiritomb-244-217",
+    "name": "Cynthia&#039;s Spiritomb - 244/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5284/1600_67.600x0.jpg"
+  },
+  "tcgdex:en:sv08-198": {
+    "slug": "feebas-198-191-surging-sparks",
+    "name": "Feebas - 198/191 (Surging Sparks)",
+    "image": "/site/assets/files/8525/1600_13.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5b-136": {
+    "slug": "krokorok-136-086-black-bolt",
+    "name": "Krokorok - 136/086 (Black Bolt)",
+    "image": "/site/assets/files/7610/642591_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:swsh3-197": {
+    "slug": "rillaboom-secret-197-189-darkness-ablaze",
+    "name": "Rillaboom (Secret) - 197/189 (Darkness Ablaze)",
+    "image": "/site/assets/files/10115/219321_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv08-208": {
+    "slug": "alolan-dugtrio-208-191-surging-sparks",
+    "name": "Alolan Dugtrio - 208/191 (Surging Sparks)",
+    "image": "/site/assets/files/12701/1600_5.600x0.jpg"
+  },
+  "tcgdex:en:swsh3-191": {
+    "slug": "centiskorch-vmax-191-189",
+    "name": "Centiskorch VMAX (Secret) - 191/189 (Darkness Ablaze)",
+    "image": "/site/assets/files/6365/61s0xrid3xs__ac_uf894-1000_ql80.600x0.jpg"
+  },
+  "tcgdex:en:swsh4-198": {
+    "slug": "galarian-obstagoon-198-185",
+    "name": "Galarian Obstagoon (Secret) - 198/185 (Vivid Voltage)",
+    "image": "/site/assets/files/6300/1600_-_2026-09-09t160149_206.600x0.jpg"
+  },
+  "tcgdex:en:sv07-158": {
+    "slug": "lapras-ex-158-142-stellar-crown",
+    "name": "Lapras EX - 158/142 (Stellar Crown)",
+    "image": "/site/assets/files/10817/images_-_2026-10-20t141105_620.600x0.jpeg"
+  },
+  "tcgdex:en:sv10-189": {
+    "slug": "rapidash-189-182-destined-rivals",
+    "name": "Rapidash - 189/182 (Destined Rivals)",
+    "image": "/site/assets/files/11486/images_-_2026-10-25t155643_829.600x0.jpeg"
+  },
+  "tcgdex:en:me02.5-225": {
+    "slug": "scorbunny-225-217-ascended-heroes",
+    "name": "Scorbunny - 225/217 (Ascended Heroes)",
+    "image": "/site/assets/files/11515/images_-_2026-10-26t141410_185.600x0.jpeg"
+  },
+  "tcgdex:en:swsh6-223": {
+    "slug": "bronzong-223-198",
+    "name": "Bronzong (Secret) - 223/198 (Chilling Reign)",
+    "image": "/site/assets/files/6297/1600_-_2026-09-09t155927_284.600x0.jpg"
+  },
+  "tcgdex:en:sv08-207": {
+    "slug": "clobbopus-207-191",
+    "name": "Clobbopus - 207/191 (Surging Sparks)",
+    "image": "/site/assets/files/5848/619qaqe73ul__ac_uf894-1000_ql80.600x0.jpg"
+  },
+  "tcgdex:en:sv04-183": {
+    "slug": "crustle-183-182-paradox-rift",
+    "name": "Crustle - 183/182 (Paradox Rift)",
+    "image": "/site/assets/files/10823/images_-_2026-10-20t141410_893.600x0.jpeg"
+  },
+  "tcgdex:en:sv10.5b-124": {
+    "slug": "drilbur-124-086-black-bolt",
+    "name": "Drilbur - 124/086 (Black Bolt)",
+    "image": "/site/assets/files/12370/642579_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv08-192": {
+    "slug": "exeggcute-192-191-surging-sparks",
+    "name": "Exeggcute - 192/191 (Surging Sparks)",
+    "image": "/site/assets/files/11604/images_-_2026-10-26t171651_920.600x0.jpeg"
+  },
+  "tcgdex:en:sv03.5-189": {
+    "slug": "golem-ex-189-165-pokemon-151",
+    "name": "Golem EX - 189/165 ( Pok&eacute;mon 151)",
+    "image": "/site/assets/files/7426/1600_-_2026-09-16t150424_363.600x0.jpg"
+  },
+  "tcgdex:en:sv03.5-190": {
+    "slug": "kangaskhan-ex-190-165",
+    "name": "Kangaskhan EX - 190/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/5872/1600_-_2026-09-08t171657_147.600x0.jpg"
+  },
+  "tcgdex:en:sv07-144": {
+    "slug": "ledian-144-142-stellar-crown",
+    "name": "Ledian - 144/142 (Stellar Crown)",
+    "image": "/site/assets/files/11140/1600_-_2026-10-22t165602_950.600x0.jpg"
+  },
+  "tcgdex:en:swsh4-195": {
+    "slug": "leon-secret-195-185-vivid-voltage",
+    "name": "Leon (Secret) - 195/185 (Vivid Voltage)",
+    "image": "/site/assets/files/12285/226510_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me05-090": {
+    "slug": "slowbro-090-084",
+    "name": "Slowbro - 090/084 (Pitch Black)",
+    "image": "/site/assets/files/5328/1600_78.600x0.jpg"
+  },
+  "tcgdex:en:sv08.5-178": {
+    "slug": "walking-wake-ex-178-131-prismatic-evolutions",
+    "name": "Walking Wake EX - 178/131 (Prismatic Evolutions)",
+    "image": "/site/assets/files/8161/1600_-_2026-09-23t122316_660.600x0.jpg"
+  },
+  "tcgdex:en:swsh9-175": {
+    "slug": "whimsicott-vstar-175-172-brilliant-stars",
+    "name": "Whimsicott VSTAR - 175/172 (Brilliant Stars)",
+    "image": "/site/assets/files/13987/1600_70.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-234": {
+    "slug": "banette-234-217",
+    "name": "Banette - 234/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5477/1600_100.600x0.jpg"
+  },
+  "tcgdex:en:me02-101": {
+    "slug": "flygon-101-094",
+    "name": "Flygon - 101/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/5358/1600_85.600x0.jpg"
+  },
+  "tcgdex:en:sv04.5-093": {
+    "slug": "gloom-093-091-paldean-fates",
+    "name": "Gloom - 093/091 (Paldean Fates)",
+    "image": "/site/assets/files/11173/images_-_2026-10-23t120719_447.600x0.jpeg"
+  },
+  "tcgdex:en:sv03.5-191": {
+    "slug": "jynx-ex-191-165-pokemon-151",
+    "name": "Jynx EX - 191/165 (Pok&eacute;mon 151)",
+    "image": "/site/assets/files/7468/611dlwnvbhl.600x0.jpg"
+  },
+  "tcgdex:en:me01-159": {
+    "slug": "mega-gardevoir-ex-159-132-mega-evolution",
+    "name": "Mega Gardevoir EX - 159/132 (Mega Evolution)",
+    "image": "/site/assets/files/7166/654498_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-223": {
+    "slug": "numel-223-217-ascended-heroes",
+    "name": "Numel - 223/217 (Ascended Heroes)",
+    "image": "/site/assets/files/7245/676035_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me01-150": {
+    "slug": "steelix-150-132-mega-evolution",
+    "name": "Steelix - 150/132 (Mega Evolution)",
+    "image": "/site/assets/files/8544/1600_16.600x0.jpg"
+  },
+  "tcgdex:en:sv10-223": {
+    "slug": "team-rockets-archer-223-182",
+    "name": "Team Rocket&#039;s Archer - 223/182 (Destined Rivals)",
+    "image": "/site/assets/files/6583/1600_-_2026-09-11t135107_433.600x0.jpg"
+  },
+  "tcgdex:en:sv10-199": {
+    "slug": "team-rockets-weezing-199-182-destined-rivals",
+    "name": "Team Rocket&#039;s Weezing - 199/182 (Destined Rivals)",
+    "image": "/site/assets/files/7300/1600_-_2026-09-16t133520_778.600x0.jpg"
+  },
+  "tcgdex:en:me04-090": {
+    "slug": "ampharos-090-086",
+    "name": "Ampharos - 090/086 (Chaos Rising)",
+    "image": "/site/assets/files/5364/1600_86.600x0.jpg"
+  },
+  "tcgdex:en:sv02-234": {
+    "slug": "chi-yu-ex-234-193-paldea-evolved",
+    "name": "Chi-Yu EX - 234/193 (Paldea Evolved)",
+    "image": "/site/assets/files/11695/1600_-_2026-10-27t171941_367.600x0.jpg"
+  },
+  "tcgdex:en:sv10-215": {
+    "slug": "cynthias-garchomp-ex-215-182-destined-rivals",
+    "name": "Cynthia&#039;s Garchomp EX - 215/182 (Destined Rivals)",
+    "image": "/site/assets/files/9152/images_75.600x0.jpeg"
+  },
+  "tcgdex:en:me02.5-247": {
+    "slug": "dreepy-247-217-ascended-heroes",
+    "name": "Dreepy - 247/217 (Ascended Heroes)",
+    "image": "/site/assets/files/10315/676059_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv02-267": {
+    "slug": "giacomo-267-193",
+    "name": "Giacomo - 267/193 (Paldea Evolved)",
+    "image": "/site/assets/files/6610/497687_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-231": {
+    "slug": "ionos-wattrel-231-217",
+    "name": "Iono&#039;s Wattrel - 231/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5334/1600_80.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-246": {
+    "slug": "mawile-246-217-ascended-heroes",
+    "name": "Mawile - 246/217 (Ascended Heroes)",
+    "image": "/site/assets/files/11045/images_-_2026-10-21t173057_469.600x0.jpeg"
+  },
+  "tcgdex:en:me01-137": {
+    "slug": "ninjask-137-132",
+    "name": "Ninjask - 137/132 (Mega Evolution)",
+    "image": "/site/assets/files/5343/me01_en_137.600x0.png"
+  },
+  "tcgdex:en:me01-151": {
+    "slug": "spearow-151-132",
+    "name": "Spearow - 151/132 (Mega Evolution)",
+    "image": "/site/assets/files/5411/s-l1200_3.600x0.jpg"
+  },
+  "tcgdex:en:sv06-190": {
+    "slug": "teal-mask-ogerpon-ex-190-167-twilight-masquerade",
+    "name": "Teal Mask Ogerpon EX - 190/167 (Twilight Masquerade)",
+    "image": "/site/assets/files/11187/550234_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv10-202": {
+    "slug": "team-rockets-raticate-202-182-destined-rivals",
+    "name": "Team Rocket&#039;s Raticate - 202/182 (Destined Rivals)",
+    "image": "/site/assets/files/7492/633002_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv03-211": {
+    "slug": "tyranitar-ex-211-197-obsidian-flames",
+    "name": "Tyranitar EX - 211/197 (Obsidian Flames)",
+    "image": "/site/assets/files/7480/1600_-_2026-09-16t153946_836.600x0.jpg"
+  },
+  "tcgdex:en:me01-166": {
+    "slug": "air-balloon-166-132-mega-evolution",
+    "name": "Air Balloon - 166/132 (Mega Evolution)",
+    "image": "/site/assets/files/13761/1600.600x0.jpg"
+  },
+  "tcgdex:en:swsh4.5-73": {
+    "slug": "alcremie-vmax-secret-073-072-shining-fates",
+    "name": "Alcremie VMAX (Secret) - 073/072 (Shining Fates)",
+    "image": "/site/assets/files/7672/1600_-_2026-09-18t141703_220.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-219": {
+    "slug": "beautifly-219-217",
+    "name": "Beautifly - 219/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5308/1600_73.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-242": {
+    "slug": "carbink-242-217-ascended-heroes",
+    "name": "Carbink - 242/217 (Ascended Heroes)",
+    "image": "/site/assets/files/9206/1600_95.600x0.jpg"
+  },
+  "tcgdex:en:sv10-195": {
+    "slug": "clamperl-195-182-destined-rivals",
+    "name": "Clamperl - 195/182 (Destined Rivals)",
+    "image": "/site/assets/files/11167/1600_-_2026-10-23t113234_958.600x0.jpg"
+  },
+  "tcgdex:en:sv06-199": {
+    "slug": "cornerstone-mask-ogerpon-ex-199-167",
+    "name": "Cornerstone Mask Ogerpon EX - 199/167 (Twilight Masquerade)",
+    "image": "/site/assets/files/5722/1600_-_2026-09-08t140949_835.600x0.jpg"
+  },
+  "tcgdex:en:sv06-176": {
+    "slug": "cramorant-176-167-twilight-masquerade",
+    "name": "Cramorant - 176/167 (Twilight Masquerade)",
+    "image": "/site/assets/files/10342/1600_-_2026-10-13t124017_270.600x0.jpg"
+  },
+  "tcgdex:en:me02-097": {
+    "slug": "dewgong-097-094",
+    "name": "Dewgong - 097/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/5322/1600_77.600x0.jpg"
+  },
+  "tcgdex:en:sv04.5-134": {
+    "slug": "electrode-134-091-paldean-fates",
+    "name": "Electrode - 134/091 (Paldean Fates)",
+    "image": "/site/assets/files/13938/images_54.600x0.jpeg"
+  },
+  "tcgdex:en:me02.5-222": {
+    "slug": "ethans-magcargo-222-217-ascended-heroes",
+    "name": "Ethan&#039;s Magcargo - 222/217 (Ascended Heroes)",
+    "image": "/site/assets/files/7160/676034_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me01-135": {
+    "slug": "exeggutor-135-132",
+    "name": "Exeggutor - 135/132 (Mega Evolution)",
+    "image": "/site/assets/files/5402/s-l1200_2.600x0.jpg"
+  },
+  "tcgdex:en:me04-088": {
+    "slug": "froakie-088-086-chaos-rising",
+    "name": "Froakie - 088/086 (Chaos Rising)",
+    "image": "/site/assets/files/7196/693489_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me04-089": {
+    "slug": "frogadier-089-086",
+    "name": "Frogadier - 089/086 (Chaos Rising)",
+    "image": "/site/assets/files/5408/1600_94.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-240": {
+    "slug": "hitmontop-240-217",
+    "name": "Hitmontop - 240/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5405/1600_93.600x0.jpg"
+  },
+  "tcgdex:en:sv09-170": {
+    "slug": "hops-wooloo-170-159-journey-together",
+    "name": "Hop&#039;s Wooloo - 170/159 (Journey Together)",
+    "image": "/site/assets/files/7916/1600_-_2026-09-20t161017_043.600x0.jpg"
+  },
+  "tcgdex:en:me04-104": {
+    "slug": "mega-dragalge-ex-104-086-chaos-rising",
+    "name": "Mega Dragalge EX - 104/086 (Chaos Rising)",
+    "image": "/site/assets/files/7257/1600_-_2026-09-15t175520_014.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-268": {
+    "slug": "mega-hawlucha-ex-268-217",
+    "name": "Mega Hawlucha EX - 268/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5290/1600_69.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-243": {
+    "slug": "mightyena-243-217-ascended-heroes",
+    "name": "Mightyena - 243/217 (Ascended Heroes)",
+    "image": "/site/assets/files/9227/1600_96.600x0.jpg"
+  },
+  "tcgdex:en:sv04.5-120": {
+    "slug": "paldean-tauros-120-091-paldean-fates",
+    "name": "Paldean Tauros - 120/091 (Paldean Fates)",
+    "image": "/site/assets/files/13984/1600_69.600x0.jpg"
+  },
+  "tcgdex:en:swsh5-177": {
+    "slug": "single-strike-style-mustard-secret-177-163-battle-styles",
+    "name": "Single Strike Style Mustard (Secret) - 177/163 (Battle Styles)",
+    "image": "/site/assets/files/10142/234101_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv10-187": {
+    "slug": "team-rockets-spidops-187-182-destined-rivals",
+    "name": "Team Rocket&#039;s Spidops - 187/182 (Destined Rivals)",
+    "image": "/site/assets/files/7525/images_30.600x0.jpeg"
+  },
+  "tcgdex:en:me02.5-235": {
+    "slug": "togekiss-235-217",
+    "name": "Togekiss - 235/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5340/1600_81.600x0.jpg"
+  },
+  "tcgdex:en:sv08-206": {
+    "slug": "vibrava-206-191",
+    "name": "Vibrava - 206/191 (Surging Sparks)",
+    "image": "/site/assets/files/5791/1600_-_2026-09-08t144146_781.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-228": {
+    "slug": "weavile-228-217",
+    "name": "Weavile - 228/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5314/1600_75.600x0.jpg"
+  },
+  "tcgdex:en:sv06-204": {
+    "slug": "carmine-204-167-twilight-masquerade",
+    "name": "Carmine - 204/167 (Twilight Masquerade)",
+    "image": "/site/assets/files/12376/1600_-_2026-11-04t172233_186.600x0.jpg"
+  },
+  "tcgdex:en:sv08-222": {
+    "slug": "flygon-ex-222-191-surging-sparks",
+    "name": "Flygon EX - 222/191  (Surging Sparks)",
+    "image": "/site/assets/files/10814/1600_-_2026-10-20t140959_031.600x0.jpg"
+  },
+  "tcgdex:en:sv05-188": {
+    "slug": "gouging-fire-ex-188-162-temporal-forces",
+    "name": "Gouging Fire EX - 188/162 (Temporal Forces)",
+    "image": "/site/assets/files/11184/1600_-_2026-10-23t123655_802.600x0.jpg"
+  },
+  "tcgdex:en:me01-143": {
+    "slug": "helioptile-143-132",
+    "name": "Helioptile - 143/132 (Mega Evolution)",
+    "image": "/site/assets/files/5483/s-l1200_3.600x0.png"
+  },
+  "tcgdex:en:me02.5-237": {
+    "slug": "hops-trevenant-237-217",
+    "name": "Hop&#039;s Trevenant - 237/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5469/676049_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv07-156": {
+    "slug": "hydrapple-ex-156-142-stellar-crown",
+    "name": "Hydrapple EX - 156/142 (Stellar Crown)",
+    "image": "/site/assets/files/12785/images_14.600x0.jpeg"
+  },
+  "tcgdex:en:me02.5-266": {
+    "slug": "mega-eelektross-ex-266-217",
+    "name": "Mega Eelektross EX - 266/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5305/1600_72.600x0.jpg"
+  },
+  "tcgdex:en:sv04.5-113": {
+    "slug": "oricorio-113-091-paldean-fates",
+    "name": "Oricorio - 113/091 (Paldean Fates)",
+    "image": "/site/assets/files/12355/1600_-_2026-11-04t163714_236.600x0.jpg"
+  },
+  "tcgdex:en:sv03-200": {
+    "slug": "palafin-200-197-obsidian-flames",
+    "name": "Palafin - 200/197 (Obsidian Flames)",
+    "image": "/site/assets/files/7384/1600_-_2026-09-16t143949_054.600x0.jpg"
+  },
+  "tcgdex:en:me01-144": {
+    "slug": "shedinja-144-132",
+    "name": "Shedinja - 144/132 (Mega Evolution)",
+    "image": "/site/assets/files/5346/pku_me_144_600x.600x0.jpeg"
+  },
+  "tcgdex:en:me02-100": {
+    "slug": "zacian-100-094",
+    "name": "Zacian - 100/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/5471/1600_99.600x0.jpg"
+  },
+  "tcgdex:en:me04-098": {
+    "slug": "beedrill-ex-098-086",
+    "name": "Beedrill EX - 098/086 (Chaos Rising)",
+    "image": "/site/assets/files/5498/693454_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:swsh7-229": {
+    "slug": "boost-shake-secret-229-203-evolving-skies",
+    "name": "Boost Shake (Secret) - 229/203 (Evolving Skies)",
+    "image": "/site/assets/files/9528/61dmxs9mcfl.600x0.jpg"
+  },
+  "tcgdex:en:me04-087": {
+    "slug": "chespin-087-086",
+    "name": "Chespin - 087/086 (Chaos Rising)",
+    "image": "/site/assets/files/5372/693462_in_1000x1000_2de7949c-2a81-4cc7-9b35-f134686a7855_718x.600x0.jpg"
+  },
+  "tcgdex:en:sv10-186": {
+    "slug": "crustle-186-182-destined-rivals",
+    "name": "Crustle - 186/182 (Destined Rivals)",
+    "image": "/site/assets/files/13524/632986_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me01-152": {
+    "slug": "delibird-152-132-mega-evolution",
+    "name": "Delibird - 152/132 (Mega Evolution)",
+    "image": "/site/assets/files/7242/654491_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-245": {
+    "slug": "galarian-obstagoon-245-217-ascended-heroes",
+    "name": "Galarian Obstagoon - 245/217 (Ascended Heroes)",
+    "image": "/site/assets/files/10312/676057_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me01-153": {
+    "slug": "gumshoos-153-132-mega-evolution",
+    "name": "Gumshoos - 153/132 (Mega Evolution)",
+    "image": "/site/assets/files/11572/654492_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-229": {
+    "slug": "heliolisk-229-217-ascended-heroes",
+    "name": "Heliolisk - 229/217 (Ascended Heroes)",
+    "image": "/site/assets/files/7248/1600_-_2026-09-15t175059_809.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-249": {
+    "slug": "larrys-staraptor-249-217-ascended-heroes",
+    "name": "Larry&#039;s Staraptor - 249/217 (Ascended Heroes)",
+    "image": "/site/assets/files/7901/1600_-_2026-09-20t155946_986.600x0.jpg"
+  },
+  "tcgdex:en:me02-115": {
+    "slug": "mega-lopunny-ex-115-094-phantasmal-flames",
+    "name": "Mega Lopunny EX - 115/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/7163/1600_-_2026-09-15t155907_382.600x0.jpg"
+  },
+  "tcgdex:en:me02-113": {
+    "slug": "mega-sharpedo-ex-113-094-phantasmal-flames",
+    "name": "Mega Sharpedo EX - 113/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/9413/662192_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv04.5-176": {
+    "slug": "nacli-176-091-paldean-fates0",
+    "name": "Nacli - 176/091 (Paldean Fates)",
+    "image": "/site/assets/files/11625/images_-_2026-10-26t184535_258.600x0.jpeg"
+  },
+  "tcgdex:en:me05-088": {
+    "slug": "primarina-088-084",
+    "name": "Primarina - 088/084 (Pitch Black)",
+    "image": "/site/assets/files/5390/1600_90.600x0.jpg"
+  },
+  "tcgdex:en:sv10-197": {
+    "slug": "rotom-197-182",
+    "name": "Rotom - 197/182 (Destined Rivals)",
+    "image": "/site/assets/files/5785/1600_-_2026-09-08t143845_074.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-224": {
+    "slug": "salazzle-224-217",
+    "name": "Salazzle - 224/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5414/1600_95.600x0.jpg"
+  },
+  "tcgdex:en:me03-091": {
+    "slug": "talonflame-091-088",
+    "name": "Talonflame - 091/088 (Perfect Order)",
+    "image": "/site/assets/files/5466/1600_98.600x0.jpg"
+  },
+  "tcgdex:en:me04-096": {
+    "slug": "tauros-096-086-chaos-rising",
+    "name": "Tauros - 096/086 (Chaos Rising)",
+    "image": "/site/assets/files/7151/1600_-_2026-09-15t154743_306.600x0.jpg"
+  },
+  "tcgdex:en:sv03-206": {
+    "slug": "varoom-206-197-obsidian-flames",
+    "name": "Varoom - 206/197 (Obsidian Flames)",
+    "image": "/site/assets/files/11164/images_-_2026-10-23t111322_405.600x0.jpeg"
+  },
+  "tcgdex:en:me04-097": {
+    "slug": "watchog-097-086",
+    "name": "Watchog - 097/086 (Chaos Rising)",
+    "image": "/site/assets/files/5463/1600_97.600x0.jpg"
+  },
+  "tcgdex:en:me05-086": {
+    "slug": "armarouge-086-084-pitch-black",
+    "name": "Armarouge - 086/084 (Pitch Black)",
+    "image": "/site/assets/files/7139/704843_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me03-092": {
+    "slug": "aurorus",
+    "name": "Aurorus - 092/088 (Perfect Order)",
+    "image": "/site/assets/files/7220/684357_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me05-093": {
+    "slug": "bastiodon-093-084-pitch-black",
+    "name": "Bastiodon - 093/084 (Pitch Black)",
+    "image": "/site/assets/files/7178/704850_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me01-141": {
+    "slug": "clawitzer-141-132-mega-evolution",
+    "name": "Clawitzer - 141/132 (Mega Evolution)",
+    "image": "/site/assets/files/11036/images_-_2026-10-21t170559_231.600x0.jpeg"
+  },
+  "tcgdex:en:me04-092": {
+    "slug": "claydol-092-086-chaos-rising",
+    "name": "Claydol - 092/086 (Chaos Rising)",
+    "image": "/site/assets/files/7234/693467_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me04-103": {
+    "slug": "cobalion-ex-103-086-chaos-rising",
+    "name": "Cobalion EX - 103/086 (Chaos Rising)",
+    "image": "/site/assets/files/7169/693469_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me03-098": {
+    "slug": "doublade-098-088",
+    "name": "Doublade - 098/088 (Perfect Order)",
+    "image": "/site/assets/files/5495/1600_-_2026-09-08t112742_851.600x0.jpg"
+  },
+  "tcgdex:en:sv10-220": {
+    "slug": "emcees-hype-220-182-destined-rivals",
+    "name": "Emcee&#039;s Hype - 220/182 (Destined Rivals)",
+    "image": "/site/assets/files/11323/images_-_2026-10-23t173552_153.600x0.jpeg"
+  },
+  "tcgdex:en:me02.5-250": {
+    "slug": "fan-rotom-250-217-ascended-heroes",
+    "name": "Fan Rotom - 250/217 (Ascended Heroes)",
+    "image": "/site/assets/files/12344/images_-_2026-11-04t160709_189.600x0.jpeg"
+  },
+  "tcgdex:en:me01-147": {
+    "slug": "garganacl-147-132",
+    "name": "Garganacl - 147/132 (Mega Evolution)",
+    "image": "/site/assets/files/5492/s-l1200_4.600x0.png"
+  },
+  "tcgdex:en:sv09-176": {
+    "slug": "hops-zacian-ex-176-159-journey-together",
+    "name": "Hop&#039;s Zacian EX - 176/159 (Journey Together)",
+    "image": "/site/assets/files/11205/1600_-_2026-10-23t131222_363.600x0.jpg"
+  },
+  "tcgdex:en:sv09-172": {
+    "slug": "ionos-bellibolt-172-159",
+    "name": "Iono&#039;s bellibolt EX - 172/159 (Journey Together)",
+    "image": "/site/assets/files/5821/623599_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-159": {
+    "slug": "keldeo-ex-159-086",
+    "name": "Keldeo Ex - 159/086 (White Flare)",
+    "image": "/site/assets/files/5851/642276_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me02-095": {
+    "slug": "ludicolo-095-094",
+    "name": "Ludicolo - 095/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/5352/1600_83.600x0.jpg"
+  },
+  "tcgdex:en:me05-089": {
+    "slug": "manectric-089-084",
+    "name": "Manectric - 089/084 (Pitch Black)",
+    "image": "/site/assets/files/5417/1600_96.600x0.jpg"
+  },
+  "tcgdex:en:me01-157": {
+    "slug": "mega-abomasnow-ex-157-132-mega-evolution",
+    "name": "Mega Abomasnow EX - 157/132 (Mega Evolution)",
+    "image": "/site/assets/files/9743/images_-_2026-10-08t112124_109.600x0.jpeg"
+  },
+  "tcgdex:en:me02-108": {
+    "slug": "mega-heracross-ex-108-094",
+    "name": "Mega Heracross EX - 108/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/5531/71z5_cfsoql.600x0.jpg"
+  },
+  "tcgdex:en:me04-094": {
+    "slug": "metang-094-086",
+    "name": "Metang - 094/086 (Chaos Rising)",
+    "image": "/site/assets/files/5349/1600_82.600x0.jpg"
+  },
+  "tcgdex:en:me02-112": {
+    "slug": "mismagius-ex-112-094-phantasmal-flames",
+    "name": "Mismagius EX - 112/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/7184/1600_-_2026-09-15t161243_703.600x0.jpg"
+  },
+  "tcgdex:en:me02-096": {
+    "slug": "nymble-096-094-phantasmal-flames",
+    "name": "Nymble - 096/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/7208/1600_-_2026-09-15t163040_317.600x0.jpg"
+  },
+  "tcgdex:en:sv03-217": {
+    "slug": "pidgeot-ex-217-197-obsidian-flames",
+    "name": "Pidgeot EX - 217/197 (Obsidian Flames)",
+    "image": "/site/assets/files/11314/1600_-_2026-10-23t170112_247.600x0.jpg"
+  },
+  "tcgdex:en:me03-099": {
+    "slug": "raticate-099-088-perfect-order",
+    "name": "Raticate - 099/088 (Perfect Order)",
+    "image": "/site/assets/files/7239/1600_-_2026-09-15t174421_765.600x0.jpg"
+  },
+  "tcgdex:en:sv09-177": {
+    "slug": "salamence-ex-177-159-journey-together",
+    "name": "Salamence EX - 177/159 (Journey Together)",
+    "image": "/site/assets/files/11524/623604_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me01-149": {
+    "slug": "shroodle-149-132-mega-evolution",
+    "name": "Shroodle - 149/132 (Mega Evolution)",
+    "image": "/site/assets/files/11476/images_-_2026-10-25t153105_681.600x0.jpeg"
+  },
+  "tcgdex:en:me05-095": {
+    "slug": "silvally-095-084",
+    "name": "Silvally - 095/084 (Pitch Black)",
+    "image": "/site/assets/files/5387/1600_89.600x0.jpg"
+  },
+  "tcgdex:en:me04-095": {
+    "slug": "sliggoo-095-086",
+    "name": "Sliggoo - 095/086 (Chaos Rising)",
+    "image": "/site/assets/files/5317/693546_in_1000x1000_482c6dd2-8243-44a1-895e-4a045131cf64_718x.600x0.jpg"
+  },
+  "tcgdex:en:sv02-247": {
+    "slug": "squawkabilly-ex-247-193",
+    "name": "Squawkabilly EX - 247/193 (Paldea Evolved)",
+    "image": "/site/assets/files/7396/1600_-_2026-09-16t144557_478.600x0.jpg"
+  },
+  "tcgdex:en:me05-094": {
+    "slug": "toucannon-094-084-pitch-black",
+    "name": "Toucannon - 094/084 (Pitch Black)",
+    "image": "/site/assets/files/7251/704851_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-230": {
+    "slug": "vikavolt-230-217",
+    "name": "Vikavolt - 230/217 (Ascended Heroes)",
+    "image": "/site/assets/files/5355/1600_84.600x0.jpg"
+  },
+  "tcgdex:en:sv10-211": {
+    "slug": "dondozo-ex-211-182-destined-rivals",
+    "name": "Dondozo EX - 211/182 (Destined Rivals)",
+    "image": "/site/assets/files/7471/images_28.600x0.jpeg"
+  },
+  "tcgdex:en:me03-097": {
+    "slug": "drapion",
+    "name": "Drapion - 097/088 (Perfect Order)",
+    "image": "/site/assets/files/5489/1600_-_2026-09-08t112504_869.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-260": {
+    "slug": "glass-trumpet-260-217",
+    "name": "Glass Trumpet - 260/217 (Ascended Heroes)",
+    "image": "/site/assets/files/6652/676072_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me03-096": {
+    "slug": "probopass-096-088-perfect-order",
+    "name": "Probopass - 096/088 (Perfect Order)",
+    "image": "/site/assets/files/7157/1600_-_2026-09-15t155207_384.600x0.jpg"
+  },
+  "tcgdex:en:me02-122": {
+    "slug": "sacred-charm-122-094",
+    "name": "Sacred Charm - 122/094 (Phantasmal Flames)",
+    "image": "/site/assets/files/6655/1600_-_2026-09-11t142200_458.600x0.jpg"
+  },
+  "tcgdex:en:sv08-227": {
+    "slug": "slaking-ex-227-191-surging-sparks",
+    "name": "Slaking EX - 227/191 (Surging Sparks)",
+    "image": "/site/assets/files/11732/1600_-_2026-10-28t164737_807.600x0.jpg"
+  },
+  "tcgdex:en:sv08-235": {
+    "slug": "surfer-235-191-surging-sparks",
+    "name": "Surfer - 235/191 (Surging Sparks)",
+    "image": "/site/assets/files/11326/images_-_2026-10-23t173828_546.600x0.jpeg"
+  },
+  "tcgdex:en:sv04-194": {
+    "slug": "minun-194-182",
+    "name": "Minun - 194/182 (Paradox Rift)",
+    "image": "/site/assets/files/5698/240_1.600x0.jpg"
+  },
+  "tcgdex:en:swsh6-199": {
+    "slug": "celebi-vmax-secret-199-198-chilling-reign",
+    "name": "Celebi VMAX (Secret) - 199/198 (Chilling Reign)",
+    "image": "/site/assets/files/8605/images_31.600x0.jpeg"
+  },
+  "tcgdex:en:sv04-186": {
+    "slug": "magby-186-182-paradox-rift",
+    "name": "Magby - 186/182 (Paradox Rift)",
+    "image": "/site/assets/files/7336/1600_-_2026-09-16t140206_637.600x0.jpg"
+  },
+  "tcgdex:en:sv02-199": {
+    "slug": "fletchinder-199-193",
+    "name": "Fletchinder - 199/193 (Paldea Evolved)",
+    "image": "/site/assets/files/5654/1600_-_2026-09-08t132347_827.600x0.jpg"
+  },
+  "tcgdex:en:swsh2-204": {
+    "slug": "frosmoth-204-192",
+    "name": "Frosmoth (Secret) - 204/192 (Rebel Clash)",
+    "image": "/site/assets/files/6285/1600_-_2026-09-09t155406_327.600x0.jpg"
+  },
+  "tcgdex:en:me04-121": {
+    "slug": "roxies-performance-121-086",
+    "name": "Roxie&#039;s Performance - 121/086 (Chaos Rising)",
+    "image": "/site/assets/files/6547/693542_in_1000x1000_1.600x0.jpg"
+  },
+  "tcgdex:en:sv06.5-074": {
+    "slug": "okidogi-074-064-shrouded-fable",
+    "name": "Okidogi - 074/064 (Shrouded Fable)",
+    "image": "/site/assets/files/7357/1600_-_2026-09-16t141232_282.600x0.jpg"
+  },
+  "tcgdex:en:sv06-168": {
+    "slug": "pinsir-168-167-twilight-masquerade",
+    "name": "Pinsir - 168/167 (Twilight Masquerade)",
+    "image": "/site/assets/files/7519/images_29.600x0.jpeg"
+  },
+  "tcgdex:en:swsh12-207": {
+    "slug": "serena-207-195",
+    "name": "Serena - 207/195 (Silver Tempest)",
+    "image": "/site/assets/files/6682/1600_-_2026-09-11t143519_234.600x0.jpg"
+  },
+  "tcgdex:en:sv06-213": {
+    "slug": "wellspring-mask-ogerpon-ex-213-167",
+    "name": "Wellspring Mask Ogerpon EX - 213/167 (Twilight Masquerade)",
+    "image": "/site/assets/files/5737/1600_-_2026-09-08t141700_376.600x0.jpg"
+  },
+  "tcgdex:en:sv03-205": {
+    "slug": "scizor-205-197-obsidian-flames",
+    "name": "Scizor - 205/197 (Obsidian Flames)",
+    "image": "/site/assets/files/7381/1600_-_2026-09-16t143818_947.600x0.jpg"
+  },
+  "tcgdex:en:sv04.5-242": {
+    "slug": "chien-pao-ex-242-091",
+    "name": "Chien-Pao EX - 242/091 (Paldean Fates)",
+    "image": "/site/assets/files/5827/61jruopjfyl.600x0.jpg"
+  },
+  "tcgdex:en:swsh12-203": {
+    "slug": "brandon-203-195",
+    "name": "Brandon (Secret) - 203/195 (Silver Tempest)",
+    "image": "/site/assets/files/6688/451997_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:swsh12-201": {
+    "slug": "regidrago-vstar-201-195",
+    "name": "Regidrago VSTAR (Secret) - 201/195 (Silver Tempest)",
+    "image": "/site/assets/files/6303/1600_-_2026-09-09t160412_324.600x0.jpg"
+  },
+  "tcgdex:en:sv08-220": {
+    "slug": "latias-ex-220-191",
+    "name": "Latias EX - 220/191 (Surging Sparks)",
+    "image": "/site/assets/files/5860/1600_-_2026-09-08t152215_107.600x0.jpg"
+  },
+  "tcgdex:en:swsh12-198": {
+    "slug": "regieleki-vmax-198-195",
+    "name": "Regieleki VMAX (Secret) - 198/195 (Silver Tempest)",
+    "image": "/site/assets/files/6362/1600_-_2026-09-09t163438_433.600x0.jpg"
+  },
+  "tcgdex:en:swsh12-205": {
+    "slug": "furisode-girl-205-195",
+    "name": "Furisode Girl (Secret) - 205/195 (Silver Tempest)",
+    "image": "/site/assets/files/6679/1600_-_2026-09-11t143319_955.600x0.jpg"
+  },
+  "tcgdex:en:swsh11-208": {
+    "slug": "lady-208-196",
+    "name": "Lady (Secret) - 208/196 (Lost Origin)",
+    "image": "/site/assets/files/6694/1600_-_2026-09-11t143949_997.600x0.jpg"
+  },
+  "tcgdex:en:sv05-179": {
+    "slug": "meltan-179-162-temporal-forces",
+    "name": "Meltan - 179/162 (Temporal Forces)",
+    "image": "/site/assets/files/7522/1600_-_2026-09-16t170134_880.600x0.jpg"
+  },
+  "tcgdex:en:sv02-215": {
+    "slug": "rabsca-215-193-paldea-evolved",
+    "name": "Rabsca - 215/193 (Paldea Evolved)",
+    "image": "/site/assets/files/7531/1600_-_2026-09-16t171905_517.600x0.jpg"
+  },
+  "tcgdex:en:swsh7-224": {
+    "slug": "raihan-224-203",
+    "name": "Raihan (Secret) - 224/203 (Evolving Skies)",
+    "image": "/site/assets/files/6676/1600_-_2026-09-11t143208_456.600x0.jpg"
+  },
+  "tcgdex:en:swsh6-210": {
+    "slug": "agatha-210-198",
+    "name": "Agatha (Secret) - 210/198 (Chilling Reign)",
+    "image": "/site/assets/files/6673/1600_-_2026-09-11t143055_867.600x0.jpg"
+  },
+  "tcgdex:en:me01-161": {
+    "slug": "mega-absol-ex-161-132",
+    "name": "Mega Absol EX - 161/132 (Mega Evolution)",
+    "image": "/site/assets/files/5525/1600_-_2026-09-08t114446_256.600x0.jpg"
+  },
+  "tcgdex:en:swsh12-208": {
+    "slug": "wallace-208-195",
+    "name": "Wallace (Secret) - 208/195 (Silver Tempest)",
+    "image": "/site/assets/files/6691/s-l500_8.600x0.jpg"
+  },
+  "tcgdex:en:sv02-275": {
+    "slug": "ting-lu-ex-275-193-paldea-evolved",
+    "name": "Ting-Lu EX - 275/193 (Paldea Evolved)",
+    "image": "/site/assets/files/7399/497696_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv07-146": {
+    "slug": "turtonator-146-142-stellar-crown",
+    "name": "Turtonator - 146/142 (Stellar Crown)",
+    "image": "/site/assets/files/7369/1600_-_2026-09-16t143039_808.600x0.jpg"
+  },
+  "tcgdex:en:sv08-201": {
+    "slug": "cetitan-201-191-surging-sparks",
+    "name": "Cetitan - 201/191 (Surging Sparks)",
+    "image": "/site/assets/files/7366/589894_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv04.5-221": {
+    "slug": "pidgeot-ex-221-091",
+    "name": "Pidgeot EX - 221/091 (Paldean Fates)",
+    "image": "/site/assets/files/5881/1600_-_2026-09-08t172450_702.600x0.jpg"
+  },
+  "tcgdex:en:sv04-229": {
+    "slug": "roaring-moon-ex-229-182-paradox-rift",
+    "name": "Roaring Moon EX - 229/182 (Paradox Rift)",
+    "image": "/site/assets/files/7363/523910_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv06-194": {
+    "slug": "wellspring-mask-ogerpon-ex-194-167",
+    "name": "Wellspring Mask Ogerpon EX - 194/167 (Twilight Masquerade)",
+    "image": "/site/assets/files/5719/71mbkv85tql.600x0.jpg"
+  },
+  "tcgdex:en:sv08-249": {
+    "slug": "counter-gain-249-191",
+    "name": "Counter Gain - 249/191 (Surging Sparks)",
+    "image": "/site/assets/files/6731/593856_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv03-226": {
+    "slug": "geeta-226-197",
+    "name": "Geeta - 226/197 (Obsidian Flames)",
+    "image": "/site/assets/files/6601/509986_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv06-195": {
+    "slug": "luxray-ex-195-167-twilight-masquerade",
+    "name": "Luxray EX - 195/167 (Twilight Masquerade)",
+    "image": "/site/assets/files/7462/61xuy8vh7sl__ac_uf894-1000_ql80.600x0.jpg"
+  },
+  "tcgdex:en:sv02-244": {
+    "slug": "paldean-clodsire-ex-244-193-paldea-evolved",
+    "name": "Paldean Clodsire EX - 244/193 (Paldea Evolved)",
+    "image": "/site/assets/files/7465/1600_-_2026-09-16t152833_888.600x0.jpg"
+  },
+  "tcgdex:en:sv03-214": {
+    "slug": "absol-ex-214-197-obsidian-flames",
+    "name": "Absol EX - 214/197 (Obsidian Flames)",
+    "image": "/site/assets/files/7435/1600_-_2026-09-16t151153_889.600x0.jpg"
+  },
+  "tcgdex:en:sv08-200": {
+    "slug": "bruxish-200-191-surging-sparks",
+    "name": "Bruxish - 200/191 (Surging Sparks)",
+    "image": "/site/assets/files/7528/1600_-_2026-09-16t171649_128.600x0.jpg"
+  },
+  "tcgdex:en:swsh12-214": {
+    "slug": "leafy-camo-poncho-214-195",
+    "name": "Leafy Camo Poncho (Secret) - 214/195 (Silver Tempest)",
+    "image": "/site/assets/files/6734/1600_-_2026-09-11t145819_669.600x0.jpg"
+  },
+  "tcgdex:en:sv02-246": {
+    "slug": "noivern-ex-246-193",
+    "name": "Noivern EX - 246/193 (Paldea Evolved)",
+    "image": "/site/assets/files/5884/s-l500_2.600x0.jpg"
+  },
+  "tcgdex:en:sv04.5-230": {
+    "slug": "paldean-student-230-091",
+    "name": "Paldean Student - 230/091 (Paldean Fates)",
+    "image": "/site/assets/files/6595/534757_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv02-245": {
+    "slug": "copperajah-ex-245-193-paldea-evolved",
+    "name": "Copperajah EX - 245/193 (Paldea Evolved)",
+    "image": "/site/assets/files/7432/images_26.600x0.jpeg"
+  },
+  "tcgdex:en:sv04.5-229": {
+    "slug": "nemona-229-091",
+    "name": "Nemona - 229/091 (Paldean Fates)",
+    "image": "/site/assets/files/6619/1600_-_2026-09-11t140558_205.600x0.jpg"
+  },
+  "tcgdex:en:sv02-235": {
+    "slug": "quaquaval-ex-235-193-paldea-evolved",
+    "name": "Quaquaval EX - 235/193 (Paldea Evolved)",
+    "image": "/site/assets/files/7474/497641_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:sv04.5-213": {
+    "slug": "toedscruel-ex-213-091-paldean-fates",
+    "name": "Toedscruel EX - 213/091 (Paldean Fates)",
+    "image": "/site/assets/files/7393/1600_-_2026-09-16t144439_885.600x0.jpg"
+  },
+  "tcgdex:en:swsh12-215": {
+    "slug": "v-guard-energy-215-195",
+    "name": "V Guard Energy (Secret) - 215/195 (Silver Tempest)",
+    "image": "/site/assets/files/6737/1600_-_2026-09-11t145926_719.600x0.jpg"
+  },
+  "tcgdex:en:sv10.5w-162": {
+    "slug": "bouffalant-ex-162-086-white-flare",
+    "name": "Bouffalant EX - 162/086 (White Flare)",
+    "image": "/site/assets/files/7390/1600_-_2026-09-16t144322_861.600x0.jpg"
+  },
+  "tcgdex:en:sv08-215": {
+    "slug": "durant-ex-215-191-surging-sparks",
+    "name": "Durant EX - 215/191 (Surging Sparks)",
+    "image": "/site/assets/files/7456/images_27.600x0.jpeg"
+  },
+  "tcgdex:en:me01-156": {
+    "slug": "mega-camerupt-ex-156-132-mega-evolution",
+    "name": "Mega Camerupt EX - 156/132 (Mega Evolution)",
+    "image": "/site/assets/files/8487/images_13.600x0.jpeg"
+  },
+  "tcgdex:en:me03-101": {
+    "slug": "salazzle-ex-101-088-perfect-order",
+    "name": "Salazzle EX - 101/088 (Perfect Order)",
+    "image": "/site/assets/files/7193/684377_in_1000x1000.600x0.jpg"
+  },
+  "tcgdex:en:me02.5-252": {
+    "slug": "stunfisk-ex-252-217-ascended-heroes",
+    "name": "Stunfisk EX - 252/217 (Ascended Heroes)",
+    "image": "/site/assets/files/7175/1600_-_2026-09-15t160558_560.600x0.jpg"
+  },
+  "tcgdex:en:sv02-243": {
+    "slug": "ting-lu-ex-243-193-paldea-evolved",
+    "name": "Ting-Lu EX - 243/193 (Paldea Evolved)",
+    "image": "/site/assets/files/7453/497653_in_1000x1000.600x0.jpg"
+  }
+}

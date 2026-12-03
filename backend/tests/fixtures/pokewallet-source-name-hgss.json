@@ -1,0 +1,2687 @@
+{
+  "version": 1,
+  "nativeSha256": "dc6cdac797202608b586222ab98a07a7246b2bf3d4ccb6b752db5894adf4d86b",
+  "captures": [
+    {
+      "file": "7a9178f6-7fde-460a-9d2e-f5eec7856c91.json",
+      "sha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c",
+      "path": "/sets/1381?limit=200&page=1"
+    },
+    {
+      "file": "5edfc797-105f-4159-b30a-e79c076e3ad5.json",
+      "sha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5",
+      "path": "/sets/1402?limit=200&page=1"
+    },
+    {
+      "file": "d443c355-4d6f-44d6-8d26-8a3c2207305d.json",
+      "sha256": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716",
+      "path": "/sets/1404?limit=200&page=1"
+    }
+  ],
+  "fixtures": [
+    {
+      "proof": {
+        "key": "tcgdex:en:hgss4-69",
+        "name": "Nidoran \u2640",
+        "language": "en",
+        "setCode": "hgss4",
+        "setName": "Triumphant",
+        "number": "69",
+        "total": "102",
+        "provider": "TCGplayer",
+        "providerProductId": "87720",
+        "sourceSha256": "59065aedacfef719d8c33b9219a7ea5cab61a431154e65484f208a50eed3249f",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "1381",
+        "originSetCode": "TM",
+        "sourceProductId": "pk_c42b57c12c732784a69bbc09478f3adb947638c579424b1abdc3a19286a27521babf790306bbd5d2d30197689e",
+        "sourceName": "Nidoran F",
+        "sourceCleanName": "Nidoran F",
+        "captureSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c"
+      },
+      "key": "tcgdex:en:hgss4-69",
+      "set": {
+        "name": "Triumphant",
+        "set_id": "1381",
+        "language": "eng",
+        "set_code": "TM",
+        "card_count": 104,
+        "number_count": 103,
+        "release_date": "2nd November, 2010",
+        "sealed_count": 2
+      },
+      "card": {
+        "id": "pk_c42b57c12c732784a69bbc09478f3adb947638c579424b1abdc3a19286a27521babf790306bbd5d2d30197689e",
+        "card_info": {
+          "name": "Nidoran F",
+          "clean_name": "Nidoran F",
+          "set_name": "Triumphant",
+          "set_code": "TM",
+          "set_id": "1381",
+          "card_number": "69/102",
+          "rarity": "Common",
+          "card_type": "Psychic",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": "50.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[1] Friend Search - Look at the top 5 cards of your deck, choose 1 Pokemon you find there, show it to your opponent, and put it into your hand.  Shuffle the other cards back into your deck.",
+            "[1P] Double Kick (20x) Flip 2 coins.  This attack does 20 damage times the number of heads."
+          ],
+          "weakness": "Px2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data"
+            ],
+            "fr": [
+              "data"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/87720"
+        },
+        "cardmarket": {
+          "product_name": "Nidoran [F]",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Triumphant/Nidoran-F-TM69"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss4-69",
+          "name": "Nidoran \u2640",
+          "total": "102",
+          "finish": "n",
+          "number": "69",
+          "setCode": "hgss4",
+          "setName": "Triumphant",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "59065aedacfef719d8c33b9219a7ea5cab61a431154e65484f208a50eed3249f",
+          "providerProductId": "87720"
+        },
+        {
+          "key": "tcgdex:en:hgss4-69",
+          "name": "Nidoran \u2640",
+          "total": "102",
+          "finish": "r",
+          "number": "69",
+          "setCode": "hgss4",
+          "setName": "Triumphant",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "59065aedacfef719d8c33b9219a7ea5cab61a431154e65484f208a50eed3249f",
+          "providerProductId": "87720"
+        }
+      ],
+      "captureSha": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c",
+      "captureFile": "7a9178f6-7fde-460a-9d2e-f5eec7856c91.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:hgss4-70",
+        "name": "Nidoran \u2642",
+        "language": "en",
+        "setCode": "hgss4",
+        "setName": "Triumphant",
+        "number": "70",
+        "total": "102",
+        "provider": "TCGplayer",
+        "providerProductId": "87729",
+        "sourceSha256": "c5e4c331c7c58b53f72ee4fd2cfb74feb6a624968f8172939c21dde3abf56461",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "1381",
+        "originSetCode": "TM",
+        "sourceProductId": "pk_8f0062943f1bd9b760cedc607baa06d66f31dd6e0657ab9180f74576908b445127750a1393fd9581144e091386",
+        "sourceName": "Nidoran M",
+        "sourceCleanName": "Nidoran M",
+        "captureSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c"
+      },
+      "key": "tcgdex:en:hgss4-70",
+      "set": {
+        "name": "Triumphant",
+        "set_id": "1381",
+        "language": "eng",
+        "set_code": "TM",
+        "card_count": 104,
+        "number_count": 103,
+        "release_date": "2nd November, 2010",
+        "sealed_count": 2
+      },
+      "card": {
+        "id": "pk_8f0062943f1bd9b760cedc607baa06d66f31dd6e0657ab9180f74576908b445127750a1393fd9581144e091386",
+        "card_info": {
+          "name": "Nidoran M",
+          "clean_name": "Nidoran M",
+          "set_name": "Triumphant",
+          "set_code": "TM",
+          "set_id": "1381",
+          "card_number": "70/102",
+          "rarity": "Common",
+          "card_type": "Psychic",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": "50.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[1] Pheromone Poison (10) If Nidoran F is on your Bench, the Defending Pokemon is now Poisoned.",
+            "[2] Horn Attack (20)"
+          ],
+          "weakness": "Px2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data"
+            ],
+            "fr": [
+              "data"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/87729"
+        },
+        "cardmarket": {
+          "product_name": "Nidoran [M]",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Triumphant/Nidoran-M-TM70"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss4-70",
+          "name": "Nidoran \u2642",
+          "total": "102",
+          "finish": "n",
+          "number": "70",
+          "setCode": "hgss4",
+          "setName": "Triumphant",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "c5e4c331c7c58b53f72ee4fd2cfb74feb6a624968f8172939c21dde3abf56461",
+          "providerProductId": "87729"
+        },
+        {
+          "key": "tcgdex:en:hgss4-70",
+          "name": "Nidoran \u2642",
+          "total": "102",
+          "finish": "r",
+          "number": "70",
+          "setCode": "hgss4",
+          "setName": "Triumphant",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "c5e4c331c7c58b53f72ee4fd2cfb74feb6a624968f8172939c21dde3abf56461",
+          "providerProductId": "87729"
+        }
+      ],
+      "captureSha": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c",
+      "captureFile": "7a9178f6-7fde-460a-9d2e-f5eec7856c91.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:hgss4-92",
+        "name": "Celebi",
+        "language": "en",
+        "setCode": "hgss4",
+        "setName": "Triumphant",
+        "number": "92",
+        "total": "102",
+        "provider": "TCGplayer",
+        "providerProductId": "84148",
+        "sourceSha256": "b7c717b6d47f92e42c7ad767ba37a92244145908487779911fbed6857fc25c36",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "1381",
+        "originSetCode": "TM",
+        "sourceProductId": "pk_ea88fb7ddd19b6265ab9d9392f94ff32cf734eab922c568c9124bb615d2f44e685d46c67d1b958c69670ac888d",
+        "sourceName": "Celebi (Prime)",
+        "sourceCleanName": "Celebi Prime",
+        "captureSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c"
+      },
+      "key": "tcgdex:en:hgss4-92",
+      "set": {
+        "name": "Triumphant",
+        "set_id": "1381",
+        "language": "eng",
+        "set_code": "TM",
+        "card_count": 104,
+        "number_count": 103,
+        "release_date": "2nd November, 2010",
+        "sealed_count": 2
+      },
+      "card": {
+        "id": "pk_ea88fb7ddd19b6265ab9d9392f94ff32cf734eab922c568c9124bb615d2f44e685d46c67d1b958c69670ac888d",
+        "card_info": {
+          "name": "Celebi (Prime)",
+          "clean_name": "Celebi Prime",
+          "set_name": "Triumphant",
+          "set_code": "TM",
+          "set_id": "1381",
+          "card_number": "92/102",
+          "rarity": "Ultra Rare",
+          "card_type": "Grass",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "60.0",
+          "stage": "Basic",
+          "card_text": "<b>PokePOWER \u2014Forest Breath</b>\r\n<br>Once during your turn <em>(before your attack)</em>, if Celebi is your Active Pokemon, you may attach a Grass Energy card from your hand to 1 of your Pokemon.  This power can't be used if Celebi is affected by a Special Condition.",
+          "attacks": [
+            "[1GP] Time Circle (30) \r\n<br>During your opponent's next turn, prevent all damage done to Celebi by attacks from your opponent's Stage 1 or Stage 2 Pokemon."
+          ],
+          "weakness": "Rx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data",
+              "image"
+            ],
+            "fr": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en",
+            "fr",
+            "de"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/84148"
+        },
+        "cardmarket": {
+          "product_name": "Celebi",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Triumphant/Celebi-TM92"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss4-92",
+          "name": "Celebi",
+          "total": "102",
+          "finish": "h",
+          "number": "92",
+          "setCode": "hgss4",
+          "setName": "Triumphant",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "b7c717b6d47f92e42c7ad767ba37a92244145908487779911fbed6857fc25c36",
+          "providerProductId": "84148"
+        }
+      ],
+      "captureSha": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c",
+      "captureFile": "7a9178f6-7fde-460a-9d2e-f5eec7856c91.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:hgss4-93",
+        "name": "Electrode",
+        "language": "en",
+        "setCode": "hgss4",
+        "setName": "Triumphant",
+        "number": "93",
+        "total": "102",
+        "provider": "TCGplayer",
+        "providerProductId": "85160",
+        "sourceSha256": "2cae5468d8ef7135f0489ca622021f11e785e22207d9ce6e8d84d248c8c4f5ff",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "1381",
+        "originSetCode": "TM",
+        "sourceProductId": "pk_b2099087a2f24f75606c7699542a004c756ffa3871f40e327a5c558fb27a0fcb5d85c8bf7d6547cf0e32ce15a6",
+        "sourceName": "Electrode (Prime)",
+        "sourceCleanName": "Electrode Prime",
+        "captureSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c"
+      },
+      "key": "tcgdex:en:hgss4-93",
+      "set": {
+        "name": "Triumphant",
+        "set_id": "1381",
+        "language": "eng",
+        "set_code": "TM",
+        "card_count": 104,
+        "number_count": 103,
+        "release_date": "2nd November, 2010",
+        "sealed_count": 2
+      },
+      "card": {
+        "id": "pk_b2099087a2f24f75606c7699542a004c756ffa3871f40e327a5c558fb27a0fcb5d85c8bf7d6547cf0e32ce15a6",
+        "card_info": {
+          "name": "Electrode (Prime)",
+          "clean_name": "Electrode Prime",
+          "set_name": "Triumphant",
+          "set_code": "TM",
+          "set_id": "1381",
+          "card_number": "93/102",
+          "rarity": "Ultra Rare",
+          "card_type": "Lightning",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "90.0",
+          "stage": "Stage 1",
+          "card_text": "<b>Poke-POWER \u2014 Energymite</b>\r\n<br>Once during your turn (before your attack), you may use this power.  If you do, Electrode is Knocked Out.  Look at the top 7 cards of your deck.  Choose as many Energy cards as you like and attach them to your Pokemon in any way you like.  Discard the other cards.  This power can't be used if Electrode is affected by a Special Condition.",
+          "attacks": [
+            "[1L] Gigashock (30) Does 10 damage to 2 of your opponent's Benched Pokemon.  (Don't apply Weakness and Resistance for Benched Pokemon.)"
+          ],
+          "weakness": "Fx2",
+          "resistance": "M-20",
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data",
+              "image"
+            ],
+            "fr": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en",
+            "fr",
+            "de"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/85160"
+        },
+        "cardmarket": {
+          "product_name": "Electrode",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Triumphant/Electrode-TM93"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss4-93",
+          "name": "Electrode",
+          "total": "102",
+          "finish": "h",
+          "number": "93",
+          "setCode": "hgss4",
+          "setName": "Triumphant",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "2cae5468d8ef7135f0489ca622021f11e785e22207d9ce6e8d84d248c8c4f5ff",
+          "providerProductId": "85160"
+        }
+      ],
+      "captureSha": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c",
+      "captureFile": "7a9178f6-7fde-460a-9d2e-f5eec7856c91.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:hgss4-95",
+        "name": "Machamp",
+        "language": "en",
+        "setCode": "hgss4",
+        "setName": "Triumphant",
+        "number": "95",
+        "total": "102",
+        "provider": "TCGplayer",
+        "providerProductId": "86968",
+        "sourceSha256": "aadda1aaf200fab255144e70d14f6fa79c9f5dba00d8da1d0618dfc1479d4a87",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "1381",
+        "originSetCode": "TM",
+        "sourceProductId": "pk_888675a5730b9a68181692660673a31d6053035ec98fd2d84a8b4407ec25705be056fab653e56f50c31cad0a44",
+        "sourceName": "Machamp (Prime)",
+        "sourceCleanName": "Machamp Prime",
+        "captureSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c"
+      },
+      "key": "tcgdex:en:hgss4-95",
+      "set": {
+        "name": "Triumphant",
+        "set_id": "1381",
+        "language": "eng",
+        "set_code": "TM",
+        "card_count": 104,
+        "number_count": 103,
+        "release_date": "2nd November, 2010",
+        "sealed_count": 2
+      },
+      "card": {
+        "id": "pk_888675a5730b9a68181692660673a31d6053035ec98fd2d84a8b4407ec25705be056fab653e56f50c31cad0a44",
+        "card_info": {
+          "name": "Machamp (Prime)",
+          "clean_name": "Machamp Prime",
+          "set_name": "Triumphant",
+          "set_code": "TM",
+          "set_id": "1381",
+          "card_number": "95/102",
+          "rarity": "Ultra Rare",
+          "card_type": "Fighting",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "150.0",
+          "stage": "Stage 2",
+          "card_text": "<b>Poke-POWER \u2014 Fighting Tag</b>\r\n<br>Once during your turn (before your attack), if Machamp is on your Bench, you may move all F Energy attached to your Active Pokemon to Machamp.  If you do, switch Machamp with your Active Pokemon.",
+          "attacks": [
+            "[2F] Crushing Power (60) Discard a Special Energy attached to the Defending Pokemon.",
+            "[2FF] Champ Buster (100+) Does 100 damage plus 10 more damage for each of your Benched Pokemon that has any damage counters on it."
+          ],
+          "weakness": "Px2",
+          "resistance": null,
+          "retreat_cost": "3.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data",
+              "image"
+            ],
+            "fr": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en",
+            "fr",
+            "de"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/86968"
+        },
+        "cardmarket": {
+          "product_name": "Machamp",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Triumphant/Machamp-TM95"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss4-95",
+          "name": "Machamp",
+          "total": "102",
+          "finish": "h",
+          "number": "95",
+          "setCode": "hgss4",
+          "setName": "Triumphant",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "aadda1aaf200fab255144e70d14f6fa79c9f5dba00d8da1d0618dfc1479d4a87",
+          "providerProductId": "86968"
+        }
+      ],
+      "captureSha": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c",
+      "captureFile": "7a9178f6-7fde-460a-9d2e-f5eec7856c91.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:hgss4-98",
+        "name": "Yanmega",
+        "language": "en",
+        "setCode": "hgss4",
+        "setName": "Triumphant",
+        "number": "98",
+        "total": "102",
+        "provider": "TCGplayer",
+        "providerProductId": "90694",
+        "sourceSha256": "6d0be4e8228758a633f188610dd13621f60884ce8396326685dbde8211650cc5",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "1381",
+        "originSetCode": "TM",
+        "sourceProductId": "pk_6596825d5ca032d401d0d1e83fcc28e9534735c103756f1c2f73b7b4049213c2d1155901782429fc7be91a0eeb",
+        "sourceName": "Yanmega (Prime)",
+        "sourceCleanName": "Yanmega Prime",
+        "captureSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c"
+      },
+      "key": "tcgdex:en:hgss4-98",
+      "set": {
+        "name": "Triumphant",
+        "set_id": "1381",
+        "language": "eng",
+        "set_code": "TM",
+        "card_count": 104,
+        "number_count": 103,
+        "release_date": "2nd November, 2010",
+        "sealed_count": 2
+      },
+      "card": {
+        "id": "pk_6596825d5ca032d401d0d1e83fcc28e9534735c103756f1c2f73b7b4049213c2d1155901782429fc7be91a0eeb",
+        "card_info": {
+          "name": "Yanmega (Prime)",
+          "clean_name": "Yanmega Prime",
+          "set_name": "Triumphant",
+          "set_code": "TM",
+          "set_id": "1381",
+          "card_number": "98/102",
+          "rarity": "Ultra Rare",
+          "card_type": "Grass",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "110.0",
+          "stage": "Stage 1",
+          "card_text": "<b>PokeBODY \u2014 Insight </b>\r\n<br>If you have the same number of cards in your hand as your opponent, the attack cost of each of Yanmega's attacks is 0.",
+          "attacks": [
+            "[1G] Linear Attack\r\n<br>Choose 1 of your opponent's Pokemon.  This attack does 40 damage to that Pokemon.  <i>(Don't apply Weakness and Resistance for Benched Pokemon.)</i>",
+            "[1GG] Sonicboom (70) \r\n<br>This attack's damage isn't affected by Weakness or Resistance."
+          ],
+          "weakness": "Lx2",
+          "resistance": "F-20",
+          "retreat_cost": "0.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data",
+              "image"
+            ],
+            "fr": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en",
+            "fr",
+            "de"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/90694"
+        },
+        "cardmarket": {
+          "product_name": "Yanmega",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Triumphant/Yanmega-TM98"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss4-98",
+          "name": "Yanmega",
+          "total": "102",
+          "finish": "h",
+          "number": "98",
+          "setCode": "hgss4",
+          "setName": "Triumphant",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "6d0be4e8228758a633f188610dd13621f60884ce8396326685dbde8211650cc5",
+          "providerProductId": "90694"
+        }
+      ],
+      "captureSha": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c",
+      "captureFile": "7a9178f6-7fde-460a-9d2e-f5eec7856c91.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:hgss1-105",
+        "name": "Ampharos",
+        "language": "en",
+        "setCode": "hgss1",
+        "setName": "HeartGold SoulSilver",
+        "number": "105",
+        "total": "123",
+        "provider": "TCGplayer",
+        "providerProductId": "83545",
+        "sourceSha256": "6620e0a0678ab84ff554fb431836e79e16220793ff62ff4cb3c0dd3e61bae0c3",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "1402",
+        "originSetCode": "HS",
+        "sourceProductId": "pk_caf35c6b7185e63c8e4c5a78451c58840e9014b3f594fbf4b3a8b11afd135c39ba1593144f6af54aa120c2bd9b9e",
+        "sourceName": "Ampharos (Prime)",
+        "sourceCleanName": "Ampharos Prime",
+        "captureSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5"
+      },
+      "key": "tcgdex:en:hgss1-105",
+      "set": {
+        "name": "HeartGold SoulSilver",
+        "set_id": "1402",
+        "language": "eng",
+        "set_code": "HS",
+        "card_count": 124,
+        "number_count": 124,
+        "release_date": null,
+        "sealed_count": 2
+      },
+      "card": {
+        "id": "pk_caf35c6b7185e63c8e4c5a78451c58840e9014b3f594fbf4b3a8b11afd135c39ba1593144f6af54aa120c2bd9b9e",
+        "card_info": {
+          "name": "Ampharos (Prime)",
+          "clean_name": "Ampharos Prime",
+          "set_name": "HeartGold SoulSilver",
+          "set_code": "HS",
+          "set_id": "1402",
+          "card_number": "105/123",
+          "rarity": "Ultra Rare",
+          "card_type": "Lightning",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "140.0",
+          "stage": "Stage 2",
+          "card_text": "Connectivity - Whenever your opponent attaches an Energy card from his or her hand to 1 of his or her Pokemon, put 1 damage counter on that Pokemon.  (Poke-BODY)",
+          "attacks": [
+            "[2L] Lightning Crush (40+) Flip a coin.  If heads, this attack does 40 damage plus 40 more damage.  If tails, discard an Energy attached to the Defending Pokemon."
+          ],
+          "weakness": "Fx2",
+          "resistance": "M-20",
+          "retreat_cost": "2.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data",
+              "image"
+            ],
+            "fr": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en",
+            "fr",
+            "de"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/83545"
+        },
+        "cardmarket": {
+          "product_name": "Ampharos",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/HeartGold-SoulSilver/Ampharos-HS105"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss1-105",
+          "name": "Ampharos",
+          "total": "123",
+          "finish": "h",
+          "number": "105",
+          "setCode": "hgss1",
+          "setName": "HeartGold SoulSilver",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "6620e0a0678ab84ff554fb431836e79e16220793ff62ff4cb3c0dd3e61bae0c3",
+          "providerProductId": "83545"
+        }
+      ],
+      "captureSha": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5",
+      "captureFile": "5edfc797-105f-4159-b30a-e79c076e3ad5.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:hgss1-106",
+        "name": "Blissey",
+        "language": "en",
+        "setCode": "hgss1",
+        "setName": "HeartGold SoulSilver",
+        "number": "106",
+        "total": "123",
+        "provider": "TCGplayer",
+        "providerProductId": "83924",
+        "sourceSha256": "3836e734818e54597ca20a696f728bcf7cfd2f0d0cffa08c59100f0db3af07c1",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "1402",
+        "originSetCode": "HS",
+        "sourceProductId": "pk_0fcec527c65d52db4295ef58552d14a7c60d923ac2782d37e92302d59f197265a12cafa52c0f3ea16e46bc93346b",
+        "sourceName": "Blissey (Prime)",
+        "sourceCleanName": "Blissey Prime",
+        "captureSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5"
+      },
+      "key": "tcgdex:en:hgss1-106",
+      "set": {
+        "name": "HeartGold SoulSilver",
+        "set_id": "1402",
+        "language": "eng",
+        "set_code": "HS",
+        "card_count": 124,
+        "number_count": 124,
+        "release_date": null,
+        "sealed_count": 2
+      },
+      "card": {
+        "id": "pk_0fcec527c65d52db4295ef58552d14a7c60d923ac2782d37e92302d59f197265a12cafa52c0f3ea16e46bc93346b",
+        "card_info": {
+          "name": "Blissey (Prime)",
+          "clean_name": "Blissey Prime",
+          "set_name": "HeartGold SoulSilver",
+          "set_code": "HS",
+          "set_id": "1402",
+          "card_number": "106/123",
+          "rarity": "Ultra Rare",
+          "card_type": "Colorless",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "130.0",
+          "stage": "Stage 1",
+          "card_text": "Blissful Nurse - Once during your turn, when you play Blissey from your hand to evolve 1 of your Pokemon, you may remove all damage counters from all of your Pokemon.  If you do, discard all Energy attached to those Pokemon that had any damage counters on them.  (Poke-POWER)",
+          "attacks": [
+            "[3] Strength (60)"
+          ],
+          "weakness": "Fx2",
+          "resistance": null,
+          "retreat_cost": "2.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data",
+              "image"
+            ],
+            "fr": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en",
+            "fr",
+            "de"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/83924"
+        },
+        "cardmarket": {
+          "product_name": "Blissey",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/HeartGold-SoulSilver/Blissey-HS106"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss1-106",
+          "name": "Blissey",
+          "total": "123",
+          "finish": "h",
+          "number": "106",
+          "setCode": "hgss1",
+          "setName": "HeartGold SoulSilver",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "3836e734818e54597ca20a696f728bcf7cfd2f0d0cffa08c59100f0db3af07c1",
+          "providerProductId": "83924"
+        }
+      ],
+      "captureSha": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5",
+      "captureFile": "5edfc797-105f-4159-b30a-e79c076e3ad5.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:hgss1-108",
+        "name": "Feraligatr",
+        "language": "en",
+        "setCode": "hgss1",
+        "setName": "HeartGold SoulSilver",
+        "number": "108",
+        "total": "123",
+        "provider": "TCGplayer",
+        "providerProductId": "85420",
+        "sourceSha256": "d6675f20f91f2fd1a479001c14f35d0c705b5f56f653ef87f44ee87b4f8bd5c5",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "1402",
+        "originSetCode": "HS",
+        "sourceProductId": "pk_eea72e606bbeb3a849e579df93c9d836f866c7e2ea652c58eb4fc80cb15c571a345a26cac8cb3e678b73089d1e2d",
+        "sourceName": "Feraligatr (Prime)",
+        "sourceCleanName": "Feraligatr Prime",
+        "captureSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5"
+      },
+      "key": "tcgdex:en:hgss1-108",
+      "set": {
+        "name": "HeartGold SoulSilver",
+        "set_id": "1402",
+        "language": "eng",
+        "set_code": "HS",
+        "card_count": 124,
+        "number_count": 124,
+        "release_date": null,
+        "sealed_count": 2
+      },
+      "card": {
+        "id": "pk_eea72e606bbeb3a849e579df93c9d836f866c7e2ea652c58eb4fc80cb15c571a345a26cac8cb3e678b73089d1e2d",
+        "card_info": {
+          "name": "Feraligatr (Prime)",
+          "clean_name": "Feraligatr Prime",
+          "set_name": "HeartGold SoulSilver",
+          "set_code": "HS",
+          "set_id": "1402",
+          "card_number": "108/123",
+          "rarity": "Ultra Rare",
+          "card_type": "Water",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "140.0",
+          "stage": "Stage 2",
+          "card_text": "Rain Dance - As often as you like during your turn (before your attack), you may attach a W Energy from your hand to 1 of your W Pokemon.  This power can't be used if Feraligatr is affected by a Special Condition.  (Poke-POWER)",
+          "attacks": [
+            "[WWWW] Hydro Crunch (60+) Does 60 damage plus 10 damage for each damage counter on the Defending Pokemon."
+          ],
+          "weakness": "Gx2",
+          "resistance": null,
+          "retreat_cost": "3.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data",
+              "image"
+            ],
+            "fr": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en",
+            "fr",
+            "de"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/85420"
+        },
+        "cardmarket": {
+          "product_name": "Feraligatr",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/HeartGold-SoulSilver/Feraligatr-HS108"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss1-108",
+          "name": "Feraligatr",
+          "total": "123",
+          "finish": "h",
+          "number": "108",
+          "setCode": "hgss1",
+          "setName": "HeartGold SoulSilver",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "d6675f20f91f2fd1a479001c14f35d0c705b5f56f653ef87f44ee87b4f8bd5c5",
+          "providerProductId": "85420"
+        }
+      ],
+      "captureSha": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5",
+      "captureFile": "5edfc797-105f-4159-b30a-e79c076e3ad5.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:hgss1-110",
+        "name": "Typhlosion",
+        "language": "en",
+        "setCode": "hgss1",
+        "setName": "HeartGold SoulSilver",
+        "number": "110",
+        "total": "123",
+        "provider": "TCGplayer",
+        "providerProductId": "90107",
+        "sourceSha256": "49d8ddaa2807f135dc6933f5c6f936226d20b94fed251b775b6bea560150f468",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "1402",
+        "originSetCode": "HS",
+        "sourceProductId": "pk_f39267857e40b1669600a67d0a16069cd606dfa4af910f5adca36765553c926823cdb4513942ce1f6d18a043672c",
+        "sourceName": "Typhlosion (Prime)",
+        "sourceCleanName": "Typhlosion Prime",
+        "captureSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5"
+      },
+      "key": "tcgdex:en:hgss1-110",
+      "set": {
+        "name": "HeartGold SoulSilver",
+        "set_id": "1402",
+        "language": "eng",
+        "set_code": "HS",
+        "card_count": 124,
+        "number_count": 124,
+        "release_date": null,
+        "sealed_count": 2
+      },
+      "card": {
+        "id": "pk_f39267857e40b1669600a67d0a16069cd606dfa4af910f5adca36765553c926823cdb4513942ce1f6d18a043672c",
+        "card_info": {
+          "name": "Typhlosion (Prime)",
+          "clean_name": "Typhlosion Prime",
+          "set_name": "HeartGold SoulSilver",
+          "set_code": "HS",
+          "set_id": "1402",
+          "card_number": "110/123",
+          "rarity": "Ultra Rare",
+          "card_type": "Fire",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "140.0",
+          "stage": "Stage 2",
+          "card_text": "Afterburner - Once during your turn (before your attack), you may search your discard pile for a R Energy card and attach it to 1 of your Pokemon.  If you do, put 1 damage counter on that Pokemon.  This Power can't be used if Typhlosion is affected by a Special Condition.  (Poke-POWER)",
+          "attacks": [
+            "[1RR] Flare Destroy (70) Discard an Energy card attached to Typhlosion and discard an Energy card attached to the Defending Pokemon."
+          ],
+          "weakness": "Wx2",
+          "resistance": null,
+          "retreat_cost": "2.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data",
+              "image"
+            ],
+            "fr": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en",
+            "fr",
+            "de"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/90107"
+        },
+        "cardmarket": {
+          "product_name": "Typhlosion",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/HeartGold-SoulSilver/Typhlosion-HS110"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss1-110",
+          "name": "Typhlosion",
+          "total": "123",
+          "finish": "h",
+          "number": "110",
+          "setCode": "hgss1",
+          "setName": "HeartGold SoulSilver",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "49d8ddaa2807f135dc6933f5c6f936226d20b94fed251b775b6bea560150f468",
+          "providerProductId": "90107"
+        }
+      ],
+      "captureSha": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5",
+      "captureFile": "5edfc797-105f-4159-b30a-e79c076e3ad5.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:hgss1-96",
+        "name": "Pok\u00e9gear 3.0",
+        "language": "en",
+        "setCode": "hgss1",
+        "setName": "HeartGold SoulSilver",
+        "number": "96",
+        "total": "123",
+        "provider": "TCGplayer",
+        "providerProductId": "88205",
+        "sourceSha256": "973e17e211befb47da43cdc5c3b4bace408a9700942a23ae0f6d69abf7b38993",
+        "finishes": [
+          "n",
+          "r"
+        ],
+        "originSet": "1402",
+        "originSetCode": "HS",
+        "sourceProductId": "pk_346cdab58287cf6aa240fdc1eaf36813c5ccde33e26f48d2a5f3275e8c07a3b3cc25c5817845676667b4370a5a",
+        "sourceName": "Pokegear 3.0",
+        "sourceCleanName": "Pokegear 30",
+        "captureSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5"
+      },
+      "key": "tcgdex:en:hgss1-96",
+      "set": {
+        "name": "HeartGold SoulSilver",
+        "set_id": "1402",
+        "language": "eng",
+        "set_code": "HS",
+        "card_count": 124,
+        "number_count": 124,
+        "release_date": null,
+        "sealed_count": 2
+      },
+      "card": {
+        "id": "pk_346cdab58287cf6aa240fdc1eaf36813c5ccde33e26f48d2a5f3275e8c07a3b3cc25c5817845676667b4370a5a",
+        "card_info": {
+          "name": "Pokegear 3.0",
+          "clean_name": "Pokegear 30",
+          "set_name": "HeartGold SoulSilver",
+          "set_code": "HS",
+          "set_id": "1402",
+          "card_number": "96/123",
+          "rarity": "Uncommon",
+          "card_type": "Trainer",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": "0.0",
+          "stage": "Trainer",
+          "card_text": null,
+          "attacks": [
+            "Look at the top 7 cards of your deck.  Choose a Supporter card you find there, show it to your opponent, and put it into your hand.  Shuffle the other cards back into your deck."
+          ],
+          "weakness": null,
+          "resistance": null,
+          "retreat_cost": null,
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data"
+            ],
+            "fr": [
+              "data"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/88205"
+        },
+        "cardmarket": {
+          "product_name": "Pok\u00e9gear 3.0",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/HeartGold-SoulSilver/Pokegear-30-HS96"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss1-96",
+          "name": "Pok\u00e9gear 3.0",
+          "total": "123",
+          "finish": "n",
+          "number": "96",
+          "setCode": "hgss1",
+          "setName": "HeartGold SoulSilver",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "973e17e211befb47da43cdc5c3b4bace408a9700942a23ae0f6d69abf7b38993",
+          "providerProductId": "88205"
+        },
+        {
+          "key": "tcgdex:en:hgss1-96",
+          "name": "Pok\u00e9gear 3.0",
+          "total": "123",
+          "finish": "r",
+          "number": "96",
+          "setCode": "hgss1",
+          "setName": "HeartGold SoulSilver",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "973e17e211befb47da43cdc5c3b4bace408a9700942a23ae0f6d69abf7b38993",
+          "providerProductId": "88205"
+        }
+      ],
+      "captureSha": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5",
+      "captureFile": "5edfc797-105f-4159-b30a-e79c076e3ad5.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:ex8-105",
+        "name": "Latias \u2606",
+        "language": "en",
+        "setCode": "ex8",
+        "setName": "Deoxys",
+        "number": "105",
+        "total": "107",
+        "provider": "TCGplayer",
+        "providerProductId": "86658",
+        "sourceSha256": "6fbb575350a4c04a89b1df8e02fbff9a8bc58a9b36e0621c9fa3308a376ab34a",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "1404",
+        "originSetCode": "DX",
+        "sourceProductId": "pk_15db871e8ba4a6c7c87f7bb0c2f25111259f8f505ad59ed1ebf88e4829a444706e6b2eb657de27083b909ded1401",
+        "sourceName": "Latias Star",
+        "sourceCleanName": "Latias Star",
+        "captureSha256": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716"
+      },
+      "key": "tcgdex:en:ex8-105",
+      "set": {
+        "name": "Deoxys",
+        "set_id": "1404",
+        "language": "eng",
+        "set_code": "DX",
+        "card_count": 108,
+        "number_count": 108,
+        "release_date": "15th July, 2022",
+        "sealed_count": 4
+      },
+      "card": {
+        "id": "pk_15db871e8ba4a6c7c87f7bb0c2f25111259f8f505ad59ed1ebf88e4829a444706e6b2eb657de27083b909ded1401",
+        "card_info": {
+          "name": "Latias Star",
+          "clean_name": "Latias Star",
+          "set_name": "Deoxys",
+          "set_code": "DX",
+          "set_id": "1404",
+          "card_number": "105/107",
+          "rarity": "Ultra Rare",
+          "card_type": "Colorless",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "80.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[1] Healing Light (10) \r\n<br>Remove 1 damage counter from each of your Pokemon (including Latias Star).",
+            "[PRW] Shooting Star (50+) \r\n<br>If the Defending Pokemon is Pokemon-ex, discard all Energy cards attached to Latias Star and this attack does 50 damage plus 100 more damage."
+          ],
+          "weakness": "C",
+          "resistance": "FP",
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data"
+            ],
+            "fr": [
+              "data"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/86658"
+        },
+        "cardmarket": {
+          "product_name": "Latias Gold Star",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/EX-Deoxys/Latias-Gold-Star-DX105"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:ex8-105",
+          "name": "Latias \u2606",
+          "total": "107",
+          "finish": "h",
+          "number": "105",
+          "setCode": "ex8",
+          "setName": "Deoxys",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "6fbb575350a4c04a89b1df8e02fbff9a8bc58a9b36e0621c9fa3308a376ab34a",
+          "providerProductId": "86658"
+        }
+      ],
+      "captureSha": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716",
+      "captureFile": "d443c355-4d6f-44d6-8d26-8a3c2207305d.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:ex8-106",
+        "name": "Latios \u2606",
+        "language": "en",
+        "setCode": "ex8",
+        "setName": "Deoxys",
+        "number": "106",
+        "total": "107",
+        "provider": "TCGplayer",
+        "providerProductId": "86672",
+        "sourceSha256": "87244d325b127a407e98bacf84fd7944f5685adee73a3d13a20647becb1b13e7",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "1404",
+        "originSetCode": "DX",
+        "sourceProductId": "pk_6c518698970efbb1ebc5e1210d4e6fa6601feffa364e57526034a7728d6893c6b5708e07a5e2ca09e5cdea32a78a",
+        "sourceName": "Latios Star",
+        "sourceCleanName": "Latios Star",
+        "captureSha256": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716"
+      },
+      "key": "tcgdex:en:ex8-106",
+      "set": {
+        "name": "Deoxys",
+        "set_id": "1404",
+        "language": "eng",
+        "set_code": "DX",
+        "card_count": 108,
+        "number_count": 108,
+        "release_date": "15th July, 2022",
+        "sealed_count": 4
+      },
+      "card": {
+        "id": "pk_6c518698970efbb1ebc5e1210d4e6fa6601feffa364e57526034a7728d6893c6b5708e07a5e2ca09e5cdea32a78a",
+        "card_info": {
+          "name": "Latios Star",
+          "clean_name": "Latios Star",
+          "set_name": "Deoxys",
+          "set_code": "DX",
+          "set_id": "1404",
+          "card_number": "106/107",
+          "rarity": "Ultra Rare",
+          "card_type": "Colorless",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "80.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[1] Miraculous Light (10) \r\n<br>Remove 1 damage counter and all Special Conditions from Latios Star.",
+            "[GLP] Shining Star (50+) \r\n<br>If the Defending Pokemon is a Stage 2 Evolved Pokemon, discard all Energy cards attached to Latios Star and this attack does 50 damage plus 100 more damage."
+          ],
+          "weakness": "C",
+          "resistance": "GF",
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data"
+            ],
+            "fr": [
+              "data"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/86672"
+        },
+        "cardmarket": {
+          "product_name": "Latios Gold Star",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/EX-Deoxys/Latios-Gold-Star-DX106"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:ex8-106",
+          "name": "Latios \u2606",
+          "total": "107",
+          "finish": "h",
+          "number": "106",
+          "setCode": "ex8",
+          "setName": "Deoxys",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "87244d325b127a407e98bacf84fd7944f5685adee73a3d13a20647becb1b13e7",
+          "providerProductId": "86672"
+        }
+      ],
+      "captureSha": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716",
+      "captureFile": "d443c355-4d6f-44d6-8d26-8a3c2207305d.json"
+    },
+    {
+      "proof": {
+        "key": "tcgdex:en:ex8-107",
+        "name": "Rayquaza \u2606",
+        "language": "en",
+        "setCode": "ex8",
+        "setName": "Deoxys",
+        "number": "107",
+        "total": "107",
+        "provider": "TCGplayer",
+        "providerProductId": "88636",
+        "sourceSha256": "9e967ac5254dd735f5059441812e473f6f78a363a8b7a54fcf3fa084b486fa5a",
+        "finishes": [
+          "h"
+        ],
+        "originSet": "1404",
+        "originSetCode": "DX",
+        "sourceProductId": "pk_478550315005f26aaeb176ef94f6ee2fa8b65826be196749e007a65ad6c3c6cc7e0ec9db222ec5457c7b8062c0c5",
+        "sourceName": "Rayquaza Star",
+        "sourceCleanName": "Rayquaza Star",
+        "captureSha256": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716"
+      },
+      "key": "tcgdex:en:ex8-107",
+      "set": {
+        "name": "Deoxys",
+        "set_id": "1404",
+        "language": "eng",
+        "set_code": "DX",
+        "card_count": 108,
+        "number_count": 108,
+        "release_date": "15th July, 2022",
+        "sealed_count": 4
+      },
+      "card": {
+        "id": "pk_478550315005f26aaeb176ef94f6ee2fa8b65826be196749e007a65ad6c3c6cc7e0ec9db222ec5457c7b8062c0c5",
+        "card_info": {
+          "name": "Rayquaza Star",
+          "clean_name": "Rayquaza Star",
+          "set_name": "Deoxys",
+          "set_code": "DX",
+          "set_id": "1404",
+          "card_number": "107/107",
+          "rarity": "Ultra Rare",
+          "card_type": "Colorless",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "90.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[LR] Spiral Rush (30x) \r\n<br>Flip a coin until you get tails.  This attack does 30 damage times the number of heads.",
+            "[LLRR] Holy Star \r\n<br>Discard all Energy cards attached to Rayquaza Star.  This attack does 100 damage to each of your opponent's Pokemon-ex. <i> (Don't apply Weakness and Resistance for Benched Pokemon.)</i>"
+          ],
+          "weakness": "C",
+          "resistance": "FW",
+          "retreat_cost": "2.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data"
+            ],
+            "fr": [
+              "data"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/88636"
+        },
+        "cardmarket": {
+          "product_name": "Rayquaza Gold Star",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/EX-Deoxys/Rayquaza-Gold-Star-DX107"
+        }
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:ex8-107",
+          "name": "Rayquaza \u2606",
+          "total": "107",
+          "finish": "h",
+          "number": "107",
+          "setCode": "ex8",
+          "setName": "Deoxys",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "9e967ac5254dd735f5059441812e473f6f78a363a8b7a54fcf3fa084b486fa5a",
+          "providerProductId": "88636"
+        }
+      ],
+      "captureSha": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716",
+      "captureFile": "d443c355-4d6f-44d6-8d26-8a3c2207305d.json"
+    }
+  ],
+  "held": [
+    {
+      "key": "tcgdex:en:hgss4-100",
+      "sourceSetId": "1381",
+      "sourceSet": {
+        "name": "Triumphant",
+        "set_id": "1381",
+        "language": "eng",
+        "set_code": "TM",
+        "card_count": 104,
+        "number_count": 103,
+        "release_date": "2nd November, 2010",
+        "sealed_count": 2
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss4-100",
+          "name": "Darkrai & Cresselia LEGEND",
+          "total": "102",
+          "finish": "h",
+          "number": "100",
+          "setCode": "hgss4",
+          "setName": "Triumphant",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "6898134349ba51fe437a14ffdc0b70da3f80d9943e0c89b0aa2e3488fdd5f4af",
+          "providerProductId": "84704"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_4b8fc37247f3d0cdd20d22110901a73eea1ebb0965b886263408e51f2886c585f7076cb9794fce56f8d080e4389e",
+          "card_info": {
+            "name": "Darkrai & Cresselia Legend (Bottom)",
+            "clean_name": "Darkrai and Cresselia Legend Bottom",
+            "set_name": "Triumphant",
+            "set_code": "TM",
+            "set_id": "1381",
+            "card_number": "100/102",
+            "rarity": "Ultra Rare",
+            "card_type": "Darkness Psychic",
+            "product_type": "card",
+            "variants": [
+              "Holofoil"
+            ],
+            "hp": "150.0",
+            "stage": "Legend",
+            "card_text": null,
+            "attacks": [
+              "[2DD] Lost Crisis (100) Choose 2 Energy attached to Darkrai and Cresselia LEGEND and put them in the Lost Zone.  If any of your opponent's Pokemon would be Knocked Out by damage from the attack, put that Pokemon and all cards attached to it in the Lost Zone instead of discarding it.",
+              "[P] Moon's Invite - Move as many damage counters on your opponent's Pokemon as you like to any of your opponent's other Pokemon in any way you like."
+            ],
+            "weakness": "FPx2",
+            "resistance": null,
+            "retreat_cost": "2.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/84704"
+          },
+          "cardmarket": {
+            "product_name": "Darkrai & Cresselia LEGEND",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Triumphant/Darkrai-Cresselia-LEGEND-V2-TM100"
+          }
+        }
+      ],
+      "sourceSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    },
+    {
+      "key": "tcgdex:en:hgss4-101",
+      "sourceSetId": "1381",
+      "sourceSet": {
+        "name": "Triumphant",
+        "set_id": "1381",
+        "language": "eng",
+        "set_code": "TM",
+        "card_count": 104,
+        "number_count": 103,
+        "release_date": "2nd November, 2010",
+        "sealed_count": 2
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss4-101",
+          "name": "Palkia & Dialga LEGEND",
+          "total": "102",
+          "finish": "h",
+          "number": "101",
+          "setCode": "hgss4",
+          "setName": "Triumphant",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "3ba9b1ab5e70fff054eed0a0895c5c7de42d1c5b6f96413e7f80ffa6f38acc4e",
+          "providerProductId": "87914"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_b08e292fa636cecb7dd5fc426158a6ca14ad1329759c6f10c6789a72512321bfff14a894c4d2db2585292beab049",
+          "card_info": {
+            "name": "Palkia & Dialga Legend (Top)",
+            "clean_name": "Palkia and Dialga Legend Top",
+            "set_name": "Triumphant",
+            "set_code": "TM",
+            "set_id": "1381",
+            "card_number": "101/102",
+            "rarity": "Ultra Rare",
+            "card_type": "Metal Water",
+            "product_type": "card",
+            "variants": [
+              "Holofoil"
+            ],
+            "hp": "160.0",
+            "stage": "Legend",
+            "card_text": null,
+            "attacks": [
+              "[2W] Sudden Delete - Choose 1 of your opponent's Benched Pokemon.  Put that Pokemon and all cards attached to it back into your opponent's hand.",
+              "[1MM] Time Control - Discard all M Energy attached to Palkia and Dialga LEGEND.  Add the top 2 cards of your opponent's deck to his or her Prize cards."
+            ],
+            "weakness": "LRx2",
+            "resistance": null,
+            "retreat_cost": "3.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/87914"
+          },
+          "cardmarket": {
+            "product_name": "Palkia & Dialga LEGEND",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Triumphant/Palkia-Dialga-LEGEND-V1-TM101"
+          }
+        }
+      ],
+      "sourceSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    },
+    {
+      "key": "tcgdex:en:hgss4-102",
+      "sourceSetId": "1381",
+      "sourceSet": {
+        "name": "Triumphant",
+        "set_id": "1381",
+        "language": "eng",
+        "set_code": "TM",
+        "card_count": 104,
+        "number_count": 103,
+        "release_date": "2nd November, 2010",
+        "sealed_count": 2
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss4-102",
+          "name": "Palkia & Dialga LEGEND",
+          "total": "102",
+          "finish": "h",
+          "number": "102",
+          "setCode": "hgss4",
+          "setName": "Triumphant",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "b85d45bc384a09d9518df53a54d2572d27c3a98a262e2522417a7875ef997276",
+          "providerProductId": "87913"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_5a0472cbcbc415fc3fc98bf61207231696ef1b4c17e3fb1a72180d3d80edd84b7aec061c08e41ef053223599f4b9",
+          "card_info": {
+            "name": "Palkia & Dialga Legend (Bottom)",
+            "clean_name": "Palkia and Dialga Legend Bottom",
+            "set_name": "Triumphant",
+            "set_code": "TM",
+            "set_id": "1381",
+            "card_number": "102/102",
+            "rarity": "Ultra Rare",
+            "card_type": "Metal Water",
+            "product_type": "card",
+            "variants": [
+              "Holofoil"
+            ],
+            "hp": "160.0",
+            "stage": "Legend",
+            "card_text": null,
+            "attacks": [
+              "[2W] Sudden Delete - Choose 1 of your opponent's Benched Pokemon.  Put that Pokemon and all cards attached to it back into your opponent's hand.",
+              "[1MM] Time Control - Discard all M Energy attached to Palkia and Dialga LEGEND.  Add the top 2 cards of your opponent's deck to his or her Prize cards."
+            ],
+            "weakness": "LRx2",
+            "resistance": null,
+            "retreat_cost": "3.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/87913"
+          },
+          "cardmarket": {
+            "product_name": "Palkia & Dialga LEGEND",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Triumphant/Palkia-Dialga-LEGEND-V2-TM102"
+          }
+        }
+      ],
+      "sourceSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    },
+    {
+      "key": "tcgdex:en:hgss4-99",
+      "sourceSetId": "1381",
+      "sourceSet": {
+        "name": "Triumphant",
+        "set_id": "1381",
+        "language": "eng",
+        "set_code": "TM",
+        "card_count": 104,
+        "number_count": 103,
+        "release_date": "2nd November, 2010",
+        "sealed_count": 2
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss4-99",
+          "name": "Darkrai & Cresselia LEGEND",
+          "total": "102",
+          "finish": "h",
+          "number": "99",
+          "setCode": "hgss4",
+          "setName": "Triumphant",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "7593ac4cec9bed2135fe5029825a4da9070e1fd68199a01c921ec5dff3013d72",
+          "providerProductId": "84705"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_ef94184ce9b721b4e9c4d95299c43f8dfeff35d9f83abd089ab2f0f8fcfbdb0cb30eb5607ea3ff87fadbdf00c7",
+          "card_info": {
+            "name": "Darkrai & Cresselia Legend (Top)",
+            "clean_name": "Darkrai and Cresselia Legend Top",
+            "set_name": "Triumphant",
+            "set_code": "TM",
+            "set_id": "1381",
+            "card_number": "99/102",
+            "rarity": "Ultra Rare",
+            "card_type": "Darkness Psychic",
+            "product_type": "card",
+            "variants": [
+              "Holofoil"
+            ],
+            "hp": "150.0",
+            "stage": "Legend",
+            "card_text": null,
+            "attacks": [
+              "[2DD] Lost Crisis (100) Choose 2 Energy attached to Darkrai and Cresselia LEGEND and put them in the Lost Zone.  If any of your opponent's Pokemon would be Knocked Out by damage from the attack, put that Pokemon and all cards attached to it in the Lost Zone instead of discarding it.",
+              "[P] Moon's Invite - Move as many damage counters on your opponent's Pokemon as you like to any of your opponent's other Pokemon in any way you like."
+            ],
+            "weakness": "FPx2",
+            "resistance": null,
+            "retreat_cost": "2.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/84705"
+          },
+          "cardmarket": {
+            "product_name": "Darkrai & Cresselia LEGEND",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Triumphant/Darkrai-Cresselia-LEGEND-V1-TM99"
+          }
+        }
+      ],
+      "sourceSha256": "9264fd0628252a4620bd60d1a12ce136396396c63a4899fb2762a26c70ff877c",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    },
+    {
+      "key": "tcgdex:en:hgss1-111",
+      "sourceSetId": "1402",
+      "sourceSet": {
+        "name": "HeartGold SoulSilver",
+        "set_id": "1402",
+        "language": "eng",
+        "set_code": "HS",
+        "card_count": 124,
+        "number_count": 124,
+        "release_date": null,
+        "sealed_count": 2
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss1-111",
+          "name": "Ho-Oh LEGEND",
+          "total": "123",
+          "finish": "h",
+          "number": "111",
+          "setCode": "hgss1",
+          "setName": "HeartGold SoulSilver",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "158dc6376d29d854f7ff40d60c688ecc01962f02f61d3c88d194aa137a66891f",
+          "providerProductId": "86133"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_2cd9fb1a13dfe45fa73e80bba33ea0f399ab636dbfd38b42eeb53f1629d8427de19992df00efbd3c2b8e5002a63f",
+          "card_info": {
+            "name": "Ho-Oh Legend (Top)",
+            "clean_name": "Ho Oh Legend Top",
+            "set_name": "HeartGold SoulSilver",
+            "set_code": "HS",
+            "set_id": "1402",
+            "card_number": "111/123",
+            "rarity": "Ultra Rare",
+            "card_type": "Fire",
+            "product_type": "card",
+            "variants": [
+              "Holofoil"
+            ],
+            "hp": "140.0",
+            "stage": "Legend",
+            "card_text": "Sacred Rainbow - All Energy attached to Ho-Oh LEGEND are R Energy instead of their usual type.  (Poke-BODY)",
+            "attacks": [
+              "[RRRR] Bright Wing (100) Discard an Energy attached to Ho-Oh LEGEND."
+            ],
+            "weakness": "Wx2",
+            "resistance": "F-20",
+            "retreat_cost": "2.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/86133"
+          },
+          "cardmarket": {
+            "product_name": "Ho-Oh LEGEND",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/HeartGold-SoulSilver/Ho-Oh-LEGEND-V1-HS111"
+          }
+        }
+      ],
+      "sourceSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    },
+    {
+      "key": "tcgdex:en:hgss1-112",
+      "sourceSetId": "1402",
+      "sourceSet": {
+        "name": "HeartGold SoulSilver",
+        "set_id": "1402",
+        "language": "eng",
+        "set_code": "HS",
+        "card_count": 124,
+        "number_count": 124,
+        "release_date": null,
+        "sealed_count": 2
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss1-112",
+          "name": "Ho-Oh LEGEND",
+          "total": "123",
+          "finish": "h",
+          "number": "112",
+          "setCode": "hgss1",
+          "setName": "HeartGold SoulSilver",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "f01fcf4be65a6e874aa0105927b0dfb6676a5de71c893e8f7c0b2ccac63a634c",
+          "providerProductId": "86132"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_fc006cbfef56c92d363890df65a90a7ac23e32d16b78102a8e14eb650b89bd93979bed95ced14f14d67dc32cf2a0",
+          "card_info": {
+            "name": "Ho-Oh Legend (Bottom)",
+            "clean_name": "Ho Oh Legend Bottom",
+            "set_name": "HeartGold SoulSilver",
+            "set_code": "HS",
+            "set_id": "1402",
+            "card_number": "112/123",
+            "rarity": "Ultra Rare",
+            "card_type": "Fire",
+            "product_type": "card",
+            "variants": [
+              "Holofoil"
+            ],
+            "hp": "140.0",
+            "stage": "Legend",
+            "card_text": "Sacred Rainbow - All Energy attached to Ho-Oh LEGEND are R Energy instead of their usual type.  (Poke-BODY)",
+            "attacks": [
+              "[RRRR] Bright Wing (100) Discard an Energy attached to Ho-Oh LEGEND."
+            ],
+            "weakness": "Wx2",
+            "resistance": "F-20",
+            "retreat_cost": "2.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/86132"
+          },
+          "cardmarket": {
+            "product_name": "Ho-Oh LEGEND",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/HeartGold-SoulSilver/Ho-Oh-LEGEND-V2-HS112"
+          }
+        }
+      ],
+      "sourceSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    },
+    {
+      "key": "tcgdex:en:hgss1-113",
+      "sourceSetId": "1402",
+      "sourceSet": {
+        "name": "HeartGold SoulSilver",
+        "set_id": "1402",
+        "language": "eng",
+        "set_code": "HS",
+        "card_count": 124,
+        "number_count": 124,
+        "release_date": null,
+        "sealed_count": 2
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss1-113",
+          "name": "Lugia LEGEND",
+          "total": "123",
+          "finish": "h",
+          "number": "113",
+          "setCode": "hgss1",
+          "setName": "HeartGold SoulSilver",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "f25d1c1bb5d8461da91e62ab5b10e9ffb1b5d76364851e28ccc61d9855beae08",
+          "providerProductId": "86918"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_6ed0d0068e470e9243e4140d271a23c424bfe9362864e092ba520e1a218dd4a27a93bbd4bc2eaa6a201bd4fbed86",
+          "card_info": {
+            "name": "Lugia Legend (Top)",
+            "clean_name": "Lugia Legend Top",
+            "set_name": "HeartGold SoulSilver",
+            "set_code": "HS",
+            "set_id": "1402",
+            "card_number": "113/123",
+            "rarity": "Ultra Rare",
+            "card_type": "Water",
+            "product_type": "card",
+            "variants": [
+              "Holofoil"
+            ],
+            "hp": "130.0",
+            "stage": "Legend",
+            "card_text": "Ocean Grow - Once during your turn, when you put Lugia LEGEND into play, you may look at the top 5 cards of your deck and attach all Energy cards you find there to Lugia LEGEND.  Discard the other cards.  (Poke-POWER)",
+            "attacks": [
+              "[LRW] Elemental Blast (200) Discard a R Energy, W Energy, and L Energy attached to Lugia LEGEND."
+            ],
+            "weakness": "Lx2",
+            "resistance": "F-20",
+            "retreat_cost": "1.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/86918"
+          },
+          "cardmarket": {
+            "product_name": "Lugia LEGEND",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/HeartGold-SoulSilver/Lugia-LEGEND-V1-HS113"
+          }
+        }
+      ],
+      "sourceSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    },
+    {
+      "key": "tcgdex:en:hgss1-114",
+      "sourceSetId": "1402",
+      "sourceSet": {
+        "name": "HeartGold SoulSilver",
+        "set_id": "1402",
+        "language": "eng",
+        "set_code": "HS",
+        "card_count": 124,
+        "number_count": 124,
+        "release_date": null,
+        "sealed_count": 2
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:hgss1-114",
+          "name": "Lugia LEGEND",
+          "total": "123",
+          "finish": "h",
+          "number": "114",
+          "setCode": "hgss1",
+          "setName": "HeartGold SoulSilver",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "6eb7b7739e43b4134f6e3497c35b0ec4645aa74767a6a8a225a6fe302ab17078",
+          "providerProductId": "86917"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_c192cd025818ac6465ba8bc82eaa8ff30d66557035db34e016f2336b4a3b162def2c166e1d82ff5c1c7e9c3f5ecc",
+          "card_info": {
+            "name": "Lugia Legend (Bottom)",
+            "clean_name": "Lugia Legend Bottom",
+            "set_name": "HeartGold SoulSilver",
+            "set_code": "HS",
+            "set_id": "1402",
+            "card_number": "114/123",
+            "rarity": "Ultra Rare",
+            "card_type": "Water",
+            "product_type": "card",
+            "variants": [
+              "Holofoil"
+            ],
+            "hp": "130.0",
+            "stage": "Legend",
+            "card_text": "Ocean Grow - Once during your turn, when you put Lugia LEGEND into play, you may look at the top 5 cards of your deck and attach all Energy cards you find there to Lugia LEGEND.  Discard the other cards.  (Poke-POWER)",
+            "attacks": [
+              "[LRW] Elemental Blast (200) Discard a R Energy, W Energy, and L Energy attached to Lugia LEGEND."
+            ],
+            "weakness": "Lx2",
+            "resistance": "F-20",
+            "retreat_cost": "1.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/86917"
+          },
+          "cardmarket": {
+            "product_name": "Lugia LEGEND",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/HeartGold-SoulSilver/Lugia-LEGEND-HS114"
+          }
+        }
+      ],
+      "sourceSha256": "d2b55a383148cbce66b7a05c23dae4b9fce11041df83af0af6c46ad83a078dc5",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    },
+    {
+      "key": "tcgdex:en:ex8-16",
+      "sourceSetId": "1404",
+      "sourceSet": {
+        "name": "Deoxys",
+        "set_id": "1404",
+        "language": "eng",
+        "set_code": "DX",
+        "card_count": 108,
+        "number_count": 108,
+        "release_date": "15th July, 2022",
+        "sealed_count": 4
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:ex8-16",
+          "name": "Deoxys",
+          "total": "107",
+          "finish": "n",
+          "number": "16",
+          "setCode": "ex8",
+          "setName": "Deoxys",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "862785186efaf774a9f2f7e951e3fe9ec66228c13a30accc713ff47ca9cb7529",
+          "providerProductId": "84763"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_eb912d1973b14d955d5d6724e475e905d84bcf4bebb03f7b627532fba2ff45b24874ebe1d0fa1875c347bf8d7f",
+          "card_info": {
+            "name": "Deoxys (Normal Forme)",
+            "clean_name": "Deoxys Normal Forme",
+            "set_name": "Deoxys",
+            "set_code": "DX",
+            "set_id": "1404",
+            "card_number": "16/107",
+            "rarity": "Rare",
+            "card_type": "Psychic",
+            "product_type": "card",
+            "variants": [
+              "Normal",
+              "Reverse Holofoil"
+            ],
+            "hp": "70.0",
+            "stage": "Basic",
+            "card_text": "<b>Poke-POWER</b> Form Change \r<br>\nOnce during your turn <em>(before your attack)</em>, you may search your deck for another Deoxys and switch it with Deoxys.  <em>(Any cards attached to Deoxys, damage counters, Special Conditions, and effects on it are now on the new Pokemon.)</em>  If you do, put Deoxys on top of your deck.  Shuffle your deck afterward.  You can't use more than 1 Form Change Poke-Power each turn.",
+            "attacks": [
+              "[1P] Link Blast (40) \r\n<br>If Deoxys and the Defending Pokemon have a different amount of Energy attached to them, this attack's base damage is 20 instead of 40."
+            ],
+            "weakness": "P",
+            "resistance": null,
+            "retreat_cost": "1.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data",
+                "image"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en",
+              "fr"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/84763"
+          },
+          "cardmarket": {
+            "product_name": "Deoxys",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/EX-Deoxys/Deoxys-V1-DX16"
+          }
+        }
+      ],
+      "sourceSha256": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    },
+    {
+      "key": "tcgdex:en:ex8-17",
+      "sourceSetId": "1404",
+      "sourceSet": {
+        "name": "Deoxys",
+        "set_id": "1404",
+        "language": "eng",
+        "set_code": "DX",
+        "card_count": 108,
+        "number_count": 108,
+        "release_date": "15th July, 2022",
+        "sealed_count": 4
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:ex8-17",
+          "name": "Deoxys",
+          "total": "107",
+          "finish": "n",
+          "number": "17",
+          "setCode": "ex8",
+          "setName": "Deoxys",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "34753612d5b97dd4b626e0a3cf72a7e42dc13b08406ae2ad87f725fd460888c2",
+          "providerProductId": "84759"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_f813bc8d91709803deaabcc5c815958ef10358f4a34b55cc9995f4e5fed8f097b5ca2fbbc58d61a470db7bb51b",
+          "card_info": {
+            "name": "Deoxys (Attack Forme)",
+            "clean_name": "Deoxys Attack Forme",
+            "set_name": "Deoxys",
+            "set_code": "DX",
+            "set_id": "1404",
+            "card_number": "17/107",
+            "rarity": "Rare",
+            "card_type": "Psychic",
+            "product_type": "card",
+            "variants": [
+              "Normal",
+              "Reverse Holofoil"
+            ],
+            "hp": "70.0",
+            "stage": "Basic",
+            "card_text": "<b>Poke-POWER</b> Form Change  \r<br>\n<br>Once during your turn <em>(before your attack)</em>, you may search your deck for another Deoxys and switch it with Deoxys.  <em>(Any cards attached to Deoxys, damage counters, Special Conditions, and effects on it are now on the new Pokemon.)</em>  If you do, put Deoxys on top of your deck.  Shuffle your deck afterward.  You can't use more than 1 Form Change Poke-Power each turn.",
+            "attacks": [
+              "[2P] Energy Crush (10+) \r\n<br>Does 10 damage plus 10 more for each Energy attached to all of your opponent's Pokemon."
+            ],
+            "weakness": "P",
+            "resistance": null,
+            "retreat_cost": "1.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data",
+                "image"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en",
+              "fr"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/84759"
+          },
+          "cardmarket": {
+            "product_name": "Deoxys",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/EX-Deoxys/Deoxys-DX17"
+          }
+        }
+      ],
+      "sourceSha256": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    },
+    {
+      "key": "tcgdex:en:ex8-18",
+      "sourceSetId": "1404",
+      "sourceSet": {
+        "name": "Deoxys",
+        "set_id": "1404",
+        "language": "eng",
+        "set_code": "DX",
+        "card_count": 108,
+        "number_count": 108,
+        "release_date": "15th July, 2022",
+        "sealed_count": 4
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:ex8-18",
+          "name": "Deoxys",
+          "total": "107",
+          "finish": "n",
+          "number": "18",
+          "setCode": "ex8",
+          "setName": "Deoxys",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "6453f38febd29b85476d91639eb15e581653501f601bc818d03709c0280e9a19",
+          "providerProductId": "84761"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_a25e91a3613525253dc2595dced3bcfdd10ddb76af71015ca4e7947ceddca5edfb756b5c8c96c9f9dc27c366f5",
+          "card_info": {
+            "name": "Deoxys (Defense Forme)",
+            "clean_name": "Deoxys Defense Forme",
+            "set_name": "Deoxys",
+            "set_code": "DX",
+            "set_id": "1404",
+            "card_number": "18/107",
+            "rarity": "Rare",
+            "card_type": "Psychic",
+            "product_type": "card",
+            "variants": [
+              "Normal",
+              "Reverse Holofoil"
+            ],
+            "hp": "70.0",
+            "stage": "Basic",
+            "card_text": "<b>Poke-POWER</b> Form Change \r<br>\n<br>Once during your turn <em>(before your attack)</em>, you may search your deck for another Deoxys and switch it with Deoxys.  <em>(Any cards attached to Deoxys, damage counters, Special Conditions, and effects on it are now on the new Pokemon.)</em>  If you do, put Deoxys on top of your deck.  Shuffle your deck afterward.  You can't use more than 1 Form Change Poke-Power each turn.",
+            "attacks": [
+              "[1P] Barrier Attack (20) \r\n<br>During your opponent's next turn, any damage done to Deoxys by attacks is reduced by 30 <i>(after applying Weakness and Resistance).</i>"
+            ],
+            "weakness": "P",
+            "resistance": null,
+            "retreat_cost": "1.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data",
+                "image"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en",
+              "fr"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/84761"
+          },
+          "cardmarket": {
+            "product_name": "Deoxys",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/EX-Deoxys/Deoxys-DX18"
+          }
+        }
+      ],
+      "sourceSha256": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    },
+    {
+      "key": "tcgdex:en:ex8-98",
+      "sourceSetId": "1404",
+      "sourceSet": {
+        "name": "Deoxys",
+        "set_id": "1404",
+        "language": "eng",
+        "set_code": "DX",
+        "card_count": 108,
+        "number_count": 108,
+        "release_date": "15th July, 2022",
+        "sealed_count": 4
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:ex8-98",
+          "name": "Deoxys ex",
+          "total": "107",
+          "finish": "h",
+          "number": "98",
+          "setCode": "ex8",
+          "setName": "Deoxys",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "797d5e7c07747d90fbcf5e5fbbda9742c233ef43f88f96975307c44fbb930c0e",
+          "providerProductId": "84770"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_fca07d8a12000f5162e4d0b20a3d5d7b698cc344eac2374fb9ec072cd7c3be1e35272dc3cb733e9349c55ac190",
+          "card_info": {
+            "name": "Deoxys ex (Attack Forme)",
+            "clean_name": "Deoxys ex Attack Forme",
+            "set_name": "Deoxys",
+            "set_code": "DX",
+            "set_id": "1404",
+            "card_number": "98/107",
+            "rarity": "Ultra Rare",
+            "card_type": "Psychic",
+            "product_type": "card",
+            "variants": [
+              "Holofoil"
+            ],
+            "hp": "110.0",
+            "stage": "Basic",
+            "card_text": "<b>Poke-POWER</b> Form Change \r<br>\n<br>Once during your turn <em>(before your attack)</em>, you may search your deck for another Deoxys ex and switch it with Deoxys ex.  <em>(Any cards attached to Deoxys ex, damage counters, Special Conditions, and effects on it are now on the new Pokemon.)</em>  If you do, put Deoxys ex on top of your deck.  Shuffle your deck afterward.  You can't use more than 1 Form Change Poke-Power each turn.",
+            "attacks": [
+              "[2P] Psyburst (50+) \r\n<br>You may discard 2 Energy attached to Deoxys ex.  If you do, this attack does 50 damage plus 20 more damage for each Energy attached to the Defending Pokemon."
+            ],
+            "weakness": "P",
+            "resistance": null,
+            "retreat_cost": "2.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data",
+                "image"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en",
+              "fr"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/84770"
+          },
+          "cardmarket": {
+            "product_name": "Deoxys ex",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/EX-Deoxys/Deoxys-ex-DX98"
+          }
+        }
+      ],
+      "sourceSha256": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    },
+    {
+      "key": "tcgdex:en:ex8-99",
+      "sourceSetId": "1404",
+      "sourceSet": {
+        "name": "Deoxys",
+        "set_id": "1404",
+        "language": "eng",
+        "set_code": "DX",
+        "card_count": 108,
+        "number_count": 108,
+        "release_date": "15th July, 2022",
+        "sealed_count": 4
+      },
+      "native": [
+        {
+          "key": "tcgdex:en:ex8-99",
+          "name": "Deoxys ex",
+          "total": "107",
+          "finish": "h",
+          "number": "99",
+          "setCode": "ex8",
+          "setName": "Deoxys",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "51dd0b10233b2fa8d4813110a76b52f30b0360241810b80810a81de41fc4a015",
+          "providerProductId": "84771"
+        }
+      ],
+      "cards": [
+        {
+          "id": "pk_e3af0dfd75428acf0e6b99b2b2b5309e4f1076cad2ddf8c57ff92ec159630f3cdc5f8856a45fb04d23b1bdbe0d",
+          "card_info": {
+            "name": "Deoxys ex (Defense Forme)",
+            "clean_name": "Deoxys ex Defense Forme",
+            "set_name": "Deoxys",
+            "set_code": "DX",
+            "set_id": "1404",
+            "card_number": "99/107",
+            "rarity": "Ultra Rare",
+            "card_type": "Psychic",
+            "product_type": "card",
+            "variants": [
+              "Normal",
+              "Holofoil"
+            ],
+            "hp": "90.0",
+            "stage": "Basic",
+            "card_text": "<b>Poke-POWER</b> Form Change \r<br>\n<br>Once during your turn <em>(before your attack)</em>, you may search your deck for another Deoxys ex and switch it with Deoxys ex.  <em>(Any cards attached to Deoxys ex, damage counters, Special Conditions, and effects on it are now on the new Pokemon.)</em>  If you do, put Deoxys ex on top of your deck.  Shuffle your deck afterward.  You can't use more than 1 Form Change Poke-Power each turn.",
+            "attacks": [
+              "[2P] Psychic Shield (50) \r\n<br>Prevent all effects of attacks, including damage, done to Deoxys ex by your opponent's Pokemon-ex during your opponent's next turn."
+            ],
+            "weakness": "P",
+            "resistance": null,
+            "retreat_cost": "2.0",
+            "languages": {
+              "en": [
+                "data",
+                "image"
+              ],
+              "de": [
+                "data"
+              ],
+              "fr": [
+                "data",
+                "image"
+              ]
+            }
+          },
+          "images": {
+            "languages": [
+              "en",
+              "fr"
+            ]
+          },
+          "tcgplayer": {
+            "prices": [],
+            "url": "https://www.tcgplayer.com/product/84771"
+          },
+          "cardmarket": {
+            "product_name": "Deoxys ex",
+            "prices": [],
+            "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/EX-Deoxys/Deoxys-ex-DX99"
+          }
+        }
+      ],
+      "sourceSha256": "a7a9c1014b2f176cb520b81a9f42d32927fce0198db082a8f6ad01ebf0a0a716",
+      "strictlyMatched": false,
+      "cosmeticFoldMatches": false
+    }
+  ]
+}

@@ -13,7 +13,7 @@ const script=`const catalogIdFor=${catalogIdFor.toString()};\n`+parsed.descripto
 
 function registrationPrices() {
     const component=new Function('priceSummary',script)(priceSummary),requests=[]
-    const ctx={...component.data(),step:2,$refs:{dialog:{open:true}},$axios:{get:(url,options)=>new Promise((resolve,reject)=>requests.push({url,...options,resolve,reject}))}}
+    const ctx={...component.data(),step:3,$refs:{dialog:{open:true}},$axios:{get:(url,options)=>new Promise((resolve,reject)=>requests.push({url,...options,resolve,reject}))}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.stopCamera=()=>{}
     return {component,ctx,requests}
@@ -24,7 +24,7 @@ const quote={provider:'cardmarket',variant:'unspecified',type:'trend',amount:12,
 test('registration support hint follows a completed no-match result, not an outage or cancelled search',async()=>{
     let outcome=[]
     const component=new Function('matchCatalog','rankImages',script)(async()=>{if(outcome instanceof Error)throw outcome;return outcome},()=>{})
-    const ctx={...component.data(),step:2,$refs:{dialog:{open:true}}}
+    const ctx={...component.data(),step:3,$refs:{dialog:{open:true}}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.cropped=()=>({toDataURL:()=> 'photo'})
     assert.equal(ctx.catalogNoMatch,false)
@@ -42,7 +42,7 @@ test('HTTP 200 empty matches with warnings preserve the warning without claiming
     const warning='일부 원본 조회를 완료하지 못했습니다.'
     let data={cards:[],warnings:[]}
     const component=new Function('matchCatalog','rankImages',script)(matchCatalog,()=>{throw Error('empty matches must not rank images')})
-    const ctx={...component.data(),step:2,$refs:{dialog:{open:true}},$axios:{post:async()=>({status:200,data})}}
+    const ctx={...component.data(),step:3,$refs:{dialog:{open:true}},$axios:{post:async()=>({status:200,data})}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.cropped=()=>({toDataURL:()=> 'photo'})
     await ctx.findCatalogCard();assert.equal(ctx.catalogNoMatch,true)
@@ -59,7 +59,7 @@ test('only a completed empty search renders general support limits and manual re
     for(const [catalogNoMatch,catalogBusy] of [[false,false],[false,true],[true,true],[true,false]]){
         const component=new Function(script)(),initial=component.data
         component.render=new Function('Vue',compile(parsed.descriptor.template.content,{mode:'function',prefixIdentifiers:true}).code)(Vue)
-        component.data=()=>({...initial(),step:catalogNoMatch?2:0,catalogNoMatch,catalogBusy})
+        component.data=()=>({...initial(),step:catalogNoMatch?3:0,catalogNoMatch,catalogBusy})
         const html=await renderToString(Vue.createSSRApp(component))
         if(catalogNoMatch&&!catalogBusy){
             assert.match(html,/한국어·일본어·영어 실물 TCG/);assert.match(html,/Pocket·커스텀·비공식 카드/)
@@ -141,13 +141,13 @@ test('web search discloses partial comparison counts while retaining the probabi
 
 test('registration shows a source outage warning beside a usable comparison candidate',async()=>{
  const component=new Function('matchCatalog','rankImages','markRaw',script)(async()=>[{id:'s9',name:'리자몽 VSTAR',image:'/image',warnings:['공식 상세 메타데이터를 확인하지 못했습니다.']}],()=>{},v=>v)
- const ctx={...component.data(),step:2,photo:{},$refs:{dialog:{open:true}},$nextTick:fn=>fn()};for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+ const ctx={...component.data(),step:3,photo:{},$refs:{dialog:{open:true}},$nextTick:fn=>fn()};for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
  ctx.cropped=()=>({toDataURL:()=> 'photo'});ctx.draw=()=>{};await ctx.findCatalogCard();assert.equal(ctx.catalogMatch.name,'리자몽 VSTAR');assert.match(ctx.catalogStatus,/공식 상세/)
 })
 
 test('registration identifies server visual fallback without claiming a MobileNet comparison',async()=>{
  const component=new Function('matchCatalog','rankImages','markRaw',script)(async()=>[{id:'s9',name:'리자몽',image:'/image',recognition:{method:'visual+edges'},needsReview:true,warnings:['추가 비교를 완료하지 못했습니다. 직접 확인해주세요.']}],()=>{},v=>v)
- const ctx={...component.data(),step:2,photo:{},$refs:{dialog:{open:true}},$nextTick:fn=>fn()};for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+ const ctx={...component.data(),step:3,photo:{},$refs:{dialog:{open:true}},$nextTick:fn=>fn()};for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
  ctx.cropped=()=>({toDataURL:()=> 'photo'});ctx.draw=()=>{};await ctx.findCatalogCard()
  assert.match(ctx.catalogStatus,/서버 이미지·윤곽/);assert.doesNotMatch(ctx.catalogStatus,/MobileNet/)
  assert.match(ctx.catalogStatus,/직접 확인/)
@@ -163,7 +163,7 @@ test('registration retries the original when the edited photo yields no candidat
             ?{cards:[],warnings:['자동 검색 범위 안에서 비교했습니다.']}
             :{cards:[card]}}
     }}
-    const ctx={...component.data(),step:2,photo:{},sourcePhoto:original,$axios:client,$refs:{dialog:{open:true}}}
+    const ctx={...component.data(),step:3,photo:{},sourcePhoto:original,$axios:client,$refs:{dialog:{open:true}}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.cropped=()=>edited
     await ctx.findCatalogCard()
@@ -175,13 +175,13 @@ test('registration retries the original when the edited photo yields no candidat
 test('leaving registration cancels the request and stale results cannot clear a newer request',async()=>{
     const pending=[]
     const component=new Function('matchCatalog','rankImages','markRaw',script)((photo,client,rank,current,signal)=>new Promise(resolve=>pending.push({signal,resolve})),()=>{},v=>v)
-    const ctx={...component.data(),step:2,photo:{},$refs:{dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn()}
+    const ctx={...component.data(),step:3,registrationMode:'pokemon',photo:{},$refs:{file:{value:''},dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn()}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.cropped=()=>({toDataURL:()=> 'photo'});ctx.draw=()=>{};ctx.stopCamera=()=>{}
     const old=ctx.findCatalogCard()
     ctx.goStep(1)
     assert.equal(pending[0].signal?.aborted,true)
-    ctx.step=2
+    ctx.step=3
     const next=ctx.findCatalogCard()
     pending[0].resolve([]);await old
     assert.equal(ctx.catalogBusy,true)
@@ -196,7 +196,7 @@ test('information step initially selects the strongest candidate and can switch 
     const first={id:'4',name:'Charizard',image:'/api/cards/catalog/4/image',person:'Pokémon',clue:'Base Set · 4 · en',memo:'Rare'}
     const second={...first,id:'24',name:'Charmeleon'}
     const component=new Function('matchCatalog','rankImages',script)(async()=>[first,second],()=>{})
-    const ctx={...component.data(),step:2,$refs:{dialog:{open:true}}}
+    const ctx={...component.data(),step:3,$refs:{dialog:{open:true}}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.cropped=()=>({toDataURL:()=> 'edited-photo'})
     await ctx.findCatalogCard()
@@ -215,29 +215,46 @@ test('information step initially selects the strongest candidate and can switch 
     assert.equal(ctx.catalogMatch,second)
 })
 
-test('back to capture restarts the camera and allows the same upload again',()=>{
+test('back to capture preserves the current photo without replacing it through auto capture',()=>{
     const component=new Function(script)()
     let starts=0
-    const ctx={...component.data(),photo:{},$refs:{file:{value:'same.png'},dialog:{open:true,scrollTop:20,querySelector:()=>null}},$nextTick:fn=>fn()}
+    const ctx={...component.data(),registrationMode:'pokemon',photo:{},$refs:{file:{value:'same.png'},dialog:{open:true,scrollTop:20,querySelector:()=>null}},$nextTick:fn=>fn()}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.draw=()=>{};ctx.startCamera=()=>starts++
-    ctx.goStep(0)
-    assert.equal(starts,1)
-    assert.equal(ctx.step,0)
+    ctx.goStep(1)
+    assert.equal(starts,0)
+    assert.equal(ctx.step,1)
     assert.equal(ctx.$refs.file.value,'')
     assert.equal(ctx.visionBusy,false)
 })
 
+test('back through edit and capture retains the photo crop and entered details until an explicit kind reset',()=>{
+    const component=new Function(script)(),photo={},source={},box={x:12,y:8,w:60,h:90},corners=[{x:0,y:0}]
+    const ctx={...component.data(),step:3,registrationMode:'photo',photo,sourcePhoto:source,original:'original',box,cornerPoints:corners,form:{name:'내 카드',person:'이름',clue:'세트',memo:'메모'},$refs:{viewport:{scrollTop:200},file:{value:'same.png'},dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn()}
+    for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
+    let starts=0
+    ctx.draw=()=>{};ctx.startCamera=()=>starts++;ctx.cropped=()=>({toDataURL:()=> 'edited'})
+    const form=ctx.form
+    ctx.goStep(2);ctx.goStep(1)
+    assert.equal(ctx.photo,photo);assert.equal(ctx.sourcePhoto,source);assert.equal(ctx.original,'original')
+    assert.equal(ctx.box,box);assert.equal(ctx.cornerPoints,corners);assert.equal(ctx.form,form);assert.equal(starts,0)
+    ctx.goStep(2);ctx.goStep(3)
+    assert.equal(ctx.scanPreview,'edited');assert.equal(ctx.form.name,'내 카드');assert.equal(ctx.photo,photo)
+    ctx.goStep(0)
+    assert.equal(ctx.photo,null);assert.equal(ctx.sourcePhoto,null);assert.equal(ctx.original,null);assert.equal(ctx.box,null)
+    ctx.chooseCardType('photo');assert.equal(starts,1)
+})
+
 test('camera capture enters the same automatic correction path as upload',async()=>{
     const component=new Function('markRaw',script)(v=>v)
-    const ctx={...component.data(),cameraActive:true,$refs:{video:{videoWidth:900,videoHeight:1200},dialog:{open:true}},$emit(){}}
+    const ctx={...component.data(),step:1,registrationMode:'pokemon',cameraActive:true,$refs:{video:{videoWidth:900,videoHeight:1200},dialog:{open:true}},$emit(){}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     let corrected=0
     ctx.drawCameraFrame=()=>{};ctx.setPhoto=()=>{};ctx.goStep=step=>{ctx.step=step};ctx.straighten=async()=>{corrected++}
     const previous=globalThis.document
     globalThis.document={createElement:()=>({})}
     try {await ctx.capture()} finally {globalThis.document=previous}
-    assert.equal(ctx.step,1)
+    assert.equal(ctx.step,2)
     assert.equal(corrected,1)
     assert.equal(ctx.capturing,false)
 })
@@ -246,7 +263,7 @@ test('manual perspective correction uses the selected four vertices and keeps th
     const original={width:800,height:1000,toDataURL:()=> 'original'},result={toDataURL:()=> 'corrected'}
     const points=[{x:.2,y:.1},{x:.9,y:.2},{x:.8,y:.9},{x:.1,y:.8}]
     const component=new Function('markRaw','correctCardCorners',script)(v=>v,async(frame,vertices)=>{assert.equal(frame,original);assert.deepEqual(vertices,points);return result})
-    const ctx={...component.data(),photo:original,sourcePhoto:original,cornerPoints:points,$refs:{dialog:{open:true}}}
+    const ctx={...component.data(),registrationMode:'pokemon',photo:original,sourcePhoto:original,cornerPoints:points,$refs:{dialog:{open:true}}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.draw=()=>{}
     await ctx.applyCorners()
@@ -262,13 +279,13 @@ test('main registration upload automatically extracts the card and can restore t
     const original={width:1400,height:2000,toDataURL:()=> 'original'}, output={width:700,height:1000,toDataURL:()=> 'card'}
     let calls=0
     const component=new Function('markRaw','fileImage','straightenCard',script)(image=>image,async(file,w,h)=>{assert.equal(w,2400);assert.equal(h,3300);return original},async image=>{assert.equal(image,original);calls++;return output})
-    const ctx={...component.data(),$refs:{dialog:{open:true}},$emit(){}}
+    const ctx={...component.data(),step:1,registrationMode:'pokemon',$refs:{dialog:{open:true}},$emit(){}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.draw=()=>{}
     ctx.stopCamera=()=>{}
     ctx.goStep=step=>{ctx.step=step}
     await ctx.upload({target:{files:[{}]}})
-    assert.equal(ctx.step,1)
+    assert.equal(ctx.step,2)
     assert.equal(ctx.photo,output)
     assert.equal(ctx.sourcePhoto,original)
     assert.equal(ctx.original,'original')
@@ -282,7 +299,7 @@ test('main registration upload automatically extracts the card and can restore t
 test('a new upload wins over an older extraction result',async()=>{
     const pending=[]
     const component=new Function('markRaw','straightenCard',script)(image=>image,image=>new Promise(resolve=>pending.push({image,resolve})))
-    const ctx={...component.data(),$refs:{dialog:{open:true}},$emit(){}}
+    const ctx={...component.data(),step:1,registrationMode:'pokemon',$refs:{dialog:{open:true}},$emit(){}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.draw=()=>{}
     const first={toDataURL:()=> 'first'},second={toDataURL:()=> 'second'},out={toDataURL:()=> 'new-output'}
@@ -305,7 +322,7 @@ test('continuing with the original releases the editor and ignores late automati
     let resolveExtraction,current,searches=0
     const original={toDataURL:()=> 'original'},late={toDataURL:()=> 'late'}
     const component=new Function('markRaw','straightenCard',script)(image=>image,(image,isCurrent)=>{current=isCurrent;return new Promise(resolve=>{resolveExtraction=resolve})})
-    const ctx={...component.data(),step:1,$refs:{dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn(),$emit(){}}
+    const ctx={...component.data(),step:2,registrationMode:'pokemon',$refs:{dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn(),$emit(){}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.draw=()=>{};ctx.stopCamera=()=>{};ctx.findCatalogCard=()=>{searches++}
     ctx.setPhoto(original)
@@ -313,16 +330,16 @@ test('continuing with the original releases the editor and ignores late automati
     assert.equal(ctx.visionBusy,true)
     assert.match(parsed.descriptor.template.content,/@click="continueOriginal"[^>]*>원본으로 계속/)
     ctx.continueOriginal()
-    assert.equal(ctx.step,2);assert.equal(ctx.visionBusy,false);assert.equal(searches,1)
+    assert.equal(ctx.step,3);assert.equal(ctx.visionBusy,false);assert.equal(searches,1)
     assert.equal(current(),false)
     resolveExtraction(late);await pending
-    assert.equal(ctx.photo,original);assert.equal(ctx.step,2);assert.equal(searches,1)
+    assert.equal(ctx.photo,original);assert.equal(ctx.step,3);assert.equal(searches,1)
 })
 
 function referenceSearch() {
     const requests=[]
     const component=new Function('normalizeCatalog','searchCatalogPage',script)(payload=>payload.cards,searchCatalogPage)
-    const ctx={...component.data(),step:2,photo:{},$refs:{dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn(),$axios:{get:(url,options)=>new Promise((resolve,reject)=>requests.push({url,...options,resolve,reject}))}}
+    const ctx={...component.data(),step:3,registrationMode:'pokemon',photo:{},$refs:{file:{value:''},dialog:{open:true,querySelector:()=>null}},$nextTick:fn=>fn(),$axios:{get:(url,options)=>new Promise((resolve,reject)=>requests.push({url,...options,resolve,reject}))}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.draw=()=>{};ctx.stopCamera=()=>{}
     return {ctx,requests}
@@ -368,7 +385,7 @@ test('leaving or changing the photo clears API search and ignores its delayed re
     assert.equal(requests[0].signal.aborted,true)
     requests[0].resolve({data:{cards:[{id:'stale'}],hasMore:true,nextOffset:12}});await old
     assert.deepEqual(ctx.referenceCards,[]);assert.equal(ctx.referenceQuery,'');assert.equal(ctx.referenceSearching,false)
-    ctx.step=2;ctx.referenceQuery='피카츄';const current=ctx.searchReferences(true)
+    ctx.step=3;ctx.referenceQuery='피카츄';const current=ctx.searchReferences(true)
     ctx.invalidate();assert.equal(requests[1].signal.aborted,true)
     requests[1].resolve({data:{cards:[],pending:true}});await current
     assert.equal(requests.length,2);assert.equal(ctx.referenceHasMore,false)
@@ -391,7 +408,7 @@ test('choosing an API result compares the cropped upload and only accepts that i
     const upload={toDataURL:()=> 'upload photo'},selected={id:'tcgdex:ja:SV1a-004',name:'ニャオハ',image:'/reference'}
     let args,result=[{id:'other',name:'Another'},selected]
     const component=new Function('matchCatalog','rankImages',script)(async(...values)=>{args=values;return result},()=>{})
-    const ctx={...component.data(),step:2,$refs:{dialog:{open:true}}}
+    const ctx={...component.data(),step:3,$refs:{dialog:{open:true}}}
     for(const [name,fn] of Object.entries(component.methods))ctx[name]=fn.bind(ctx)
     ctx.cropped=()=>upload
     await ctx.findCatalogCard(selected.id)
@@ -407,7 +424,7 @@ test('registration search renders source metadata and cannot compare a metadata-
     const component=new Function(script)()
     component.render=new Function('Vue',compile(parsed.descriptor.template.content,{mode:'function',prefixIdentifiers:true}).code)(Vue)
     const initial=component.data
-    component.data=()=>({...initial(),step:2,referenceCards:[{id:'1',name:'로젤리아',clue:'SV5K · 001 · ko',image:null,source:'https://tcgdex.net'}]})
+    component.data=()=>({...initial(),step:3,referenceCards:[{id:'1',name:'로젤리아',clue:'SV5K · 001 · ko',image:null,source:'https://tcgdex.net'}]})
     const html=await renderToString(Vue.createSSRApp(component))
     assert.match(html,/로젤리아/);assert.match(html,/기준 이미지 없음 · 카드 정보만 제공/)
     assert.match(html,/<button type="button" disabled>이 카드와 사진 비교<\/button>/)
@@ -438,7 +455,7 @@ test('photo registration goes straight to the edited preview and skips catalog s
     ctx.cropped=()=>({toDataURL:()=> 'data:image/jpeg;base64,edited'})
     ctx.$nextTick=()=>{}
     ctx.findCatalogCard=()=>assert.fail('Photo registration must not search the catalog')
-    ctx.goStep(2)
+    ctx.goStep(3)
     assert.equal(ctx.scanPreview,'data:image/jpeg;base64,edited')
     assert.equal(ctx.selectedImage,'scan')
 })

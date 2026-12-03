@@ -8,7 +8,7 @@ const source=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),
 const {normalizeTheme,binderStacks,imageLayerStyle,coverStyle}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3ioAAAAASUVORK5CYII='
 const parsed=parse(await readFile(new URL('../src/components/pocketbook/BinderEditor.vue',import.meta.url),'utf8'))
-const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}; return')
+const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}, BinderCover = {}; return')
 const layoutCss=(await readFile(new URL('../src/assets/pocketbook/style.css',import.meta.url),'utf8')).replace(/\s+/g,' ')
 const binderCss=(await readFile(new URL('../src/assets/pocketbook/binders.css',import.meta.url),'utf8')).replace(/\s+/g,' ')
 const motionCss=(await readFile(new URL('../src/assets/pocketbook/book-motion.css',import.meta.url),'utf8')).replace(/\s+/g,' ')
@@ -42,7 +42,8 @@ test('the app uses one neutral background and quiet one-pixel boundaries',()=>{
 test('binder shelf uses the bookshelf view without view switches',()=>{
     assert.match(accountNav,/height:48px/)
     assert.doesNotMatch(viewSource,/<Teleport to="#accountBinderSlot">/)
-    assert.match(viewSource,/class="binder-shelf shelf-spines"/)
+    assert.match(viewSource,/class="champion-binders"/)
+    assert.match(viewSource,/class="mini-binder"/)
     assert.doesNotMatch(viewSource,/aria-label="바인더 표시 방식"/)
     assert.match(viewSource,/book-side-prev/)
     assert.match(viewSource,/book-side-next/)
@@ -118,4 +119,22 @@ test('editor supports bounded photo uploads, position and rotation controls with
     ctx.photoDrag=0;component.methods.photoMove.call(ctx,{clientX:40,clientY:210},0)
     assert.equal(ctx.theme.imageLayers[0].x,20);assert.equal(ctx.theme.imageLayers[0].y,70)
     assert.equal(ctx.theme.imageLayers[0].src,original)
+})
+
+test('workshop tab changes preserve the edited binder title, decoration and supported pocket layout on save',()=>{
+    const component=new Function('normalizeTheme','STICKERS','coverStyle','contrastColor','fileImage','imageLayerStyle',script)(normalizeTheme,[],coverStyle,()=>'',async()=>({toDataURL:()=>image}),imageLayerStyle)
+    const saved=[]
+    const input={validity:{valid:true},setCustomValidity(){}}
+    const ctx={...component.data(),$refs:{binderName:input,pageCount:input,dialog:{showModal(){}}},$emit:(name,value)=>saved.push({name,value})}
+    const binder={id:'kept-binder',name:'나의 작은 컬렉션',cols:3,rows:2,pages:Array.from({length:8},()=>Array(9).fill(null)),theme:normalizeTheme({font:'serif',cover:'#b29dc9',stickers:[{symbol:'⭐',x:22,y:31}],imageLayers:[{src:image,x:41,y:63,width:42,rotation:17,frame:'round'}]})}
+    component.methods.open.call(ctx,binder)
+    for(const tab of ['style','decorate','basic'])ctx.activeTab=tab
+    component.methods.submit.call(ctx)
+    const result=saved.find(event=>event.name==='save').value
+    assert.equal(result.id,binder.id)
+    assert.equal(result.name,binder.name)
+    assert.equal(result.layout,'3,2')
+    assert.equal(result.pageCount,8)
+    assert.deepEqual(result.theme,binder.theme)
+    assert.notEqual(ctx.theme,binder.theme)
 })

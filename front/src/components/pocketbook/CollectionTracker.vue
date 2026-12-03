@@ -1,7 +1,7 @@
 <template>
     <dialog ref="dialog" class="collection-tracker" aria-labelledby="tracker-title" @close="onClosed">
         <header class="dialog-heading">
-            <div><p class="eyebrow">MY COLLECTION</p><h2 id="tracker-title">수집 관리</h2></div>
+            <div><p class="eyebrow">MY COLLECTION · TRAINER LOG</p><h2 id="tracker-title">수집 관리</h2></div>
             <button type="button" @click="finish">닫기</button>
         </header>
         <div class="tracker-body">

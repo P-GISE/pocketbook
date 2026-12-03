@@ -1,0 +1,188 @@
+{
+  "captureSha256": "fdb6b9ed2a469049cbf1c4b6b0fbad813c85522823ebaf40adae82ce6af30222",
+  "capturePath": "pb-demand-20261201/evidence/api-captures/response-3.json",
+  "fixtures": [
+    {
+      "native": [
+        {
+          "key": "tcgdex:en:bw10-100",
+          "name": "Palkia-EX",
+          "total": "101",
+          "finish": "h",
+          "number": "100",
+          "setCode": "bw10",
+          "setName": "Plasma Blast",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "025b5587f0529423b538731ac846e7e7117a60e993621f8eb51cba9d7e71ea5a",
+          "providerProductId": "87916"
+        }
+      ],
+      "set": {
+        "name": "Plasma Blast",
+        "set_id": "1370",
+        "language": "eng",
+        "set_code": "PLB",
+        "card_count": 105,
+        "number_count": 105,
+        "release_date": "14th August, 2013",
+        "sealed_count": 7
+      },
+      "card": {
+        "id": "pk_69cb591d279aaa41e4b48f9be2faffd4a1a9b2b00204fc9ae88d23a7d016cdee885f4514ce8cc65f04d1db0c919e",
+        "card_info": {
+          "name": "Palkia EX (Team Plasma) (100 Full Art)",
+          "clean_name": "Palkia EX Team Plasma 100 Full Art",
+          "set_name": "Plasma Blast",
+          "set_code": "PLB",
+          "set_id": "1370",
+          "card_number": "100/101",
+          "rarity": "Ultra Rare",
+          "card_type": "Dragon",
+          "product_type": "card",
+          "variants": [
+            "Holofoil"
+          ],
+          "hp": "180.0",
+          "stage": "Basic",
+          "card_text": null,
+          "attacks": [
+            "[3] Strafe (50) You may switch this Pokemon with 1 of your Benched Pokemon.",
+            "[2GW] Dimension Heal (80) Heal from this Pokemon 20 damage for each Plasma Energy attached to this Pokemon."
+          ],
+          "weakness": "Ox2",
+          "resistance": null,
+          "retreat_cost": "2.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/87916"
+        },
+        "cardmarket": {
+          "product_name": "Palkia EX",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Plasma-Blast/Palkia-EX-PLB100"
+        }
+      }
+    },
+    {
+      "native": [
+        {
+          "key": "tcgdex:en:bw10-13",
+          "name": "Volcarona",
+          "total": "101",
+          "finish": "n",
+          "number": "13",
+          "setCode": "bw10",
+          "setName": "Plasma Blast",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "b978c30ab17f5d0e92028ff6104e344a0a5d759ca64a00175a9c8912ea93e44e",
+          "providerProductId": "90405"
+        },
+        {
+          "key": "tcgdex:en:bw10-13",
+          "name": "Volcarona",
+          "total": "101",
+          "finish": "r",
+          "number": "13",
+          "setCode": "bw10",
+          "setName": "Plasma Blast",
+          "language": "en",
+          "provider": "TCGplayer",
+          "sourceSha256": "b978c30ab17f5d0e92028ff6104e344a0a5d759ca64a00175a9c8912ea93e44e",
+          "providerProductId": "90405"
+        }
+      ],
+      "set": {
+        "name": "Plasma Blast",
+        "set_id": "1370",
+        "language": "eng",
+        "set_code": "PLB",
+        "card_count": 105,
+        "number_count": 105,
+        "release_date": "14th August, 2013",
+        "sealed_count": 7
+      },
+      "card": {
+        "id": "pk_02661cb6edbb1526c37d731f5c6a414d972b0c0c18329b7f9b3a00756f7b6a44d8fbc7f22d40e631599db8544f",
+        "card_info": {
+          "name": "Volcarona (Team Plasma)",
+          "clean_name": "Volcarona Team Plasma",
+          "set_name": "Plasma Blast",
+          "set_code": "PLB",
+          "set_id": "1370",
+          "card_number": "13/101",
+          "rarity": "Rare",
+          "card_type": "Fire",
+          "product_type": "card",
+          "variants": [
+            "Normal",
+            "Reverse Holofoil"
+          ],
+          "hp": "100.0",
+          "stage": "Stage 1",
+          "card_text": null,
+          "attacks": [
+            "[1] Solar Transporter - Reveal the top 5 cards of your deck and put all Team Plasma cards you find there into your hand.  Discard the other cards.",
+            "[1RR] Leech Life (50) Heal from this Pokemon the same amount of damage you did to the Defending Pokemon."
+          ],
+          "weakness": "Wx2",
+          "resistance": null,
+          "retreat_cost": "1.0",
+          "languages": {
+            "en": [
+              "data",
+              "image"
+            ],
+            "de": [
+              "data",
+              "image"
+            ],
+            "fr": [
+              "data",
+              "image"
+            ],
+            "it": [
+              "data",
+              "image"
+            ],
+            "pt": [
+              "data",
+              "image"
+            ]
+          }
+        },
+        "images": {
+          "languages": [
+            "en",
+            "de",
+            "fr",
+            "it",
+            "pt"
+          ]
+        },
+        "tcgplayer": {
+          "prices": [],
+          "url": "https://www.tcgplayer.com/product/90405"
+        },
+        "cardmarket": {
+          "product_name": "Volcarona",
+          "prices": [],
+          "product_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Plasma-Blast/Volcarona-PLB13"
+        }
+      }
+    }
+  ]
+}

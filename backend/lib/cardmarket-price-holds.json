@@ -1,0 +1,380 @@
+[
+  {
+    "key": "tcgdex:en:pl2-1",
+    "productId": 278570,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Fan Rotom Lv.46 [Fan Shift | Spin Storm | Air Slash]",
+    "expectedExpansionId": 1563,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:pl2-2",
+    "productId": 278569,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Frost Rotom Lv.46 [Frost Shift | Hail | Crushing Ice]",
+    "expectedExpansionId": 1563,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:pl2-3",
+    "productId": 278572,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Heat Rotom Lv.46 [Heat Shift | Warm Up | Heat Burn]",
+    "expectedExpansionId": 1563,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:pl2-4",
+    "productId": 278571,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Mow Rotom Lv.46 [Mow Shift | Slash | Mow Down]",
+    "expectedExpansionId": 1563,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:pl2-6",
+    "productId": 278574,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Charon's Choice",
+    "expectedExpansionId": 1563,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:pl3-7",
+    "productId": 278689,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Milotic Lv.52 [Aqua Mirage | Dwindling Wave]",
+    "expectedExpansionId": 1564,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:pl3-8",
+    "productId": 278690,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Relicanth Lv.39 [Deep Sea Pressure | Aqua Wave]",
+    "expectedExpansionId": 1564,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:pl3-9",
+    "productId": 278691,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Yanma Lv.22 [Sonicboom | Baton Pass]",
+    "expectedExpansionId": 1564,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:tk-sm-r-2",
+    "productId": 297233,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fighting Energy",
+    "expectedExpansionId": 1758,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:tk-sm-r-3",
+    "productId": 297234,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fighting Energy",
+    "expectedExpansionId": 1758,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:tk-sm-r-6",
+    "productId": 297236,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fighting Energy",
+    "expectedExpansionId": 1758,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:tk-sm-r-7",
+    "productId": 297237,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fighting Energy",
+    "expectedExpansionId": 1758,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:tk-sm-r-8",
+    "productId": 297238,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fighting Energy",
+    "expectedExpansionId": 1758,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:tk-sm-r-9",
+    "productId": 297239,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fighting Energy",
+    "expectedExpansionId": 1758,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:tk-sm-r-10",
+    "productId": 297240,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fighting Energy",
+    "expectedExpansionId": 1758,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:tk-sm-r-17",
+    "productId": 297248,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fighting Energy",
+    "expectedExpansionId": 1758,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:tk-sm-r-20",
+    "productId": 297249,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fighting Energy",
+    "expectedExpansionId": 1758,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:tk-sm-r-24",
+    "productId": 297250,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fighting Energy",
+    "expectedExpansionId": 1758,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:tk-sm-r-26",
+    "productId": 297251,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fighting Energy",
+    "expectedExpansionId": 1758,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:tk-sm-r-28",
+    "productId": 297252,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fighting Energy",
+    "expectedExpansionId": 1758,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:ja:SM4A-002",
+    "productId": 560247,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Beedrill [Sudden Sting | Sharp Sting]",
+    "expectedExpansionId": 3921,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:ja:SM4A-003",
+    "productId": 560248,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Kakuna [Multiply]",
+    "expectedExpansionId": 3921,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:ja:SM12a-011",
+    "productId": 543446,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Bounsweet [Splash | Spinning Attack]",
+    "expectedExpansionId": 3776,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:ja:SM12a-012",
+    "productId": 543451,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Shaymin ◇ [Flower Storm | Prism]",
+    "expectedExpansionId": 3776,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:ja:S11-047",
+    "productId": 667922,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Slurpuff [Draining Kiss | Magical Shot]",
+    "expectedExpansionId": 5094,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:ja:S11-048",
+    "productId": 667923,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Swirlix [Flop | Tackle]",
+    "expectedExpansionId": 5094,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:ja:S5R-061",
+    "productId": 533877,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Fan of Waves",
+    "expectedExpansionId": 3697,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:ja:S5R-065",
+    "productId": 533897,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Rapid Strike Scroll of Swirls",
+    "expectedExpansionId": 3697,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:ja:S5R-067",
+    "productId": 533907,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Rapid Strike Style Mustard",
+    "expectedExpansionId": 3697,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:ja:S5R-079",
+    "productId": 538703,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Korrina's Motivation",
+    "expectedExpansionId": 3697,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:ja:S5R-086",
+    "productId": 538738,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Korrina's Motivation",
+    "expectedExpansionId": 3697,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:en:ex4-94",
+    "productId": 275871,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Aerodactyl ex [Primal Lock | Supersonic | Wing Attack]",
+    "expectedExpansionId": 1540,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:ex4-95",
+    "productId": 275872,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Aggron ex [Rend | Metal Surge]",
+    "expectedExpansionId": 1540,
+    "reason": "confirmed_different_label"
+  },
+  {
+    "key": "tcgdex:en:me06-090",
+    "productId": 918918,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Adventuring Lantern",
+    "expectedExpansionId": 6704,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:en:me06-090",
+    "productId": 918918,
+    "finish": "r",
+    "field": "trend-holo",
+    "expectedProductName": "Adventuring Lantern",
+    "expectedExpansionId": 6704,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:en:me06-094",
+    "productId": 918923,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Legendary Lava Tube [Left]",
+    "expectedExpansionId": 6704,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:en:me06-095",
+    "productId": 918924,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Legendary Lava Tube [Right]",
+    "expectedExpansionId": 6704,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:en:me06-098",
+    "productId": 918928,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Legendary Marine Trench [Left]",
+    "expectedExpansionId": 6704,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:en:me06-099",
+    "productId": 918929,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Legendary Marine Trench [Right]",
+    "expectedExpansionId": 6704,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:en:me06-101",
+    "productId": 918932,
+    "finish": "n",
+    "field": "trend",
+    "expectedProductName": "Delicious Onigiri",
+    "expectedExpansionId": 6704,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:en:me06-101",
+    "productId": 918932,
+    "finish": "r",
+    "field": "trend-holo",
+    "expectedProductName": "Delicious Onigiri",
+    "expectedExpansionId": 6704,
+    "reason": "unclassified_translation_pending_primary_image"
+  },
+  {
+    "key": "tcgdex:en:me06-126",
+    "productId": 918965,
+    "finish": "h",
+    "field": "trend",
+    "expectedProductName": "Adventuring Lantern",
+    "expectedExpansionId": 6704,
+    "reason": "unclassified_translation_pending_primary_image"
+  }
+]

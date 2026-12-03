@@ -1,0 +1,790 @@
+{
+  "r": {
+    "reference": {
+      "catalogKey": "tcgdex:en:pl4-5",
+      "sourceProductId": "gid://shopify/Product/14648041931124",
+      "sourceVariantId": "gid://shopify/ProductVariant/51741640360308",
+      "handle": "luxray-599-rare-pl4-5-reverse-holo",
+      "title": "Luxray - 5/99 - Rare [pl4-5] [Reverse Holo]",
+      "language": "English",
+      "setName": "Arceus",
+      "cardName": "Luxray",
+      "collectorNumber": "5/99",
+      "printedNumber": "5",
+      "printedTotal": "99",
+      "finish": "Reverse Holo",
+      "finishCode": "r",
+      "rarity": "Rare Holo",
+      "condition": "NM",
+      "currency": "CAD",
+      "canonicalName": "Luxray",
+      "canonicalSetCode": "pl4",
+      "canonicalSetName": "Arceus",
+      "canonicalPrintedNumber": "",
+      "canonicalNativeCollectorNumber": "5",
+      "numberProof": "native localId, literal source collector field, title fraction and catalog listing agree; DB unchanged",
+      "canonicalPrintedTotal": "99",
+      "canonicalVariantCodeProof": [
+        "h",
+        "n",
+        "r"
+      ],
+      "notEditionSpecificOffer": true,
+      "candidateVersion": "184ec89d2d7065cf3419e1f2dd2f68e6005bbc2825bd8ba69a27c728d073e0e9",
+      "editionAmbiguityReview": "literal-plain-cache-20261130T053631Z",
+      "listingNumber": "5",
+      "nativeSnapshotSha": "eb64bf33a3866238e99d0f23192b30c134362f8e644a0ed00252a86248066c8a",
+      "catalogSnapshotSha": "ac6c424108a1286f3d32c67a8a2bd6d83899a1a3df12bfbb55b4a593028a0e7e",
+      "literalPlainProof": {
+        "reviewId": "literal-plain-cache-20261130T053631Z",
+        "approvalBasis": "exact plain metadata; all native and catalog variants have no physical edition qualifiers",
+        "sourceObservedAt": "2026-11-30T05:45:40.451Z",
+        "sourcePageURL": "https://facetofacegames.com/apps/prod-indexer/buy/search/collections/616194015604/pageSize/96/page/192/minimum_sell_price/0.01/withFacets/false/publishedF2FSell/1",
+        "sourcePageSha256": "963c7d003db5d1023c86c91d5f2c1326aaf2b151df962927fbf3030d5dc0900d",
+        "primaryCardPath": "data/Platinum/Arceus/5.ts",
+        "primaryCardSha256": "d68979fbf82ab84e93e2f11fa56ec03454134e1daffd3e24f2817a31fb149445",
+        "primarySetPath": "data/Platinum/Arceus.ts",
+        "primarySetSha256": "3456c7727872bee1b60cfd3c78e52f2eefa580d9faf502db7e3ed3e9a9a2bac4",
+        "nativeVariantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "thirdParty"
+            ]
+          },
+          {
+            "type": "normal",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "thirdParty"
+            ]
+          },
+          {
+            "type": "reverse",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "thirdParty"
+            ]
+          }
+        ],
+        "nativeVariantModel": "typed-array",
+        "nativeLegacyVariantFlags": null,
+        "sourcePhysicalFields": {
+          "PKM_Foil_Option": "Reverse Holo",
+          "PKM_Pokemon_Subtype": [
+            "Stage 2"
+          ],
+          "Finish": "Reverse Holo"
+        },
+        "sourceEdition": [],
+        "sourceVariant": {
+          "id": "gid://shopify/ProductVariant/51741640360308",
+          "selectedOptions": [
+            {
+              "name": "Condition",
+              "value": "NM"
+            }
+          ],
+          "sku": "P-pl4-Luxray-5-NM-RH"
+        },
+        "sizeRule": "published_omitted_size_is_standard",
+        "sourceLanguage": "English",
+        "sourceProductType": "Singles",
+        "sourceGameType": [
+          "Pokémon"
+        ],
+        "sourceAvailability": "Available",
+        "vendorFoilOption": "Reverse Holo",
+        "nativeSourceSha256": "eb64bf33a3866238e99d0f23192b30c134362f8e644a0ed00252a86248066c8a",
+        "catalogSourceSha256": "ac6c424108a1286f3d32c67a8a2bd6d83899a1a3df12bfbb55b4a593028a0e7e"
+      }
+    },
+    "observation": {
+      "product": {
+        "title": "Luxray - 5/99 - Rare [pl4-5] [Reverse Holo]",
+        "handle": "luxray-599-rare-pl4-5-reverse-holo",
+        "body_html": "",
+        "minimum_price": 6.59,
+        "maximum_price": 10.99,
+        "variants": [
+          {
+            "id": "gid://shopify/ProductVariant/51741640360308",
+            "price": 10.99,
+            "compareAtPrice": "10.99",
+            "inventoryQuantity": 0,
+            "sku": "P-pl4-Luxray-5-NM-RH",
+            "selectedOptions": [
+              {
+                "name": "Condition",
+                "value": "NM"
+              }
+            ],
+            "image": {
+              "altText": null,
+              "url": "https://cdn.shopify.com/s/files/1/0574/4692/4324/files/ce88a56659c99e096fc5ebe2f1bceef58c113e93_Asset_PKM_PL4_5_ENG_RH_jpg.jpg?v=1737592385",
+              "width": 600
+            },
+            "translations": [
+              {
+                "locale": "fr",
+                "key": "option1",
+                "value": "NM"
+              }
+            ],
+            "sellPrice": 6
+          },
+          {
+            "id": "gid://shopify/ProductVariant/51741640393076",
+            "price": 6.59,
+            "compareAtPrice": "6.59",
+            "inventoryQuantity": 0,
+            "sku": "P-pl4-Luxray-5-PL-RH",
+            "selectedOptions": [
+              {
+                "name": "Condition",
+                "value": "PL"
+              }
+            ],
+            "image": {
+              "altText": null,
+              "url": "https://cdn.shopify.com/s/files/1/0574/4692/4324/files/ce88a56659c99e096fc5ebe2f1bceef58c113e93_Asset_PKM_PL4_5_ENG_RH_jpg.jpg?v=1737592385",
+              "width": 600
+            },
+            "translations": [
+              {
+                "locale": "fr",
+                "key": "option1",
+                "value": "PL"
+              }
+            ],
+            "sellPrice": 3
+          }
+        ],
+        "media": [
+          {
+            "id": "gid://shopify/MediaImage/51525002854772",
+            "url": "https://cdn.shopify.com/s/files/1/0574/4692/4324/files/ce88a56659c99e096fc5ebe2f1bceef58c113e93_Asset_PKM_PL4_5_ENG_RH_jpg.jpg?v=1737592385",
+            "altText": "",
+            "mediaContentType": "IMAGE"
+          }
+        ],
+        "shopify_created_at": "2025-01-21T19:35:50.000000Z",
+        "product_type": "Singles",
+        "collections": [
+          "gid://shopify/Collection/616194015604",
+          "gid://shopify/Collection/616194048372",
+          "gid://shopify/Collection/620522307956",
+          "gid://shopify/Collection/620807979380",
+          "gid://shopify/Collection/631042179444"
+        ],
+        "Brand": [
+          "Nintendo",
+          "Pokémon"
+        ],
+        "publishedOnlineStore": 1,
+        "publishedF2FSell": 1,
+        "General_Card_Name": "Luxray",
+        "General_Game_Type": [
+          "Pokémon"
+        ],
+        "General_Card_Language": "English",
+        "General_Release_Date": "2009-11-04",
+        "General_ERP_Tab": [
+          "Pokémon"
+        ],
+        "General_ERP_Warehouse_Location": "PKM - Platinum Arceus",
+        "General_PreOrder_Availability": "Available",
+        "PKM_Card_Type": "Pokémon",
+        "PKM_Collector_Number_Set_Total": "5/99",
+        "PKM_Foil_Option": "Reverse Holo",
+        "PKM_Rarity": "Rare Holo",
+        "PKM_Series": "Platinum",
+        "PKM_Pokemon_Subtype": [
+          "Stage 2"
+        ],
+        "PKM_Set": "Arceus",
+        "PKM_Set_Filter": "Arceus",
+        "Saleability_Online_Store": true,
+        "General_Brand": [
+          "Nintendo",
+          "Pokémon"
+        ],
+        "General_Release_Date_Time": "2009-11-04T05:00:00+00:00",
+        "indexedAt": "2026-11-27T06:28:46+00:00",
+        "Card Name": "Luxray",
+        "Card Text": [],
+        "Game Type": [
+          "Pokémon"
+        ],
+        "Language": "English",
+        "Product Color": [],
+        "Release Date": "2009-11-04",
+        "Sealed Product Type": [],
+        "Tab": [
+          "Pokémon"
+        ],
+        "Artist": [],
+        "Type Line": "Pokémon",
+        "Collector Number": "5/99",
+        "Color": [],
+        "Commander": [],
+        "Card Type": [],
+        "Finish": "Reverse Holo",
+        "Mana Cost": [],
+        "Format Legality": [],
+        "Edition": [],
+        "Rarity": "Rare Holo",
+        "Set": "Arceus",
+        "Binder Type": [],
+        "Gamming Supply": [],
+        "Size": [],
+        "Event Format": [],
+        "Event Day": [],
+        "Event Month": [],
+        "Event Location": [],
+        "Event Type": [],
+        "Alternate Art Qualifier": [],
+        "Event Full Weekend": [],
+        "Reserved List": []
+      },
+      "pageSha256": "963c7d003db5d1023c86c91d5f2c1326aaf2b151df962927fbf3030d5dc0900d",
+      "url": "https://facetofacegames.com/apps/prod-indexer/buy/search/collections/616194015604/pageSize/96/page/192/minimum_sell_price/0.01/withFacets/false/publishedF2FSell/1",
+      "payloadSha256": "a65936c680204fb57205173a9e48cad5497713655f149e90a0f71e317e7f806c"
+    }
+  },
+  "h": {
+    "reference": {
+      "catalogKey": "tcgdex:en:pl4-5",
+      "sourceProductId": "gid://shopify/Product/14648042619252",
+      "sourceVariantId": "gid://shopify/ProductVariant/51741642195316",
+      "handle": "luxray-599-rare-pl4-5-holo",
+      "title": "Luxray - 5/99 - Rare [pl4-5] [Holo]",
+      "language": "English",
+      "setName": "Arceus",
+      "cardName": "Luxray",
+      "collectorNumber": "5/99",
+      "printedNumber": "5",
+      "printedTotal": "99",
+      "finish": "Holo",
+      "finishCode": "h",
+      "rarity": "Rare Holo",
+      "condition": "NM",
+      "currency": "CAD",
+      "canonicalName": "Luxray",
+      "canonicalSetCode": "pl4",
+      "canonicalSetName": "Arceus",
+      "canonicalPrintedNumber": "",
+      "canonicalNativeCollectorNumber": "5",
+      "numberProof": "native localId, literal source collector field, title fraction and catalog listing agree; DB unchanged",
+      "canonicalPrintedTotal": "99",
+      "canonicalVariantCodeProof": [
+        "h",
+        "n",
+        "r"
+      ],
+      "notEditionSpecificOffer": true,
+      "candidateVersion": "184ec89d2d7065cf3419e1f2dd2f68e6005bbc2825bd8ba69a27c728d073e0e9",
+      "editionAmbiguityReview": "literal-plain-cache-20261130T053631Z",
+      "listingNumber": "5",
+      "nativeSnapshotSha": "eb64bf33a3866238e99d0f23192b30c134362f8e644a0ed00252a86248066c8a",
+      "catalogSnapshotSha": "ac6c424108a1286f3d32c67a8a2bd6d83899a1a3df12bfbb55b4a593028a0e7e",
+      "literalPlainProof": {
+        "reviewId": "literal-plain-cache-20261130T053631Z",
+        "approvalBasis": "exact plain metadata; all native and catalog variants have no physical edition qualifiers",
+        "sourceObservedAt": "2026-11-30T05:38:36.294Z",
+        "sourcePageURL": "https://facetofacegames.com/apps/prod-indexer/buy/search/collections/616194015604/pageSize/96/page/60/minimum_sell_price/0.01/withFacets/false/publishedF2FSell/1",
+        "sourcePageSha256": "22655d1898a503e768a08195ec8805a628f17cb9fe164d207d07f2e048614b2a",
+        "primaryCardPath": "data/Platinum/Arceus/5.ts",
+        "primaryCardSha256": "d68979fbf82ab84e93e2f11fa56ec03454134e1daffd3e24f2817a31fb149445",
+        "primarySetPath": "data/Platinum/Arceus.ts",
+        "primarySetSha256": "3456c7727872bee1b60cfd3c78e52f2eefa580d9faf502db7e3ed3e9a9a2bac4",
+        "nativeVariantEntries": [
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "thirdParty"
+            ]
+          },
+          {
+            "type": "normal",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "thirdParty"
+            ]
+          },
+          {
+            "type": "reverse",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "thirdParty"
+            ]
+          }
+        ],
+        "nativeVariantModel": "typed-array",
+        "nativeLegacyVariantFlags": null,
+        "sourcePhysicalFields": {
+          "PKM_Foil_Option": "Holo",
+          "PKM_Pokemon_Subtype": [
+            "Stage 2"
+          ],
+          "Finish": "Holo"
+        },
+        "sourceEdition": [],
+        "sourceVariant": {
+          "id": "gid://shopify/ProductVariant/51741642195316",
+          "selectedOptions": [
+            {
+              "name": "Condition",
+              "value": "NM"
+            }
+          ],
+          "sku": "P-pl4-Luxray-5-NM-H"
+        },
+        "sizeRule": "published_omitted_size_is_standard",
+        "sourceLanguage": "English",
+        "sourceProductType": "Singles",
+        "sourceGameType": [
+          "Pokémon"
+        ],
+        "sourceAvailability": "Available",
+        "vendorFoilOption": "Holo",
+        "nativeSourceSha256": "eb64bf33a3866238e99d0f23192b30c134362f8e644a0ed00252a86248066c8a",
+        "catalogSourceSha256": "ac6c424108a1286f3d32c67a8a2bd6d83899a1a3df12bfbb55b4a593028a0e7e"
+      }
+    },
+    "observation": {
+      "product": {
+        "title": "Luxray - 5/99 - Rare [pl4-5] [Holo]",
+        "handle": "luxray-599-rare-pl4-5-holo",
+        "body_html": "",
+        "minimum_price": 6.47,
+        "maximum_price": 10.79,
+        "variants": [
+          {
+            "id": "gid://shopify/ProductVariant/51741642195316",
+            "price": 10.79,
+            "compareAtPrice": "11.99",
+            "inventoryQuantity": 3,
+            "sku": "P-pl4-Luxray-5-NM-H",
+            "selectedOptions": [
+              {
+                "name": "Condition",
+                "value": "NM"
+              }
+            ],
+            "image": {
+              "altText": null,
+              "url": "https://cdn.shopify.com/s/files/1/0574/4692/4324/files/36adb92e72bd520a38fa9e5f928f6baab08c357e_Asset_PKM_PL4_5_ENG_H_jpg.jpg?v=1737592393",
+              "width": 600
+            },
+            "translations": [
+              {
+                "locale": "fr",
+                "key": "option1",
+                "value": "NM"
+              }
+            ],
+            "sellPrice": 0.6
+          },
+          {
+            "id": "gid://shopify/ProductVariant/51741642228084",
+            "price": 6.47,
+            "compareAtPrice": "7.19",
+            "inventoryQuantity": 1,
+            "sku": "P-pl4-Luxray-5-PL-H",
+            "selectedOptions": [
+              {
+                "name": "Condition",
+                "value": "PL"
+              }
+            ],
+            "image": {
+              "altText": null,
+              "url": "https://cdn.shopify.com/s/files/1/0574/4692/4324/files/36adb92e72bd520a38fa9e5f928f6baab08c357e_Asset_PKM_PL4_5_ENG_H_jpg.jpg?v=1737592393",
+              "width": 600
+            },
+            "translations": [
+              {
+                "locale": "fr",
+                "key": "option1",
+                "value": "PL"
+              }
+            ],
+            "sellPrice": 0.3
+          }
+        ],
+        "media": [
+          {
+            "id": "gid://shopify/MediaImage/51525005214068",
+            "url": "https://cdn.shopify.com/s/files/1/0574/4692/4324/files/36adb92e72bd520a38fa9e5f928f6baab08c357e_Asset_PKM_PL4_5_ENG_H_jpg.jpg?v=1737592393",
+            "altText": "",
+            "mediaContentType": "IMAGE"
+          }
+        ],
+        "shopify_created_at": "2025-01-21T19:35:50.000000Z",
+        "product_type": "Singles",
+        "collections": [
+          "gid://shopify/Collection/616194015604",
+          "gid://shopify/Collection/616194048372",
+          "gid://shopify/Collection/620522307956",
+          "gid://shopify/Collection/620807979380",
+          "gid://shopify/Collection/631042179444",
+          "gid://shopify/Collection/648671920500",
+          "gid://shopify/Collection/648671986036"
+        ],
+        "Brand": [
+          "Nintendo",
+          "Pokémon"
+        ],
+        "publishedOnlineStore": 1,
+        "publishedF2FSell": 1,
+        "General_Card_Name": "Luxray",
+        "General_Game_Type": [
+          "Pokémon"
+        ],
+        "General_Card_Language": "English",
+        "General_Release_Date": "2009-11-04",
+        "General_ERP_Tab": [
+          "Pokémon"
+        ],
+        "General_ERP_Warehouse_Location": "PKM - Platinum Arceus",
+        "General_PreOrder_Availability": "Available",
+        "PKM_Card_Type": "Pokémon",
+        "PKM_Collector_Number_Set_Total": "5/99",
+        "PKM_Foil_Option": "Holo",
+        "PKM_Rarity": "Rare Holo",
+        "PKM_Series": "Platinum",
+        "PKM_Pokemon_Subtype": [
+          "Stage 2"
+        ],
+        "PKM_Set": "Arceus",
+        "PKM_Set_Filter": "Arceus",
+        "Saleability_Online_Store": true,
+        "General_Brand": [
+          "Nintendo",
+          "Pokémon"
+        ],
+        "General_Release_Date_Time": "2009-11-04T05:00:00+00:00",
+        "indexedAt": "2026-11-28T00:29:33+00:00",
+        "Card Name": "Luxray",
+        "Card Text": [],
+        "Game Type": [
+          "Pokémon"
+        ],
+        "Language": "English",
+        "Product Color": [],
+        "Release Date": "2009-11-04",
+        "Sealed Product Type": [],
+        "Tab": [
+          "Pokémon"
+        ],
+        "Artist": [],
+        "Type Line": "Pokémon",
+        "Collector Number": "5/99",
+        "Color": [],
+        "Commander": [],
+        "Card Type": [],
+        "Finish": "Holo",
+        "Mana Cost": [],
+        "Format Legality": [],
+        "Edition": [],
+        "Rarity": "Rare Holo",
+        "Set": "Arceus",
+        "Binder Type": [],
+        "Gamming Supply": [],
+        "Size": [],
+        "Event Format": [],
+        "Event Day": [],
+        "Event Month": [],
+        "Event Location": [],
+        "Event Type": [],
+        "Alternate Art Qualifier": [],
+        "Event Full Weekend": [],
+        "Reserved List": []
+      },
+      "pageSha256": "22655d1898a503e768a08195ec8805a628f17cb9fe164d207d07f2e048614b2a",
+      "url": "https://facetofacegames.com/apps/prod-indexer/buy/search/collections/616194015604/pageSize/96/page/60/minimum_sell_price/0.01/withFacets/false/publishedF2FSell/1",
+      "payloadSha256": "1251987e8cdd6c74c93f4f42c0dbf5fee7782bb84fff0333455b0b4bc22cd2ca"
+    }
+  },
+  "n": {
+    "reference": {
+      "catalogKey": "tcgdex:en:pop1-1",
+      "sourceProductId": "gid://shopify/Product/14648044913012",
+      "sourceVariantId": "gid://shopify/ProductVariant/51741645930868",
+      "handle": "blaziken-117-rare-pop1-1-non-holo",
+      "title": "Blaziken - 1/17 - Rare [pop1-1] [Non-Holo]",
+      "language": "English",
+      "setName": "POP Series 1",
+      "cardName": "Blaziken",
+      "collectorNumber": 1,
+      "printedNumber": "1",
+      "printedTotal": "17",
+      "finish": "Non-Holo",
+      "finishCode": "n",
+      "rarity": "Rare",
+      "condition": "NM",
+      "currency": "CAD",
+      "canonicalName": "Blaziken",
+      "canonicalSetCode": "pop1",
+      "canonicalSetName": "POP Series 1",
+      "canonicalPrintedNumber": "",
+      "canonicalNativeCollectorNumber": "1",
+      "numberProof": "native localId, literal source collector field, title fraction and catalog listing agree; DB unchanged",
+      "canonicalPrintedTotal": "17",
+      "canonicalVariantCodeProof": [
+        "n",
+        "h"
+      ],
+      "notEditionSpecificOffer": true,
+      "candidateVersion": "184ec89d2d7065cf3419e1f2dd2f68e6005bbc2825bd8ba69a27c728d073e0e9",
+      "editionAmbiguityReview": "literal-plain-cache-20261130T053631Z",
+      "listingNumber": "1",
+      "nativeSnapshotSha": "eb64bf33a3866238e99d0f23192b30c134362f8e644a0ed00252a86248066c8a",
+      "catalogSnapshotSha": "ac6c424108a1286f3d32c67a8a2bd6d83899a1a3df12bfbb55b4a593028a0e7e",
+      "literalPlainProof": {
+        "reviewId": "literal-plain-cache-20261130T053631Z",
+        "approvalBasis": "exact plain metadata; all native and catalog variants have no physical edition qualifiers",
+        "sourceObservedAt": "2026-11-30T05:46:34.389Z",
+        "sourcePageURL": "https://facetofacegames.com/apps/prod-indexer/buy/search/collections/616194015604/pageSize/96/page/219/minimum_sell_price/0.01/withFacets/false/publishedF2FSell/1",
+        "sourcePageSha256": "0e5db1a1b7e6218c17fb8a235d3bf475bbc779a3d38094b83fdfedb207a63603",
+        "primaryCardPath": "data/POP/POP Series 1/1.ts",
+        "primaryCardSha256": "c6cdd6ca165b5a11647d80fe1a9341a64bd95a11f61fee679c3e9172e44f9092",
+        "primarySetPath": "data/POP/POP Series 1.ts",
+        "primarySetSha256": "5f96770207fb27750e19f6bed3080ea8bf23fe190d878019edd5dc5b5a83b2f1",
+        "nativeVariantEntries": [
+          {
+            "type": "normal",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "thirdParty"
+            ]
+          },
+          {
+            "type": "holo",
+            "size": null,
+            "stampLiteral": null,
+            "foilLiteral": null,
+            "subtypeLiteral": null,
+            "propertyKeys": [
+              "type",
+              "thirdParty"
+            ]
+          }
+        ],
+        "nativeVariantModel": "typed-array",
+        "nativeLegacyVariantFlags": null,
+        "sourcePhysicalFields": {
+          "PKM_Foil_Option": "Non-Holo",
+          "PKM_Pokemon_Subtype": [
+            "Stage 2"
+          ],
+          "Finish": "Non-Holo"
+        },
+        "sourceEdition": [],
+        "sourceVariant": {
+          "id": "gid://shopify/ProductVariant/51741645930868",
+          "selectedOptions": [
+            {
+              "name": "Condition",
+              "value": "NM"
+            }
+          ],
+          "sku": "P-pop1-Blaziken-1-NM-NH"
+        },
+        "sizeRule": "published_omitted_size_is_standard",
+        "sourceLanguage": "English",
+        "sourceProductType": "Singles",
+        "sourceGameType": [
+          "Pokémon"
+        ],
+        "sourceAvailability": "Available",
+        "vendorFoilOption": "Non-Holo",
+        "nativeSourceSha256": "eb64bf33a3866238e99d0f23192b30c134362f8e644a0ed00252a86248066c8a",
+        "catalogSourceSha256": "ac6c424108a1286f3d32c67a8a2bd6d83899a1a3df12bfbb55b4a593028a0e7e"
+      }
+    },
+    "observation": {
+      "product": {
+        "title": "Blaziken - 1/17 - Rare [pop1-1] [Non-Holo]",
+        "handle": "blaziken-117-rare-pop1-1-non-holo",
+        "body_html": "",
+        "minimum_price": 22.39,
+        "maximum_price": 31.99,
+        "variants": [
+          {
+            "id": "gid://shopify/ProductVariant/51741645930868",
+            "price": 31.99,
+            "compareAtPrice": "31.99",
+            "inventoryQuantity": 0,
+            "sku": "P-pop1-Blaziken-1-NM-NH",
+            "selectedOptions": [
+              {
+                "name": "Condition",
+                "value": "NM"
+              }
+            ],
+            "image": {
+              "altText": null,
+              "url": "https://cdn.shopify.com/s/files/1/0574/4692/4324/files/5959434461f71783edaf9a1eb6f7c629a7793a7c_Asset_PKM_POP1_1_ENG_NH_jpg.jpg?v=1737592409",
+              "width": 600
+            },
+            "translations": [
+              {
+                "locale": "fr",
+                "key": "option1",
+                "value": "NM"
+              }
+            ],
+            "sellPrice": 19
+          },
+          {
+            "id": "gid://shopify/ProductVariant/51741645963636",
+            "price": 22.39,
+            "compareAtPrice": "22.39",
+            "inventoryQuantity": 0,
+            "sku": "P-pop1-Blaziken-1-PL-NH",
+            "selectedOptions": [
+              {
+                "name": "Condition",
+                "value": "PL"
+              }
+            ],
+            "image": {
+              "altText": null,
+              "url": "https://cdn.shopify.com/s/files/1/0574/4692/4324/files/5959434461f71783edaf9a1eb6f7c629a7793a7c_Asset_PKM_POP1_1_ENG_NH_jpg.jpg?v=1737592409",
+              "width": 600
+            },
+            "translations": [
+              {
+                "locale": "fr",
+                "key": "option1",
+                "value": "PL"
+              }
+            ],
+            "sellPrice": 11.4
+          }
+        ],
+        "media": [
+          {
+            "id": "gid://shopify/MediaImage/51525009047924",
+            "url": "https://cdn.shopify.com/s/files/1/0574/4692/4324/files/5959434461f71783edaf9a1eb6f7c629a7793a7c_Asset_PKM_POP1_1_ENG_NH_jpg.jpg?v=1737592409",
+            "altText": "",
+            "mediaContentType": "IMAGE"
+          }
+        ],
+        "shopify_created_at": "2025-01-21T19:36:04.000000Z",
+        "product_type": "Singles",
+        "collections": [
+          "gid://shopify/Collection/616194015604",
+          "gid://shopify/Collection/616194048372",
+          "gid://shopify/Collection/620522307956",
+          "gid://shopify/Collection/620807979380",
+          "gid://shopify/Collection/631042179444"
+        ],
+        "Brand": [
+          "Nintendo",
+          "Pokémon"
+        ],
+        "publishedOnlineStore": 1,
+        "publishedF2FSell": 1,
+        "General_Card_Name": "Blaziken",
+        "General_Game_Type": [
+          "Pokémon"
+        ],
+        "General_Card_Language": "English",
+        "General_Release_Date": "2004-09-01",
+        "General_ERP_Tab": [
+          "Pokémon"
+        ],
+        "General_ERP_Warehouse_Location": "PKM - Promotional Cards",
+        "General_PreOrder_Availability": "Available",
+        "PKM_Card_Type": "Pokémon",
+        "PKM_Collector_Number_Set_Total": 1,
+        "PKM_Foil_Option": "Non-Holo",
+        "PKM_Rarity": "Rare",
+        "PKM_Series": "POP",
+        "PKM_Pokemon_Subtype": [
+          "Stage 2"
+        ],
+        "PKM_Set": "POP Series 1",
+        "PKM_Set_Filter": "POP Series 1",
+        "Saleability_Online_Store": true,
+        "General_Brand": [
+          "Nintendo",
+          "Pokémon"
+        ],
+        "General_Release_Date_Time": "2004-09-01T04:00:00+00:00",
+        "indexedAt": "2026-11-27T06:28:46+00:00",
+        "Card Name": "Blaziken",
+        "Card Text": [],
+        "Game Type": [
+          "Pokémon"
+        ],
+        "Language": "English",
+        "Product Color": [],
+        "Release Date": "2004-09-01",
+        "Sealed Product Type": [],
+        "Tab": [
+          "Pokémon"
+        ],
+        "Artist": [],
+        "Type Line": "Pokémon",
+        "Collector Number": 1,
+        "Color": [],
+        "Commander": [],
+        "Card Type": [],
+        "Finish": "Non-Holo",
+        "Mana Cost": [],
+        "Format Legality": [],
+        "Edition": [],
+        "Rarity": "Rare",
+        "Set": "POP Series 1",
+        "Binder Type": [],
+        "Gamming Supply": [],
+        "Size": [],
+        "Event Format": [],
+        "Event Day": [],
+        "Event Month": [],
+        "Event Location": [],
+        "Event Type": [],
+        "Alternate Art Qualifier": [],
+        "Event Full Weekend": [],
+        "Reserved List": []
+      },
+      "pageSha256": "0e5db1a1b7e6218c17fb8a235d3bf475bbc779a3d38094b83fdfedb207a63603",
+      "url": "https://facetofacegames.com/apps/prod-indexer/buy/search/collections/616194015604/pageSize/96/page/219/minimum_sell_price/0.01/withFacets/false/publishedF2FSell/1",
+      "payloadSha256": "0c3099663225bf924088707bbf3b2205d0676f12b9829c9e45d9c81e2cd47b47"
+    }
+  }
+}

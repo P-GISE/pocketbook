@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises'
 const source=await readFile(new URL('../src/views/AccountView.vue',import.meta.url),'utf8')
 const communitySource=await readFile(new URL('../src/lib/community-api.js',import.meta.url),'utf8')
 const {communityReturnPath}=await import('data:text/javascript;base64,'+Buffer.from(communitySource).toString('base64'))
-const script=source.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace('export default','return')
+const script=source.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace('export default','const TrainerProfileCard = {}, AdventureLoading = {}, selectCompanions = () => [{},{},{}]; return')
 function accountContext(api,user=null){
     const calls=[],users=[],state={user}
     const component=new Function('accountClient','accountState','refreshAccount','setAccount','communityReturnPath',script)(api,state,()=>{},value=>{state.user=value;users.push(value)},communityReturnPath)
@@ -109,4 +109,23 @@ test('rejected withdrawal keeps the account and route while allowing a clean ret
     assert.match(context.error,/이메일을 정확히/)
     assert.equal(context.deletePassword,'')
     assert.equal(context.busy,false)
+})
+
+test('adventure overlay starts only after successful authentication and ends on routing failure',async()=>{
+    let releaseRoute
+    const route=new Promise((resolve,reject)=>{releaseRoute=reject})
+    const {context}=accountContext({login:async()=>({user:{id:'new'}})})
+    Object.assign(context,{mode:'login',email:'one@example.com',password:'long-test-password'})
+    context.$router.replace=()=>route
+    context.submitAuth()
+    await Promise.resolve();await Promise.resolve()
+    assert.equal(context.enteringCollection,true)
+    releaseRoute(Error('이동 실패'))
+    await context.pending
+    assert.equal(context.enteringCollection,false)
+    assert.equal(context.error,'이동 실패')
+    const failed=accountContext({login:async()=>{throw Error('로그인 실패')}}).context
+    failed.mode='login';failed.submitAuth();await failed.pending
+    assert.equal(failed.enteringCollection,false)
+    assert.equal(failed.error,'로그인 실패')
 })
