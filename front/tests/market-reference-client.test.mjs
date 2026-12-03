@@ -34,6 +34,28 @@ test('no-data, unsupported, rate-limit and unavailable are terminal states',asyn
         assert.equal(calls.length,1);assert.equal(updates.at(-1).status,status)
     }
 })
+
+test('HTTP429 is a terminal rate-limit state even without a JSON response',async()=>{
+    const updates=[],calls=[]
+    await refreshMarketReference({key,ownerId:'owner-a',timeoutMs:80,
+        fetchImpl:async(...args)=>{calls.push(args);return {ok:false,status:429,json:async()=>{throw Error('not JSON')}}},
+        onUpdate:value=>updates.push(value)})
+    assert.equal(calls.length,1)
+    assert.equal(updates.length,1)
+    assert.equal(updates[0].status,'rate_limited')
+    assert.equal(updates[0].key,key)
+    assert.equal(updates[0].grade,'raw')
+    assert.deepEqual(updates[0].quotes,[])
+})
+
+test('HTTP429 from an obsolete owner cannot restore a status message',async()=>{
+    let release,current=true
+    const updates=[]
+    const done=refreshMarketReference({key,ownerId:'owner-a',timeoutMs:80,isCurrent:()=>current,
+        fetchImpl:()=>new Promise(resolve=>{release=resolve}),onUpdate:value=>updates.push(value)})
+    current=false;release({ok:false,status:429,json:async()=>({error:'too many'})});await done
+    assert.deepEqual(updates,[])
+})
 test('failure, malformed identity and hung transport terminate as unavailable',async()=>{
     for(const value of [Error('offline'),result('ready',{key:'another',quotes:[quote]})]){
         const {updates,done}=run([value]);await done;assert.equal(updates.at(-1).status,'unavailable')

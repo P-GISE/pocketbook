@@ -32,6 +32,10 @@ export async function refreshMarketReference({key,ownerId,grade='raw',signal,isC
                 headers:{'Content-Type':'application/json','X-Pocketbook-Request':'1','X-Pocketbook-Account':String(ownerId)},
                 body:method==='POST'?JSON.stringify({key,grade}):undefined
             }),aborted])
+            if(response.status===429) {
+                if(current())onUpdate({key,grade,status:'rate_limited',quotes:[],retryAt:null,checkedAt:null,reason:'request_limit'})
+                return
+            }
             const result=await Promise.race([response.json(),aborted])
             if(!current())return
             if(!response.ok||result?.key!==key||result.grade!==grade||!statuses.has(result.status)||!Array.isArray(result.quotes))throw new Error('invalid response')
