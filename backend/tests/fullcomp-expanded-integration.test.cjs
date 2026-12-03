@@ -1,9 +1,9 @@
 const test=require('node:test'),assert=require('node:assert/strict'),Module=require('node:module'),fs=require('node:fs'),path=require('node:path')
 const base=path.resolve(__dirname,'../lib')
 function load(name,overrides={},suffix=''){
- const file=path.join(base,name),m=new Module(file,module);m.filename=file;m.paths=module.paths.concat(['/app/backend/node_modules'])
+ const file=path.join(base,name),m=new Module(file,module);m.filename=file;m.paths=Module._nodeModulePaths(path.dirname(file))
  overrides={'./foilcity-expanded-offers':{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}},'./totalcards-expanded-offers':{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}},...overrides}; const normal=m.require.bind(m)
- m.require=id=>Object.hasOwn(overrides,id)?overrides[id]:id.endsWith('.json')?{}:id.startsWith('.')?normal(path.join('/app/backend/lib',id)):normal(id)
+ m.require=id=>Object.hasOwn(overrides,id)?overrides[id]:id.endsWith('.json')?{}:normal(id)
  m._compile(fs.readFileSync(file,'utf8')+suffix,file);return m.exports
 }
 const params={key:'tcgdex:ja:S9-001',country:'JP',grade:'raw'}

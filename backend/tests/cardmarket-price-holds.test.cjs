@@ -25,8 +25,8 @@ test('only explicit provider ID/trusted CM URL/raw provider ID prove product; nu
  assert.equal(guard.sanitizeCardmarketCard('123',{prices:[quote(278570)]}).prices.length,1)
 })
 function loadFile(filename,overrides={}){
- const m=new Module(filename,module);m.filename=filename;m.paths=module.paths.concat(['/app/backend/node_modules'])
- const normal=m.require.bind(m);m.require=id=>Object.hasOwn(overrides,id)?overrides[id]:id.startsWith('.')?normal(path.join('/app/backend',filename.includes('/routes/')?'routes':'lib',id)):normal(id)
+ const m=new Module(filename,module);m.filename=filename;m.paths=Module._nodeModulePaths(path.dirname(filename))
+ const normal=m.require.bind(m);m.require=id=>Object.hasOwn(overrides,id)?overrides[id]:normal(id)
  m._compile(fs.readFileSync(filename,'utf8'),filename);return m.exports
 }
 test('actual getRemoteCard post-cache returns CM0 TCGplayer9 both fresh and cached without cache pollution',async()=>{
@@ -39,7 +39,7 @@ test('actual getRemoteCard post-cache returns CM0 TCGplayer9 both fresh and cach
 })
 test('remote and numeric price HTTP endpoints apply final defense with canonical source keys',async()=>{
  const express=require('express'),raw=require('./fixtures/legacy-pl2-1.json')
- const {priceRows}=require('/app/backend/lib/catalog-sync'),{withPurchaseLinks}=require('/app/backend/lib/market-links')
+ const {priceRows}=require('../lib/catalog-sync'),{withPurchaseLinks}=require('../lib/market-links')
  const unsafe=withPurchaseLinks(priceRows(raw).map(({date,...x})=>({...x,observedAt:date.toISOString()})),raw)
  const router=loadFile(path.join(__dirname,'../routes/catalog.js'),{
   '../lib/cardmarket-price-holds':guard,

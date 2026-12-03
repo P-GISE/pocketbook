@@ -1,8 +1,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),Module=require('node:module'),fs=require('node:fs'),path=require('node:path')
 const base=path.resolve(__dirname,'../lib')
 function load(name,overrides={},suffix=''){
- const file=path.join(base,name),m=new Module(file,module);m.filename=file;m.paths=module.paths.concat(['/app/backend/node_modules'])
- const normal=m.require.bind(m);m.require=id=>Object.hasOwn(overrides,id)?overrides[id]:id==='./foilcity-expanded-offers'?{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}}:id==='./totalcards-expanded-offers'?{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}}:id==='./fullcomp-expanded-offers'?{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}}:id==='./mir-purchase-offers'?{has:()=>false,offers:async()=>[],refreshOffers:async()=>{}}:id==='./shiny-offers'?{offers:async()=>[]}:id.endsWith('.json')?{}:id.startsWith('.')?normal(path.join('/app/backend/lib',id)):normal(id)
+ const file=path.join(base,name),m=new Module(file,module);m.filename=file;m.paths=Module._nodeModulePaths(path.dirname(file))
+ const normal=m.require.bind(m);m.require=id=>Object.hasOwn(overrides,id)?overrides[id]:id==='./foilcity-expanded-offers'?{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}}:id==='./totalcards-expanded-offers'?{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}}:id==='./fullcomp-expanded-offers'?{has:()=>false,keys:()=>[],offers:async()=>[],refreshOffers:async()=>{}}:id==='./mir-purchase-offers'?{has:()=>false,offers:async()=>[],refreshOffers:async()=>{}}:id==='./shiny-offers'?{offers:async()=>[]}:id.endsWith('.json')?{}:normal(id)
  m._compile(fs.readFileSync(file,'utf8')+suffix,file);return m.exports
 }
 test('purchase offers concatenates four conditional reference arrays, preserves other response arrays and removes old Hare2 buyback',async()=>{
