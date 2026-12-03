@@ -23,6 +23,7 @@ COPY backend/app.js ./
 COPY backend/bin/ ./bin/
 COPY backend/routes/ ./routes/
 COPY backend/lib/ ./lib/
+COPY backend/data/pokewallet-source-names.json ./data/pokewallet-source-names.json
 COPY backend/scripts/ ./scripts/
 COPY backend/sql/ ./sql/
 COPY scripts/market/pokewallet-collect.cjs scripts/market/pokewallet-ingest-demand.cjs /app/scripts/market/
