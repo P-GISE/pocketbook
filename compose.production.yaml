@@ -14,6 +14,12 @@ services:
       DB_NAME: ${DB_NAME:-cardbook}
       DB_USER: ${DB_USER:-cardbook}
       DB_PASSWORD: ${DB_PASSWORD:-}
+      POCKETBOOK_GRADING_AI_URL: ${POCKETBOOK_GRADING_AI_URL:-}
+      POCKETBOOK_GRADING_AI_MODEL: ${POCKETBOOK_GRADING_AI_MODEL:-}
+      POCKETBOOK_GRADING_AI_VERSION: ${POCKETBOOK_GRADING_AI_VERSION:-}
+      POCKETBOOK_GRADING_AI_SHA256: ${POCKETBOOK_GRADING_AI_SHA256:-}
+    extra_hosts:
+      - "pocketbook-grading-ai:host-gateway"
     ports:
       - "127.0.0.1:${POCKETBOOK_PORT:?Set an unused loopback port}:3000"
     read_only: true

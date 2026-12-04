@@ -1,0 +1,60 @@
+CREATE TABLE IF NOT EXISTS grading_assessments (
+ id CHAR(36) COLLATE "C" PRIMARY KEY,
+ owner_id CHAR(36) COLLATE "C" NOT NULL,
+ card_id VARCHAR(200) COLLATE "C" NOT NULL,
+ card_name VARCHAR(200) NOT NULL,
+ catalog_id VARCHAR(200) COLLATE "C",
+ rule_version VARCHAR(30) COLLATE "C" NOT NULL,
+ dimensions JSONB NOT NULL,
+ proposed_grade VARCHAR(8) NOT NULL,
+ status VARCHAR(16) NOT NULL,
+ revision BIGINT NOT NULL DEFAULT 0,
+ notes TEXT NOT NULL,
+ photos JSONB NOT NULL,
+ training_consent SMALLINT NOT NULL,
+ rights_confirmed_at BIGINT NOT NULL,
+ created_at BIGINT NOT NULL,
+ reviewer_id CHAR(36) COLLATE "C",
+ reviewed_at BIGINT,
+ review_notes TEXT,
+ FOREIGN KEY (owner_id) REFERENCES app_users(id) ON DELETE CASCADE,
+ FOREIGN KEY (reviewer_id) REFERENCES app_users(id) ON DELETE SET NULL
+) ;
+CREATE INDEX IF NOT EXISTS grading_assessment_owner ON grading_assessments(owner_id,created_at);
+CREATE INDEX IF NOT EXISTS grading_assessment_queue ON grading_assessments(status,created_at);
+CREATE TABLE IF NOT EXISTS grading_observations (
+ id CHAR(36) COLLATE "C" PRIMARY KEY,
+ owner_id CHAR(36) COLLATE "C" NOT NULL,
+ buyer_id CHAR(36) COLLATE "C" NOT NULL,
+ conversation_id CHAR(36) COLLATE "C" NOT NULL UNIQUE,
+ assessment_id CHAR(36) COLLATE "C" NOT NULL,
+ card_id VARCHAR(200) COLLATE "C" NOT NULL,
+ card_name VARCHAR(200) NOT NULL,
+ catalog_id VARCHAR(200) COLLATE "C" NOT NULL,
+ rule_version VARCHAR(30) COLLATE "C" NOT NULL,
+ grade VARCHAR(8) NOT NULL,
+ printing VARCHAR(100) COLLATE "C" NOT NULL,
+ language VARCHAR(30) COLLATE "C" NOT NULL,
+ variant VARCHAR(100) COLLATE "C" NOT NULL,
+ amount_minor BIGINT NOT NULL,
+ currency VARCHAR(3) NOT NULL,
+ completed_at BIGINT NOT NULL,
+ status VARCHAR(16) NOT NULL,
+ revision BIGINT NOT NULL DEFAULT 0,
+ notes TEXT NOT NULL,
+ receipt JSONB NOT NULL,
+ receipt_hash CHAR(64) COLLATE "C" NOT NULL UNIQUE,
+ rights_confirmed_at BIGINT NOT NULL,
+ created_at BIGINT NOT NULL,
+ reviewer_id CHAR(36) COLLATE "C",
+ reviewed_at BIGINT,
+ review_notes TEXT,
+ FOREIGN KEY (owner_id) REFERENCES app_users(id) ON DELETE CASCADE,
+ FOREIGN KEY (buyer_id) REFERENCES app_users(id) ON DELETE CASCADE,
+ FOREIGN KEY (conversation_id) REFERENCES card_conversations(id) ON DELETE CASCADE,
+ FOREIGN KEY (assessment_id) REFERENCES grading_assessments(id) ON DELETE CASCADE,
+ FOREIGN KEY (reviewer_id) REFERENCES app_users(id) ON DELETE SET NULL
+) ;
+CREATE INDEX IF NOT EXISTS grading_observation_owner ON grading_observations(owner_id,created_at);
+CREATE INDEX IF NOT EXISTS grading_observation_queue ON grading_observations(status,created_at);
+CREATE INDEX IF NOT EXISTS grading_observation_market ON grading_observations(catalog_id,rule_version,grade,currency,status,completed_at);

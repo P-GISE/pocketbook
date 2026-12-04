@@ -3,9 +3,10 @@ const {getPool}=require('../lib/db')
 const {createAccountStore,SESSION_MS}=require('../lib/account-store')
 const COOKIE='pocketbook_session'
 
-function createAccountRouter({store,collections,community,origins,now=Date.now,limit=30,secure=false,demand}={}) {
+function createAccountRouter({store,collections,community,reviews,origins,now=Date.now,limit=30,secure=false,demand}={}) {
     const router=express.Router(),allowed=new Set(origins),attempts=new Map()
     const token=req=>/(?:^|;\s*)pocketbook_session=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie||'')?.[1]
+    if(reviews)router.use('/grading/reviews',require('./grading-reviews').createGradingReviewsRouter({accounts:store,reviews,origins,tokenForRequest:token}))
     router.use('/grading',require('./grading').createGradingRouter({accounts:store,origins,tokenForRequest:token}))
     if(community)router.use('/community',require('./community').createCommunityRouter({accounts:store,community,origins,tokenForRequest:token}))
     if(demand)router.use('/market-reference',require('./market-reference').createMarketReferenceRouter({accounts:store,demand,origins,tokenForRequest:token,now,limit}))
@@ -75,7 +76,7 @@ function runtimeOptions(env=process.env) {
 let accountRouter
 function accounts(req,res,next) {
     try {
-        if(!accountRouter)accountRouter=createAccountRouter({...runtimeOptions(),community:require('../lib/community-store').createCommunityStore({pool:getPool()}),store:createAccountStore({pool:getPool()}),demand:require('../lib/pokewallet-demand').createDemandService({pool:getPool(),enabled:require('../lib/db').dialect==='postgres'&&process.env.POCKETBOOK_POKEWALLET_ON_DEMAND==='1',keyFile:process.env.POCKETBOOK_POKEWALLET_KEY_FILE}),collections:require('../lib/personal-collections').createCollectionStore({pool:getPool()})})
+        if(!accountRouter)accountRouter=createAccountRouter({...runtimeOptions(),reviews:require('../lib/grading-review-store').createGradingReviewStore({pool:getPool()}),community:require('../lib/community-store').createCommunityStore({pool:getPool()}),store:createAccountStore({pool:getPool()}),demand:require('../lib/pokewallet-demand').createDemandService({pool:getPool(),enabled:require('../lib/db').dialect==='postgres'&&process.env.POCKETBOOK_POKEWALLET_ON_DEMAND==='1',keyFile:process.env.POCKETBOOK_POKEWALLET_KEY_FILE}),collections:require('../lib/personal-collections').createCollectionStore({pool:getPool()})})
         return accountRouter(req,res,next)
     } catch(error) {res.set('Cache-Control','no-store');next(error)}
 }

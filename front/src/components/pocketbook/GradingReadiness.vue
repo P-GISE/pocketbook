@@ -4,7 +4,7 @@
     <dialog ref="dialog" class="grading-dialog" aria-labelledby="grading-title" @cancel.prevent="dismiss" @close="cleanup">
       <header class="grading-heading"><div><p class="grading-eyebrow">내 카드 · 사진 준비</p><h2 id="grading-title">카드 상태 점검</h2></div><button type="button" autofocus @click="dismiss">닫기</button></header>
       <p class="grading-card-name">{{ card?.name }}</p>
-      <div class="grading-notice"><strong>우리만의 등급과 시세를 준비하고 있어요</strong><p>자체 서버에서 사진의 해상도·중복·누락을 점검해요. 아직 스크래치나 손상 상태를 판정하지 않습니다.</p><div class="grading-withheld"><span>자체 등급 <b>산정 보류</b></span><span>자체 시세 <b>산정 보류</b></span></div><p>검증된 손상 모델과 거래 데이터가 준비되면 안내할게요.</p></div>
+      <div class="grading-notice"><strong>AI 분석 전에 사진 파일을 점검해요</strong><p>자체 서버에서 사진의 해상도·중복·누락을 점검해요. 이 점검은 스크래치나 손상 상태를 판정하지 않습니다.</p><div class="grading-withheld"><span>자동 등급 <b>산정 보류</b></span><span>자동 시세 <b>산정 보류</b></span></div><p>사진 속 상태와 참고 등급은 ‘AI 카드 상태 분석’에서 확인할 수 있어요.</p></div>
       <p v-if="!state.user" class="grading-feedback" role="status">사진 점검은 로그인 후 이용할 수 있어요.</p>
       <template v-else>
         <p v-if="loading" role="status">점검 서비스를 확인하고 있어요…</p>

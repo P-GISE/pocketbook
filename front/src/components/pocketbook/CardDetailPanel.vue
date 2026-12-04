@@ -19,6 +19,7 @@
                     <div><dt>메모</dt><dd :class="{ unfilled: !selectedCard.memo }">{{ selectedCard.memo || '미입력' }}</dd></div>
                 </dl>
                 <GradingReadiness :card="selectedCard" />
+                <ManualGrading :card="selectedCard" />
             </div>
             <p v-else>카드를 등록하거나 서랍에서 선택해보세요.</p>
         </div>
@@ -28,6 +29,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 import GradingReadiness from './GradingReadiness.vue'
+import ManualGrading from './ManualGrading.vue'
 
 const props = defineProps({ selectedCard: { type: Object, default: null } })
 defineEmits(['open-detail'])

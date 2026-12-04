@@ -25,7 +25,7 @@ before(async()=>{
     schema='pocketbook_test_'+crypto.randomBytes(8).toString('hex')
     await admin.query('CREATE DATABASE `'+schema+'` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');created=true
     pool=mysql.createPool({...settings,database:schema,connectionLimit:5})
-    for(const file of ['003-accounts.sql','004-personal-collections.sql','005-community.sql'])for(const sql of fs.readFileSync(path.join(__dirname,'../sql',file),'utf8').split(';').map(s=>s.trim()).filter(Boolean))await pool.query(sql)
+    for(const file of ['003-accounts.sql','004-personal-collections.sql','005-community.sql','006-grading-reviews.sql'])for(const sql of fs.readFileSync(path.join(__dirname,'../sql',file),'utf8').split(';').map(s=>s.trim()).filter(Boolean))await pool.query(sql)
 })
 after(async()=>{if(postgres)return postgres.close();if(pool)await pool.end();if(admin){if(created&&/^pocketbook_test_[a-f0-9]{16}$/.test(schema))await admin.query('DROP DATABASE `'+schema+'`');await admin.end()}})
 const password='personal-collection-test-password'
