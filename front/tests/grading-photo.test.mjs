@@ -26,6 +26,14 @@ test('closing or switching account aborts and rejects stale photo results',async
   await assert.rejects(pending,{name:'AbortError'})
   await assert.rejects(client.status(),{name:'AbortError'})
 })
+
+test('proxy HTML errors show actionable Korean guidance instead of parser details',async()=>{
+  for(const status of [413,502]){
+    const client=api.createGradingClient({ownerId:'owner',currentOwner:()=> 'owner',fetcher:async()=>new Response('<html>proxy error</html>',{status})})
+    await assert.rejects(client.photoCheck([]),error=>!(error instanceof SyntaxError)&&/사진|서버/.test(error.message)&&!error.message.includes('<html>'))
+    client.dispose()
+  }
+})
 async function component(){
  const source=await readFile(new URL('../src/components/pocketbook/GradingReadiness.vue',import.meta.url),'utf8')
  const {parse,compileScript,compileTemplate}=require('@vue/compiler-sfc');const {descriptor}=parse(source)

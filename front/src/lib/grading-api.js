@@ -25,7 +25,8 @@ export function createGradingClient({ownerId,currentOwner,fetcher=globalThis.fet
     const timer=setTimeout(()=>controller.abort(),20000)
     try{
       const response=await fetcher('/api/auth/grading'+path,{method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal,headers:{'Content-Type':'application/json','X-Pocketbook-Request':'1','X-Pocketbook-Account':ownerId},...(body?{body:JSON.stringify(body)}:{})})
-      const data=await response.json()
+      let data
+      try{data=await response.json()}catch{throw Error(response.status===413?'사진 요청이 너무 커요. 사진 수나 파일 크기를 줄여 다시 시도해주세요.':'서버 응답을 읽지 못했어요. 잠시 후 다시 시도해주세요.')}
       if(disposed||currentOwner()!==ownerId)throw cancelled()
       if(controller.signal.aborted)throw Error('응답이 지연되고 있어요. 잠시 후 다시 시도해주세요.')
       if(!response.ok)throw Error(data?.error||'사진 점검을 완료하지 못했어요. 다시 시도해주세요.')
