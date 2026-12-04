@@ -39,7 +39,9 @@
 
 ## 추가 정상/손상 후보
 
-추가 정상/손상 후보도 정상 다운로드로 확보했다: [Hansraj Pokemon Card Defect Detection v5](https://universe.roboflow.com/hansraj-kumar/pokemon-card-defect-detection/dataset/5), ZIP176350297바이트,SHA256 `af15c69e41d38fea1544fc8b5f86492abee4ee218d447e02d82fa5de6c2eb79b`. 내부 README는 CC BY4.0이다.4075이미지 중 COCO참조2395개(train2252/valid93/test50),`export/`의 나머지1680개는 라벨이 연결되지 않았다. 라벨11종은 손상 종류와 perfect corner/edge이며 심각도·PB등급이 아니다. 정상 박스는 train2741개지만 제공valid8개/test4개뿐이다. 아직 디코딩/실물 그룹/좌표 감사가 완료되지 않은 추가 후보이며 이번 학습에 섞지 않았다. 미라벨 이미지를 정상으로 간주하거나 프로젝트명 grade-1을 PB정답으로 바꾸지 않는다. 별도 조인 감사 파일과 ZIP을 보관한다.
+**후속 전수 감사 정정:** 아래의 `export/` 1,680장 미라벨 판정은 train/valid/test만 읽은 당시의 얕은 감사 결과로 잘못됐다. 실제 ZIP의 `export/_annotations.coco.json`에 1,680장과 8,965개 주석이 별도로 존재한다. 전체 4개 원본 파티션을 검증하는 후속 실험에서 이를 함께 검사한다. 원본 train/valid/test 2,395장만을 전체 라벨 자료로 세면 안 된다. 후속 결과는 `card-second-training-20261204.md`를 참조한다.
+
+추가 정상/손상 후보도 정상 다운로드로 확보했다: [Hansraj Pokemon Card Defect Detection v5](https://universe.roboflow.com/hansraj-kumar/pokemon-card-defect-detection/dataset/5), ZIP176350297바이트,SHA256 `af15c69e41d38fea1544fc8b5f86492abee4ee218d447e02d82fa5de6c2eb79b`. 내부 README는 CC BY4.0이다.전체4075이미지는 train2252/valid93/test50/export1680으로 구성된다. 최초 얕은 감사는 export의 별도 COCO를 놓쳤고, 후속 전수 검사에서 해당1680장에8965개 주석이 연결됨을 확인했다. 라벨11종은 손상 종류와 perfect corner/edge이며 심각도·PB등급이 아니다. 정상 박스는 train2741개지만 제공valid8개/test4개뿐이다. 이 보고서의 첫 데이터셋 학습에는 섞지 않았으며, 별도 후속 실험에서 전체 디코딩·그룹·좌표 감사를 진행한다. 미라벨 이미지를 정상으로 간주하거나 프로젝트명 grade-1을 PB정답으로 바꾸지 않는다. 별도 조인 감사 파일과 ZIP을 보관한다.
 
 ## 가격 자료
 
