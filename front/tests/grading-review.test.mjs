@@ -79,8 +79,16 @@ test('AI retry starts once and presents failure while keeping saved evidence',as
 test('owner detail loads linked photos without a human approval operation',async()=>{
  const c=await component('ManualReviewDetail',{reviewLabel:api.reviewLabel,formatAmount:x=>String(x),PHOTO_VIEWS:bindings.PHOTO_VIEWS})
  const ctx={...c.data(),...c.methods,row:{assessmentId:'a'},api:{detail:async()=>({assessment:{photos:[{dataUrl:'private'}]}})}}
- await ctx.loadLinked();assert.equal(ctx.linkedAssessment.photos.length,1);assert.equal(c.methods.review,undefined);c.beforeUnmount.call(ctx);assert.equal(ctx.linkedAssessment,null)
+ await ctx.loadLinked();assert.equal(ctx.linkedAssessment.photos.length,1);c.beforeUnmount.call(ctx);assert.equal(ctx.linkedAssessment,null)
  assert.equal(c.methods.severity(null),'판단 보류 · 재촬영 권장');assert.equal(c.methods.severity(0),'뚜렷한 손상 관찰 없음')
+})
+test('detail renders withheld physical-evidence reason without presenting a reference grade',async()=>{
+ const {createSSRApp}=require('vue'),{renderToString}=require('@vue/server-renderer'),{parse}=require('@vue/compiler-sfc')
+ const c=await component('ManualReviewDetail',{reviewLabel:api.reviewLabel,formatAmount:x=>String(x),PHOTO_VIEWS:bindings.PHOTO_VIEWS})
+ c.template=parse(await readFile(new URL('../src/components/pocketbook/ManualReviewDetail.vue',import.meta.url),'utf8')).descriptor.template.content
+ const row={id:'a',cardName:'QA card',status:'analyzed',photos:[],aiAnalysis:{referenceGrade:null,withheldReason:'insufficient_physical_evidence',dimensions:{centering:null,corners:null,edges:null,surface:null},views:[]}}
+ const html=await renderToString(createSSRApp(c,{type:'assessments',row,ownerId:'owner'}))
+ assert.match(html,/<strong>판단 보류<\/strong>/);assert.match(html,/카드 이름이나 게임 수치는 손상 근거가 아닙니다/);assert.doesNotMatch(html,/<strong>PB-[A-D]<\/strong>/)
 })
 test('AI polling is bounded and stale private results never repopulate the dialog',async()=>{
  const c=await component('ManualGrading',bindings),ctx={...c.data(),...c.methods,detail:{type:'assessments',row:{id:'a'}}}

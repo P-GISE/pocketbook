@@ -2,12 +2,34 @@ const {test}=require('node:test')
 const assert=require('node:assert/strict')
 const {createGradingAI,validateAnalysis}=require('../lib/grading-ai')
 const output={cardPresent:true,dimensions:{centering:null,corners:1,edges:0,surface:null},views:{front:'Visible border',back:'White edge',front_angled:'Glare',back_angled:'Blur'},uncertainty:'Small marks cannot be confirmed'}
+const physicalViews={front:'The left border is wider than the right border.',back:'The top corners have visible whitening.',front_angled:'The right edge has visible wear.',back_angled:'The card surface has no visible scratches.'}
+const capturedStats={cardPresent:true,dimensions:{centering:0,corners:1,edges:2,surface:3},views:Object.fromEntries(['front','back','front_angled','back_angled'].map(view=>[view,'Charizard v.60'])),uncertainty:'Charizard v.60 has damage and attack stats, but no damage or attack details are visible.'}
+test('captured stats-only model response cannot assign physical severities or reference grade',()=>{
+ const result=validateAnalysis(capturedStats)
+ assert.deepEqual(Object.values(result.dimensions),[null,null,null,null]);assert.equal(result.referenceGrade,null)
+ assert.equal(result.withheldReason,'insufficient_physical_evidence')
+})
+test('only explicit physical observations in view facts can support their own dimension',()=>{
+ const result=validateAnalysis({...capturedStats,views:{...capturedStats.views,back:'The top corners have visible whitening.'},uncertainty:'Borders are uneven, edges are worn and the surface has scratches.'})
+ assert.deepEqual(result.dimensions,{centering:null,corners:1,edges:null,surface:null});assert.equal(result.referenceGrade,null)
+ for(const facts of ['The corners might be worn and the edge may have wear.','The corners appear worn but are not clearly visible.','The surface seems scratched but is partly obscured.','The corners are not visible and edge wear cannot be assessed.','Attack damage stats mention worn corners and scratched surface.']){
+  assert.deepEqual(Object.values(validateAnalysis({...capturedStats,views:{...capturedStats.views,front:facts}}).dimensions),[null,null,null,null])
+ }
+})
+test('stored unsafe analysis is normalized on owner reads without changing the saved row',async()=>{
+ const {createGradingReviewStore}=require('../lib/grading-review-store'),{RULE_VERSION}=require('../lib/grading-rules')
+ const analysis={...capturedStats,views:Object.entries(capturedStats.views).map(([view,facts])=>({view,facts})),referenceGrade:'PB-D',model:{id:'old-local'},promptVersion:'PB-AI-OBS-2',inputHashes:[]}
+ const row={id:'00000000-0000-0000-0000-000000000001',owner_id:'owner',rule_version:RULE_VERSION,status:'analyzed',revision:4,dimensions:JSON.stringify({version:1,analysis}),reviewed_at:null};const saved=row.dimensions
+ const pool={execute:async sql=>[sql.includes("status='analysis_running'")?[]:[row]]},store=createGradingReviewStore({pool})
+ const result=(await store.assessment('owner',row.id)).assessment
+ assert.equal(result.aiAnalysis.referenceGrade,null);assert.deepEqual(Object.values(result.dimensions),[null,null,null,null]);assert.equal(result.aiAnalysis.model.id,'old-local');assert.equal(row.dimensions,saved)
+})
 test('AI output is observations only and strictly bounded',()=>{
  assert.equal(validateAnalysis(output).dimensions.surface,null)
  for(const invalid of [{...output,grade:'PB-A'},{...output,dimensions:{...output.dimensions,edges:4}},{...output,views:{front:'missing'}},{...output,uncertainty:'x'.repeat(501)}])assert.throws(()=>validateAnalysis(invalid))
 })
 test('non-card or unknown observations cannot produce reference grades',()=>{
- const complete={...output,dimensions:{centering:0,corners:1,edges:2,surface:0}}
+ const complete={...output,views:physicalViews,dimensions:{centering:1,corners:1,edges:2,surface:0}}
  assert.equal(validateAnalysis(complete).referenceGrade,'PB-C')
  for(const cardPresent of [false,null]){const result=validateAnalysis({...complete,cardPresent});assert.equal(result.referenceGrade,null);assert.deepEqual(Object.values(result.dimensions),[null,null,null,null])}
  assert.equal(validateAnalysis(output).referenceGrade,null)
@@ -47,7 +69,7 @@ test('real loopback HTTP inference sends four sanitized images and respects time
  const dataUrl='data:image/png;base64,'+(await sharp(Buffer.from('<svg width="600" height="800"><rect width="600" height="800" fill="white"/><rect x="50" y="50" width="500" height="700" fill="red"/></svg>')).png().toBuffer()).toString('base64')
  const result=await ai.analyze(['front','back','front_angled','back_angled'].map(view=>({view,dataUrl})))
  assert.equal(result.cardPresent,true);assert.equal(received.messages[0].content.filter(c=>c.type==='image_url').length,4)
- assert.equal(result.promptVersion,'PB-AI-OBS-2');assert.equal(result.inputHashes.length,4)
+ assert.equal(result.promptVersion,'PB-AI-OBS-3');assert.equal(result.inputHashes.length,4)
  for(const input of result.inputHashes)assert.match(input.sha256,/^[a-f0-9]{64}$/)
  for(const image of received.messages[0].content.filter(c=>c.type==='image_url')){const meta=await sharp(Buffer.from(image.image_url.url.split(',')[1],'base64')).metadata();assert.ok(meta.width<=384&&meta.height<=384);assert.equal(meta.format,'jpeg')}
  hanging=true;await assert.rejects(createGradingAI({...options,timeoutMs:40}).analyze([]),error=>error.name==='TimeoutError')

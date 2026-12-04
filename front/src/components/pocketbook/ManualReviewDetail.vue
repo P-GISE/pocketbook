@@ -11,7 +11,7 @@
     <dl class="manual-dimensions"><div v-for="(label,key) in {centering:'중앙 정렬',corners:'모서리',edges:'가장자리',surface:'표면'}" :key="key"><dt>{{ label }}</dt><dd>{{ severity(row.aiAnalysis.dimensions?.[key]) }}</dd></div></dl>
     <h4>사진에서 관찰한 내용 (AI 원문)</h4><ul><li v-for="view in row.aiAnalysis.views" :key="view.view"><strong>{{ viewLabel(view.view) }}</strong><p class="manual-prewrap" lang="en">{{ view.facts }}</p></li></ul>
     <h4>불확실한 부분 (AI 원문)</h4><p class="manual-prewrap" lang="en">{{ row.aiAnalysis.uncertainty || '모델이 별도 설명을 제공하지 않았어요.' }}</p>
-    <p v-if="!row.aiAnalysis.referenceGrade" class="grading-feedback">카드 상태를 충분히 판단하지 못했어요. 밝은 간접광에서 반사를 줄여 네 면을 다시 촬영해주세요.</p>
+    <p v-if="!row.aiAnalysis.referenceGrade" class="grading-feedback">{{ row.aiAnalysis.withheldReason==='insufficient_physical_evidence'?'모델 설명에서 정렬·모서리·가장자리·표면 상태의 구체적인 근거가 충분하지 않아 등급을 보류했어요. 카드 이름이나 게임 수치는 손상 근거가 아닙니다.':'카드 상태를 충분히 판단하지 못했어요.' }} 밝은 간접광에서 반사를 줄여 네 면을 다시 촬영해주세요.</p>
     <p class="grading-hint manual-prewrap">모델: {{ row.aiAnalysis.model?.id }} · {{ row.aiAnalysis.model?.version }}<br />분석일: {{ date(row.aiAnalysis.analyzedAt) }} · 기록 버전 {{ row.revision }}</p>
    </div>
    <p v-else-if="row.status==='analysis_running' || analyzing" role="status">자체 서버에서 분석 중이에요. 수 분 걸릴 수 있어요. 창을 닫아도 저장된 기록에서 결과를 확인할 수 있습니다.</p>

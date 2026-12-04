@@ -1,13 +1,13 @@
 const {randomUUID}=require('node:crypto')
 const {RULE_VERSION,rules,preparePhotos,prepareReceipt,text,exact,fail,hash}=require('./grading-rules')
-const {createGradingAI}=require('./grading-ai')
+const {createGradingAI,guardPhysicalEvidence}=require('./grading-ai')
 const parse=value=>typeof value==='string'?JSON.parse(value):value
 const select=async(db,sql,args=[])=>(await db.execute(sql,args))[0]
 const one=async(db,sql,args=[])=>(await select(db,sql,args))[0]
 const ASSESSMENT_COLUMNS='id,owner_id,card_id,card_name,catalog_id,rule_version,dimensions,proposed_grade,status,revision,notes,training_consent,created_at,reviewer_id,reviewed_at,review_notes'
 const OBSERVATION_COLUMNS='id,owner_id,buyer_id,conversation_id,assessment_id,card_id,card_name,catalog_id,rule_version,grade,printing,language,variant,amount_minor,currency,completed_at,status,revision,notes,created_at,reviewer_id,reviewed_at,review_notes'
 const common=row=>({id:row.id,ownerId:row.owner_id,cardId:row.card_id,cardName:row.card_name,catalogId:row.catalog_id,ruleVersion:row.rule_version,status:row.status,revision:Number(row.revision),notes:row.notes,createdAt:Number(row.created_at),reviewerId:row.reviewer_id,reviewedAt:row.reviewed_at===null?null:Number(row.reviewed_at),reviewNotes:row.review_notes})
-const assessment=row=>{const legacy=row.rule_version!==RULE_VERSION,state=legacy?{}:parse(row.dimensions);return {...common(row),legacy,dimensions:state.analysis?.dimensions||{},aiAnalysis:state.analysis||null,analysisError:state.error||null,proposedGrade:null,grade:null,method:legacy?'legacy-manual-record':'self-hosted-visual-observations',provisional:true,validation:'not_validated',trainingConsent:!!row.training_consent,...(row.photos===undefined?{}:{photos:parse(row.photos)})}}
+const assessment=row=>{const legacy=row.rule_version!==RULE_VERSION,state=legacy?{}:parse(row.dimensions),analysis=state.analysis?guardPhysicalEvidence(state.analysis):null;return {...common(row),legacy,dimensions:analysis?.dimensions||{},aiAnalysis:analysis,analysisError:state.error||null,proposedGrade:null,grade:null,method:legacy?'legacy-manual-record':'self-hosted-visual-observations',provisional:true,validation:'not_validated',trainingConsent:!!row.training_consent,...(row.photos===undefined?{}:{photos:parse(row.photos)})}}
 const observation=row=>({...common(row),legacy:row.rule_version!==RULE_VERSION,buyerId:row.buyer_id,conversationId:row.conversation_id,assessmentId:row.assessment_id,grade:null,verification:'unverified',printing:row.printing,language:row.language,variant:row.variant,amountMinor:Number(row.amount_minor),currency:row.currency,completedAt:Number(row.completed_at),...(row.receipt===undefined?{}:{receiptDataUrl:parse(row.receipt).dataUrl})})
 function createGradingReviewStore({pool,ai=createGradingAI(),now=Date.now}){
  let active=null
