@@ -1,0 +1,11 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path'),{execFile}=require('node:child_process'),{promisify}=require('node:util'),{createHash}=require('node:crypto')
+const exec=promisify(execFile),script=path.resolve(__dirname,'../scripts/calibrate-card-grading.cjs')
+test('CLI hashes exact input, creates private new-only report, and rejects invalid data before output',async t=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pb-calibration-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}))
+ const input=path.join(dir,'input.json'),output=path.join(dir,'report.json'),raw=JSON.stringify({schemaVersion:1,modelSha256:'a'.repeat(64),ruleVersion:'PB-RESEARCH-1',rights:{allowed:true,license:'SOFTWARE-TEST-ONLY',sourceUrl:'https://example.org/fixture',evidenceSha256:'b'.repeat(64)},conditions:[],sales:[]})
+ await fs.writeFile(input,raw);await exec(process.execPath,[script,input,output]);const before=await fs.readFile(output),report=JSON.parse(before)
+ assert.equal(report.inputSha256,createHash('sha256').update(raw).digest('hex'));assert.equal(report.publicationReady,false);assert.equal(report.condition.fit,null)
+ await assert.rejects(exec(process.execPath,[script,input,output]));assert.deepEqual(await fs.readFile(output),before)
+ await fs.writeFile(input,'not JSON');const invalid=path.join(dir,'invalid.json');await assert.rejects(exec(process.execPath,[script,input,invalid]));await assert.rejects(fs.stat(invalid),{code:'ENOENT'})
+ await fs.writeFile(input,' '.repeat(8*1024*1024+1));await assert.rejects(exec(process.execPath,[script,input,invalid]));await assert.rejects(fs.stat(invalid),{code:'ENOENT'})
+})
