@@ -63,12 +63,13 @@ export function createCommunityClient({ownerId=null,currentOwner=()=>ownerId,fet
 export function createCommunityPoller({load,document=globalThis.document,setTimer=setTimeout,clearTimer=clearTimeout,onError=()=>{}}) {
     let stopped=true,flight=null,timer=null
     const clear=()=>{if(timer!==null)clearTimer(timer);timer=null}
+    const retire=()=>{const previous=flight;flight=null;previous?.abort()}
     async function refresh() {
         if(stopped||document.hidden||flight)return
         clear();const controller=new AbortController();flight=controller
         try {await load(controller.signal)}catch(error){if(!controller.signal.aborted&&!stopped)onError(error)}
-        finally {flight=null;if(!stopped&&!document.hidden)timer=setTimer(refresh,5000)}
+        finally {if(flight===controller){flight=null;if(!stopped&&!document.hidden)timer=setTimer(refresh,5000)}}
     }
-    function visibility(){clear();if(document.hidden)flight?.abort();else refresh()}
-    return {refresh,start(){if(!stopped)return;stopped=false;document.addEventListener('visibilitychange',visibility);refresh()},stop(){stopped=true;clear();flight?.abort();document.removeEventListener('visibilitychange',visibility)}}
+    function visibility(){clear();if(document.hidden)retire();else refresh()}
+    return {refresh,start(){if(!stopped)return;stopped=false;document.addEventListener('visibilitychange',visibility);refresh()},stop(){stopped=true;clear();retire();document.removeEventListener('visibilitychange',visibility)}}
 }

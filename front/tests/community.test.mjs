@@ -53,6 +53,31 @@ test('login return only permits community routes and rejects external or unrelat
     assert.equal(community.communityReturnPath('/conversations/abc'),'/conversations/abc')
     for(const path of ['//evil.test','/\\evil.test','https://evil.test','/mypage','/shared/abc?redirect=//evil.test'])assert.equal(community.communityReturnPath(path),'/')
 })
+
+test('resuming a hidden conversation does not wait for an aborted request to settle',async()=>{
+    let hidden=false,listener,timer=null
+    const flights=[]
+    const poll=community.createCommunityPoller({document:{get hidden(){return hidden},addEventListener:(_,fn)=>listener=fn,removeEventListener(){}},load:signal=>new Promise(resolve=>flights.push({signal,resolve})),setTimer:fn=>{timer=fn;return 1},clearTimer:()=>timer=null})
+    poll.start();hidden=true;listener();hidden=false;listener()
+    assert.equal(flights.length,2)
+    assert.equal(flights[0].signal.aborted,true)
+    flights[0].resolve();await new Promise(setImmediate)
+    assert.equal(timer,null,'retired work cannot schedule or release the active request')
+    await poll.refresh();assert.equal(flights.length,2)
+    flights[1].resolve();await new Promise(setImmediate)
+    assert.equal(typeof timer,'function');poll.stop()
+})
+
+test('restarting polling retires old work without allowing it to overwrite the new flight',async()=>{
+    const flights=[];let timer=null
+    const poll=community.createCommunityPoller({document:{hidden:false,addEventListener(){},removeEventListener(){}},load:signal=>new Promise(resolve=>flights.push({signal,resolve})),setTimer:fn=>{timer=fn;return 1},clearTimer:()=>timer=null})
+    poll.start();poll.stop();poll.start()
+    assert.equal(flights.length,2)
+    flights[0].resolve();await new Promise(setImmediate)
+    await poll.refresh();assert.equal(flights.length,2)
+    flights[1].resolve();await new Promise(setImmediate)
+    assert.equal(typeof timer,'function');poll.stop()
+})
 export async function componentFile(name,dependencies={}) {
     dependencies={markRaw:require('vue').markRaw,...dependencies}
     const source=await readFile(new URL('../src/'+name,import.meta.url),'utf8').catch(()=> '')
@@ -85,10 +110,30 @@ test('trade controls distinguish seller reservation and each participant confirm
 test('share management compiles with native dialog and generates only after collection flush',async()=>{
     const {component}=await componentFile('components/pocketbook/BinderShare.vue',{accountState:{user:{id:'owner'}},createCommunityClient:()=>{}})
     const order=[]
-    const ctx={...component.data(),...component.methods,binder:{id:'b'},adapter:{flush:async()=>order.push('flush')},api:{createShare:async id=>{order.push(id);return {share:{id:'s'},token:'token'}}},origin:'https://example.test'}
+    const ctx={...component.data(),...component.methods,shareReady:true,binder:{id:'b'},adapter:{flush:async()=>order.push('flush')},api:{createShare:async id=>{order.push(id);return {share:{id:'s'},token:'token'}}},origin:'https://example.test'}
     await ctx.generate()
     assert.deepEqual(order,['flush','b'])
     assert.match(ctx.link,/\/shared\/token$/)
+})
+
+test('a failed share status check cannot rotate links until status is retried successfully',async()=>{
+    let offline=true,rotations=0
+    const {component}=await componentFile('components/pocketbook/BinderShare.vue',{accountState:{user:{id:'owner'}},createCommunityClient:()=>({dispose(){},shares:async()=>{if(offline)throw Error('offline');return {shares:[]}},createShare:async()=>{rotations++;return {share:{id:'s'},token:'token'}}})})
+    const ctx={...component.data(),...component.methods,binder:{id:'b'},$refs:{dialog:{showModal(){}}}}
+    await ctx.open();await ctx.generate();assert.equal(rotations,0)
+    offline=false;await ctx.open();await ctx.generate();assert.equal(rotations,1)
+    assert.equal(ctx.shareReady,true)
+    ctx.close();assert.equal(ctx.shareReady,false)
+})
+
+test('unknown sharing status is never presented as private after a network error',async()=>{
+    const Vue=require('vue'),{compile}=require('@vue/compiler-dom'),{renderToString}=require('@vue/server-renderer')
+    const {component,template}=await componentFile('components/pocketbook/BinderShare.vue',{accountState:{user:{id:'owner'}},createCommunityClient:()=>{}})
+    component.render=new Function('Vue',compile(template,{mode:'function',prefixIdentifiers:true}).code)(Vue)
+    const initial=component.data
+    component.data=()=>({...initial(),loading:false,shareReady:false,error:'offline'})
+    const html=await renderToString(Vue.createSSRApp(component,{binder:{id:'b',name:'binder'}}))
+    assert.match(html,/상태 확인 필요/);assert.ok(!html.includes('>비공개<'))
 })
 test('anonymous revoked shares preserve 404 errors instead of treating absent account as cancellation',async()=>{
     const api=community.createCommunityClient({ownerId:undefined,currentOwner:()=>undefined,fetcher:async()=>Response.json({error:'revoked'},{status:404})})
@@ -139,6 +184,16 @@ test('retrying a failed send preserves id and immediately shows the server-confi
     await ctx.send();assert.equal(ctx.draft,'hello');await ctx.send()
     assert.equal(calls[0].clientMessageId,calls[1].clientMessageId)
     assert.equal(ctx.messages[0]?.text,'hello');assert.equal(ctx.draft,'');assert.equal(ctx.sending,false)
+})
+
+test('message shortcut requires Ctrl or Meta Enter and never submits Korean composition',async()=>{
+    const {component}=await conversationComponent();let sent=0,prevented=0
+    const ctx={...component.methods,send:()=>sent++}
+    for(const event of [{key:'Enter'},{key:'Enter',ctrlKey:true,isComposing:true},{key:'a',ctrlKey:true}])ctx.composeKeydown({...event,preventDefault:()=>prevented++})
+    assert.equal(sent,0)
+    ctx.composeKeydown({key:'Enter',ctrlKey:true,preventDefault:()=>prevented++})
+    ctx.composeKeydown({key:'Enter',metaKey:true,preventDefault:()=>prevented++})
+    assert.equal(sent,2);assert.equal(prevented,2)
 })
 test('successful conversation refresh clears an earlier network error after all reads succeed',async()=>{
     const {component}=await conversationComponent()

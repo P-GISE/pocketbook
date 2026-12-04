@@ -6,7 +6,7 @@
     <p v-if="notice" class="community-feedback" role="status">{{ notice }}</p>
     <div class="conversation-layout">
       <aside class="community-panel conversation-sidebar" aria-label="내 대화 목록">
-        <div class="conversation-list-heading"><h2>내 대화</h2><span class="community-count">{{ conversations.length }}</span></div>
+        <div class="conversation-list-heading"><h2>내 대화 <span class="community-count">{{ conversations.length }}</span></h2><button type="button" class="community-text-action" :disabled="refreshing" :aria-busy="refreshing" @click="poller?.refresh()">새로고침</button></div>
         <p v-if="!loading&&!conversations.length" class="community-hint community-empty-copy">아직 대화가 없어요.<br />공유 바인더에서 관심 있는 카드를 문의해보세요.</p>
         <ul class="conversation-list"><li v-for="item in conversations" :key="item.id"><router-link :to="'/conversations/'+encodeURIComponent(item.id)" :aria-current="item.id===$route.params.id?'page':undefined"><img v-if="item.card.image" :src="item.card.image" alt="" referrerpolicy="no-referrer" /><span v-else class="conversation-thumbnail-empty" aria-hidden="true">▦</span><span class="conversation-list-copy"><strong>{{ item.card.name }}</strong><span class="community-hint">{{ item.ownerId===state.user?.id?'판매 문의':'구매 문의' }}</span><span class="community-status" :data-state="item.state">{{ labels[item.state] || item.state }}</span></span><i v-if="item.id===$route.params.id" class="mdi mdi-check-circle-outline conversation-selected" aria-hidden="true"></i></router-link></li></ul>
       </aside>
@@ -33,7 +33,7 @@
           <div class="conversation-list-heading"><h2>메시지</h2><span class="community-hint">{{ isSeller?'구매자와의 대화':'판매자와의 대화' }}</span></div>
           <p v-if="!messages.length" class="community-hint community-empty-copy">카드 상태와 거래 조건을 이야기해보세요.</p>
           <ol class="message-list" aria-live="polite" aria-relevant="additions"><li v-for="message in messages" :key="message.id" class="message-item" :class="{mine:message.senderId===state.user?.id}"><strong>{{ message.senderId===state.user?.id?'나':message.senderId===conversation.ownerId?'판매자':'구매자' }}</strong><p>{{ message.text }}</p><time :datetime="new Date(message.createdAt).toISOString()">{{ messageTime(message.createdAt) }}</time></li></ol>
-          <form class="message-compose" @submit.prevent="send"><label>메시지<textarea v-model="draft" maxlength="2000" required :disabled="sending" placeholder="거래 상대에게 메시지를 남겨보세요." /></label><div class="message-compose-actions"><span class="community-hint">{{ draft.length }} / 2,000자</span><button type="submit" class="primary" :disabled="sending||!draft.trim()">{{ sending?'전송 중…':'메시지 보내기' }}</button></div></form>
+          <form class="message-compose" :aria-busy="sending" @submit.prevent="send"><label>메시지<textarea v-model="draft" maxlength="2000" required :disabled="sending" aria-describedby="message-shortcut" placeholder="거래 상대에게 메시지를 남겨보세요." @keydown="composeKeydown" /></label><div class="message-compose-actions"><span class="community-hint">{{ draft.length }} / 2,000자</span><button type="submit" class="primary" :disabled="sending||!draft.trim()">{{ sending?'전송 중…':'메시지 보내기' }}</button></div><span id="message-shortcut" class="community-hint">Enter는 줄바꿈 · Ctrl 또는 ⌘ + Enter는 보내기</span></form>
         </section>
       </section>
       <section v-else-if="!loading" class="community-panel community-empty-state"><i class="mdi mdi-message-text-outline community-empty-icon" aria-hidden="true"></i><h2>대화를 선택해주세요</h2><p class="community-hint">카드 문의와 예약 상태를 여기서 확인할 수 있어요.</p></section>
@@ -46,7 +46,7 @@ import {createCommunityClient,createCommunityPoller,TRADE_LABELS,CURRENCIES,amou
 import '@/assets/community.css'
 export default {
   name:'ConversationsView',
-  data:()=>({state:accountState,labels:TRADE_LABELS,currencies:CURRENCIES,api:null,poller:null,conversation:null,conversations:[],messages:[],cursor:null,draft:'',pendingMessage:null,amount:'',currency:'KRW',priceDirty:false,busy:false,sending:false,loading:true,error:'',notice:''}),
+  data:()=>({state:accountState,labels:TRADE_LABELS,currencies:CURRENCIES,api:null,poller:null,conversation:null,conversations:[],messages:[],cursor:null,draft:'',pendingMessage:null,amount:'',currency:'KRW',priceDirty:false,busy:false,sending:false,loading:true,refreshing:false,error:'',notice:''}),
   computed:{isSeller(){return this.conversation?.ownerId===this.state.user?.id},myConfirmed(){return Boolean(this.isSeller?this.conversation?.ownerConfirmedAt:this.conversation?.buyerConfirmedAt)}},
   watch:{'$route.params.id'(){this.start()},'state.user.id'(){this.start()}},
   mounted(){this.start()},beforeUnmount(){this.stop()},
@@ -54,7 +54,7 @@ export default {
     formatAmount,messageTime(value){return new Date(value).toLocaleString('ko-KR')},
     stop(){this.poller?.stop();this.api?.dispose();this.poller=null;this.api=null},
     start(){
-      this.stop();this.conversation=null;this.conversations=[];this.messages=[];this.cursor=null;this.draft='';this.pendingMessage=null;this.priceDirty=false;this.busy=false;this.sending=false;this.error='';this.notice='';this.loading=true
+      this.stop();this.conversation=null;this.conversations=[];this.messages=[];this.cursor=null;this.draft='';this.pendingMessage=null;this.priceDirty=false;this.busy=false;this.sending=false;this.error='';this.notice='';this.loading=true;this.refreshing=false
       if(!this.state.user){this.loading=false;this.$router.replace({name:'login',query:{redirect:this.$route.fullPath}});return}
       this.api=createCommunityClient({ownerId:this.state.user.id,currentOwner:()=>this.state.user?.id})
       this.poller=createCommunityPoller({load:signal=>this.refresh(signal),onError:error=>{this.error=error.message;this.loading=false}});this.poller.start()
@@ -67,6 +67,7 @@ export default {
     async refresh(signal){
       const api=this.api,id=this.$route.params.id
       if(!api)return
+      this.refreshing=true
       try{
         const list=await api.conversations(signal);if(this.api!==api||signal.aborted)return;this.conversations=list.conversations
         if(id){
@@ -80,8 +81,9 @@ export default {
           }
         }
         this.error=''
-      }finally{if(this.api===api&&!signal.aborted)this.loading=false}
+      }finally{if(this.api===api&&!signal.aborted){this.loading=false;this.refreshing=false}}
     },
+    composeKeydown(event){if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)&&!event.isComposing){event.preventDefault();return this.send()}},
     async send(){
       const body=this.draft.trim();if(!body||this.sending||!this.conversation)return
       this.sending=true;this.error='';this.notice='';const api=this.api,id=this.conversation.id
