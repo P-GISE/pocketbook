@@ -32,4 +32,6 @@ New logic and CLI missing-module tests were observed failing before implementati
 
 ## Review focus
 
+Actual follow-up: authenticated Roboflow download and extra agreement explicitly approved; received licensed actual1504image ZIP and audit. Found61 source-filename split overlaps and systematic width mismatch; preserved originals, created assumption-labelled research geometry copy, trained scratch/corner/edge crop baseline on own server with held-out filename groups. Test cropaccuracy70.47%,scratchrecall37.38%; physical-card validation still unavailable. Added28/28Linux checks.102external-price aggregate rows and an additional normal/defect candidate acquired, neither is independent PBseverity/settled PBtransaction truth. Full reliable grade/price objective remains incomplete; see docs/card-damage-real-training-20261204.md. Never mark the combined remaining task complete from this benchmark.
+
 Wrong underlying rights, expected rather than official labels, slab/certification-label leakage, repeated physical cards across splits, mixed currencies/printings/grades, asking prices treated as settled transactions, refunded/bundled sales, future transaction leakage, and artificial data reported as physical accuracy.
