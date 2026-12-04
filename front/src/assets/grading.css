@@ -1,6 +1,6 @@
 .grading-entry { grid-column:1/-1; font-family:var(--ui-font); }
 .grading-entry .grading-trigger { width:100%; margin:8px 0 0; min-height:44px; border:1px solid var(--trainer-line); border-radius:999px; background:var(--trainer-pastel); color:var(--trainer-navy); font:inherit; font-size:13px; font-weight:700; }
-.grading-dialog { box-sizing:border-box; width:min(680px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:24px; border:1px solid var(--trainer-line); border-radius:16px; background:var(--surface,#fff); color:var(--trainer-navy); font-family:var(--ui-font); font-size:14px; line-height:1.6; }
+.grading-dialog { box-sizing:border-box; width:min(680px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); margin:auto; overflow:auto; padding:24px; border:1px solid var(--trainer-line); border-radius:16px; background:var(--surface,#fff); color:var(--trainer-navy); font-family:var(--ui-font); font-size:14px; line-height:1.6; }
 .grading-dialog * { box-sizing:border-box; }
 .grading-dialog p { margin:8px 0; }
 .grading-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }

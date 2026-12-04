@@ -142,6 +142,7 @@ CURRENT JOURNEY는 닫힌 책 왼쪽 아래의200~250px 반투명 파스텔 패�
 Pretendard와 기존 `--ui-font`, `--trainer-navy`, `--trainer-hover`, `--trainer-muted`, `--trainer-line`, `--trainer-pastel`, `--surface` 토큰을 사용하여 네 테마를 따른다. 제목 22px, 섹션 15px, 본문 14px, 설명 12px; 대화상자 모서리 16px, 사진 패널 12px, 버튼 44px 이상이다. 기본 사진 배열은 2열, 420px 이하에서는 1열이다. 네이티브 dialog의 포커스 제한 및 Escape 닫기를 사용하고 닫기 후 진입 버튼으로 포커스를 돌린다. 사진과 파일명은 대화상자를 닫거나 카드·계정이 바뀌면 제거하며 진행 요청도 취소한다.
 
 사진 점검 대화상자의 배경 가림과 그림자는 pocketbook/style.css의 공통 dialog/::backdrop 스타일을 그대로 사용한다. 안내·오류 영역은 trainer-line 중립 테두리와 문구로 상태를 구분하며 한쪽 강조선은 사용하지 않는다.
+Vuetify의 기본 여백 초기화와 관계없이 사진 점검 창은 `margin:auto`로 화면 가운데에 배치한다. 모바일에서도 사방 여백과 내부 스크롤을 유지한다.
 
 ## 2026-12-04 공유·대화 조작성
 
