@@ -76,14 +76,23 @@
 @keyframes trainer-spark { from { opacity:.55; transform:translateY(3px); } }
 
 @media(min-width:1180px) {
-    .pocketbook > main { padding-top:12px; padding-bottom:12px; }
+    .pocketbook { --page-gutter:12px; }
+    .pocketbook > main { padding-top:12px; padding-bottom:10px; gap:10px; }
     .pocketbook > main > .workspace {
-        grid-template-columns:clamp(240px,17vw,280px) minmax(0,1fr) clamp(260px,18vw,300px);
+        grid-template-columns:clamp(200px,14vw,240px) minmax(0,1fr) clamp(228px,16vw,280px);
     }
-    .workspace > .binderarea .book-stage { padding:6px 30px 16px; }
+    .workspace > .binderarea .book-stage { padding:0 12px 12px; }
+    .workspace > .binderarea .book.custom-book > .page:not(.cover-page) { padding:8px; }
+    .workspace > .binderarea .book.custom-book .pockets { gap:8px; }
+    .workspace > .binderarea .book-stage.has-bookmarks { padding-right:72px; }
+    /* Container height already excludes stage padding; use all remaining space. */
+    .workspace > .binderarea .book.custom-book { z-index:2; width:min(100%,calc(100cqh * var(--book-ratio))); }
     .workspace > .collection-sidebar {
         grid-column:auto; order:0; block-size:100%; max-block-size:1020px;
     }
+}
+@container(max-width:1100px) {
+    .workspace > .binderarea .book-stage > .stage-companion { right:0;bottom:0;z-index:1;width:56px;height:62px; }
 }
 @media(max-width:700px) {
     .champion-road .champion-road-hero {

@@ -3,7 +3,7 @@
         <form class="customizer-form studio" novalidate @submit.prevent="submit">
             <header class="studio-header">
                 <div>
-                    <p class="eyebrow">TRAINER'S WORKSHOP</p>
+                    <p class="eyebrow">{{ themePresentation.profileKicker }} · BINDER STUDIO</p>
                     <h2 id="workshop-title">{{ editing ? '나만의 바인더 수정' : '나만의 바인더 만들기' }}</h2>
                 </div>
                 <button type="button" aria-label="닫기" @click="close">✕</button>
@@ -20,7 +20,7 @@
                             <h3>기본 정보</h3>
                             <p class="hint">컬렉션에 이름을 붙이고 속지 구성을 정하세요.</p>
                             <label>바인더 이름
-                                <input id="binderName" ref="binderName" v-model="name" required @input="$event.target.setCustomValidity('')" maxlength="60" placeholder="예: 관동 컬렉션" />
+                                <input id="binderName" ref="binderName" v-model="name" required @input="$event.target.setCustomValidity('')" maxlength="60" :placeholder="'예: '+themePresentation.title" />
                             </label>
                             <div class="studio-basic-options" :class="{ 'editing-layout': editing }">
                             <div v-if="!editing">
@@ -273,6 +273,7 @@
 
 <script>
 import BinderCover from '@/components/pocketbook/BinderCover.vue'
+import {pocketbookTemplate,templatePresentation} from '@/lib/pocketbook-template'
 import { normalizeTheme, STICKERS, coverStyle, contrastColor, fileImage, imageLayerStyle } from '@/lib/pocketbook'
 export default {
     components: { BinderCover },
@@ -304,6 +305,7 @@ export default {
         }
     },
     computed: {
+        themePresentation(){return templatePresentation(pocketbookTemplate.value)},
         currentStyle() {
             return this.presets.find(this.isPreset)?.name || {classic:'클래식',rounded:'둥근 모서리',slim:'슬림 앨범',custom:'직접 조절'}[this.theme.shape]
         },

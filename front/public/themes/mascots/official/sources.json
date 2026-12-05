@@ -1,0 +1,2389 @@
+[
+  {
+    "id": "riize-rizuko",
+    "theme": "idol",
+    "team": "RIIZE · 리라즈",
+    "name": "리즈코",
+    "member": "쇼타로",
+    "originalSrc": "/themes/mascots/official/riize-basic-original.jpg",
+    "original": "https://pbs.twimg.com/media/GGMe2qia4AA_F5R.jpg?name=orig",
+    "source": "https://x.com/RIIZE_official/status/1757283501177757712",
+    "sourceRect": [
+      240,
+      2170,
+      435,
+      2472
+    ],
+    "backgroundTolerance": 32,
+    "assetKind": "official-basic-doll-photograph",
+    "note": "Original official 2024 10CM DOLL KEY RING frontal photograph; flat plain basic art unavailable. No AI generation or redraw.",
+    "src": "/themes/mascots/official/riize-rizuko.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "c0ae17db4cd340fc85e8b0a0757b3b1851b8dbc5dcfb1ab779a5aeade258d187",
+    "originalSha256": "19cbd9b0e67755a8fa55102cea5b02721a8047890780ad2316f85d50a071182a",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 37609,
+      "removedBackgroundPixels": 21281,
+      "retainedRgbaSha256": "6d1c1dd4bc74d4b2d2117b0419be0d8490d40aec80613c51e89850f049d40947",
+      "sourceRect": [
+        240,
+        2170,
+        435,
+        2472
+      ],
+      "contentRect": [
+        7,
+        6,
+        185,
+        297
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "riize-songyongdoli",
+    "theme": "idol",
+    "team": "RIIZE · 리라즈",
+    "name": "송용돌이",
+    "member": "은석",
+    "originalSrc": "/themes/mascots/official/riize-basic-original.jpg",
+    "original": "https://pbs.twimg.com/media/GGMe2qia4AA_F5R.jpg?name=orig",
+    "source": "https://x.com/RIIZE_official/status/1757283501177757712",
+    "sourceRect": [
+      550,
+      2164,
+      760,
+      2472
+    ],
+    "backgroundTolerance": 32,
+    "assetKind": "official-basic-doll-photograph",
+    "note": "Original official 2024 10CM DOLL KEY RING frontal photograph; flat plain basic art unavailable. No AI generation or redraw.",
+    "src": "/themes/mascots/official/riize-songyongdoli.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "86f0a6905d89015929160a07a58a4c90e96856d8576d4fa997667534c96568d3",
+    "originalSha256": "19cbd9b0e67755a8fa55102cea5b02721a8047890780ad2316f85d50a071182a",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 39467,
+      "removedBackgroundPixels": 25213,
+      "retainedRgbaSha256": "479cc8f2f221274d1e3b12fc4808a5d52252e099fdd60d278d22e782a5346310",
+      "sourceRect": [
+        550,
+        2164,
+        760,
+        2472
+      ],
+      "contentRect": [
+        13,
+        9,
+        197,
+        302
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "riize-urakbam",
+    "theme": "idol",
+    "team": "RIIZE · 리라즈",
+    "name": "우락밤",
+    "member": "성찬",
+    "originalSrc": "/themes/mascots/official/riize-basic-original.jpg",
+    "original": "https://pbs.twimg.com/media/GGMe2qia4AA_F5R.jpg?name=orig",
+    "source": "https://x.com/RIIZE_official/status/1757283501177757712",
+    "sourceRect": [
+      845,
+      2152,
+      1053,
+      2467
+    ],
+    "backgroundTolerance": 32,
+    "assetKind": "official-basic-doll-photograph",
+    "note": "Original official 2024 10CM DOLL KEY RING frontal photograph; flat plain basic art unavailable. No AI generation or redraw.",
+    "src": "/themes/mascots/official/riize-urakbam.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "2f727cd0b791b1c74533bb18deb8dd85dd27a7ee84fed4d864be02ebda2e34db",
+    "originalSha256": "19cbd9b0e67755a8fa55102cea5b02721a8047890780ad2316f85d50a071182a",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 35987,
+      "removedBackgroundPixels": 29533,
+      "retainedRgbaSha256": "7956d2715c16df413794019a0a02236255780aa62d409ebcab91a530087319e0",
+      "sourceRect": [
+        845,
+        2152,
+        1053,
+        2467
+      ],
+      "contentRect": [
+        10,
+        11,
+        199,
+        308
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "riize-tonyangdeok",
+    "theme": "idol",
+    "team": "RIIZE · 리라즈",
+    "name": "토냥덕",
+    "member": "원빈",
+    "originalSrc": "/themes/mascots/official/riize-basic-original.jpg",
+    "original": "https://pbs.twimg.com/media/GGMe2qia4AA_F5R.jpg?name=orig",
+    "source": "https://x.com/RIIZE_official/status/1757283501177757712",
+    "sourceRect": [
+      255,
+      2684,
+      463,
+      3019
+    ],
+    "backgroundTolerance": 32,
+    "assetKind": "official-basic-doll-photograph",
+    "note": "Original official 2024 10CM DOLL KEY RING frontal photograph; flat plain basic art unavailable. No AI generation or redraw.",
+    "src": "/themes/mascots/official/riize-tonyangdeok.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "3cc34771e48e929caa4c3d0b43a1f9b4b9ccb11cb4c6d8ddfe1c959417cb3ea2",
+    "originalSha256": "19cbd9b0e67755a8fa55102cea5b02721a8047890780ad2316f85d50a071182a",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 39124,
+      "removedBackgroundPixels": 30556,
+      "retainedRgbaSha256": "40748861c6a057f55e2f7d2281fd82a3e16de4ba848f94c373e8287f6887f8a2",
+      "sourceRect": [
+        255,
+        2684,
+        463,
+        3019
+      ],
+      "contentRect": [
+        10,
+        7,
+        197,
+        324
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "wish-kuri",
+    "theme": "idol",
+    "team": "NCT WISH · WISH DOLL",
+    "name": "쿠리",
+    "originalSrc": "/themes/mascots/official/wish-steady-keyring.jpg",
+    "original": "https://smtownandstore.com/web/product/241007/8800260279169/detail/detail02.jpg",
+    "source": "https://smtownandstore.com/product/detail.html?product_no=24580",
+    "sourceRect": [
+      130,
+      1600,
+      480,
+      1990
+    ],
+    "backgroundTolerance": 8,
+    "keepComponent": "largest",
+    "note": "FRONT flat base character. Exterior bead-chain display hardware above/among ears needs separate non-generative alpha removal; preserve all mascot body RGB pixels. Tolerance 8 preserves white body (white255 vs background236).",
+    "removeColorRegions": [
+      {
+        "rect": [
+          130,
+          1600,
+          480,
+          1655
+        ],
+        "color": [
+          231,
+          94,
+          104
+        ],
+        "tolerance": 45
+      }
+    ],
+    "silhouetteCore": [
+      {
+        "rect": [
+          130,
+          1600,
+          480,
+          1990
+        ],
+        "minimum": [
+          0,
+          0,
+          0
+        ],
+        "maximum": [
+          125,
+          125,
+          145
+        ]
+      },
+      {
+        "rect": [
+          270,
+          1600,
+          360,
+          1690
+        ],
+        "minimum": [
+          100,
+          50,
+          10
+        ],
+        "maximum": [
+          255,
+          230,
+          180
+        ]
+      }
+    ],
+    "src": "/themes/mascots/official/wish-kuri.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "df98ff42f205832cfece258771f1f0b44e0fbc725527dff20df11bba7a132ee6",
+    "originalSha256": "7ecd8f64042e408a9b2ee11b8801361152236baa67745c1eaa7ad55256ee4fed",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 78346,
+      "removedBackgroundPixels": 58154,
+      "retainedRgbaSha256": "fcb7bbadd56d78c5786a4af9f96d14886668e0dba48be7fd1882c359582e8e92",
+      "sourceRect": [
+        130,
+        1600,
+        480,
+        1990
+      ],
+      "contentRect": [
+        7,
+        11,
+        343,
+        373
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "enchin-wonchu",
+    "theme": "idol",
+    "team": "ENHYPEN · ENCHIN",
+    "name": "원츄",
+    "originalSrc": "/themes/mascots/official/enchin-intro-1.jpg",
+    "original": "https://pbs.twimg.com/media/HHrnbk7a0AE49so.jpg?name=orig",
+    "source": "https://x.com/ENHYPEN/status/2052207090983481449",
+    "sourceRect": [
+      520,
+      540,
+      1490,
+      1705
+    ],
+    "backgroundTolerance": 32,
+    "keepComponent": "largest",
+    "src": "/themes/mascots/official/enchin-wonchu.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "8f0691f9d06cea1b018160b3a6b0868b8a7a5c47c1ae547175a97805c4fad7c7",
+    "originalSha256": "4bfed3a306b261f56dcbe59273906b730107a85c755f5620b06d953fe08fa8ba",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 671086,
+      "removedBackgroundPixels": 458964,
+      "retainedRgbaSha256": "34c19c078e75397d5dd5439a25c92de5cde3c21bd6ce5257daf73a4a3c706182",
+      "sourceRect": [
+        520,
+        540,
+        1490,
+        1705
+      ],
+      "contentRect": [
+        14,
+        14,
+        958,
+        1156
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "enchin-noxstar",
+    "theme": "idol",
+    "team": "ENHYPEN · ENCHIN",
+    "name": "녹스타",
+    "originalSrc": "/themes/mascots/official/enchin-intro-2.jpg",
+    "original": "https://pbs.twimg.com/media/HHrnbk4aoAAgqAf.jpg?name=orig",
+    "source": "https://x.com/ENHYPEN/status/2052207090983481449",
+    "sourceRect": [
+      550,
+      545,
+      1475,
+      1680
+    ],
+    "backgroundTolerance": 45,
+    "keepComponent": "largest",
+    "backgroundColor": [
+      249,
+      214,
+      223
+    ],
+    "src": "/themes/mascots/official/enchin-noxstar.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "7fb5086560db31ccdc73a6c7a139d0633e4845e70ad94dbc869ab738749f4aa5",
+    "originalSha256": "a154290beafb976fa0b653abad34690ce92ba44564189d1d048d0f87f2673547",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 612100,
+      "removedBackgroundPixels": 437775,
+      "retainedRgbaSha256": "4505a7adc1c0361835fc84e4c4b4b49b5b8dc27fec9b9c8d5030b0a0fdaab89a",
+      "sourceRect": [
+        550,
+        545,
+        1475,
+        1680
+      ],
+      "contentRect": [
+        0,
+        6,
+        912,
+        1043
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "enchin-jakey",
+    "theme": "idol",
+    "team": "ENHYPEN · ENCHIN",
+    "name": "제이키",
+    "originalSrc": "/themes/mascots/official/enchin-intro-3.jpg",
+    "original": "https://pbs.twimg.com/media/HHrnblGb0AAxHTb.jpg?name=orig",
+    "source": "https://x.com/ENHYPEN/status/2052207090983481449",
+    "sourceRect": [
+      850,
+      740,
+      1950,
+      1930
+    ],
+    "backgroundTolerance": 32,
+    "keepComponent": "largest",
+    "src": "/themes/mascots/official/enchin-jakey.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "a34cd1b71fb66beacba124ec3935d2a2d11d57cb2fcf141ea1792561eb3f1aa6",
+    "originalSha256": "8bff95b4174ffa32d8bfa42df0aa7e6816aa1c7de2a51877337e683c6b55804b",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 853354,
+      "removedBackgroundPixels": 455646,
+      "retainedRgbaSha256": "bfbd54b093f21def9778704efd95cace68f4b13a89f27ae4fad954324fdfe1fc",
+      "sourceRect": [
+        850,
+        740,
+        1950,
+        1930
+      ],
+      "contentRect": [
+        11,
+        11,
+        1079,
+        1176
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "enchin-snowe",
+    "theme": "idol",
+    "team": "ENHYPEN · ENCHIN",
+    "name": "스노위",
+    "originalSrc": "/themes/mascots/official/enchin-intro-4.jpg",
+    "original": "https://pbs.twimg.com/media/HHrnoZYbYAAcXXi.jpg?name=orig",
+    "source": "https://x.com/ENHYPEN/status/2052207276539408744",
+    "sourceRect": [
+      550,
+      425,
+      1490,
+      1780
+    ],
+    "backgroundTolerance": 32,
+    "keepComponent": "largest",
+    "src": "/themes/mascots/official/enchin-snowe.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "b51ac96e370a94aaf73ab877bc3dd2e98bdac0d8a5dc465cb902d0b7bc724b9d",
+    "originalSha256": "2a09b4eb312ccdd901de3bc2b300e821e9be522770a8e42f7b3d856c20ad5987",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 886329,
+      "removedBackgroundPixels": 387371,
+      "retainedRgbaSha256": "edf72bda5deed5c12ad9fbb4a03ffb44c379eb379201467e38bf1cfe97881c16",
+      "sourceRect": [
+        550,
+        425,
+        1490,
+        1780
+      ],
+      "contentRect": [
+        20,
+        10,
+        939,
+        1348
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "enchin-kishu",
+    "theme": "idol",
+    "team": "ENHYPEN · ENCHIN",
+    "name": "키슈",
+    "originalSrc": "/themes/mascots/official/enchin-intro-5.jpg",
+    "original": "https://pbs.twimg.com/media/HHrnoZZbkAANTu8.jpg?name=orig",
+    "source": "https://x.com/ENHYPEN/status/2052207276539408744",
+    "sourceRect": [
+      100,
+      625,
+      1095,
+      1805
+    ],
+    "backgroundTolerance": 32,
+    "keepComponent": "largest",
+    "src": "/themes/mascots/official/enchin-kishu.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "1768b937660b8b9ddbbe632ac70cc7538459e9b86ead19544441d33f18481d49",
+    "originalSha256": "fe647c7e50dafe944c7c3767fc0c2b7379c894a1680459690122fc537e2858e2",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 737995,
+      "removedBackgroundPixels": 436105,
+      "retainedRgbaSha256": "1803e174138a6f8d80b3596bf8c6901b04d2961b7492ab43298be7f86eedf701",
+      "sourceRect": [
+        100,
+        625,
+        1095,
+        1805
+      ],
+      "contentRect": [
+        8,
+        8,
+        979,
+        1170
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "enchin-puni",
+    "theme": "idol",
+    "team": "ENHYPEN · ENCHIN",
+    "name": "퓨니",
+    "originalSrc": "/themes/mascots/official/enchin-intro-6.jpg",
+    "original": "https://pbs.twimg.com/media/HHrnoZUbIAAimJe.jpg?name=orig",
+    "source": "https://x.com/ENHYPEN/status/2052207276539408744",
+    "sourceRect": [
+      650,
+      550,
+      1395,
+      1650
+    ],
+    "backgroundTolerance": 32,
+    "keepComponent": "largest",
+    "src": "/themes/mascots/official/enchin-puni.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "7418a989fc02780d06d5414da9c60c594be39fb8eb167f65eb33ee54a1ea4c3b",
+    "originalSha256": "4cfa43f00c5f9af1cc5513946ffd463b25cf55570e01c9f4dae216fce6c65110",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 533698,
+      "removedBackgroundPixels": 285802,
+      "retainedRgbaSha256": "a6d4387573de534cd050b20204cd41578766b9b933ce0a2a47312b409c609333",
+      "sourceRect": [
+        650,
+        550,
+        1395,
+        1650
+      ],
+      "contentRect": [
+        2,
+        15,
+        740,
+        1098
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "bt21-rj",
+    "theme": "idol",
+    "team": "BTS · BT21",
+    "name": "RJ",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69784f824f51d7fb8f10d295_RJ.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-bt21",
+    "originalSrc": "/themes/mascots/official/originals/bt21-rj.avif",
+    "src": "/themes/mascots/official/bt21-rj.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "8274fa3abcdc10455cde157f779c4491d586c0596430768bcb30300b5a5b7910",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 290029,
+      "removedBackgroundPixels": 478931,
+      "retainedRgbaSha256": "de7ea75639e755575e486c27f2a07917ed102708bff2fa51503d80a8e1966bb9",
+      "sourceRect": [
+        0,
+        0,
+        864,
+        890
+      ],
+      "contentRect": [
+        192,
+        141,
+        687,
+        890
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "c8ff4b8039884e4a3f1f5188b18a3e58d608e89ec7186e07b1b96f2488f2f640"
+  },
+  {
+    "id": "bt21-chimmy",
+    "theme": "idol",
+    "team": "BTS · BT21",
+    "name": "CHIMMY",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69784f817293923c88baf82a_CHIMMY.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-bt21",
+    "originalSrc": "/themes/mascots/official/originals/bt21-chimmy.avif",
+    "src": "/themes/mascots/official/bt21-chimmy.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "9a452d214a0f05701e787338def037af99d039c762d1e5e66614ed33e7eed436",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 196135,
+      "removedBackgroundPixels": 572825,
+      "retainedRgbaSha256": "9472f5ae7aaeb3ef88229a09c7690dfcd1110695b7722a613dc5ac645c5e66d6",
+      "sourceRect": [
+        0,
+        0,
+        864,
+        890
+      ],
+      "contentRect": [
+        200,
+        142,
+        673,
+        769
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "e2850a376a67b270871e333692166e2899270d19eacb7fdf0aa10a02f7a48eb1"
+  },
+  {
+    "id": "bt21-tata",
+    "theme": "idol",
+    "team": "BTS · BT21",
+    "name": "TATA",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69784f819de6f808f32500f0_TATA.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-bt21",
+    "originalSrc": "/themes/mascots/official/originals/bt21-tata.avif",
+    "src": "/themes/mascots/official/bt21-tata.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "9c8e6f56fe1c58c3471bf758ea941199125d7a4428020a2771be82a63d327166",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 226915,
+      "removedBackgroundPixels": 542045,
+      "retainedRgbaSha256": "15e0008e421efa1ca7a6cb6d8b62a29160c3a71a3e76eec508e76e7f6bc912e0",
+      "sourceRect": [
+        0,
+        0,
+        864,
+        890
+      ],
+      "contentRect": [
+        164,
+        125,
+        700,
+        766
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "440f7fad5e718567e7d9d2cab64195bf20feabdd0fd8b90cb550529a6b50a6a2"
+  },
+  {
+    "id": "bt21-koya",
+    "theme": "idol",
+    "team": "BTS · BT21",
+    "name": "KOYA",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69784f8230aa3c7b481e9317_KOYA.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-bt21",
+    "originalSrc": "/themes/mascots/official/originals/bt21-koya.avif",
+    "src": "/themes/mascots/official/bt21-koya.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "c9767039aab272b5512512743da7ba8d3e82ecb27c63e59408f5841e1370261d",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 219765,
+      "removedBackgroundPixels": 549195,
+      "retainedRgbaSha256": "f25aab729898fa52f153be8c40810ae0774510e8967baf648b0fcd71d83f56bd",
+      "sourceRect": [
+        0,
+        0,
+        864,
+        890
+      ],
+      "contentRect": [
+        130,
+        164,
+        720,
+        765
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "208fcbd46d12246315fc58afebf49b15f854b28f17e28dabca979d6aa4f174ea"
+  },
+  {
+    "id": "bt21-van",
+    "theme": "idol",
+    "team": "BTS · BT21",
+    "name": "VAN",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69784f8115034232b709f763_VAN.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-bt21",
+    "originalSrc": "/themes/mascots/official/originals/bt21-van.avif",
+    "src": "/themes/mascots/official/bt21-van.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "911c0a7cc92556a4d891f8c68e26f958e93353646949e144ee9233362e89dfcd",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 195506,
+      "removedBackgroundPixels": 573454,
+      "retainedRgbaSha256": "5c86041b9f864263dcb522be66f4cc87b8aa6873670ee23293fa2f4a7c7f1a9f",
+      "sourceRect": [
+        0,
+        0,
+        864,
+        890
+      ],
+      "contentRect": [
+        213,
+        106,
+        651,
+        785
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "906fc0ae80d1ebc7655cf2b21c1881758d9b35d8d9cd2c422db21ae9e0dbc0d8"
+  },
+  {
+    "id": "bt21-cooky",
+    "theme": "idol",
+    "team": "BTS · BT21",
+    "name": "COOKY",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69784f81b91821cedafbe7ab_COOKY.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-bt21",
+    "originalSrc": "/themes/mascots/official/originals/bt21-cooky.avif",
+    "src": "/themes/mascots/official/bt21-cooky.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "6ff56e8327b0ffd416ccd87c43432c649ce71a6dcf8a5f1588cdcbba73ee8abc",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 176609,
+      "removedBackgroundPixels": 592351,
+      "retainedRgbaSha256": "e84ef21eca5166cbba20194df6e57d3996d4f812679c77272cd624674e418b47",
+      "sourceRect": [
+        0,
+        0,
+        864,
+        890
+      ],
+      "contentRect": [
+        201,
+        121,
+        608,
+        769
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "c9667221716fd8d8047729023214d8f6eb683ac42a667d8f2650bd443e8f1598"
+  },
+  {
+    "id": "bt21-shooky",
+    "theme": "idol",
+    "team": "BTS · BT21",
+    "name": "SHOOKY",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69784f82a928eb8d5028eb91_SHOOKY.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-bt21",
+    "originalSrc": "/themes/mascots/official/originals/bt21-shooky.avif",
+    "src": "/themes/mascots/official/bt21-shooky.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "33f7f7c1745cc986e81cf14764ba57eb09ed09af9a15e0f6e5a3bb2298cfc350",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 204460,
+      "removedBackgroundPixels": 564500,
+      "retainedRgbaSha256": "687762ede1474e4e47266e7a2fa4d5b70e88b630e6710fd3be38237bcfeb38cb",
+      "sourceRect": [
+        0,
+        0,
+        864,
+        890
+      ],
+      "contentRect": [
+        177,
+        142,
+        688,
+        748
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "e5125186951ae4da2f0ca49550dcbad1b8ad525f03e8ec0678667437bac63b6e"
+  },
+  {
+    "id": "truz-hikun",
+    "theme": "idol",
+    "team": "TREASURE · TRUZ",
+    "name": "HIKUN",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69785e1021b1050e9a80bd52_17f6106efc6be0f62885b93305f25b61_IP_HIKUN.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-truz",
+    "originalSrc": "/themes/mascots/official/originals/truz-hikun.avif",
+    "src": "/themes/mascots/official/truz-hikun.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "0008087d8d1039a35e2cb0d334d7ad601ea33535074d9d881987202a7cc9d4c0",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 349867,
+      "removedBackgroundPixels": 1016405,
+      "retainedRgbaSha256": "7c4e7f23db4c04d2d699ee330eb70c885a4ffcc51fcf7b779f03ac13ab8135e0",
+      "sourceRect": [
+        0,
+        0,
+        1152,
+        1186
+      ],
+      "contentRect": [
+        226,
+        206,
+        924,
+        982
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "dc123aae929baec68993615b0cb7c39e05fea9829237db00100837d874867c87"
+  },
+  {
+    "id": "truz-ruru",
+    "theme": "idol",
+    "team": "TREASURE · TRUZ",
+    "name": "RURU",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69785e10b6adb9090ea42663_64bcaf1d60155ec60f6f91a0da00e171_IP_RURU.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-truz",
+    "originalSrc": "/themes/mascots/official/originals/truz-ruru.avif",
+    "src": "/themes/mascots/official/truz-ruru.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "5731395f6ebab1097b2434c9b651df4f8593111b5c4b47d63d09a579706e06bb",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 294360,
+      "removedBackgroundPixels": 1071912,
+      "retainedRgbaSha256": "ed46f3403f2640057f3643bd03e98937498b4cb82298234193ce64463a6f115d",
+      "sourceRect": [
+        0,
+        0,
+        1152,
+        1186
+      ],
+      "contentRect": [
+        184,
+        292,
+        967,
+        894
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "976a7a04fae8979804509ea2ab53a7d587aa66830f03d899a18f3e67e306bd63"
+  },
+  {
+    "id": "truz-chilli",
+    "theme": "idol",
+    "team": "TREASURE · TRUZ",
+    "name": "CHILLI",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69785e10586d46cf12448a5e_93442044f2c940c8f9108e6788210b98_IP_CHILLI.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-truz",
+    "originalSrc": "/themes/mascots/official/originals/truz-chilli.avif",
+    "src": "/themes/mascots/official/truz-chilli.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "db5683d2030f6a2f73a3062606bafb84f0752a816552a9ad29bea76b2c068e2c",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 322767,
+      "removedBackgroundPixels": 1043505,
+      "retainedRgbaSha256": "012e129bb14429741f5cb779c539dcd94566e1081718e90e43492fb70fa29e43",
+      "sourceRect": [
+        0,
+        0,
+        1152,
+        1186
+      ],
+      "contentRect": [
+        270,
+        196,
+        881,
+        995
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "e702d415656b59a61eb816cbefcb87121e665268283e55cba14c70ec598a1f80"
+  },
+  {
+    "id": "truz-romy",
+    "theme": "idol",
+    "team": "TREASURE · TRUZ",
+    "name": "ROMY",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69785e1001f080ca42124d3f_36fd97a9797b90e822807ebcb059b36c_IP_ROMY.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-truz",
+    "originalSrc": "/themes/mascots/official/originals/truz-romy.avif",
+    "src": "/themes/mascots/official/truz-romy.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "bcfced196213131ca612f5c819647760c272f1d38289d92e56200ac2f23d1dfe",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 357644,
+      "removedBackgroundPixels": 1008628,
+      "retainedRgbaSha256": "e0d08bac53f7bc18eca3f28741482466dc9f912f4b08b1fbfb65cb206bdfebb6",
+      "sourceRect": [
+        0,
+        0,
+        1152,
+        1186
+      ],
+      "contentRect": [
+        198,
+        203,
+        902,
+        983
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "8c08d03b2253ff09545e2f6fb44ac787ba9ab829ea187134986066ee03afc5d6"
+  },
+  {
+    "id": "truz-yochi",
+    "theme": "idol",
+    "team": "TREASURE · TRUZ",
+    "name": "YOCHI",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69785e11901a7c70a90775eb_91d6434e0a4314627ec4b60e6645138b_IP_YOCHI.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-truz",
+    "originalSrc": "/themes/mascots/official/originals/truz-yochi.avif",
+    "src": "/themes/mascots/official/truz-yochi.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "124150584220ba8255f5d841d757c9630262ff0e44ba87720b97552c32203bc5",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 310147,
+      "removedBackgroundPixels": 1056125,
+      "retainedRgbaSha256": "4a8859f24654bba6eeadc0c7c8bbb2a609caf940b1db62d8e5552189130c5451",
+      "sourceRect": [
+        0,
+        0,
+        1152,
+        1186
+      ],
+      "contentRect": [
+        286,
+        170,
+        864,
+        998
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "ac6105e1b5297442230fe86919fb6834b085da1768ad940210ec9ac23dbacf27"
+  },
+  {
+    "id": "truz-lawoo",
+    "theme": "idol",
+    "team": "TREASURE · TRUZ",
+    "name": "LAWOO",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69785e10d89436837354850e_IP_LAWOO.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-truz",
+    "originalSrc": "/themes/mascots/official/originals/truz-lawoo.avif",
+    "src": "/themes/mascots/official/truz-lawoo.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "42d16e1ef789b0239e0f7f79b4d51a54f5a33fb4fcb83aacb735204beef35e25",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 230711,
+      "removedBackgroundPixels": 538249,
+      "retainedRgbaSha256": "3b300d0a3f5047a8fe87b3e32c2b3fb76f7675f0fa924db99f5d3c147392d4ad",
+      "sourceRect": [
+        0,
+        0,
+        864,
+        890
+      ],
+      "contentRect": [
+        164,
+        157,
+        700,
+        733
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "000e394aefe2cc1413c738f9aa514cedd9a1a98cb2b27aec044d606f6840bb0f"
+  },
+  {
+    "id": "truz-som",
+    "theme": "idol",
+    "team": "TREASURE · TRUZ",
+    "name": "SOM",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69785e10554cc87a580e7fc5_IP_SOM.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-truz",
+    "originalSrc": "/themes/mascots/official/originals/truz-som.avif",
+    "src": "/themes/mascots/official/truz-som.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "6b5c020c63a9209d1f3f31636e93a6f44f921f533cb1ab6c1f5bb7ceed1caac4",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 187499,
+      "removedBackgroundPixels": 581461,
+      "retainedRgbaSha256": "0fb73e01bcd07f29f204ce3143c30e8c0026bb3c7b70b227111fbb0cf9069535",
+      "sourceRect": [
+        0,
+        0,
+        864,
+        890
+      ],
+      "contentRect": [
+        164,
+        177,
+        698,
+        711
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "c86abb2db6417aac27c0dbb8e13a20917804b24cde933a0da4f2b3f07863aa08"
+  },
+  {
+    "id": "truz-woopy",
+    "theme": "idol",
+    "team": "TREASURE · TRUZ",
+    "name": "WOOPY",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69785e1151ce6e1aa8d727d7_IP_WOOPY.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-truz",
+    "originalSrc": "/themes/mascots/official/originals/truz-woopy.avif",
+    "src": "/themes/mascots/official/truz-woopy.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "82beed8a1fe70f524e79ea9da7b814a6c058e646269af30fbddbf37e92ae71ed",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 162202,
+      "removedBackgroundPixels": 606758,
+      "retainedRgbaSha256": "6b908d14dc49057b6ad9553703a98a1edb1d935e8486d0358082507b3ede7a2e",
+      "sourceRect": [
+        0,
+        0,
+        864,
+        890
+      ],
+      "contentRect": [
+        100,
+        219,
+        763,
+        672
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "a6cc905d59fe001fea447d7ef931e4711c9c05db31001c413936681c5a4fdd6b"
+  },
+  {
+    "id": "truz-podong",
+    "theme": "idol",
+    "team": "TREASURE · TRUZ",
+    "name": "PODONG",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69785e103128eb33811feec1_IP_PODONG.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-truz",
+    "originalSrc": "/themes/mascots/official/originals/truz-podong.avif",
+    "src": "/themes/mascots/official/truz-podong.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "f002ee4048797aa6a0c111886d6d5fa7b2ef1e95cc8f6c9a8d446d720083445c",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 188944,
+      "removedBackgroundPixels": 580016,
+      "retainedRgbaSha256": "44636e8c019c57bd39d35a85db0db8755621ed7a493ad0591f44db0f8951d872",
+      "sourceRect": [
+        0,
+        0,
+        864,
+        890
+      ],
+      "contentRect": [
+        157,
+        165,
+        706,
+        726
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "869356698e691132d134d2bb6e5ecf0d39440ebe028a3ef943bf0a1e0c7e00e6"
+  },
+  {
+    "id": "truz-bonbon",
+    "theme": "idol",
+    "team": "TREASURE · TRUZ",
+    "name": "BONBON",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/69785e101a1f68892fc701bf_IP_BONBON.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-truz",
+    "originalSrc": "/themes/mascots/official/originals/truz-bonbon.avif",
+    "src": "/themes/mascots/official/truz-bonbon.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "d708b87d556bbfd0202a5475fb70bc9f096d3876e059e74bf2b28c5ddf7f387a",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 201216,
+      "removedBackgroundPixels": 567744,
+      "retainedRgbaSha256": "f0488e2706b35269452f79baefa3f110e74c3d3b3ca39eb1cd6c14c199c16b84",
+      "sourceRect": [
+        0,
+        0,
+        864,
+        890
+      ],
+      "contentRect": [
+        148,
+        198,
+        715,
+        690
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "2aa28ef2db7863d59324be9c2a127635a7435e87a043531910e8288db9632f9a"
+  },
+  {
+    "id": "minive-ganganji",
+    "theme": "idol",
+    "team": "IVE · MINIVE",
+    "name": "ganganji",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/698ac5eaa6f2d28df22aae99_IP_ganganji.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-minive-minini",
+    "originalSrc": "/themes/mascots/official/originals/minive-ganganji.avif",
+    "src": "/themes/mascots/official/minive-ganganji.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "ca22ca829f5cd09550e3ac280a76b85b4a5f3c38667a9b27923d60b0be2c4190",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 72130,
+      "removedBackgroundPixels": 269438,
+      "retainedRgbaSha256": "ac4e43d4c38deed5fa042f0563ce89ebc8b1dd1bb0d640abfabec2d238ad1e77",
+      "sourceRect": [
+        0,
+        0,
+        576,
+        593
+      ],
+      "contentRect": [
+        113,
+        130,
+        463,
+        464
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "8001a0ba526d966263cfff0048b766416b14be3f25064b2201969a2ed1cd2c3f"
+  },
+  {
+    "id": "minive-dal-e",
+    "theme": "idol",
+    "team": "IVE · MINIVE",
+    "name": "dal-e",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/698ac5ea8a7632a83e329002_IP_dal-e.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-minive-minini",
+    "originalSrc": "/themes/mascots/official/originals/minive-dal-e.avif",
+    "src": "/themes/mascots/official/minive-dal-e.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "24f5e6692f4e787c44512daf97e08ae49991b1170a96b891a206fae68bc0c447",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 68754,
+      "removedBackgroundPixels": 272814,
+      "retainedRgbaSha256": "00155bea3646ba55794b19d8183590900c7c3649f7abdd3c5ad57463b2f47149",
+      "sourceRect": [
+        0,
+        0,
+        576,
+        593
+      ],
+      "contentRect": [
+        154,
+        112,
+        423,
+        480
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "7e00ef492cd7db5172d6c529b2da065823551f9555fe535139d19d42d8e71c4c"
+  },
+  {
+    "id": "minive-naori",
+    "theme": "idol",
+    "team": "IVE · MINIVE",
+    "name": "naori",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/698ac5ea23f0f83b0fdea0e8_IP_naori.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-minive-minini",
+    "originalSrc": "/themes/mascots/official/originals/minive-naori.avif",
+    "src": "/themes/mascots/official/minive-naori.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "5c8a1acb450f02bf9ee96077c16f742126a03d0fd5b674ba5759f93c74d2fea7",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 79885,
+      "removedBackgroundPixels": 261683,
+      "retainedRgbaSha256": "7fb4125ef277448656782227fa5fb1260e6360cc1f838b8ad7ef1dce03afc011",
+      "sourceRect": [
+        0,
+        0,
+        576,
+        593
+      ],
+      "contentRect": [
+        101,
+        133,
+        475,
+        461
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "8b38904d6e08419a314c2a128e9a52aee0154cf4f8d98fae57d8b5e58c8c87e7"
+  },
+  {
+    "id": "minive-cherry",
+    "theme": "idol",
+    "team": "IVE · MINIVE",
+    "name": "cherry",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/698ac5ead3ad014e7807e3c1_IP_cherry.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-minive-minini",
+    "originalSrc": "/themes/mascots/official/originals/minive-cherry.avif",
+    "src": "/themes/mascots/official/minive-cherry.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "29a256d7a26e359a596b15e140f8534fbad2005923fe8491fdffb44c30172caa",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 89378,
+      "removedBackgroundPixels": 252190,
+      "retainedRgbaSha256": "8d64531750398d29814d1eaccc09208d92be2dbc81991b8609441a14f147cb29",
+      "sourceRect": [
+        0,
+        0,
+        576,
+        593
+      ],
+      "contentRect": [
+        89,
+        130,
+        486,
+        462
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "3b23bf3d099e63ebc1b27ed5e7b2841229c5ac398595886178363efe6cec868f"
+  },
+  {
+    "id": "minive-cheez",
+    "theme": "idol",
+    "team": "IVE · MINIVE",
+    "name": "cheez",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/698ac5ef1c4d2ab55cd86103_IP_cheez.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-minive-minini",
+    "originalSrc": "/themes/mascots/official/originals/minive-cheez.avif",
+    "src": "/themes/mascots/official/minive-cheez.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "5d0b848843007cc64015054ef8fe5ad5a39b316c300b7f0ff6486e0918fcf545",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 71587,
+      "removedBackgroundPixels": 269981,
+      "retainedRgbaSha256": "01ac5d8d02864c47f13ab1eb843e4c9a345aa98954ba99b27d47e8354de5799d",
+      "sourceRect": [
+        0,
+        0,
+        576,
+        593
+      ],
+      "contentRect": [
+        145,
+        123,
+        431,
+        472
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "0f9c1d8572dbe917acdd6b50a67a575b7281c84f5301add983a67f1057f4ebbd"
+  },
+  {
+    "id": "minive-erang-e",
+    "theme": "idol",
+    "team": "IVE · MINIVE",
+    "name": "erang-e",
+    "original": "https://cdn.prod.website-files.com/69311b39f8f16a9fc0469883/698ac5eac3e30e80c33d4032_IP_erang-e.avif",
+    "source": "https://linefriends.com/en/characters-list/ip-minive-minini",
+    "originalSrc": "/themes/mascots/official/originals/minive-erang-e.avif",
+    "src": "/themes/mascots/official/minive-erang-e.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "originalSha256": "8e0a059d75cba6db6db029fc6de43479e03866a180d9f6dc5cd82606ac2bf4f0",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 73790,
+      "removedBackgroundPixels": 267778,
+      "retainedRgbaSha256": "9e915839669c1fa0b246fe40c782eff4e374c9b5d464dcf390734fcd6080cab9",
+      "sourceRect": [
+        0,
+        0,
+        576,
+        593
+      ],
+      "contentRect": [
+        116,
+        122,
+        444,
+        473
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI.",
+    "sha256": "448449f193d930aac9bd954141f0e7a0ad77ac95b7c6d18302b716e0a2e0bfc4"
+  },
+  {
+    "id": "sports-kia-horangi",
+    "theme": "sports",
+    "team": "KIA 타이거즈",
+    "name": "호걸이",
+    "originalSrc": "/themes/mascots/official/originals/sports-kia-1.png",
+    "original": "https://tigers.co.kr/img/sub/mascot01.png",
+    "source": "https://tigers.co.kr/tigers/bi/mascot",
+    "sourceRect": [
+      0,
+      0,
+      489,
+      489
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-kia-horangi.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "c87d9f3dfef1228ae9beffd331131971db114e14408865c8fdfa677939126269",
+    "originalSha256": "b5e12b2468f8669609bfffba7de24660d9c22997c9911c0921319ac84b7d8d60",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 46266,
+      "removedBackgroundPixels": 192855,
+      "retainedRgbaSha256": "62838e758f03134bdbbe4ee734101312d047eedad58e523455a5057cc3573dfb",
+      "sourceRect": [
+        0,
+        0,
+        489,
+        489
+      ],
+      "contentRect": [
+        132,
+        85,
+        357,
+        415
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-doosan-cheolwoong",
+    "theme": "sports",
+    "team": "두산 베어스",
+    "name": "철웅이",
+    "originalSrc": "/themes/mascots/official/originals/sports-doosan.jpg",
+    "original": "https://www.doosanbears.com/images/img_mascot_2025.jpg",
+    "source": "https://www.doosanbears.com/bears/brand",
+    "sourceRect": [
+      710,
+      0,
+      1098,
+      630
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-doosan-cheolwoong.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "a6b932377c44afe9b99f91536b2eff8f34b87965d0d7c0da4347ea7ce8d8bcdb",
+    "originalSha256": "95eb6d1770dd1baef4b668dbed9449a89a17f542b03721e3acceb843f119e1ed",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 158635,
+      "removedBackgroundPixels": 85805,
+      "retainedRgbaSha256": "65739ad0c7e24cb76fa7a7e09a08a98f3367a775b4b5486dff9312cd082e14b4",
+      "sourceRect": [
+        710,
+        0,
+        1098,
+        630
+      ],
+      "contentRect": [
+        14,
+        0,
+        379,
+        605
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-samsung-bleo",
+    "theme": "sports",
+    "team": "삼성 라이온즈",
+    "name": "블레오",
+    "originalSrc": "/themes/mascots/official/originals/sports-samsung.png",
+    "original": "https://www.samsunglions.com/img/intro/img_mascot2.png",
+    "source": "https://www.samsunglions.com/intro/intro_4_3.asp",
+    "sourceRect": [
+      20,
+      30,
+      325,
+      401
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-samsung-bleo.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "4d8a1b14f4fd029974e4f86a4e86b947adeb5af3581c156c32cf375d6fa58673",
+    "originalSha256": "94a675ec927adeda01394b1ab9c85940c1ec147b0b26c7ec0ea7adbe0d4ed45b",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 38257,
+      "removedBackgroundPixels": 74898,
+      "retainedRgbaSha256": "dd6061bdf44420a332806195a0318473137332f440b129fc0de41855a5646d97",
+      "sourceRect": [
+        20,
+        30,
+        325,
+        401
+      ],
+      "contentRect": [
+        16,
+        8,
+        276,
+        351
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-lg-lucky",
+    "theme": "sports",
+    "team": "LG 트윈스",
+    "name": "럭키",
+    "originalSrc": "/themes/mascots/official/originals/sports-lg-1.png",
+    "original": "https://www.lgtwins.com/images/sub/twins/img_mascot01.png",
+    "source": "https://www.lgtwins.com/twins/about/bi",
+    "sourceRect": [
+      425,
+      20,
+      700,
+      380
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-lg-lucky.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "aa1e03d091a182aae4f497a752f25c4912129ac9763c18d8523678465974953d",
+    "originalSha256": "011fc403b4e9bd961f7e08fb515563211ce6eccdb3dc8e8ac7c821f007dfa229",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 29492,
+      "removedBackgroundPixels": 69508,
+      "retainedRgbaSha256": "203821cb4bf985f15cf8b192d794eca55658604a75bd2ee1b2970f90a3ee0d90",
+      "sourceRect": [
+        425,
+        20,
+        700,
+        380
+      ],
+      "contentRect": [
+        55,
+        77,
+        216,
+        341
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-lg-star",
+    "theme": "sports",
+    "team": "LG 트윈스",
+    "name": "스타",
+    "originalSrc": "/themes/mascots/official/originals/sports-lg-2.png",
+    "original": "https://www.lgtwins.com/images/sub/twins/img_mascot02.png",
+    "source": "https://www.lgtwins.com/twins/about/bi",
+    "sourceRect": [
+      425,
+      20,
+      700,
+      380
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-lg-star.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "975458949b30a1fdd43296c4a53b66a03afb178a19e9e64debf16d1c82eb2b9e",
+    "originalSha256": "1e1e5f87b433d19ceb4202987286e36fbffe02f2072e5172aa216c1ff7e3c089",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 28361,
+      "removedBackgroundPixels": 70639,
+      "retainedRgbaSha256": "6d05d0ae70f59c62e5ea24b97ef1ae752652e7dc78e6fbdc25d4c2a1b2c3247a",
+      "sourceRect": [
+        425,
+        20,
+        700,
+        380
+      ],
+      "contentRect": [
+        55,
+        75,
+        215,
+        341
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-lg-haechi",
+    "theme": "sports",
+    "team": "LG 트윈스",
+    "name": "해치",
+    "originalSrc": "/themes/mascots/official/originals/sports-lg-3.png",
+    "original": "https://www.lgtwins.com/images/sub/twins/img_mascot03.png",
+    "source": "https://www.lgtwins.com/twins/about/bi",
+    "sourceRect": [
+      425,
+      20,
+      700,
+      380
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-lg-haechi.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "e60cbc80a6f2590213c007de55cf0d39cd272002f704f39b154e0734f51f8703",
+    "originalSha256": "eb964856e070307e09bd3ee0819680524ac98de1f4dbfe294a26ea828c4f2a2a",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 41187,
+      "removedBackgroundPixels": 57813,
+      "retainedRgbaSha256": "37ed52d2975c426bb32bb39b68f32ac30f2e77f85a0de5d9fc411a6163269f21",
+      "sourceRect": [
+        425,
+        20,
+        700,
+        380
+      ],
+      "contentRect": [
+        32,
+        39,
+        239,
+        341
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-lg-wind",
+    "theme": "sports",
+    "team": "LG 트윈스",
+    "name": "윈드",
+    "originalSrc": "/themes/mascots/official/originals/sports-lg-4.png",
+    "original": "https://www.lgtwins.com/images/sub/twins/img_mascot04.png",
+    "source": "https://www.lgtwins.com/twins/about/bi",
+    "sourceRect": [
+      425,
+      20,
+      700,
+      380
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-lg-wind.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "4b70c4fd35799631b26cc861b62006bfa78cc92ccdacbef032e983d4fe45cd9d",
+    "originalSha256": "40ffcc8cc68b897816b6bcf5088c926a96191838011e2b1f44af0e0b9b88d5c2",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 17938,
+      "removedBackgroundPixels": 81062,
+      "retainedRgbaSha256": "76039c4307991b241fd257817598307ef31a9b473c16dabd47693c5618f2de09",
+      "sourceRect": [
+        425,
+        20,
+        700,
+        380
+      ],
+      "contentRect": [
+        50,
+        125,
+        220,
+        341
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-lg-nero",
+    "theme": "sports",
+    "team": "LG 트윈스",
+    "name": "네로",
+    "originalSrc": "/themes/mascots/official/originals/sports-lg-5.png",
+    "original": "https://www.lgtwins.com/images/sub/twins/img_mascot05.png",
+    "source": "https://www.lgtwins.com/twins/about/bi",
+    "sourceRect": [
+      425,
+      20,
+      700,
+      380
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-lg-nero.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "8b37a4dcf10b716931bb7b40724f433befab4d9e49e3f66daef93f6489af150a",
+    "originalSha256": "753d209a3b9ffd9832d06e1904e0c676b2db503810057d51079fee5640f54edd",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 11985,
+      "removedBackgroundPixels": 87015,
+      "retainedRgbaSha256": "e454454114907ac44ba525ddd188e89caeafa6a200db369d43605bf781036ea9",
+      "sourceRect": [
+        425,
+        20,
+        700,
+        380
+      ],
+      "contentRect": [
+        88,
+        177,
+        210,
+        340
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-ssg-randy",
+    "theme": "sports",
+    "team": "SSG 랜더스",
+    "name": "랜디",
+    "originalSrc": "/themes/mascots/official/originals/sports-ssg-randy.png",
+    "original": "https://www.ssglanders.com/img/wyverns/emblem/mascot_randy.png",
+    "source": "https://www.ssglanders.com/landers/emblem",
+    "sourceRect": [
+      240,
+      200,
+      1180,
+      1590
+    ],
+    "backgroundTolerance": 32,
+    "backgroundColor": [
+      255,
+      255,
+      255
+    ],
+    "notes": "Official sheet contains pale gray semitransparent guide grid; remove connected exterior grid with explicit white background color.",
+    "src": "/themes/mascots/official/sports-ssg-randy.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "992a408b51ef057d483cb7440358a941c9c1cfeef3770d2ef8294141edf29871",
+    "originalSha256": "9eb84e38352cd3ae4a7260c28b746708443cd4b8fc28ac4c8ec2498c99b5b764",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 621941,
+      "removedBackgroundPixels": 102628,
+      "retainedRgbaSha256": "4502d35dfbd7bd3ef40d148ddcf434c0b67f350179c06ad233e9c14566c25fb1",
+      "sourceRect": [
+        240,
+        200,
+        1180,
+        1590
+      ],
+      "contentRect": [
+        36,
+        25,
+        902,
+        1372
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-ssg-poorie",
+    "theme": "sports",
+    "team": "SSG 랜더스",
+    "name": "푸리",
+    "originalSrc": "/themes/mascots/official/originals/sports-ssg-poorie.png",
+    "original": "https://www.ssglanders.com/img/wyverns/emblem/mascot_poorie.png",
+    "source": "https://www.ssglanders.com/landers/emblem",
+    "sourceRect": [
+      70,
+      185,
+      400,
+      415
+    ],
+    "backgroundTolerance": 32,
+    "backgroundColor": [
+      255,
+      255,
+      255
+    ],
+    "notes": "Official sheet contains pale gray semitransparent guide grid; remove connected exterior grid with explicit white background color.",
+    "src": "/themes/mascots/official/sports-ssg-poorie.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "dc56b16490848e55505ff4aa92c548dfa9807f8799aa3627aa10954d5134d2b1",
+    "originalSha256": "6bdac6676f19e4f12140573f709b61a32626ff74d1df38bae6adc5eabcaf7baf",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 35825,
+      "removedBackgroundPixels": 11014,
+      "retainedRgbaSha256": "7134c45d05b8cc7ecb71656711c83c5fc78ab67c17d81c4e4b59b88b494d04c3",
+      "sourceRect": [
+        70,
+        185,
+        400,
+        415
+      ],
+      "contentRect": [
+        22,
+        14,
+        312,
+        216
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-ssg-batty",
+    "theme": "sports",
+    "team": "SSG 랜더스",
+    "name": "배티",
+    "originalSrc": "/themes/mascots/official/originals/sports-ssg-batty.png",
+    "original": "https://www.ssglanders.com/img/wyverns/emblem/mascot_batty.png",
+    "source": "https://www.ssglanders.com/landers/emblem",
+    "sourceRect": [
+      150,
+      120,
+      320,
+      480
+    ],
+    "backgroundTolerance": 32,
+    "backgroundColor": [
+      255,
+      255,
+      255
+    ],
+    "notes": "Official sheet contains pale gray semitransparent guide grid; remove connected exterior grid with explicit white background color.",
+    "src": "/themes/mascots/official/sports-ssg-batty.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "dc50a2a090da7624d6dd7e333b4d952b356995a1fb8ecb6348410e7ec4b6be66",
+    "originalSha256": "d504ef7f61a535054b4e26652cdba1414cd32ce8328affea0b21fae597868672",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 32605,
+      "removedBackgroundPixels": 7155,
+      "retainedRgbaSha256": "51efa07bd158dbda78b435b1da4a4d2615157ce41cac8df9e00a77784f0e4263",
+      "sourceRect": [
+        150,
+        120,
+        320,
+        480
+      ],
+      "contentRect": [
+        19,
+        12,
+        155,
+        349
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-kt-vic",
+    "theme": "sports",
+    "team": "KT 위즈",
+    "name": "빅",
+    "originalSrc": "/themes/mascots/official/originals/sports-kt-vic.png",
+    "original": "https://www.ktwiz.co.kr/static/media/bi_mascot_vic.b7b5169a.png",
+    "source": "https://www.ktwiz.co.kr/ktwiz/bi/mascot",
+    "sourceRect": [
+      185,
+      25,
+      325,
+      210
+    ],
+    "backgroundTolerance": 8,
+    "src": "/themes/mascots/official/sports-kt-vic.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "4a05a618d5bf6fab25352ea4cf711b2e9b32253426a29c3dfd63a67c419ffb35",
+    "originalSha256": "72885ccac046e647f1f5803ba0a5f97f5202f3e0ebcdae2ee8b634740e276677",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 6877,
+      "removedBackgroundPixels": 19023,
+      "retainedRgbaSha256": "4ab825641923c283754d018d9f74b67e18897d82620a22af63c1d9288ebe5a4f",
+      "sourceRect": [
+        185,
+        25,
+        325,
+        210
+      ],
+      "contentRect": [
+        23,
+        16,
+        112,
+        175
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-kt-ddory",
+    "theme": "sports",
+    "team": "KT 위즈",
+    "name": "또리",
+    "originalSrc": "/themes/mascots/official/originals/sports-kt-ddory.png",
+    "original": "https://www.ktwiz.co.kr/static/media/bi_mascot_ddory.c5bb98f2.png",
+    "source": "https://www.ktwiz.co.kr/ktwiz/bi/mascot",
+    "sourceRect": [
+      195,
+      215,
+      325,
+      365
+    ],
+    "backgroundTolerance": 8,
+    "keepSourcePolygons": [
+      [
+        [
+          231,
+          329
+        ],
+        [
+          249,
+          331
+        ],
+        [
+          247,
+          335
+        ],
+        [
+          245,
+          340
+        ],
+        [
+          232,
+          337
+        ]
+      ],
+      [
+        [
+          263,
+          331
+        ],
+        [
+          279,
+          329
+        ],
+        [
+          280,
+          337
+        ],
+        [
+          267,
+          341
+        ],
+        [
+          265,
+          335
+        ]
+      ]
+    ],
+    "src": "/themes/mascots/official/sports-kt-ddory.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "cc2d274eac6cf24b040c6d5f05e43df6527cfe00d2d674616988d6418b47ecd8",
+    "originalSha256": "220fcfeedccd65ac7049ee9e508a0f89dc050e969ab7e5c1debc53bb44e6abb2",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 6246,
+      "removedBackgroundPixels": 13254,
+      "retainedRgbaSha256": "9c57a31ddedf2532c087058024350b4c2960fad325bf708c13d509301f48a382",
+      "sourceRect": [
+        195,
+        215,
+        325,
+        365
+      ],
+      "contentRect": [
+        18,
+        13,
+        114,
+        134
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-hanwha-winy",
+    "theme": "sports",
+    "team": "한화 이글스",
+    "name": "위니",
+    "originalSrc": "/themes/mascots/official/originals/sports-hanwha-1.png",
+    "original": "https://www.hanwhaeagles.co.kr/images/pages/eagles/img_eagles_mascot_01.png",
+    "source": "https://www.hanwhaeagles.co.kr/MN/CL/MNCLMC01.do",
+    "sourceRect": [
+      0,
+      0,
+      247,
+      365
+    ],
+    "backgroundTolerance": 32,
+    "background": "transparent",
+    "src": "/themes/mascots/official/sports-hanwha-winy.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "4cf6348fee05071a085a1279d5f1edfab3880201db985e847d622bee01220be1",
+    "originalSha256": "c50df2a9b3453eb7a98b4f7d4d1f138bc24cdc46a1a5d9f3cdc3d240f27db482",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 34676,
+      "removedBackgroundPixels": 0,
+      "retainedRgbaSha256": "103f202034e999e92ce759aeb987c5354153bcba6f0cffd155ffea342c4acc93",
+      "sourceRect": [
+        0,
+        0,
+        247,
+        365
+      ],
+      "contentRect": [
+        40,
+        9,
+        207,
+        356
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-hanwha-biny",
+    "theme": "sports",
+    "team": "한화 이글스",
+    "name": "비니",
+    "originalSrc": "/themes/mascots/official/originals/sports-hanwha-2.png",
+    "original": "https://www.hanwhaeagles.co.kr/images/pages/eagles/img_eagles_mascot_02.png",
+    "source": "https://www.hanwhaeagles.co.kr/MN/CL/MNCLMC01.do",
+    "sourceRect": [
+      0,
+      0,
+      247,
+      365
+    ],
+    "backgroundTolerance": 32,
+    "background": "transparent",
+    "src": "/themes/mascots/official/sports-hanwha-biny.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "5c65c496b7f39f4c896bd048920a8a8515729df3e344fc3cb555261311f4512b",
+    "originalSha256": "e7c7532c3522845e9f14504d1ac734eed5e851ee797d07ef5dd3bc416bcea584",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 34074,
+      "removedBackgroundPixels": 0,
+      "retainedRgbaSha256": "9692d15976b8473f3e02ceb495de9f25504de460f8549259030625602ce33d44",
+      "sourceRect": [
+        0,
+        0,
+        247,
+        365
+      ],
+      "contentRect": [
+        13,
+        35,
+        234,
+        354
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-hanwha-soori",
+    "theme": "sports",
+    "team": "한화 이글스",
+    "name": "수리",
+    "originalSrc": "/themes/mascots/official/originals/sports-hanwha-3.png",
+    "original": "https://www.hanwhaeagles.co.kr/images/pages/eagles/img_eagles_mascot_03.png",
+    "source": "https://www.hanwhaeagles.co.kr/MN/CL/MNCLMC01.do",
+    "sourceRect": [
+      0,
+      0,
+      247,
+      365
+    ],
+    "backgroundTolerance": 32,
+    "background": "transparent",
+    "src": "/themes/mascots/official/sports-hanwha-soori.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "d8ed259243088c21bf01938a4e52477df7a98b36395a0b08bf9f10aa10c350a9",
+    "originalSha256": "c4bd0dd28eede193a507d758c3ec97e05168eb22e1480491647c782ea664b756",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 24739,
+      "removedBackgroundPixels": 0,
+      "retainedRgbaSha256": "93d2b9176b31f40e2e74e968a49a4581b31e37e513047d09ee90bf1ac2207ec6",
+      "sourceRect": [
+        0,
+        0,
+        247,
+        365
+      ],
+      "contentRect": [
+        26,
+        83,
+        222,
+        282
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-nc-dandi",
+    "theme": "sports",
+    "team": "NC 다이노스",
+    "name": "단디",
+    "originalSrc": "/themes/mascots/official/originals/sports-nc-1.png",
+    "original": "https://www.ncdinos.com/assets/images/sub/mascots01.png",
+    "source": "https://www.ncdinos.com/dinos/vi.do",
+    "sourceRect": [
+      0,
+      0,
+      355,
+      333
+    ],
+    "backgroundTolerance": 32,
+    "background": "transparent",
+    "src": "/themes/mascots/official/sports-nc-dandi.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "4b34ba3c7742af0a35777688ca797c9cb610771a43f4d4ad5d67cde1e7f50414",
+    "originalSha256": "35b7e531b902619e059d206c52d0310cea21744967f5379fc4ceb533ee9ce12c",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 52386,
+      "removedBackgroundPixels": 0,
+      "retainedRgbaSha256": "11310b60916cf1ac71b62a79647e9bf25539b6d879e6a0d9388ff55978a492b8",
+      "sourceRect": [
+        0,
+        0,
+        355,
+        333
+      ],
+      "contentRect": [
+        0,
+        0,
+        355,
+        333
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-nc-sseri",
+    "theme": "sports",
+    "team": "NC 다이노스",
+    "name": "쎄리",
+    "originalSrc": "/themes/mascots/official/originals/sports-nc-2.png",
+    "original": "https://www.ncdinos.com/assets/images/sub/mascots02.png",
+    "source": "https://www.ncdinos.com/dinos/vi.do",
+    "sourceRect": [
+      0,
+      0,
+      303,
+      390
+    ],
+    "backgroundTolerance": 32,
+    "background": "transparent",
+    "src": "/themes/mascots/official/sports-nc-sseri.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "c628c52848e8f474e38eaad5dd5307da1d31f176f04841f344d7fd693e3c5af2",
+    "originalSha256": "8c1779ccbb3b4d0f20685bf83fd777b55f61796330b1cc62842e2ab1ca011511",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 41838,
+      "removedBackgroundPixels": 0,
+      "retainedRgbaSha256": "c5bf5fbe3db416180497e0ef1052665385c4b0ed59e580cdd756fc6fbd6d16ad",
+      "sourceRect": [
+        0,
+        0,
+        303,
+        390
+      ],
+      "contentRect": [
+        0,
+        0,
+        303,
+        390
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-lotte-wing-white",
+    "theme": "sports",
+    "team": "롯데 자이언츠",
+    "name": "윈지 · 홈",
+    "originalSrc": "/themes/mascots/official/originals/sports-lotte-wing.jpg",
+    "original": "https://www.giantsclub.com/html/_Img/intro/bi_ch05.jpg",
+    "source": "https://www.giantsclub.com/html/index.asp?pcode=214",
+    "sourceRect": [
+      140,
+      20,
+      250,
+      240
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-lotte-wing-white.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "c28606f71224cf73a8839a6d5f410f38dd7d4a1b719a39da6f5f2d698e63d39f",
+    "originalSha256": "621151be50ddfe963a8a0026999d93c9e6f5e8e4d3b8197331ca47c65ebb919d",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 9755,
+      "removedBackgroundPixels": 14445,
+      "retainedRgbaSha256": "53350c5ac8e3ef36a07d6e8cda98c7a899ace4c0d39835b63847cebcb4ed8b03",
+      "sourceRect": [
+        140,
+        20,
+        250,
+        240
+      ],
+      "contentRect": [
+        9,
+        11,
+        104,
+        209
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-lotte-wing-navy",
+    "theme": "sports",
+    "team": "롯데 자이언츠",
+    "name": "윈지 · 원정",
+    "originalSrc": "/themes/mascots/official/originals/sports-lotte-wing.jpg",
+    "original": "https://www.giantsclub.com/html/_Img/intro/bi_ch05.jpg",
+    "source": "https://www.giantsclub.com/html/index.asp?pcode=214",
+    "sourceRect": [
+      580,
+      20,
+      690,
+      240
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-lotte-wing-navy.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "1bb3d11deafa14cd5a940ab110831e1dd080f0bd25fe780aa2d60b2ce4eb5fac",
+    "originalSha256": "621151be50ddfe963a8a0026999d93c9e6f5e8e4d3b8197331ca47c65ebb919d",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 10105,
+      "removedBackgroundPixels": 14095,
+      "retainedRgbaSha256": "6ff053d71ce167a30d7bc33d01defb19f32906a0624d05cf7a30c5462feb0098",
+      "sourceRect": [
+        580,
+        20,
+        690,
+        240
+      ],
+      "contentRect": [
+        8,
+        11,
+        103,
+        209
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-kiwoom-teokdori",
+    "theme": "sports",
+    "team": "키움 히어로즈",
+    "name": "턱돌이",
+    "originalSrc": "/themes/mascots/official/originals/sports-kiwoom-4.jpg",
+    "original": "https://heroesbaseball.co.kr/html/front/web/images/heroes/imgMascot04.jpg",
+    "source": "https://heroesbaseball.co.kr/heroes/bi/bi.do",
+    "sourceRect": [
+      0,
+      5,
+      75,
+      111
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-kiwoom-teokdori.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "a153d49653217020de3e1c8b78a1b15a12cd143307cdc8a3bb4ea655046904bf",
+    "originalSha256": "097216516651a1a1af08218dd987455fecc4218653e7698d3f5f4cfc45bf6112",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 4134,
+      "removedBackgroundPixels": 3816,
+      "retainedRgbaSha256": "d174cc6bab2ff4f4390e62ff85779a1d788d45f0fbb0239549f0dea10fcf2e52",
+      "sourceRect": [
+        0,
+        5,
+        75,
+        111
+      ],
+      "contentRect": [
+        0,
+        12,
+        68,
+        106
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-kiwoom-donggeuli",
+    "theme": "sports",
+    "team": "키움 히어로즈",
+    "name": "동글이",
+    "originalSrc": "/themes/mascots/official/originals/sports-kiwoom-4.jpg",
+    "original": "https://heroesbaseball.co.kr/html/front/web/images/heroes/imgMascot04.jpg",
+    "source": "https://heroesbaseball.co.kr/heroes/bi/bi.do",
+    "sourceRect": [
+      83,
+      5,
+      162,
+      111
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-kiwoom-donggeuli.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "3bad4c0be7578e530cea62b3970177c16403cc2b804540319d89f3da44c22e2c",
+    "originalSha256": "097216516651a1a1af08218dd987455fecc4218653e7698d3f5f4cfc45bf6112",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 4278,
+      "removedBackgroundPixels": 4096,
+      "retainedRgbaSha256": "1d14cc6d9deaa55bd94c29474f3a524dd75f42aa4514af8568c11ff1fcb85fb8",
+      "sourceRect": [
+        83,
+        5,
+        162,
+        111
+      ],
+      "contentRect": [
+        5,
+        14,
+        74,
+        106
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-kiwoom-domdom",
+    "theme": "sports",
+    "team": "키움 히어로즈",
+    "name": "돔돔이",
+    "originalSrc": "/themes/mascots/official/originals/sports-kiwoom-4.jpg",
+    "original": "https://heroesbaseball.co.kr/html/front/web/images/heroes/imgMascot04.jpg",
+    "source": "https://heroesbaseball.co.kr/heroes/bi/bi.do",
+    "sourceRect": [
+      172,
+      5,
+      270,
+      111
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-kiwoom-domdom.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "c5567d3065d8d7903f5bbbaaabb2f055b1d988560d3f66d7758eed57f7533c8d",
+    "originalSha256": "097216516651a1a1af08218dd987455fecc4218653e7698d3f5f4cfc45bf6112",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 4476,
+      "removedBackgroundPixels": 5912,
+      "retainedRgbaSha256": "1ebf2000e881c2c44622a6a0f8a136c3e58b9bcfa2de1b5e85489b11e1a69bb5",
+      "sourceRect": [
+        172,
+        5,
+        270,
+        111
+      ],
+      "contentRect": [
+        4,
+        13,
+        91,
+        106
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-kiwoom-super-domdom",
+    "theme": "sports",
+    "team": "키움 히어로즈",
+    "name": "슈퍼 돔돔이",
+    "originalSrc": "/themes/mascots/official/originals/sports-kiwoom-4.jpg",
+    "original": "https://heroesbaseball.co.kr/html/front/web/images/heroes/imgMascot04.jpg",
+    "source": "https://heroesbaseball.co.kr/heroes/bi/bi.do",
+    "sourceRect": [
+      282,
+      0,
+      384,
+      111
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-kiwoom-super-domdom.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "60a71591a87a30c47b7b2ec061b97caeadaf2e607d371be1779cc0be12528103",
+    "originalSha256": "097216516651a1a1af08218dd987455fecc4218653e7698d3f5f4cfc45bf6112",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 6234,
+      "removedBackgroundPixels": 5088,
+      "retainedRgbaSha256": "4713cd8807f888e9f978fd35cadff46de2907e73c01730b6a1de5da9596b3a39",
+      "sourceRect": [
+        282,
+        0,
+        384,
+        111
+      ],
+      "contentRect": [
+        1,
+        0,
+        102,
+        110
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-kia-hoyeoni",
+    "theme": "sports",
+    "team": "KIA 타이거즈",
+    "name": "호연이",
+    "originalSrc": "/themes/mascots/official/originals/sports-kia-4.png",
+    "original": "https://tigers.co.kr/img/sub/mascot04.png",
+    "source": "https://tigers.co.kr/tigers/bi/mascot",
+    "sourceRect": [
+      0,
+      0,
+      489,
+      489
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-kia-hoyeoni.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "2a6520113df41942c7de8674a59e0773ff1db1f6af7209183bab9b9a74106d16",
+    "originalSha256": "3f738d4243a9e205493b745c2388798d28a188145f00fa325572716383856d43",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 43126,
+      "removedBackgroundPixels": 195995,
+      "retainedRgbaSha256": "c042dd03cb8a041492431bed7a8add6240f33c56aa4041e5aaefe0a216c6eb3c",
+      "sourceRect": [
+        0,
+        0,
+        489,
+        489
+      ],
+      "contentRect": [
+        138,
+        94,
+        351,
+        414
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  },
+  {
+    "id": "sports-kia-harang",
+    "theme": "sports",
+    "team": "KIA 타이거즈",
+    "name": "하랑이",
+    "originalSrc": "/themes/mascots/official/originals/sports-kia-7.png",
+    "original": "https://tigers.co.kr/img/sub/mascot07.png",
+    "source": "https://tigers.co.kr/tigers/bi/mascot",
+    "sourceRect": [
+      0,
+      0,
+      489,
+      489
+    ],
+    "backgroundTolerance": 32,
+    "src": "/themes/mascots/official/sports-kia-harang.png",
+    "artwork": "official-basic-character",
+    "backgroundFree": true,
+    "sha256": "a52a0a12c547a7c4f4d0ff571615f26bb1c3d96c40a8f6a5136daa82586cb6ff",
+    "originalSha256": "d945a6b97a0d05dc84cf6ff5f8cc44dee4b4ddc22fe7cd908b738bf69f1791b5",
+    "pixelAudit": {
+      "changedRetainedPixels": 0,
+      "retainedPixelCount": 31151,
+      "removedBackgroundPixels": 207970,
+      "retainedRgbaSha256": "f8da1b3392c92aa1cbbf93d423a81488a6795891c3b2e0bfee30f5b080e7d32e",
+      "sourceRect": [
+        0,
+        0,
+        489,
+        489
+      ],
+      "contentRect": [
+        153,
+        137,
+        336,
+        374
+      ]
+    },
+    "preparation": "Crop and outer-background alpha removal only; original RGB, pose, face and outline preserved. No AI."
+  }
+]

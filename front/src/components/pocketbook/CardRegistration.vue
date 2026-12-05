@@ -3,6 +3,7 @@
         ref="dialog"
         id="modal"
         class="card-scanner"
+        :data-theme="themeKey"
         :data-step="step"
         :aria-label="'카드 등록 · ' + ['카드 종류', '촬영', '이미지 편집', '정보 입력'][step]"
         :class="{ 'info-dialog': step === 3 }"
@@ -17,9 +18,9 @@
         >
             <div class="sectiontitle">
                 <div>
-                    <p class="eyebrow">TRAINER'S CARD SCANNER</p>
-                    <h2><span class="scanner-ball" aria-hidden="true"></span>새로운 카드 발견!</h2>
-                    <p class="scanner-intro">소중한 한 장을 나만의 컬렉션에 담아보세요.</p>
+                    <p class="eyebrow">{{ scanner.kicker }}</p>
+                    <h2><span class="scanner-ball" aria-hidden="true"></span>{{ scanner.title }}</h2>
+                    <p class="scanner-intro">{{ scanner.intro }}</p>
                 </div>
                 <button
                     type="button"
@@ -47,7 +48,7 @@
                         </button>
                         <button type="button" class="card-kind-card general-kind" @click="chooseCardType('photo')">
                             <span class="kind-visual general-visual" aria-hidden="true"><i>★</i><b>PHOTO</b></span>
-                            <span class="kind-copy"><strong>일반 포토카드</strong><small>아이돌 · 야구 · 기념 카드</small><em>MY COLLECTION</em></span>
+                            <span class="kind-copy"><strong>{{ scanner.photoKind }}</strong><small>{{ scanner.photoHint }}</small><em>{{ presentation.collectionKicker }}</em></span>
                             <span class="kind-arrow" aria-hidden="true">→</span>
                         </button>
                     </div>
@@ -55,7 +56,7 @@
                 </section>
                 <section class="scan-step capture-step" :class="{ current: step === 1 }" :inert="step !== 1 ? '' : null">
                     <div class="capture-heading-row">
-                        <h3><em>SCAN YOUR CARD</em>새로운 카드를 발견해 볼까요?</h3>
+                        <h3><em>{{ scanner.captureKicker }}</em>{{ scanner.captureTitle }}</h3>
                         <button type="button" class="step-back-compact" @click="goStep(0)">← 카드 종류</button>
                     </div>
                     <div class="capturebar">
@@ -115,13 +116,13 @@
                         {{ cameraStatus }}
                     </p>
                     <div v-if="!cameraActive" class="capture-placeholder">
-                        <span class="scanner-ball" aria-hidden="true"></span><strong>카드 한 장을 준비해주세요</strong>
+                        <span class="scanner-ball" aria-hidden="true"></span><strong>{{ scanner.ready }}</strong>
                         <p>카메라를 켜거나 사진 한 장을 업로드하세요.</p>
                     </div>
                     <button v-if="photo" type="button" class="primary wide" @click="goStep(2)">이 사진 편집하기 →</button>
                 </section>
                 <section class="scan-step edit-step" :class="{ current: step === 2 }" :inert="step !== 2 ? '' : null">
-                    <h3><em>CARD WORKSHOP</em>소중한 카드를 다듬어 볼까요?</h3>
+                    <h3><em>{{ scanner.editKicker }}</em>소중한 카드를 다듬어 볼까요?</h3>
                     <div class="edit-studio">
                     <div ref="cropFrame" class="edit-preview">
                     <canvas
@@ -166,7 +167,7 @@
                             <img v-if="scanPreview" :src="scanPreview" decoding="async" alt="등록할 사진" />
                         </figure>
                         <div class="registration-result">
-                            <h3><em>CARD DISCOVERY</em>새로운 컬렉션을 확인해요.</h3>
+                            <h3><em>{{ scanner.resultKicker }}</em>새로운 컬렉션을 확인해요.</h3>
                             <CardInfoFields :form="form" />
                         </div>
                     </template>
@@ -195,7 +196,7 @@
                         </button>
                     </div>
                     <div class="registration-result">
-                    <h3><em>CARD DISCOVERY</em>새로운 컬렉션을 확인해요.</h3>
+                    <h3><em>{{ scanner.resultKicker }}</em>새로운 컬렉션을 확인해요.</h3>
                     <p class="hint catalog-status" :class="{ 'catalog-status-busy': catalogBusy && !catalogMatch }" role="status">{{ catalogStatus }}</p>
                     <p v-if="catalogMatch && describeRecognition(catalogMatch)" class="hint" role="status">{{ describeRecognition(catalogMatch) }}</p>
                     <fieldset v-if="catalogMatches.length > 1" class="candidate-comparison" aria-label="카드 후보 선택">
@@ -280,6 +281,7 @@ import { rankImages, straightenCard, correctCardCorners, prepareCardDetection, d
 import { createCaptureTracker } from '@/lib/cardCapture'
 import { catalogIdFor } from '@/lib/cardDetail'
 import { accountState } from '@/lib/account-session'
+import { pocketbookTemplate, templatePresentation } from '@/lib/pocketbook-template'
 import { refreshMarketReference, marketReferenceMessage } from '@/lib/market-reference-client'
 import { matchCatalog, normalizeCatalog, registrationRecord, priceSummary, printingLabel, searchCatalogPage, recognitionSummary } from '@/lib/cardCatalog'
 export default {
@@ -374,6 +376,9 @@ export default {
         this.invalidate()
     },
     computed: {
+        themeKey() { return pocketbookTemplate.value },
+        presentation() { return templatePresentation(pocketbookTemplate.value) },
+        scanner() { return this.presentation.scanner },
         marketOwnerId() { return accountState.user?.id || null },
         clueLabel() { return this.registrationMode === 'pokemon' ? '확장팩' : '앨범·특전·세트' }
     },

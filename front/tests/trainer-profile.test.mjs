@@ -9,7 +9,7 @@ const script=source.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*
 const journeySource=await readFile(new URL('../src/lib/trainerJourney.js',import.meta.url),'utf8')
 const {getJourney}=await import(`data:text/javascript;base64,${Buffer.from(journeySource).toString('base64')}`)
 function profile(api){
-    const component=new Function('collectionApi','getJourney',script)(api,getJourney)
+    const component=new Function('collectionApi','getJourney','GymBadgePanel','setBinderColor',script)(api,getJourney,{},()=>{})
     const ctx={...component.data(),...component.methods,user:{id:'a',nickname:'테스트'}}
     return {ctx,component}
 }
