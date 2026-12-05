@@ -3,16 +3,12 @@
         <div class="account-nav-context">
             <router-link class="account-brand" to="/">
                 <strong>▦ pocketbook</strong>
-                <span>COLLECT LITTLE JOYS</span>
+                <span>{{ presentation.navKicker }}</span>
             </router-link>
         </div>
         <TrainerRestingPlace v-if="pocketbookTemplate === 'pokemon'" />
-        <label class="template-picker">
-            <span>화면 테마</span>
-            <select :value="pocketbookTemplate" aria-label="화면 테마 선택" @change="changePocketbookTemplate">
-                <option v-for="template in templates" :key="template.value" :value="template.value">{{ template.label }}</option>
-            </select>
-        </label>
+        <ThemeMascots v-else :theme="pocketbookTemplate" variant="nav" />
+        <ThemePicker compact picker-id="nav-theme-picker" />
         <div class="account-nav-links">
             <span v-if="!state.ready" role="status">계정 확인 중…</span>
             <template v-else-if="state.user">
@@ -30,13 +26,18 @@
 <script>
 import {accountState,refreshAccount} from '@/lib/account-session'
 import TrainerRestingPlace from './TrainerRestingPlace.vue'
-import {pocketbookTemplate,setPocketbookTemplate,POCKETBOOK_TEMPLATES} from '@/lib/pocketbook-template'
+import ThemePicker from './ThemePicker.vue'
+import ThemeMascots from '@/components/pocketbook/ThemeMascots.vue'
+import {pocketbookTemplate,templatePresentation} from '@/lib/pocketbook-template'
 export default {
-    name:'AccountNav',components:{TrainerRestingPlace},data:()=>({state:accountState,templates:POCKETBOOK_TEMPLATES}),
-    computed:{pocketbookTemplate(){return pocketbookTemplate.value}},
+    name:'AccountNav',components:{TrainerRestingPlace,ThemePicker,ThemeMascots},data:()=>({state:accountState}),
+    computed:{
+        pocketbookTemplate(){return pocketbookTemplate.value},
+        presentation(){return templatePresentation(this.pocketbookTemplate)}
+    },
     mounted(){refreshAccount();window.addEventListener('focus',this.checkSession);document.addEventListener('visibilitychange',this.checkSession)},
     beforeUnmount(){window.removeEventListener('focus',this.checkSession);document.removeEventListener('visibilitychange',this.checkSession)},
-    methods:{checkSession(){if(!document.hidden)refreshAccount()},changePocketbookTemplate(event){setPocketbookTemplate(event.target.value)}}
+    methods:{checkSession(){if(!document.hidden)refreshAccount()}}
 }
 </script>
 <style scoped>
@@ -47,9 +48,6 @@ export default {
 .account-brand strong { display:block; color:var(--trainer-navy,#263c5d); font-size:18px; line-height:22px; letter-spacing:-.7px; }
 .account-brand > span { padding-left:19px; color:var(--trainer-muted,#687898); font-size:.625rem; line-height:1.2; letter-spacing:1.5px; }
 .account-nav :deep(.resting-place) { flex:1 1 auto; }
-.template-picker { display:flex; flex:none; align-items:center; gap:6px; margin-left:auto; color:var(--trainer-muted); font-size:11px; white-space:nowrap; }
-.template-picker select { appearance:auto; min-height:44px; min-width:84px; padding:6px 8px; border:1px solid var(--trainer-line); border-radius:8px; background:var(--surface); color:var(--trainer-navy); font:inherit; }
-.template-picker select:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
 .account-nav-links { display:flex; flex:none; justify-content:flex-end; align-items:center; gap:12px; max-width:45%; min-width:0; margin-left:auto; }
 .account-nav-links a { position:relative; display:inline-flex; flex:none; align-items:center; justify-content:center; min-height:44px; color:var(--trainer-navy,#263c5d); font-weight:700; text-decoration:none; white-space:nowrap; }
 .account-nav-links a:hover { color:var(--trainer-hover,#172b49); text-decoration:underline; text-underline-offset:4px; }
@@ -61,8 +59,6 @@ export default {
     .account-nav-links { max-width:50%; gap:8px; }
     .account-brand strong { font-size:17px; }
     .account-brand > span { padding-left:18px; font-size:8px; letter-spacing:1.2px; }
-    .template-picker { order:3; width:100%; justify-content:flex-end; }
-    .template-picker select { min-width:84px; font-size:11px; }
     .account-nav-name { display:none; }
 }
 @media(max-width:390px) {

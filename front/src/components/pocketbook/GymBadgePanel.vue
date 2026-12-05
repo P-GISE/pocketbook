@@ -10,18 +10,18 @@
                     <details class="gym-stop" :class="['gym-'+gym.type,{ 'is-cleared': cardCount >= gym.threshold }]">
                         <summary :title="gym.leader + (collectionTemplate === 'pokemon' ? ' 체육관' : '') + ' · ' + gym.badge + ' · 카드 ' + gym.threshold + '장'" :aria-label="gym.leader + ' · ' + gym.badge + ' · 카드 ' + gym.threshold + '장 · ' + (cardCount >= gym.threshold ? '획득' : '미획득')">
                             <span class="gym-badge">
-                                <img v-if="collectionTemplate === 'pokemon'" :src="gym.sprite" alt="" loading="lazy" />
+                                <img v-if="gym.sprite || gym.character" :src="gym.sprite || gym.character.src" :alt="gym.character ? gym.character.name+' 캐릭터' : ''" loading="lazy" decoding="async" />
                                 <span v-else class="theme-route-symbol" aria-hidden="true">{{ gym.symbol }}</span>
                                 <i aria-hidden="true">{{ cardCount >= gym.threshold ? '✓' : '−' }}</i>
                             </span>
                             <strong>{{ gym.leader }}</strong>
+                            <small v-if="gym.character" class="badge-artist" :title="gym.character.name">{{ gym.character.name }}</small>
                             <span class="gym-threshold">{{ gym.threshold }}장</span>
                         </summary>
                         <span class="badge-description">{{ gym.badge }} · {{ cardCount >= gym.threshold ? '획득' : '미획득' }}</span>
                     </details>
                 </div>
             </div>
-            <p class="criteria-note">{{ collectionTemplate === 'pokemon' ? '배지는' : '단계는' }} 카드 {{ gyms[0]?.threshold }}장마다 · {{ presentation.finaleTitle }}은 {{ journey.championTarget }}장부터</p>
             <p class="road-next"><template v-if="nextStop">다음 {{ collectionTemplate === 'pokemon' ? '배지' : '단계' }}까지 {{ nextStop.threshold - cardCount }}장</template><template v-else>{{ collectionTemplate === 'pokemon' ? '모든 체육관 배지 획득' : '모든 수집 단계 달성' }}</template></p>
             <div class="champion-finale" :class="{ 'is-cleared': journey.isChampion }">
                 <span class="finale-star" aria-hidden="true">✦</span>

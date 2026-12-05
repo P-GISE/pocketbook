@@ -16,7 +16,7 @@ async function fixture(file){
     const source=parsed.descriptor.script.content.replace(/^import[\s\S]*?from ['"][^'"]+['"]\r?$/gm,'').replace('export default','return')
     const requests=[],accountState={user:{id:'owner-a'}}
     const deps={accountState,marketReferenceMessage,catalogIdFor,registrationRecord,priceSummary,printingLabel,recognitionSummary,coverStyle:()=>{},BOOKMARK_COLORS:{},markRaw:value=>value}
-    for(const name of ['CollectionSprite','BinderShare','BinderEditor','CardInfoFields','CardRegistration','CardReferenceEditor','CardDetailPanel','GymBadgePanel','CardShowcase','JourneyBackdrop','BinderCover','CollectionTracker'])deps[name]={}
+    for(const name of ['CollectionSprite','BinderShare','BinderEditor','CardInfoFields','CardRegistration','CardReferenceEditor','CardDetailPanel','GymBadgePanel','CardShowcase','JourneyBackdrop','BinderCover','CollectionTracker','ThemeArtwork'])deps[name]={}
     deps.refreshMarketReference=options=>new Promise(resolve=>requests.push({...options,resolve}))
     const component=new Function(...Object.keys(deps),source)(...Object.values(deps))
     const ctx={...component.data(),step:3,registrationMode:'pokemon',zoomOpen:true,selectedId:'owned-a',selectedCatalogId:'tcgdex:en:sv01-001',collectionAdapter:{ownerId:'owner-a'},$refs:{dialog:{open:true},imageZoom:{open:true,close(){this.open=false}}},$axios:{get:()=>new Promise(()=>{})}}
@@ -90,7 +90,7 @@ test('registration renders separate reference, exact labels and attribution; pen
     const {ctx,template,requests}=await fixture('../src/components/pocketbook/CardRegistration.vue')
     ctx.selectCatalogCard(card());assert.equal(requests.length,1);ready(requests[0]);await tick()
     const render=new Function('Vue',compile(template,{mode:'function'}).code)(Vue)
-    const app=Vue.createSSRApp({render:()=>render({...ctx,clueLabel:'확장팩'},[])})
+    const app=Vue.createSSRApp({render:()=>render({...ctx,themeKey:'pokemon',scanner:{},presentation:{},clueLabel:'확장팩'},[])})
     app.component('CardInfoFields',{render:()=>null})
     const html=await renderToString(app)
     assert.match(html,/Data by PokéWallet/);assert.match(html,/TCGplayer/);assert.match(html,/일반/);assert.match(html,/USD/);assert.match(html,/영문판/);assert.match(html,/12\.50/)

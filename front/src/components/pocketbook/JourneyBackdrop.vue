@@ -52,13 +52,13 @@ const companions = computed(() => {
 .journey-note progress::-webkit-progress-bar { background:#fff; }
 .journey-note progress::-webkit-progress-value { border-radius:999px; background:var(--trainer-navy); }
 .journey-note progress::-moz-progress-bar { background:var(--trainer-navy); }
-.journey-companions { position:absolute; right:2%; bottom:7%; width:200px; height:126px; opacity:0; transition:opacity 180ms; }
-.book-closed .journey-companions { opacity:.9; }
+.journey-companions { position:absolute; inset:0; opacity:.12; transition:opacity 180ms; }
+.book-closed .journey-companions { opacity:.2; }
 .journey-companions img { position:absolute; object-fit:contain; width:90px; height:90px; image-rendering:pixelated; filter:drop-shadow(0 5px 4px #263c5d17); }
-.journey-companions .companion-0 { left:0; bottom:0; width:104px; height:104px; }
-.journey-companions .companion-1 { right:0; bottom:5px; width:86px; height:86px; }
-.journey-companions .companion-2 { left:66px; bottom:60px; width:72px; height:72px; }
-@container(max-width:950px) { .journey-note,.journey-companions { display:none; } }
+.journey-companions .companion-0 { left:6%; top:12%; width:82px; height:82px; }
+.journey-companions .companion-1 { right:6%; top:32%; width:72px; height:72px; }
+.journey-companions .companion-2 { left:12%; bottom:29%; width:64px; height:64px; }
+@container(max-width:950px) { .journey-note { display:none; } }
 @media(max-width:1179px) { .journey-note,.journey-companions { display:none; } }
 @media(prefers-reduced-motion:reduce) { .journey-note,.journey-companions,.journey-scenery { transition:none; } }
 </style>

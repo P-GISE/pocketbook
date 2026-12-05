@@ -43,14 +43,14 @@
                         </div>
                     </section>
                     <div class="champion-road-artwork">
-                        <span class="champion-road-count"><strong>{{ cards.length }}</strong><small>COLLECTED</small></span>
+                        <span class="champion-road-count" :class="{'is-long-count':cards.length>=10000}" :aria-label="'수집 카드 '+cards.length+'장'"><strong>{{ cards.length }}</strong><small>COLLECTED</small></span>
                         <div class="champion-art" aria-hidden="true">
                             <template v-if="pocketbookTemplate === 'pokemon'">
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" />
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="" />
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="" />
                             </template>
-                            <span v-else class="template-hero-art" :class="'template-hero-art-' + pocketbookTemplate"><i></i><i></i><i></i></span>
+                            <ThemeArtwork v-else :theme="pocketbookTemplate" class="hero-theme-art" />
                         </div>
                     </div>
                     <span class="hero-orbit hero-orbit-one" aria-hidden="true">✦</span>
@@ -77,8 +77,8 @@
                         </div>
                         <div class="sectiontitle">
                             <div>
-                                <span class="collection-kicker">MY CARD COLLECTION</span>
-                                <h2><span class="trainer-mark" aria-hidden="true"></span>내 카드 서랍</h2>
+                                <span class="collection-kicker">{{ themePresentation.collectionKicker }}</span>
+                                <h2><span class="trainer-mark" aria-hidden="true"></span>{{ themePresentation.drawerTitle }}</h2>
                             </div>
                             <span id="count">{{ drawerCards.length }}장</span>
                         </div>
@@ -146,7 +146,7 @@
                     <section class="binderarea" :class="{ 'placing-card': drag || selectedId && drawerCards.some(card => card.id === selectedId) && !placedCardIds.has(selectedId) }">
                         <div class="toolbar">
                             <div class="toolbar-title">
-                                <span class="collection-kicker">TRAINER’S COLLECTION</span>
+                                <span class="collection-kicker">{{ themePresentation.collectionKicker }}</span>
                                 <b>{{ activeBinder.name }}</b>
                                 <span>나만의 아카이브 · 바인더별 자동 저장</span>
                             </div>
@@ -183,6 +183,7 @@
                         </div>
                         <div class="book-stage" role="region" aria-label="바인더 페이지 · 좁은 화면에서는 좌우로 이동할 수 있습니다" tabindex="0" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
                         <JourneyBackdrop v-if="pocketbookTemplate === 'pokemon'" :card-count="cards.length" :closed="bookPosition === -1 || bookPosition === spreadCount" />
+                        <ThemeArtwork v-else :theme="pocketbookTemplate" variant="backdrop" />
                         <CollectionSprite v-if="pocketbookTemplate === 'pokemon'" class="stage-companion" />
                         <button type="button" class="book-side-arrow book-side-prev" :disabled="bookPosition === -1 || !!pageTurn" aria-label="이전 페이지" @click="turnPage(-1)">‹</button>
                         <button type="button" class="book-side-arrow book-side-next" :disabled="bookPosition === spreadCount || !!pageTurn" aria-label="다음 페이지" @click="turnPage(1)">›</button>
@@ -302,7 +303,7 @@
                         </div>
                         <p class="book-scroll-hint">바인더를 좌우로 움직이면 양쪽 페이지를 볼 수 있어요.</p>
                     </section>
-                    <aside class="collection-sidebar" aria-label="카드 정보와 체육관 배지">
+                    <aside class="collection-sidebar" :aria-label="'카드 정보와 '+themePresentation.stageLabel">
                         <CardDetailPanel :selected-card="selectedCard" @open-detail="openImageZoom" />
                         <GymBadgePanel :collection-template="pocketbookTemplate" :gyms="gymRoad" :card-count="cards.length"
                             :next-gym="nextGym" :unlocked-gym-count="unlockedGymCount" />
@@ -330,7 +331,7 @@
         />
         <dialog ref="imageZoom" class="image-zoom" aria-labelledby="zoom-title" @click="onZoomBackdrop" @close="onImageZoomClose">
             <div class="zoom-heading">
-                <div><span class="trainer-kicker">TRAINER’S CARD GALLERY</span><h2 id="zoom-title"><span class="trainer-mark" aria-hidden="true"></span> 나의 소중한 카드</h2><p>한 장 한 장 모아온 나만의 컬렉션</p></div>
+                <div><span class="trainer-kicker">{{ themePresentation.collectionKicker }}</span><h2 id="zoom-title"><span class="trainer-mark" aria-hidden="true"></span> 나의 소중한 카드</h2><p>한 장 한 장 모아온 나만의 컬렉션</p></div>
                 <button type="button" aria-label="카드 상세보기 닫기" @click="$refs.imageZoom.close()">✕</button>
             </div>
             <div v-if="zoomOpen && selectedCard" class="card-detail-grid">
@@ -524,11 +525,12 @@ import CardDetailPanel from '@/components/pocketbook/CardDetailPanel.vue'
 import GymBadgePanel from '@/components/pocketbook/GymBadgePanel.vue'
 import CardShowcase from '@/components/pocketbook/CardShowcase.vue'
 import JourneyBackdrop from '@/components/pocketbook/JourneyBackdrop.vue'
+import ThemeArtwork from '@/components/pocketbook/ThemeArtwork.vue'
 import { GYM_ROAD, getJourney } from '@/lib/trainerJourney'
 import BinderCover from '@/components/pocketbook/BinderCover.vue'
 import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
 import CollectionSprite from '@/components/CollectionSprite.vue'
-import {pocketbookTemplate,templatePresentation} from '@/lib/pocketbook-template'
+import {pocketbookTemplate,templatePresentation,setBinderColor} from '@/lib/pocketbook-template'
 import {correctCardReference} from '@/lib/cardCatalog'
 import {catalogKey,copiesFor,locationsByCard} from '@/lib/collectionTools'
 import { auctionRegister, verifiedAuctions } from '@/lib/verifiedAuctions'
@@ -553,7 +555,7 @@ const BOOKMARK_COLOR_LABELS={rose:'로즈',sage:'세이지',sky:'스카이',lave
 export default {
     name: 'PocketbookView',
     props: { collectionAdapter: { type: Object, default: null } },
-    components: { CollectionSprite, BinderEditor, BinderShare, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker, BinderCover, CardDetailPanel, GymBadgePanel, CardShowcase, JourneyBackdrop },
+    components: { CollectionSprite, BinderEditor, BinderShare, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker, BinderCover, CardDetailPanel, GymBadgePanel, CardShowcase, JourneyBackdrop, ThemeArtwork },
     data() {
         return {
             cards: [],
@@ -658,7 +660,7 @@ export default {
             const t = this.activeBinder.theme
             const stack=binderStacks(this.activeBinder.pages.length,this.pageTurn?this.pageTurn.from+this.pageTurn.direction*.5:this.bookPosition)
             const visualPosition=this.pageTurn?(this.pageTurn.started?this.pageTurn.to:this.pageTurn.from):this.bookPosition
-            const ratio=2*this.activeBinder.cols/(this.activeBinder.rows/0.715+.55)*(t.shape==='slim'?.82:1)
+            const ratio=2*this.activeBinder.cols/(this.activeBinder.rows/0.715+.22)
             return {
                 '--binder-page': t.page,
                 '--binder-cover': t.cover,
@@ -680,6 +682,7 @@ export default {
         },
     },
     watch: {
+        'activeBinder.theme.cover': {immediate:true,handler(color){setBinderColor(color)}},
         marketOwnerId(){this.resetOffers()},
         offerGrade(){this.cancelMarketReference();this.offers.apiReferenceQuotes=[]},
         offerCountry(){this.cancelMarketReference();this.offers.apiReferenceQuotes=[]},

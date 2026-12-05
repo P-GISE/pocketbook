@@ -8,16 +8,37 @@ const Vue=require('vue')
 const {renderToString}=require('@vue/server-renderer')
 const {parse,compileScript,compileTemplate}=require('@vue/compiler-sfc')
 const source=await readFile(new URL('../src/lib/pocketbook-template.js',import.meta.url),'utf8')
+const mascots=JSON.parse(await readFile(new URL('../src/lib/theme-mascots.json',import.meta.url),'utf8'))
 const journeySource=await readFile(new URL('../src/lib/trainerJourney.js',import.meta.url),'utf8')
 const {GYM_ROAD,getJourney}=await import('data:text/javascript;base64,'+Buffer.from(journeySource).toString('base64'))
 function moduleWith(storage){
     const script=source.replace(/^import .*$/gm,'').replace(/\bexport /g,'')
-    return new Function('ref','localStorage',script+';return {POCKETBOOK_TEMPLATES,pocketbookTemplate,setPocketbookTemplate,templatePresentation,templateRoute}')(Vue.ref,storage)
+    return new Function('ref','localStorage','mascots',script+';return {POCKETBOOK_TEMPLATES,pocketbookTemplate,setPocketbookTemplate,templatePresentation,templateRoute,binderPalette:typeof binderPalette === "function" ? binderPalette : null}')(Vue.ref,storage,mascots)
 }
 function memoryStorage(value){
     const map=new Map(value===undefined?[]:[['pocketbook-template-v1',value]])
     return {getItem:key=>map.get(key)??null,setItem:(key,value)=>map.set(key,value),map}
 }
+
+test('registration follows the selected theme without changing the card processing mode',async()=>{
+    const api=moduleWith(memoryStorage())
+    const parsed=parse(await readFile(new URL('../src/components/pocketbook/CardRegistration.vue',import.meta.url),'utf8')).descriptor
+    const script=parsed.script.content.replace(/^import .*$/gm,'').replace('export default','return')
+    const component=new Function('pocketbookTemplate','templatePresentation','CardInfoFields',script)(api.pocketbookTemplate,api.templatePresentation,{template:'<div></div>'})
+    const data=component.data
+    component.data=()=>({...data(),step:1,registrationMode:'photo'})
+    component.render=Vue.compile(parsed.template.content)
+    for(const {value} of api.POCKETBOOK_TEMPLATES){
+        api.setPocketbookTemplate(value)
+        const html=await renderToString(Vue.createSSRApp(component))
+        const scanner=api.templatePresentation(value).scanner
+        assert.ok(html.includes(`data-theme="${value}"`))
+        for(const key of ['title','intro','captureTitle','ready','photoKind'])assert.ok(html.includes(scanner[key]),`${value} ${key}`)
+        assert.equal(html.includes('<strong>카드 한 장을 준비해주세요</strong>'),value==='pokemon')
+        assert.match(html,/accept="image\/\*"/)
+        assert.match(html,/카메라 촬영/)
+    }
+})
 
 test('four original theme choices persist across reload and reject unknown values without writes',()=>{
     const storage=memoryStorage(),api=moduleWith(storage)
@@ -61,6 +82,45 @@ test('theme route skins retain every current six-card threshold and the sixty-ca
     }
 })
 
+test('idol milestones use distinct official character illustrations without group photographs',()=>{
+    const api=moduleWith(memoryStorage())
+    const idol=api.templateRoute('idol',GYM_ROAD)
+    assert.ok(idol.every(stop=>/^\/themes\/mascots\/official\//.test(stop.character?.src || '') && !stop.photo && !stop.artist))
+    assert.equal(new Set(idol.map(stop=>stop.character.id)).size,8)
+    assert.ok(new Set(idol.map(stop=>stop.character.team)).size>=5)
+    for(const stop of idol){
+        assert.equal(stop.character.artwork,'official-basic-character')
+        assert.doesNotMatch(stop.character.assetKind || '',/photograph/)
+    }
+    const general=api.templateRoute('general',GYM_ROAD)
+    assert.ok(general.every(stop=>stop.symbol&&!/^\d+$/.test(stop.symbol)))
+    assert.ok(general.some(stop=>/[⭐🌟💛💗❤️]/u.test(stop.symbol)))
+})
+
+test('binder accents accept only hex colors and leave theme selection and saved data intact',()=>{
+    const storage=memoryStorage('sports'),api=moduleWith(storage)
+    assert.equal(typeof api.binderPalette,'function')
+    assert.deepEqual(api.binderPalette('#ab12EF'),{'--binder-accent':'#ab12ef'})
+    assert.deepEqual(api.binderPalette('#fff'),{'--binder-accent':'#ffffff'})
+    for(const invalid of [null,undefined,'red','url(https://example.com)','var(--evil)','#12345678',{}]) {
+        assert.deepEqual(api.binderPalette(invalid),{'--binder-accent':'#bc8f94'})
+    }
+    assert.equal(api.pocketbookTemplate.value,'sports')
+    assert.equal(storage.map.size,1)
+})
+
+test('each theme supplies its own navigation, profile and collection vocabulary',()=>{
+    const api=moduleWith(memoryStorage())
+    const names=new Set()
+    for(const theme of ['pokemon','sports','idol','general']) {
+        const view=api.templatePresentation(theme)
+        for(const field of ['navKicker','navTitle','profileTitle','profileKicker','drawerTitle','collectionKicker','stageLabel','loginTitle','signupTitle']) assert.ok(view[field],theme+': '+field)
+        names.add(view.profileTitle)
+        if(theme!=='pokemon') assert.doesNotMatch(Object.values(view).join(' '),/포켓몬|트레이너|체육관|KANTO|TRAINER/)
+    }
+    assert.equal(names.size,4)
+})
+
 const badgeSource=await readFile(new URL('../src/components/pocketbook/GymBadgePanel.vue',import.meta.url),'utf8')
 const badge=parse(badgeSource).descriptor
 async function renderBadge(collectionTemplate,cardCount=16){
@@ -71,15 +131,17 @@ async function renderBadge(collectionTemplate,cardCount=16){
         Vue.computed,()=>props,getJourney,api.templatePresentation,api.templateRoute)
     return renderToString(Vue.createSSRApp({setup:()=>({...props,...values}),render:Vue.compile(badge.template.content)}))
 }
-test('actual badge component renders the selected themed route and only Pokemon renders character images',async()=>{
+test('actual badges render Pokemon sprites, idol characters or themed symbols with unchanged progress',async()=>{
     const api=moduleWith(memoryStorage())
     for(const theme of ['pokemon','sports','idol','general']){
         const html=await renderBadge(theme)
         assert.ok(html.includes(api.templatePresentation(theme).routeTitle))
         assert.ok(html.includes(api.templatePresentation(theme).routeAriaLabel))
-        assert.equal((html.match(/<details\b/g)||[]).length,8)
+        assert.equal((html.match(/<details class="gym-stop/g)||[]).length,8)
         assert.equal((html.match(/is-cleared/g)||[]).length,2)
-        assert.equal((html.match(/<img\b/g)||[]).length,theme==='pokemon'?9:0)
+        assert.equal((html.match(/<img\b/g)||[]).length,theme==='pokemon'?9:theme==='idol'?8:0)
+        assert.ok(!html.includes('사진 출처'))
+        assert.ok(!html.includes('그룹 사진'))
         assert.ok(html.includes('60장'))
         assert.ok(html.includes('2장'))
     }
@@ -88,7 +150,7 @@ test('actual badge component renders the selected themed route and only Pokemon 
 })
 
 test('the four updated Vue components compile without template errors',async()=>{
-    for(const file of ['App.vue','components/account/AccountNav.vue','views/PocketbookView.vue','components/pocketbook/GymBadgePanel.vue']){
+    for(const file of ['App.vue','components/account/AccountNav.vue','components/account/ThemePicker.vue','components/pocketbook/ThemeArtwork.vue','components/pocketbook/ThemeMascots.vue','views/AccountView.vue','views/PocketbookView.vue','components/pocketbook/GymBadgePanel.vue']){
         const text=await readFile(new URL('../src/'+file,import.meta.url),'utf8')
         const {descriptor,errors}=parse(text)
         assert.deepEqual(errors,[])
@@ -97,14 +159,14 @@ test('the four updated Vue components compile without template errors',async()=>
     }
 })
 
-test('the actual header change handler updates the shared root theme and hides Pokemon decoration',async()=>{
+test('header and root follow the shared theme while hiding Pokemon decoration in other themes',async()=>{
     const api=moduleWith(memoryStorage())
     const account={ready:true,user:null}
     const headerText=await readFile(new URL('../src/components/account/AccountNav.vue',import.meta.url),'utf8')
     const header=parse(headerText).descriptor
     const script=header.script.content.replace(/^import .*$/gm,'').replace('export default','return')
-    const component=new Function('accountState','TrainerRestingPlace','pocketbookTemplate','setPocketbookTemplate','POCKETBOOK_TEMPLATES',script)(
-        account,{template:'<div data-testid="resting-pokemon"></div>'},api.pocketbookTemplate,api.setPocketbookTemplate,api.POCKETBOOK_TEMPLATES)
+    const component=new Function('accountState','TrainerRestingPlace','pocketbookTemplate','templatePresentation','ThemePicker','ThemeMascots',script)(
+        account,{template:'<div data-testid="resting-pokemon"></div>'},api.pocketbookTemplate,api.templatePresentation,{template:'<button aria-label="화면 테마 선택">테마</button>'},{template:'<div data-testid="theme-mascots"></div>'})
     component.components.RouterLink={props:['to'],template:'<a :href="to"><slot/></a>'}
     component.render=Vue.compile(header.template.content)
     const appText=await readFile(new URL('../src/App.vue',import.meta.url),'utf8')
@@ -113,12 +175,11 @@ test('the actual header change handler updates the shared root theme and hides P
     for(const user of [null,{id:'theme-user',nickname:'테마 사용자'}]){
         account.user=user
         for(const {value,label} of [...api.POCKETBOOK_TEMPLATES,api.POCKETBOOK_TEMPLATES[0]]){
-            component.methods.changePocketbookTemplate({target:{value}})
+            api.setPocketbookTemplate(value)
             assert.equal(root.computed.pocketbookTemplate(),value)
             const html=await renderToString(Vue.createSSRApp(component))
             assert.ok(html.includes('aria-label="화면 테마 선택"'))
-            assert.equal((html.match(/<option\b/g)||[]).length,4)
-            assert.ok(html.includes(label))
+            assert.ok(html.includes('화면 테마 선택'))
             assert.equal(html.includes('data-testid="resting-pokemon"'),value==='pokemon')
             assert.equal(html.includes('마이페이지'),Boolean(user))
             assert.equal(html.includes('회원가입'),!user)

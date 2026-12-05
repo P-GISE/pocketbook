@@ -98,7 +98,7 @@ async function inspect(root,licenseFile,options,deadline){
    check(meta.width===image.width&&meta.height===image.height,'image_dimensions_mismatch')
    const decoded=await decoder.flatten({background:'#ffffff'}).toColourspace('srgb').removeAlpha().raw().toBuffer({resolveWithObject:true})
    check(decoded.info.channels===3,'invalid_decoded_channels')
-   sources.push({kind:'image',split,id:image.id,sha256})
+   sources.push({kind:'image',split,id:image.id,fileName:filename,sha256})
    for(const a of grouped.get(image.id)||[]){
     deadline()
     const label=categories.get(a.category_id).name
@@ -107,28 +107,28 @@ async function inspect(root,licenseFile,options,deadline){
     const [x,y,w,h]=a.bbox,left=Math.floor(x),top=Math.floor(y)
     const pixels=await sharp(decoded.data,{raw:decoded.info}).extract({left,top,width:Math.ceil(x+w)-left,height:Math.ceil(y+h)-top}).resize(16,16,{fit:'fill',kernel:'lanczos3'}).raw().toBuffer()
     const features=Float64Array.from([...pixels,255],(v,i)=>i===768?1:(v/255-0.5)/Math.sqrt(768))
-    samples.push({features,label:CLASSES.indexOf(label)});classCounts[label]++;counts.crops++
+    samples.push({features,label:CLASSES.indexOf(label),split,fileName:filename});classCounts[label]++;counts.crops++
    }
   }
  }
  check(counts.images>0&&CLASSES.every(label=>classCounts[label]>0),'all_defect_classes_required')
  return {samples,license,licenseBytes,counts,sources,hashes:{data:hash(encode(sources)),license:hash(licenseBytes),preprocessing:hash(encode(PREPROCESSING))}}
 }
+function probabilities(weights,features){
+ const scores=weights.map(row=>row.reduce((sum,w,i)=>sum+w*features[i],0)),max=Math.max(...scores),exps=scores.map(x=>Math.exp(x-max)),sum=exps.reduce((a,b)=>a+b,0)
+ return exps.map(x=>x/sum)
+}
 function optimize(samples,epochs,deadline){
  const weights=CLASSES.map(()=>new Float64Array(769)),trace=[]
  let state=1337,steps=0
  const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}
- function probabilities(features){
-  const scores=weights.map(row=>row.reduce((sum,w,i)=>sum+w*features[i],0)),max=Math.max(...scores),exps=scores.map(x=>Math.exp(x-max)),sum=exps.reduce((a,b)=>a+b,0)
-  return exps.map(x=>x/sum)
- }
- const loss=()=>samples.reduce((sum,s)=>{deadline();return sum-Math.log(Math.max(1e-300,probabilities(s.features)[s.label]))},0)/samples.length
+ const loss=()=>samples.reduce((sum,s)=>{deadline();return sum-Math.log(Math.max(1e-300,probabilities(weights,s.features)[s.label]))},0)/samples.length
  trace.push({epoch:0,trainingLoss:loss()})
  const order=samples.map((_,i)=>i)
  for(let epoch=1;epoch<=epochs;epoch++){
   for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
   for(const index of order){
-   deadline();const s=samples[index],p=probabilities(s.features)
+   deadline();const s=samples[index],p=probabilities(weights,s.features)
    for(let c=0;c<3;c++){const gradient=p[c]-(c===s.label?1:0);for(let f=0;f<769;f++)weights[c][f]-=0.1*gradient*s.features[f]}
    steps++
   }
@@ -165,4 +165,4 @@ if(require.main===module)main(process.argv.slice(2)).then(result=>console.log(en
  const code=/^[a-z][a-z0-9_]{0,90}$/.test(error.message||'')?error.message:'input_or_file_operation_failed'
  console.error(JSON.stringify({valid:false,modelTrained:false,releaseReady:false,inferenceReady:false,grade:null,pricing:null,code}));process.exitCode=1
 })
-module.exports={main}
+module.exports={main,inspect,optimize,probabilities,PREPROCESSING,CLASSES,safePath}
