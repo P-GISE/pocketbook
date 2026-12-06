@@ -64,3 +64,26 @@ test('correcting the same photo preserves manually edited information',()=>{
  const {ctx}=setup();ctx.draw=()=>{};ctx.form.person='manual member'
  ctx.setPhoto({},true);assert.equal(ctx.form.person,'manual member')
 })
+
+test('turning off external search finishes editing without sending the photo',()=>{
+ const {ctx,requests}=setup()
+ ctx.photo={};ctx.step=2;ctx.photocardAutoSearch=false;ctx.stopCamera=()=>{};ctx.cancelCatalog=()=>{};ctx.$nextTick=()=>{}
+ ctx.goStep(3)
+ assert.equal(ctx.step,3);assert.equal(ctx.manualInfo,true);assert.equal(requests.length,0)
+ assert.match(ctx.photocardStatus,/외부.*전송하지/)
+})
+
+test('rendered edit step discloses external processing and source-only results retain links',async()=>{
+ const Vue=require('vue'),{renderToString}=require('@vue/server-renderer')
+ const descriptor=parse(readFileSync(new URL('../src/components/pocketbook/CardRegistration.vue',import.meta.url),'utf8')).descriptor
+ const render=Vue.compile(descriptor.template.content)
+ const presentation={scanner:{},collectionKicker:''}
+ async function html(step){
+  const view={...component,render,components:{CardInfoFields:{render:()=>null}},computed:{presentation:()=>presentation,scanner:()=>({}),themeKey:()=> 'general'},data:()=>({...component.data(),registrationMode:'photo',step,photocardSources:[{url:'https://example.com/source-only',title:'사진 없는 원문 출처'}],photocardImages:[]})}
+  return renderToString(Vue.createSSRApp(view))
+ }
+ const edit=await html(2)
+ assert.match(edit,/SerpApi/);assert.match(edit,/Claude/);assert.match(edit,/외부/);assert.match(edit,/직접 입력/)
+ const result=await html(3)
+ assert.match(result,/href="https:\/\/example.com\/source-only"/);assert.match(result,/사진 없는 원문 출처/)
+})

@@ -122,6 +122,10 @@
                 </section>
                 <section class="scan-step edit-step" :class="{ current: step === 2 }" :inert="step !== 2 ? '' : null">
                     <h3><em>{{ scanner.editKicker }}</em>소중한 카드를 다듬어 볼까요?</h3>
+                    <div v-if="registrationMode === 'photo'" class="photocard-search-choice">
+                        <label><input v-model="photocardAutoSearch" type="checkbox" /> 사진으로 카드 정보 자동 검색</label>
+                        <p class="hint">선택한 상태로 다음 단계에 가면 편집한 사진을 외부 SerpApi(Google Lens)와 Claude에 전송해 정보를 찾습니다. 외부 전송을 원하지 않으면 선택을 해제하고 직접 입력하세요.</p>
+                    </div>
                     <div class="edit-studio">
                     <div ref="cropFrame" class="edit-preview">
                     <canvas
@@ -174,6 +178,9 @@
                                     <span>{{ candidate.title || '출처 확인' }}</span>
                                 </a>
                             </div>
+                            <ul v-if="photocardSources.length" class="photocard-sources" aria-label="카드 정보 검색 출처">
+                                <li v-for="source in photocardSources" :key="source.url"><a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.title || '자료 출처' }}</a></li>
+                            </ul>
                             <CardInfoFields :form="form" />
                         </div>
                     </template>
@@ -297,6 +304,7 @@ export default {
         return {
             step: 0,
             registrationMode: '',
+            photocardAutoSearch: true,
             photocardBusy: false,
             photocardStatus: '',
             photocardSources: [],
@@ -440,7 +448,8 @@ export default {
                     this.cancelCatalog()
                     this.scanPreview = this.cropped(1800, 2400).toDataURL('image/jpeg', .94)
                     this.manualInfo = true
-                    this.findPhotocard()
+                    if (this.photocardAutoSearch) this.findPhotocard()
+                    else this.photocardStatus = '외부 서비스에 사진을 전송하지 않았어요. 카드 정보를 직접 입력해주세요.'
                 }
             }
             else {this.cancelCatalog();this.cancelReferenceSearch()}
@@ -884,7 +893,7 @@ export default {
         },
         async findPhotocard() {
             this.cancelPhotocard()
-            if (this.registrationMode !== 'photo' || this.step !== 3 || !this.$refs.dialog?.open) return
+            if (!this.photocardAutoSearch || this.registrationMode !== 'photo' || this.step !== 3 || !this.$refs.dialog?.open) return
             const job = this.photocardJob, owner = this.marketOwnerId, controller = new AbortController()
             const initial = {...this.form}
             this.photocardAbort = controller
@@ -1187,6 +1196,9 @@ export default {
 .photocard-search-status[aria-busy="true"]::before { content:'◌ '; color:var(--trainer-navy); }
 .photocard-sources { display:flex; flex-wrap:wrap; gap:6px 12px; list-style:none; padding:0; margin:0 0 12px; font-size:12px; }
 .photocard-sources a { color:var(--trainer-navy); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+.photocard-search-choice { margin:8px 0 12px; padding:12px; border:1px solid var(--line); border-radius:8px; }
+.photocard-search-choice label { display:flex; align-items:center; gap:8px; }
+.photocard-search-choice input { width:auto; flex:none; }
 </style>
 
 <style scoped>
