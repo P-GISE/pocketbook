@@ -73,6 +73,14 @@ test('turning off external search finishes editing without sending the photo',()
  assert.match(ctx.photocardStatus,/외부.*전송하지/)
 })
 
+test('Pokemon no-match fallback registers manually without starting external photo search',()=>{
+ const {ctx,requests}=setup()
+ ctx.registrationMode='pokemon';ctx.cancelCatalog=()=>{};ctx.cancelReferenceSearch=()=>{};ctx.$nextTick=()=>{}
+ ctx.usePhotoRegistration()
+ assert.equal(ctx.registrationMode,'photo');assert.equal(requests.length,0)
+ assert.equal(ctx.photocardAutoSearch,false);assert.match(ctx.photocardStatus,/직접 입력/)
+})
+
 test('rendered edit step discloses external processing and source-only results retain links',async()=>{
  const Vue=require('vue'),{renderToString}=require('@vue/server-renderer')
  const descriptor=parse(readFileSync(new URL('../src/components/pocketbook/CardRegistration.vue',import.meta.url),'utf8')).descriptor

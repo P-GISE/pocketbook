@@ -924,14 +924,16 @@ export default {
             }
         },
         usePhotoRegistration() {
+            this.cancelPhotocard()
             this.registrationMode = 'photo'
+            this.photocardAutoSearch = false
             this.cancelCatalog()
             this.cancelReferenceSearch()
             this.catalogMatch = null
             this.catalogMatches = []
             this.selectedImage = 'scan'
             this.scanPreview = this.cropped().toDataURL('image/jpeg', .9)
-            this.findPhotocard()
+            this.photocardStatus = '외부 서비스에 사진을 전송하지 않았어요. 카드 정보를 직접 입력해주세요.'
             this.$nextTick(() => this.$refs.dialog.querySelector('.info-step.current input')?.focus())
         },
         async findCatalogCard(referenceId=null) {
