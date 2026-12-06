@@ -73,7 +73,7 @@ test('failed flush never shows discovery or badge success, and stale completions
 test('journey companions keep the same group through rerenders within each theme',async()=>{
  const text=await readFile(new URL('../src/components/pocketbook/JourneyBackdrop.vue',import.meta.url),'utf8')
  const setup=parse(text).descriptor.scriptSetup.content.replace(/^import .*$/gm,'')
- const props={cardCount:16,closed:true},calls=[]
+ const props={cardCount:16,closed:true,collectionTemplate:'pokemon'},calls=[]
  const value=new Function('computed','defineProps','getJourney','selectCompanions',setup+';return {companions}')(
   fn=>({get value(){return fn()}}),()=>props,getJourney,(theme,count)=>{calls.push(theme);return Array.from({length:count},(_,i)=>({id:theme+i}))})
  const electric=value.companions.value

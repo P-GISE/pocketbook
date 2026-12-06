@@ -123,6 +123,32 @@ test('each theme supplies its own navigation, profile and collection vocabulary'
 
 const badgeSource=await readFile(new URL('../src/components/pocketbook/GymBadgePanel.vue',import.meta.url),'utf8')
 const badge=parse(badgeSource).descriptor
+
+test('every theme renders Current Journey with its own next goal and shared collection progress',async()=>{
+    const api=moduleWith(memoryStorage())
+    const text=await readFile(new URL('../src/components/pocketbook/JourneyBackdrop.vue',import.meta.url),'utf8')
+    const parsed=parse(text).descriptor
+    const setup=parsed.scriptSetup.content.replace(/^import .*$/gm,'')
+    for(const theme of ['pokemon','sports','idol','general'])for(const count of [0,2,6,16,48,59,60]){
+        const props={collectionTemplate:theme,cardCount:count,closed:true}
+        const values=new Function('computed','defineProps','getJourney','GYM_ROAD','selectCompanions','templatePresentation','templateRoute',setup+';return {journey,presentation,nextStop,journeyLabel,journeyHint,companions}')(
+            Vue.computed,()=>props,getJourney,GYM_ROAD,()=>[{id:1,src:'/pokemon.png'}],api.templatePresentation,api.templateRoute)
+        const html=await renderToString(Vue.createSSRApp({setup:()=>({...props,...values}),render:Vue.compile(parsed.template.content)}))
+        const journey=getJourney(count),next=api.templateRoute(theme,GYM_ROAD).find(stop=>count<stop.threshold)
+        const expected=theme==='pokemon'?journey.label:next?'다음 목표 · '+next.leader:api.templatePresentation(theme).finaleTitle+(journey.isChampion?' 달성':' 도전')
+        assert.ok(html.includes('CURRENT JOURNEY'),theme)
+        assert.ok(html.includes(expected),theme+' '+count)
+        assert.ok(html.includes(`카드 ${count} / ${journey.target}장`))
+        assert.ok(html.includes(`value="${Math.min(count,journey.target)}" max="${journey.target}"`))
+        assert.equal(html.includes('journey-companions'),theme==='pokemon')
+        if(theme!=='pokemon'){
+            assert.ok(html.includes(api.templatePresentation(theme).stageLabel))
+            assert.doesNotMatch(html,/웅|체육관|챔피언|다음 배지/)
+        }
+    }
+    const parent=await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8')
+    assert.match(parent,/<JourneyBackdrop :collection-template="pocketbookTemplate"/)
+})
 async function renderBadge(collectionTemplate,cardCount=16){
     const api=moduleWith(memoryStorage())
     const props={collectionTemplate,cardCount,gyms:GYM_ROAD,nextGym:getJourney(cardCount).nextGym,unlockedGymCount:getJourney(cardCount).unlockedGymCount}

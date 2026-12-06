@@ -27,11 +27,18 @@
                             <button type="button" class="champion-road-cta" :disabled="loading || Boolean(storageError)" @click="$refs.tracker.open()">수집 관리 <span aria-hidden="true">↗</span></button>
                         </div>
                     </div>
-                    <section class="champion-binders" aria-labelledby="champion-binders-title">
-                        <h2 id="champion-binders-title" class="champion-road-kicker">MY BINDERS <span>{{ binders.length }}개</span></h2>
+                    <section class="champion-binders" :style="{'--binder-shelf-count':Math.max(1,Math.min(8,binders.length))}" aria-labelledby="champion-binders-title">
+                        <div class="binder-shelf-heading">
+                            <h2 id="champion-binders-title" class="champion-road-kicker">MY BINDERS <span>{{ binders.length }}개</span></h2>
+                            <nav v-if="binders.length >= 8" class="binder-shelf-pagination" aria-label="바인더 목록 페이지">
+                                <button type="button" aria-label="바인더 이전 목록" :disabled="binderPage === 1" @click="changeBinderPage(-1)">‹</button>
+                                <span role="status">{{ binderPage }} / {{ binderPageCount }}</span>
+                                <button type="button" aria-label="바인더 다음 목록" :disabled="binderPage === binderPageCount" @click="changeBinderPage(1)">›</button>
+                            </nav>
+                        </div>
                         <div ref="binderTabs" class="champion-binders-scroll" @scroll="hoveredBinder = focusedBinder = null">
-                            <TransitionGroup id="binderTabs" tag="div" name="mini-binder" role="group" aria-label="바인더 선택">
-                                <button v-for="b in [...binders].reverse()" :key="b.id" type="button"
+                            <div id="binderTabs" :key="binderPage" class="binder-page-content" role="group" aria-label="바인더 선택">
+                                <button v-for="b in visibleBinders" :key="b.id" type="button"
                                     class="mini-binder" :data-binder-id="b.id" :data-closure="b.theme.closure" :data-shape="b.theme.shape"
                                     :style="{'--binder-cover':b.theme.cover}" :aria-label="b.name" :aria-pressed="b.id === activeBinderId"
                                     @mouseenter="hoveredBinder = binderLabel($event, b)" @mouseleave="hoveredBinder = null"
@@ -39,7 +46,7 @@
                                     @keydown.esc="hoveredBinder = focusedBinder = null" @click="openBinderReader(b.id)">
                                     <BinderCover :binder="b" miniature :style="coverStyle(b.theme)" />
                                 </button>
-                            </TransitionGroup>
+                            </div>
                         </div>
                     </section>
                     <div class="champion-road-artwork">
@@ -182,8 +189,8 @@
                             </div>
                         </div>
                         <div class="book-stage" role="region" aria-label="바인더 페이지 · 좁은 화면에서는 좌우로 이동할 수 있습니다" tabindex="0" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
-                        <JourneyBackdrop v-if="pocketbookTemplate === 'pokemon'" :card-count="cards.length" :closed="bookPosition === -1 || bookPosition === spreadCount" />
-                        <ThemeArtwork v-else :theme="pocketbookTemplate" variant="backdrop" />
+                        <JourneyBackdrop :collection-template="pocketbookTemplate" :card-count="cards.length" :closed="bookPosition === -1 || bookPosition === spreadCount" />
+                        <ThemeArtwork v-if="pocketbookTemplate !== 'pokemon'" :theme="pocketbookTemplate" variant="backdrop" />
                         <CollectionSprite v-if="pocketbookTemplate === 'pokemon'" class="stage-companion" />
                         <button type="button" class="book-side-arrow book-side-prev" :disabled="bookPosition === -1 || !!pageTurn" aria-label="이전 페이지" @click="turnPage(-1)">‹</button>
                         <button type="button" class="book-side-arrow book-side-next" :disabled="bookPosition === spreadCount || !!pageTurn" aria-label="다음 페이지" @click="turnPage(1)">›</button>
@@ -560,7 +567,7 @@ export default {
         return {
             cards: [],
             wishlist: [], trackedSets: [],
-            hoveredBinder: null, focusedBinder: null, drawerPage: 1, drawerPageSize: 4,
+            binderPage: 1, hoveredBinder: null, focusedBinder: null, drawerPage: 1, drawerPageSize: 4,
             pageTurn:null, pageTurnTimer:null, pageTurnFrame:null, bookPosition:-1,
             bookmarkForm:{binderId:null,page:1,label:'',color:'rose'},
             bookmarkColors:Object.entries(BOOKMARK_COLORS).map(([key,value])=>({key,value,label:BOOKMARK_COLOR_LABELS[key]})),
@@ -591,6 +598,8 @@ export default {
         }
     },
     computed: {
+        binderPageCount() { return Math.max(1, Math.ceil(this.binders.length / 8)) },
+        visibleBinders() { return this.binders.slice((this.binderPage - 1) * 8, this.binderPage * 8) },
         pocketbookTemplate() { return pocketbookTemplate.value },
         themePresentation() { return templatePresentation(this.pocketbookTemplate) },
         marketOwnerId() { return accountState.user?.id || null },
@@ -682,6 +691,7 @@ export default {
         },
     },
     watch: {
+        binderPageCount(count) { this.binderPage = Math.min(this.binderPage, count) },
         'activeBinder.theme.cover': {immediate:true,handler(color){setBinderColor(color)}},
         marketOwnerId(){this.resetOffers()},
         offerGrade(){this.cancelMarketReference();this.offers.apiReferenceQuotes=[]},
@@ -752,6 +762,10 @@ export default {
         this.endDrag()
     },
     methods: {
+        changeBinderPage(direction) {
+            this.binderPage = Math.max(1, Math.min(this.binderPageCount, this.binderPage + direction))
+            this.hoveredBinder = this.focusedBinder = null
+        },
         sheetsAt(position){const blank={kind:'blank',cards:[]};if(position<0)return [blank,{kind:'cover',back:false,cards:[]}];if(position>=Math.ceil(this.activeBinder.pages.length/2))return [{kind:'cover',back:true,cards:[]},blank];return [0,1].map(side=>({kind:'page',cards:this.activeBinder.pages[position*2+side]||[],number:position*2+side+1}))},
         providerLabel(value){return ({cardmarket:'Cardmarket',tcgplayer:'TCGplayer'})[value]||''},
         compactPriceTime(value){return new Date(value).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})},
@@ -1079,16 +1093,8 @@ export default {
             if (success) {
                 this.bookmarkTargetPage = null
                 this.$refs.editor.close()
-                this.$nextTick(() => {
-                    const tabs = this.$refs.binderTabs
-                    const item = Array.from(tabs?.querySelectorAll('.mini-binder') || [])
-                        .find(node => node.dataset.binderId === this.activeBinderId)
-                    if (item && tabs.scrollWidth > tabs.clientWidth) {
-                        const shelf = tabs.getBoundingClientRect()
-                        const cover = item.getBoundingClientRect()
-                        tabs.scrollLeft += Math.min(0, cover.left - shelf.left) + Math.max(0, cover.right - shelf.right)
-                    }
-                })
+                this.binderPage = Math.max(1, Math.floor(this.binders.findIndex(b => b.id === this.activeBinderId) / 8) + 1)
+                this.hoveredBinder = this.focusedBinder = null
                 this.notify('바인더를 저장했어요.')
             }
         },

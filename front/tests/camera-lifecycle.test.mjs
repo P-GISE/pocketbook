@@ -140,3 +140,25 @@ test('a late camera grant after dialog close stops every acquired track',async()
  try{const pending=ctx.startCamera();ctx.$refs.dialog.open=false;ctx.stopCamera();resolve({getTracks:()=>[{stop(){stops++}},{stop(){stops++}}]});await pending;assert.equal(stops,2);assert.equal(ctx.cameraActive,false);assert.equal(ctx.$refs.video.srcObject,null)}
  finally{if(original)Object.defineProperty(globalThis,'navigator',original);else delete globalThis.navigator}
 })
+
+test('general photo upload uses the same automatic correction as Pokemon',async()=>{
+ const {ctx}=fixture(async()=>photo('uploaded'));ctx.registrationMode='photo';let corrected=0
+ ctx.straighten=async()=>{corrected++}
+ await ctx.upload({target:{files:[{}]}})
+ assert.equal(ctx.step,2);assert.equal(corrected,1)
+})
+test('general photo camera starts the same automatic capture tracker',async()=>{
+ const {ctx}=fixture();ctx.registrationMode='photo';let started=0
+ const restore=cameraNavigator(async()=>({getTracks:()=>[]}))
+ ctx.$refs.video.play=async()=>{};ctx.startAutoCapture=()=>{started++}
+ try{await ctx.startCamera();assert.equal(started,1)}finally{restore()}
+})
+test('both card types use the guide crop and automatic correction when captured',async()=>{
+ const old=globalThis.document
+ globalThis.document={createElement:()=>({width:0,height:0})}
+ try{for(const mode of ['pokemon','photo']){
+  const {ctx}=fixture();ctx.registrationMode=mode;ctx.cameraActive=true;ctx.$refs.video.videoWidth=1920;ctx.$refs.video.videoHeight=1080
+  let drawn=0,corrected=0;ctx.drawCameraFrame=()=>{drawn++};ctx.setPhoto=()=>{};ctx.goStep=()=>{};ctx.straighten=async()=>{corrected++}
+  await ctx.capture();assert.equal(drawn,1);assert.equal(corrected,1)
+ }}finally{globalThis.document=old}
+})

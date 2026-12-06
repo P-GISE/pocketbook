@@ -1,25 +1,31 @@
 <template>
-    <div class="journey-backdrop" :class="['journey-'+journey.theme, { 'book-closed': closed }]" :style="{ '--journey-color': journey.color }">
-        <div class="journey-scenery" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="journey-backdrop" :data-collection-template="collectionTemplate" :class="['journey-'+journey.theme, { 'book-closed': closed }]" :style="{ '--journey-color': collectionTemplate === 'pokemon' ? journey.color : 'var(--theme-accent)' }">
+        <div v-if="collectionTemplate === 'pokemon'" class="journey-scenery" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="journey-note" :aria-hidden="!closed">
             <span class="trainer-kicker">CURRENT JOURNEY</span>
-            <strong>{{ journey.label }}</strong>
-            <div class="journey-note-count"><span>카드 {{ journey.count }} / {{ journey.target }}장</span><small>{{ journey.unlockedGymCount }} / 8 배지</small></div>
-            <progress :value="Math.min(journey.count, journey.target)" :max="journey.target" :aria-label="journey.label + ' 수집 진행도'"></progress>
-            <small>{{ journey.isChampion ? '나만의 컬렉션, 모험은 계속돼요.' : (journey.nextGym ? '다음 배지까지 ' : '챔피언까지 ') + journey.remaining + '장' }}</small>
+            <strong>{{ journeyLabel }}</strong>
+            <div class="journey-note-count"><span>카드 {{ journey.count }} / {{ journey.target }}장</span><small>{{ journey.unlockedGymCount }} / 8 {{ collectionTemplate === 'pokemon' ? '배지' : presentation.stageLabel }}</small></div>
+            <progress :value="Math.min(journey.count, journey.target)" :max="journey.target" :aria-label="journeyLabel + ' 수집 진행도'"></progress>
+            <small>{{ journeyHint }}</small>
         </div>
-        <div class="journey-companions" aria-hidden="true"><img v-for="(pokemon,index) in companions" :key="pokemon.id" :src="pokemon.src" alt="" :class="'companion-'+index" loading="lazy" /></div>
+        <div v-if="collectionTemplate === 'pokemon'" class="journey-companions" aria-hidden="true"><img v-for="(pokemon,index) in companions" :key="pokemon.id" :src="pokemon.src" alt="" :class="'companion-'+index" loading="lazy" /></div>
     </div>
 </template>
 
 <script setup>
 import { computed } from 'vue'
-import { getJourney } from '@/lib/trainerJourney'
+import { getJourney, GYM_ROAD } from '@/lib/trainerJourney'
 import { selectCompanions } from '@/lib/decorPokemon'
-const props = defineProps({ cardCount: { type:Number, required:true }, closed: { type:Boolean, default:false } })
+import { templatePresentation, templateRoute } from '@/lib/pocketbook-template'
+const props = defineProps({ cardCount: { type:Number, required:true }, closed: { type:Boolean, default:false }, collectionTemplate: { type:String, default:'pokemon' } })
 const journey = computed(() => getJourney(props.cardCount))
+const presentation = computed(() => templatePresentation(props.collectionTemplate))
+const nextStop = computed(() => templateRoute(props.collectionTemplate,GYM_ROAD).find(stop=>journey.value.count<stop.threshold))
+const journeyLabel = computed(() => props.collectionTemplate === 'pokemon' ? journey.value.label : nextStop.value ? '다음 목표 · '+nextStop.value.leader : presentation.value.finaleTitle+(journey.value.isChampion?' 달성':' 도전'))
+const journeyHint = computed(() => props.collectionTemplate === 'pokemon' ? journey.value.isChampion ? '나만의 컬렉션, 모험은 계속돼요.' : (journey.value.nextGym ? '다음 배지까지 ' : '챔피언까지 ') + journey.value.remaining + '장' : journey.value.isChampion ? '목표 달성! 나의 수집은 계속돼요.' : '다음 목표까지 '+journey.value.remaining+'장')
 const companionGroups = new Map()
 const companions = computed(() => {
+    if (props.collectionTemplate !== 'pokemon') return []
     const theme = journey.value.theme
     if (!companionGroups.has(theme)) companionGroups.set(theme, selectCompanions(theme, 3))
     return companionGroups.get(theme)
@@ -29,6 +35,8 @@ const companions = computed(() => {
 <style scoped>
 .journey-backdrop { position:absolute; z-index:-1; inset:0; overflow:hidden; border-radius:18px; pointer-events:none; color:var(--trainer-navy); background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--journey-color),transparent 93%),transparent 70%); }
 .journey-backdrop.book-closed { background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--journey-color),transparent 78%),transparent 72%); }
+.journey-backdrop:not([data-collection-template="pokemon"]) { background:transparent; }
+.journey-backdrop:not([data-collection-template="pokemon"]) .journey-note { border-color:var(--line);background:var(--trainer-pastel); }
 .journey-scenery { position:absolute; inset:0; opacity:.08; transition:opacity 180ms; }
 .book-closed .journey-scenery { opacity:.28; }
 .journey-scenery i { position:absolute; bottom:6%; width:19%; height:15%; background:color-mix(in srgb,var(--journey-color),transparent 40%); }
