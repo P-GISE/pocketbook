@@ -6,6 +6,9 @@ services:
     restart: unless-stopped
     init: true
     environment:
+      SERPAPI_API_KEY: ${SERPAPI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_PHOTOCARD_MODEL: ${ANTHROPIC_PHOTOCARD_MODEL:-claude-haiku-4-5-20251001}
       NODE_ENV: production
       PORT: 3000
       ACCOUNT_ORIGIN: ${ACCOUNT_ORIGIN:-https://pocketbook.pigs0516.com}
