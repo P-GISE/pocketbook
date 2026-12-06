@@ -81,7 +81,7 @@ test('Pokemon no-match fallback registers manually without starting external pho
  assert.equal(ctx.photocardAutoSearch,false);assert.match(ctx.photocardStatus,/직접 입력/)
 })
 
-test('rendered edit step discloses external processing and source-only results retain links',async()=>{
+test('photo registration keeps automatic research without an extra checkbox or a long source list',async()=>{
  const Vue=require('vue'),{renderToString}=require('@vue/server-renderer')
  const descriptor=parse(readFileSync(new URL('../src/components/pocketbook/CardRegistration.vue',import.meta.url),'utf8')).descriptor
  const render=Vue.compile(descriptor.template.content)
@@ -91,7 +91,11 @@ test('rendered edit step discloses external processing and source-only results r
   return renderToString(Vue.createSSRApp(view))
  }
  const edit=await html(2)
- assert.match(edit,/SerpApi/);assert.match(edit,/Claude/);assert.match(edit,/외부/);assert.match(edit,/직접 입력/)
+ assert.doesNotMatch(edit,/사진으로 카드 정보 자동 검색|photocard-search-choice|선택한 상태로 다음 단계/)
  const result=await html(3)
- assert.match(result,/href="https:\/\/example.com\/source-only"/);assert.match(result,/사진 없는 원문 출처/)
+ assert.doesNotMatch(result,/카드 정보 검색 출처|사진 없는 원문 출처|photocard-sources/)
+})
+
+test('explicitly choosing a new general photocard restores automatic research after Pokemon manual fallback',()=>{
+ const {ctx}=setup();ctx.photocardAutoSearch=false;ctx.goStep=step=>{ctx.step=step};ctx.chooseCardType('photo');assert.equal(ctx.photocardAutoSearch,true);assert.equal(ctx.step,1);ctx.chooseCardType('pokemon');assert.equal(ctx.photocardAutoSearch,false)
 })
