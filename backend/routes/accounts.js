@@ -6,6 +6,7 @@ const COOKIE='pocketbook_session'
 function createAccountRouter({store,collections,community,reviews,origins,now=Date.now,limit=30,secure=false,demand}={}) {
     const router=express.Router(),allowed=new Set(origins),attempts=new Map()
     const token=req=>/(?:^|;\s*)pocketbook_session=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie||'')?.[1]
+    router.use('/photocard-search',require('./photocard-search').createPhotocardSearchRouter({accounts:store,origins,tokenForRequest:token}))
     if(reviews)router.use('/grading/reviews',require('./grading-reviews').createGradingReviewsRouter({accounts:store,reviews,origins,tokenForRequest:token}))
     router.use('/grading',require('./grading').createGradingRouter({accounts:store,origins,tokenForRequest:token}))
     if(community)router.use('/community',require('./community').createCommunityRouter({accounts:store,community,origins,tokenForRequest:token}))
