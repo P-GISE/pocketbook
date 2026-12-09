@@ -8,11 +8,13 @@ const librarySource=await readFile(new URL('../src/lib/pocketbook.js',import.met
 const {readCollection,newBinder,STORAGE_KEY,coverStyle,parseCollectionBackup,MAX_BACKUP_BYTES,BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(librarySource).toString('base64')}`)
 const detailSource=await readFile(new URL('../src/lib/cardDetail.js',import.meta.url),'utf8')
 const {priceKey,preferredPrice}=await import(`data:text/javascript;base64,${Buffer.from(detailSource).toString('base64')}`)
+const syncSource=await readFile(new URL('../src/lib/collection-sync.js',import.meta.url),'utf8')
+const {materializeCollectionImages,collectionBackupMetadata,restoreCollectionImages}=await import('data:text/javascript;base64,'+Buffer.from(syncSource).toString('base64'))
 const viewSource=await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8')
 const script=`const BOOKMARK_COLORS=${JSON.stringify(BOOKMARK_COLORS)};\n`+viewSource.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CollectionSprite = {}, CardInfoFields = {}, BinderShare = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}, JourneyBackdrop = {}, CardShowcase = {}, ThemeArtwork = {}, GYM_ROAD = []; return')
 
 function view(){
-    const component=new Function('readCollection','newBinder','STORAGE_KEY','coverStyle','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','setInterval','parseCollectionBackup','MAX_BACKUP_BYTES','priceKey','preferredPrice',script)(readCollection,newBinder,STORAGE_KEY,coverStyle,{}, {},{}, {},()=>1,parseCollectionBackup,MAX_BACKUP_BYTES,priceKey,preferredPrice)
+    const component=new Function('readCollection','newBinder','STORAGE_KEY','coverStyle','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','setInterval','parseCollectionBackup','MAX_BACKUP_BYTES','priceKey','preferredPrice','accountState','materializeCollectionImages','collectionBackupMetadata','restoreCollectionImages',script)(readCollection,newBinder,STORAGE_KEY,coverStyle,{}, {},{}, {},()=>1,parseCollectionBackup,MAX_BACKUP_BYTES,priceKey,preferredPrice,{user:{id:'backup-owner'}},materializeCollectionImages,collectionBackupMetadata,restoreCollectionImages)
     const ctx={...component.data(),notices:[],$nextTick:async()=>{},$refs:{}}
     for(const [name,method] of Object.entries(component.methods))ctx[name]=method.bind(ctx)
     Object.defineProperty(ctx,'activeBinder',{get:()=>component.computed.activeBinder.call(ctx)})
@@ -168,7 +170,7 @@ test('oversized file is rejected before reading and selecting no file is a no-op
     const {ctx}=view()
     await ctx.restoreCollection({target:{value:'large.json',files:[{size:MAX_BACKUP_BYTES+1,text:async()=>{reads++;return ''}}]}})
     await ctx.restoreCollection({target:{value:'',files:[]}})
-    assert.equal(reads,0);assert.equal(writes,0);assert.match(ctx.notices[0],/100MB/)
+    assert.equal(reads,0);assert.equal(writes,0);assert.match(ctx.notices[0],/150MB/)
 })
 
 test('damaged storage can restore a valid backup atomically and repeat without duplication',async()=>{
@@ -251,11 +253,23 @@ test('same-id restore refreshes its new catalog and ignores an older pending quo
     assert.deepEqual(ctx.livePrices,[currentQuote]);assert.equal(ctx.priceCheckedAt,'current');assert.equal(ctx.priceBusy,false);assert.equal(ctx.priceStale,false)
 })
 
-test('100MiB collection backups remain importable after the storage increase',()=>{
+test('150MiB portable backups allow for base64-expanded account photos',()=>{
  const value=backupFixture();value.cards=[{id:'large',name:'large',image:'data:image/png;base64,'}];value.binders[0].pages=[Array(9).fill(null),Array(9).fill(null)]
- value.cards[0].image+='A'.repeat(100*1024*1024-new Blob([JSON.stringify(value)]).size)
+ value.cards[0].image+='A'.repeat(150*1024*1024-new Blob([JSON.stringify(value)]).size)
  const raw=JSON.stringify(value)
- assert.equal(new Blob([raw]).size,100*1024*1024)
+ assert.equal(new Blob([raw]).size,150*1024*1024)
  assert.doesNotThrow(()=>parseCollectionBackup(raw))
  assert.throws(()=>parseCollectionBackup(raw+' '),/백업/)
+})
+
+test('backup export materializes authenticated card and binder photos before download',async()=>{
+ const value=backupFixture(),image='/api/auth/collection/images/'+'a'.repeat(64)
+ value.cards[0].image=image;value.binders[0].theme.image=image;value.binders[0].theme.imageLayers=[{src:image,x:50,y:50,width:40,rotation:0,frame:'plain'}]
+ assert.doesNotThrow(()=>parseCollectionBackup(JSON.stringify(value)))
+ const {ctx}=view();ctx.collectionAdapter={getItem:()=>JSON.stringify(value)}
+ const oldFetch=globalThis.fetch,oldDocument=globalThis.document,oldCreate=URL.createObjectURL
+ let downloaded,calls=0,clicked=false
+ globalThis.fetch=async()=>{calls++;return new Response(new Uint8Array([1,2,3,4]),{headers:{'content-type':'image/png'}})}
+ globalThis.document={createElement:()=>({click(){clicked=true}})};URL.createObjectURL=blob=>{downloaded=blob;return 'blob:backup'}
+ try{await ctx.exportCollection();assert.equal(clicked,true);assert.equal(calls,1);const saved=JSON.parse(await downloaded.text());assert.equal(Object.keys(saved.images).length,2);assert.equal(saved.collection.binders[0].theme.image,saved.collection.cards[0].image);assert.equal(ctx.backupBusy,false)}finally{globalThis.fetch=oldFetch;globalThis.document=oldDocument;URL.createObjectURL=oldCreate}
 })

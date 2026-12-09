@@ -9,6 +9,7 @@ export const BOOKMARK_COLORS = Object.freeze({
 })
 const BOOKMARK_COLOR_KEYS = new Set(Object.keys(BOOKMARK_COLORS))
 
+const managedImage=value=>typeof value==='string'&&/^\/api\/auth\/collection\/images\/[a-f0-9]{64}$/.test(value)
 export function normalizeTheme(value = {}) {
     return {
         cover: /^#[0-9a-f]{6}$/i.test(value.cover) ? value.cover : '#bc8f94',
@@ -22,9 +23,9 @@ export function normalizeTheme(value = {}) {
         closure:['none','snap','zipper'].includes(value.closure)?value.closure:'none',
         cornerRadius:Math.max(4,Math.min(48,Number(value.cornerRadius)||12)),
         spineWidth:Math.max(6,Math.min(36,Number(value.spineWidth)||14)),
-        imageLayers:(Array.isArray(value.imageLayers)?value.imageLayers:[]).filter(layer=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(layer?.src||'')&&layer.src.length<350000).slice(0,6).map(layer=>({src:layer.src,x:Math.max(5,Math.min(95,Number(layer.x)||50)),y:Math.max(5,Math.min(95,Number(layer.y)||50)),width:Math.max(12,Math.min(90,Number(layer.width)||40)),rotation:Math.max(-180,Math.min(180,Number(layer.rotation)||0)),frame:['plain','round','circle','heart'].includes(layer.frame)?layer.frame:'plain'})),
+        imageLayers:(Array.isArray(value.imageLayers)?value.imageLayers:[]).filter(layer=>(managedImage(layer?.src)||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(layer?.src||''))&&layer.src.length<350000).slice(0,6).map(layer=>({src:layer.src,x:Math.max(5,Math.min(95,Number(layer.x)||50)),y:Math.max(5,Math.min(95,Number(layer.y)||50)),width:Math.max(12,Math.min(90,Number(layer.width)||40)),rotation:Math.max(-180,Math.min(180,Number(layer.rotation)||0)),frame:['plain','round','circle','heart'].includes(layer.frame)?layer.frame:'plain'})),
         image:
-            /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value.image || '') &&
+            (managedImage(value.image)||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value.image || '')) &&
             value.image.length < 1500000
                 ? value.image
                 : null,
@@ -159,7 +160,7 @@ function parseCollection(raw) {
         }
 }
 
-export const MAX_BACKUP_BYTES = 100 * 1024 * 1024
+export const MAX_BACKUP_BYTES = 150 * 1024 * 1024
 
 export function parseCollectionBackup(raw) {
     const fail = () => { throw Error('지원하지 않거나 손상된 백업입니다. 현재 컬렉션은 변경하지 않았어요.') }

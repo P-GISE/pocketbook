@@ -1,12 +1,12 @@
 const {createHash}=require('node:crypto')
 const {publicUrl}=require('./photocard-web-search')
-const {collectionJson}=require('./collection-json')
 const MAX_COLLECTION_BYTES=100*1024*1024
 const BOOKMARK_COLORS=new Set(['rose','sage','sky','lavender','yellow'])
 const fail=(status,message)=>Object.assign(Error(message),{status})
 const object=value=>value&&typeof value==='object'&&!Array.isArray(value)
 const validId=value=>typeof value==='string'&&value.length>0&&value.length<=200&&!/[\u0000-\u001f\u007f]/.test(value)||Number.isSafeInteger(value)&&value>0
 const text=(value,max)=>typeof value==='string'&&value.length<=max&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value)
+const managedImage=value=>typeof value==='string'&&/^\/api\/auth\/collection\/images\/[a-f0-9]{64}$/.test(value)
 function url(value,image=false){
     if(value==null||value==='')return true
     if(typeof value!=='string'||/[\u0000-\u0020\\]/.test(value))return false
@@ -16,7 +16,8 @@ function url(value,image=false){
 }
 function validateCollection(value){
     let raw
-    try{raw=collectionJson(value,MAX_COLLECTION_BYTES)}catch(error){if(error.status)throw error;throw fail(400,'컬렉션 형식이 올바르지 않습니다.')}
+    try{raw=JSON.stringify(value)}catch{throw fail(400,'컬렉션 형식이 올바르지 않습니다.')}
+    if(!raw||Buffer.byteLength(raw)>MAX_COLLECTION_BYTES)throw fail(413,'사진을 포함한 컬렉션은 100MB 이하로 저장해주세요.')
     const invalid=()=>{throw fail(400,'카드·바인더 데이터가 올바르지 않습니다.')}
     let nodes=0
     const validJsonText=value=>!value.includes('\0')&&value.isWellFormed()
@@ -55,8 +56,8 @@ function validateCollection(value){
             if(!Array.isArray(marks)||marks.length>60||new Set(marks.map(mark=>mark?.page)).size!==marks.length||marks.some(mark=>!object(mark)||Object.keys(mark).some(key=>key!=='page'&&key!=='label'&&key!=='color')||Object.hasOwn(mark,'color')&&!BOOKMARK_COLORS.has(mark.color)||!Number.isInteger(mark.page)||mark.page<1||mark.page>binder.pages.length||!text(mark.label,32)||!mark.label.trim()||/[\u0000-\u001f\u007f-\u009f]/.test(mark.label)))invalid()
         }
         for(const page of binder.pages)if(!Array.isArray(page)||page.length!==9||page.some(id=>id!==null&&(!validId(id)||!cardIds.has(id))))invalid()
-        if(binder.theme.image!=null&&binder.theme.image!==''&&(typeof binder.theme.image!=='string'||binder.theme.image.length>=1500000||!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(binder.theme.image)))invalid()
-        if(binder.theme.imageLayers!=null&&(!Array.isArray(binder.theme.imageLayers)||binder.theme.imageLayers.length>6||binder.theme.imageLayers.some(layer=>!object(layer)||typeof layer.src!=='string'||layer.src.length>=350000||!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(layer.src))))invalid()
+        if(binder.theme.image!=null&&binder.theme.image!==''&&(typeof binder.theme.image!=='string'||binder.theme.image.length>=1500000||!managedImage(binder.theme.image)&&!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(binder.theme.image)))invalid()
+        if(binder.theme.imageLayers!=null&&(!Array.isArray(binder.theme.imageLayers)||binder.theme.imageLayers.length>6||binder.theme.imageLayers.some(layer=>!object(layer)||typeof layer.src!=='string'||layer.src.length>=350000||!managedImage(layer.src)&&!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(layer.src))))invalid()
     }
     if(!validId(value.activeBinderId)||!binderIds.has(value.activeBinderId))invalid()
     const remote=/^(?:tcgdex:(?:ko|ja|en)|pokemon-korea:ko):[\p{L}\p{N}][\p{L}\p{N}_.-]{0,127}$/u
@@ -79,7 +80,7 @@ function validateCollection(value){
     }
     return raw
 }
-function createCollectionStore({pool,now=Date.now}){
+function createCollectionStore({pool,images,now=Date.now}){
     const hash=token=>createHash('sha256').update(token).digest('hex')
     return {
         async read(ownerId){
@@ -100,6 +101,7 @@ function createCollectionStore({pool,now=Date.now}){
                     const [[current]]=await connection.execute('SELECT revision FROM user_collections WHERE user_id=? FOR UPDATE',[ownerId])
                     if(Number(current?.revision||0)!==revision)throw fail(409,'다른 곳에서 컬렉션이 변경됐어요. 최신 자료를 확인해주세요.')
                     await require('./community-store').assertReservedCardsPresent(connection,ownerId,collection)
+                    if(images)await images.activate(connection,ownerId,collection,Buffer.byteLength(raw))
                     const next=revision+1
                     if(current)await connection.execute('UPDATE user_collections SET payload=?,revision=?,updated_at=? WHERE user_id=?',[raw,next,now(),ownerId])
                     else await connection.execute('INSERT INTO user_collections(user_id,revision,payload,updated_at) VALUES(?,?,?,?)',[ownerId,next,raw,now()])

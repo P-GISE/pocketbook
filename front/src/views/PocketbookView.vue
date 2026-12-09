@@ -560,6 +560,7 @@ import {catalogKey,copiesFor,locationsByCard} from '@/lib/collectionTools'
 import { auctionRegister, verifiedAuctions } from '@/lib/verifiedAuctions'
 import { catalogIdFor, priceKey, preferredPrice } from '@/lib/cardDetail'
 import { accountState } from '@/lib/account-session'
+import { materializeCollectionImages, collectionBackupMetadata, restoreCollectionImages } from '@/lib/collection-sync'
 import { refreshMarketReference, marketReferenceMessage } from '@/lib/market-reference-client'
 import {
     STORAGE_KEY,
@@ -938,10 +939,16 @@ export default {
             clearTimeout(this.toastTimer)
             this.toastTimer = setTimeout(() => (this.toast = ''), 2800)
         },
-        exportCollection() {
+        async exportCollection() {
+            if(this.backupBusy)return
+            this.backupBusy=true
             try {
-                const raw = (this.collectionAdapter || localStorage).getItem(STORAGE_KEY)
+                let raw = (this.collectionAdapter || localStorage).getItem(STORAGE_KEY)
                 if (raw === null) throw Error('저장된 컬렉션이 없어요.')
+                if(!this.storageError){
+                    const ownerId=accountState.user?.id
+                    raw=await materializeCollectionImages(raw,{ownerId,currentOwner:()=>accountState.user?.id})
+                }
                 const url = URL.createObjectURL(new Blob([raw], { type: 'application/json' }))
                 const link = document.createElement('a')
                 link.href = url
@@ -950,6 +957,7 @@ export default {
                 setTimeout(() => URL.revokeObjectURL(url), 1000)
                 this.notify(this.storageError ? '손상된 저장 원문을 파일로 보존했어요. 정상 백업으로 복원해 주세요.' : '사진을 포함한 컬렉션 백업 파일을 저장했어요.')
             } catch (error) { this.notify(error.message || '백업 파일을 저장하지 못했어요.') }
+            finally{this.backupBusy=false}
         },
         async restoreCollection(event) {
             const input = event.target, file = input.files?.[0]
@@ -958,10 +966,13 @@ export default {
             this.backupBusy = true
             try {
                 const previous = (this.collectionAdapter || localStorage).getItem(STORAGE_KEY)
-                if (file.size > MAX_BACKUP_BYTES) throw Error('100MB 이하의 백업 파일을 선택해 주세요.')
-                const raw = await file.text()
-                const saved = parseCollectionBackup(raw)
+                if (file.size > MAX_BACKUP_BYTES) throw Error('150MB 이하의 백업 파일을 선택해 주세요.')
+                let raw = await file.text()
+                const saved = parseCollectionBackup(collectionBackupMetadata(raw))
                 if (!confirm(`바인더 ${saved.binders.length}개 · 카드 ${saved.cards.length}장을 복원할까요?\n현재 계정의 컬렉션 전체가 교체됩니다. 먼저 백업 파일을 저장해 주세요. 취소하면 변경하지 않습니다.`)) return
+                if ((this.collectionAdapter || localStorage).getItem(STORAGE_KEY) !== previous) throw Error('다른 창에서 컬렉션이 변경됐어요. 최신 백업을 저장한 뒤 다시 시도해 주세요.')
+                const ownerId=accountState.user?.id
+                raw=await restoreCollectionImages(raw,{ownerId,currentOwner:()=>accountState.user?.id})
                 if ((this.collectionAdapter || localStorage).getItem(STORAGE_KEY) !== previous) throw Error('다른 창에서 컬렉션이 변경됐어요. 최신 백업을 저장한 뒤 다시 시도해 주세요.')
                 ;(this.collectionAdapter || localStorage).setItem(STORAGE_KEY, raw)
                 if (this.collectionAdapter) await this.collectionAdapter.flush()

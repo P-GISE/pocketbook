@@ -5,21 +5,26 @@ const parse=value=>typeof value==='string'?JSON.parse(value):value
 const select=async(db,sql,args=[])=> (await db.execute(sql,args))[0]
 const one=async(db,sql,args=[])=> (await select(db,sql,args))[0]
 const participant=(c,id)=>{if(!c||![c.ownerId,c.buyerId].includes(id))throw fail(404,'대화를 찾을 수 없습니다.')}
-async function publicImage(value){
+async function publicImage(value,owner,images){
  if(typeof value!=='string')return null
  if(/^\/api\/cards\/catalog\/[A-Za-z0-9%_.\/-]+\/image$/.test(value))return value
- if(!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value)||value.length>1500000)return null
- try{return 'data:image/webp;base64,'+(await require('sharp')(Buffer.from(value.split(',')[1],'base64'),{limitInputPixels:20000000}).rotate().resize({width:1200,height:1200,fit:'inside',withoutEnlargement:true}).webp({quality:82}).toBuffer()).toString('base64')}catch{return null}
+ const privateImage=images&&value.startsWith('/api/auth/collection/images/')
+ if(!privateImage&&(!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value)||value.length>1500000))return null
+ try{
+  const bytes=privateImage?await images.buffer(owner,value):Buffer.from(value.split(',')[1],'base64')
+  const preview=await require('sharp')(bytes,{limitInputPixels:20000000}).rotate().resize({width:1200,height:1200,fit:'inside',withoutEnlargement:true}).webp({quality:82}).toBuffer()
+  return preview.length<=1048576?'data:image/webp;base64,'+preview.toString('base64'):null
+ }catch{return null}
 }
-async function cardSummary(card){return {id:card.id,name:card.name,image:await publicImage(card.image),catalogId:typeof card.catalogId==='string'||Number.isSafeInteger(card.catalogId)?card.catalogId:null}}
-async function publicBinder(share,owner,collection,slots){
+async function cardSummary(card,owner,images){return {id:card.id,name:card.name,image:await publicImage(card.image,owner,images),catalogId:typeof card.catalogId==='string'||Number.isSafeInteger(card.catalogId)?card.catalogId:null}}
+async function publicBinder(share,owner,collection,slots,images){
  const binder=collection?.binders.find(b=>String(b.id)===String(share.binder_id))
  if(!binder)throw fail(404,'공유 바인더를 찾을 수 없습니다.')
  const ids=new Set(binder.pages.flat().filter(id=>id!==null).map(String)),theme={}
  for(const key of ['cover','page','pattern','font','accent','textColor'])if(typeof binder.theme[key]==='string')theme[key]=binder.theme[key].slice(0,100)
- if(binder.theme.image)theme.image=await publicImage(binder.theme.image)
+ if(binder.theme.image)theme.image=await publicImage(binder.theme.image,owner.id,images)
  const cards=[]
- for(const card of collection.cards.filter(c=>ids.has(String(c.id))))cards.push({...await cardSummary(card),tradeState:slots.find(s=>s.card_id===String(card.id))?.state||'available'})
+ for(const card of collection.cards.filter(c=>ids.has(String(c.id))))cards.push({...await cardSummary(card,owner.id,images),tradeState:slots.find(s=>s.card_id===String(card.id))?.state||'available'})
  return {share:{id:share.id,binderId:binder.id},owner:{id:owner.id,nickname:owner.nickname},binder:{id:binder.id,name:binder.name,cols:binder.cols,rows:binder.rows,pages:binder.pages,theme},cards}
 }
 function transition(current,actor,action,input,now){
@@ -41,7 +46,7 @@ function transition(current,actor,action,input,now){
  return next
 }
 function conversation(row){return row?{id:row.id,ownerId:row.owner_id,buyerId:row.buyer_id,card:parse(row.card_summary),state:row.state,revision:Number(row.revision),amountMinor:row.amount_minor===null?null:Number(row.amount_minor),currency:row.currency,ownerConfirmedAt:row.owner_confirmed_at===null?null:Number(row.owner_confirmed_at),buyerConfirmedAt:row.buyer_confirmed_at===null?null:Number(row.buyer_confirmed_at),createdAt:Number(row.created_at)}:null}
-function createCommunityStore({pool,now=Date.now}){
+function createCommunityStore({pool,images,now=Date.now}){
  async function collection(db,owner){return parse((await one(db,'SELECT payload FROM user_collections WHERE user_id=?',[owner]))?.payload)}
  async function transaction(actor,token,owner,operation){
   if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token))throw fail(401,'다시 로그인해주세요.')
@@ -74,7 +79,7 @@ function createCommunityStore({pool,now=Date.now}){
   async shared(token){
    const share=await shareByToken(pool,token),owner=await one(pool,'SELECT id,nickname FROM app_users WHERE id=?',[share.owner_id])
    if(!owner)throw fail(404,'공유 바인더를 찾을 수 없습니다.')
-   const result=await publicBinder(share,owner,await collection(pool,owner.id),await select(pool,"SELECT card_id,state FROM card_trade_slots WHERE owner_id=? AND (conversation_id IS NOT NULL OR state='completed')",[owner.id]))
+   const result=await publicBinder(share,owner,await collection(pool,owner.id),await select(pool,"SELECT card_id,state FROM card_trade_slots WHERE owner_id=? AND (conversation_id IS NOT NULL OR state='completed')",[owner.id]),images)
    await shareByToken(pool,token)
    return result
   },
@@ -106,13 +111,13 @@ function createCommunityStore({pool,now=Date.now}){
     if(slot?.state==='completed')throw fail(409,'거래가 완료된 카드입니다.')
     if(previous){
      if(previous.state==='cancelled'){
-      await db.execute('UPDATE card_conversations SET state=?,revision=revision+1,amount_minor=NULL,currency=NULL,owner_confirmed_at=NULL,buyer_confirmed_at=NULL,share_id=?,card_summary=? WHERE id=?',['inquiry',share.id,JSON.stringify(await cardSummary(card)),previous.id])
+      await db.execute('UPDATE card_conversations SET state=?,revision=revision+1,amount_minor=NULL,currency=NULL,owner_confirmed_at=NULL,buyer_confirmed_at=NULL,share_id=?,card_summary=? WHERE id=?',['inquiry',share.id,JSON.stringify(await cardSummary(card,share.owner_id,images)),previous.id])
       return {conversation:conversation(await one(db,'SELECT * FROM card_conversations WHERE id=?',[previous.id]))}
      }
      return {conversation:conversation(previous)}
     }
     const id=randomUUID()
-    await db.execute('INSERT INTO card_conversations(id,owner_id,buyer_id,share_id,card_id,card_summary,state,revision,created_at) VALUES(?,?,?,?,?,?,?,?,?)',[id,share.owner_id,actor,share.id,String(card.id),JSON.stringify(await cardSummary(card)),'inquiry',0,now()])
+    await db.execute('INSERT INTO card_conversations(id,owner_id,buyer_id,share_id,card_id,card_summary,state,revision,created_at) VALUES(?,?,?,?,?,?,?,?,?)',[id,share.owner_id,actor,share.id,String(card.id),JSON.stringify(await cardSummary(card,share.owner_id,images)),'inquiry',0,now()])
     return {conversation:conversation(await one(db,'SELECT * FROM card_conversations WHERE id=?',[id]))}
    })
   },
