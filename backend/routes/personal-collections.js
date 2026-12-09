@@ -36,7 +36,7 @@ function createCollectionRouter({accounts,collections,origins,tokenForRequest,li
         res.once('close',close);res.once('finish',release)
         next()
     })
-    router.use(express.json({limit:'101mb',strict:true,inflate:false}))
+    router.use(express.json({limit:'101mb',strict:true,inflate:true}))
     const handle=operation=>async(req,res,next)=>{
         req.collectionStart()
         try{const result=await operation(req);if(!res.destroyed)res.json(result)}catch(error){if(res.destroyed)return;if(error.status)return res.status(error.status).json({error:error.message});next(error)}finally{req.collectionComplete()}

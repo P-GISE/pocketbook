@@ -71,3 +71,14 @@ test('account collection accepts 100MiB and rejects larger drafts',async()=>{
  assert.throws(()=>adapter.setItem('',raw+' '),/100MB/)
  adapter.dispose()
 })
+
+test('large collection saves use gzip while preserving the revision envelope',async()=>{
+ const body={revision:7,collection:{photo:'A'.repeat(9*1024*1024)}}
+ let options
+ const api=collectionApi('gzip-owner',async(url,value)=>{options=value;return Response.json({ownerId:'gzip-owner',revision:8})})
+ await api('PUT',body)
+ assert.equal(options.headers['Content-Encoding'],'gzip')
+ const raw=await new Response(options.body.stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ assert.deepEqual(raw,body)
+ assert.ok(options.body.size<1024*1024)
+})

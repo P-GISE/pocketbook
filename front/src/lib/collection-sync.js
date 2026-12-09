@@ -10,8 +10,16 @@ export function collectionApi(ownerId, fetcher = fetch) {
     return async (method = 'GET', body) => {
         const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 180000)
         try {
+            const headers={'Content-Type':'application/json','X-Pocketbook-Request':'1','X-Pocketbook-Account':ownerId}
+            let payload=body ? JSON.stringify(body) : undefined
+            if(payload && new Blob([payload]).size>8*1024*1024){
+                if(typeof CompressionStream!=='function')throw Error('큰 컬렉션을 저장하려면 최신 브라우저로 업데이트해주세요.')
+                payload=await new Response(new Blob([payload]).stream().pipeThrough(new CompressionStream('gzip'))).blob()
+                if(payload.size>95*1024*1024)throw Error('전송할 사진 용량이 너무 커요. 사진 크기를 줄여 다시 저장해주세요.')
+                headers['Content-Encoding']='gzip'
+            }
             const response = await fetcher('/api/auth/collection', {method, credentials:'same-origin', cache:'no-store', signal:controller.signal,
-                headers:{'Content-Type':'application/json','X-Pocketbook-Request':'1','X-Pocketbook-Account':ownerId}, ...(body ? {body:JSON.stringify(body)} : {})})
+                headers, ...(body ? {body:payload} : {})})
             const value = await response.json()
             if (!response.ok) throw Object.assign(Error(value.message || value.error || '저장하지 못했어요. 다시 시도해주세요.'), {status:response.status})
             if (value.ownerId !== ownerId) throw Object.assign(Error('계정이 변경됐어요. 다시 로그인해주세요.'),{status:409})
