@@ -69,3 +69,17 @@ test('collection slot remains occupied until the response transport finishes',as
  finishResponse();assert.equal((await first).status,200)
  assert.equal((await fetch(url,{headers})).status,200)
 })
+
+test('gzip collections enforce the decoded limit and recover from corrupt compression',async t=>{
+ const {gzipSync}=require('node:zlib'),app=express()
+ app.use(createCollectionRouter({accounts:{session:async()=>({id:'owner'})},collections:{write:async(owner,token,revision,value)=>({ownerId:owner,bytes:Buffer.byteLength(validateCollection(value))})},origins:['https://app.example'],tokenForRequest:()=> 'token'}))
+ app.use((e,req,res,next)=>res.status(e.status||500).json({error:'failed'}))
+ const server=app.listen(0,'127.0.0.1');await once(server,'listening');t.after(()=>{server.closeAllConnections();server.close()})
+ const url='http://127.0.0.1:'+server.address().port,headers={Origin:'https://app.example','Content-Type':'application/json','Content-Encoding':'gzip','X-Pocketbook-Request':'1','X-Pocketbook-Account':'owner'}
+ const send=body=>fetch(url,{method:'PUT',headers,body})
+ const response=await send(gzipSync(JSON.stringify({revision:0,collection:collection(100*1024*1024)})))
+ assert.equal(response.status,200);assert.equal((await response.json()).bytes,100*1024*1024)
+ assert.equal((await send(gzipSync(JSON.stringify({revision:0,collection:collection(100*1024*1024+1)})))).status,413)
+ assert.equal((await send(Buffer.from('broken gzip'))).status,400)
+ assert.equal((await send(gzipSync(JSON.stringify({revision:0,collection:collection(1024)})))).status,200)
+})
