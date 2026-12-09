@@ -49,7 +49,7 @@ async function fixture(t){
     }
     return {accounts,collections,one,two,tokenOne,tokenTwo,call}
 }
-nodeTest('collection validation rejects broken references, dangerous images and oversized documents',()=>{
+nodeTest('collection validation rejects broken references, dangerous images and invalid fields',()=>{
     assert.doesNotThrow(()=>validateCollection(collection()))
     for(const invalid of ['\0','\uD800']){
         const malformed=collection()
@@ -61,7 +61,7 @@ nodeTest('collection validation rejects broken references, dangerous images and 
     const bad=collection();bad.cards[0].image='javascript:alert(1)'
     assert.throws(()=>validateCollection(bad),error=>error.status===400)
     const large=collection();large.cards[0].memo='x'.repeat(11*1024*1024)
-    assert.throws(()=>validateCollection(large),error=>error.status===413)
+    assert.throws(()=>validateCollection(large),error=>error.status===400)
     const duplicate=collection();duplicate.cards.push({...duplicate.cards[0]})
     assert.throws(()=>validateCollection(duplicate),error=>error.status===400)
     const marked=collection();marked.binders[0].bookmarks=[{page:2,label:'좋아하는 카드'}]

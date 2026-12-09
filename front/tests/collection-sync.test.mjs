@@ -62,3 +62,32 @@ test('empty account opens its binder without reading or importing legacy browser
     assert.deepEqual(installed,[snapshot,null,null]);assert.equal(legacyReads,0)
     assert.doesNotMatch(vue,/이전에 등록한 카드가 있어요|이 계정으로 가져오기|새 컬렉션으로 시작/)
 })
+
+ test('collections larger than 10MB save and restore without an application byte cap', async () => {
+    const {createRequire}=await import('node:module')
+    const require=createRequire(import.meta.url)
+    const {validateCollection}=require('../../backend/lib/personal-collections.js')
+    const {parseCollectionBackup}=await import('../src/lib/pocketbook.js')
+    const image='data:image/jpeg;base64,'+'A'.repeat(13*1024*1024)
+    const collection={version:2,cards:[{id:'large',name:'Large photo',image}],binders:[{id:'binder',name:'Binder',cols:3,rows:3,spread:0,theme:{},pages:[Array(9).fill(null),Array(9).fill(null)]}],activeBinderId:'binder'}
+    const raw=JSON.stringify(collection)
+    assert.equal(validateCollection(collection),raw)
+    assert.equal(parseCollectionBackup(raw).cards[0].image,image)
+    let saved
+    const adapter=createCollectionAdapter({ownerId:'large-owner',revision:0,currentOwner:()=> 'large-owner',api:async(method,body)=>{saved=body.collection;return {ownerId:'large-owner',revision:1}}})
+    adapter.setItem('',raw);await adapter.flush()
+    assert.equal(saved.cards[0].image,image);assert.equal(adapter.dirty,false)
+})
+
+test('authenticated collection route accepts requests larger than the old 12MB cap', async t => {
+    const {createRequire}=await import('node:module'),{once}=await import('node:events')
+    const require=createRequire(new URL('../../backend/app.js',import.meta.url))
+    const express=require('express'),{createCollectionRouter}=require('./routes/personal-collections')
+    let saved
+    const app=express();app.use('/collection',createCollectionRouter({accounts:{session:async()=>({id:'owner'})},collections:{write:async(owner,token,revision,collection)=>{saved=collection;return {ownerId:owner,revision:1}}},origins:['http://localhost:8080'],tokenForRequest:()=> 'test-token'}))
+    const server=app.listen(0,'127.0.0.1');await once(server,'listening')
+    t.after(()=>new Promise(resolve=>{server.closeAllConnections();server.close(resolve)}))
+    const photo='A'.repeat(13*1024*1024)
+    const response=await fetch('http://127.0.0.1:'+server.address().port+'/collection',{method:'PUT',headers:{'Content-Type':'application/json','Origin':'http://localhost:8080','X-Pocketbook-Request':'1','X-Pocketbook-Account':'owner'},body:JSON.stringify({revision:0,collection:{photo}})})
+    assert.equal(response.status,200);assert.equal(saved.photo.length,photo.length)
+})
