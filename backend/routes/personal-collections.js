@@ -1,7 +1,7 @@
 const express=require('express')
+const {acquireHeavyWork}=require('../lib/heavy-work')
 function createCollectionRouter({accounts,collections,origins,tokenForRequest,limit=300}){
     const router=express.Router(),allowed=new Set(origins),clients=new Map()
-    let occupied=false
     router.use((req,res,next)=>{
         res.set('Cache-Control','no-store')
         if(req.method!=='GET'&&(!allowed.has(req.headers.origin)||req.headers['x-pocketbook-request']!=='1'||!req.is('application/json')))return res.status(403).json({error:'허용된 화면에서 다시 요청해주세요.'})
@@ -21,10 +21,10 @@ function createCollectionRouter({accounts,collections,origins,tokenForRequest,li
         }catch(error){next(error)}
     })
     router.use((req,res,next)=>{
-        if(occupied)return res.status(503).set('Retry-After','1').json({error:'다른 컬렉션을 처리 중이에요. 잠시 후 다시 시도해주세요.'})
-        occupied=true
+        const releaseWork=acquireHeavyWork()
+        if(!releaseWork)return res.status(503).set('Retry-After','1').json({error:'다른 사진이나 컬렉션을 처리 중이에요. 잠시 후 다시 시도해주세요.'})
         let processing=false,released=false
-        const release=()=>{if(!released){released=true;occupied=false;clearTimeout(timer);res.removeListener('close',close)}}
+        const release=()=>{if(!released){released=true;releaseWork();clearTimeout(timer);res.removeListener('close',close)}}
         const close=()=>{if(!processing)release()}
         let timer=setTimeout(()=>{if(!processing){res.status(408).json({error:'컬렉션 전송 시간이 초과됐어요. 다시 시도해주세요.'});req.destroy();release()}},120000)
         req.collectionStart=()=>{processing=true;clearTimeout(timer)}

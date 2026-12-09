@@ -24,7 +24,9 @@ function descriptorKey(bytes,offset,table){
     return value
 }
 function readIndex(){
-    if(index!==undefined)return index
+    if(index===null)return null
+    const cached=index?.deref()
+    if(cached)return cached
     if(!fs.existsSync(path.join(indexPath,'cards.json')))return index=null
     const cards=JSON.parse(fs.readFileSync(path.join(indexPath,'cards.json'),'utf8'))
     if(cards.length>=stride)throw Error('Keypoint index exceeds card identifier capacity')
@@ -52,7 +54,9 @@ function readIndex(){
         if(range){if(range.end!==i)throw Error('Noncontiguous keypoint descriptors');range.end=i+1}
         else ranges.set(owners[i],{start:i,end:i+1})
     }
-    return index={cards,buckets,descriptors:new Uint32Array(descriptors.buffer,descriptors.byteOffset,descriptors.byteLength/4),owners,ranges,coordinates,names}
+    const loaded={cards,buckets,descriptors:new Uint32Array(descriptors.buffer,descriptors.byteOffset,descriptors.byteLength/4),owners,ranges,coordinates,names}
+    index=new WeakRef(loaded)
+    return loaded
 }
 async function describe(buffer,cv,orb,reference=false,width=360){
     const image=sharp(buffer,{limitInputPixels:20000000}).rotate()
