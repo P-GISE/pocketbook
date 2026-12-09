@@ -1,6 +1,6 @@
 const {createHash}=require('node:crypto')
 const {publicUrl}=require('./photocard-web-search')
-const MAX_COLLECTION_BYTES=10*1024*1024
+const MAX_COLLECTION_BYTES=100*1024*1024
 const BOOKMARK_COLORS=new Set(['rose','sage','sky','lavender','yellow'])
 const fail=(status,message)=>Object.assign(Error(message),{status})
 const object=value=>value&&typeof value==='object'&&!Array.isArray(value)
@@ -16,7 +16,7 @@ function url(value,image=false){
 function validateCollection(value){
     let raw
     try{raw=JSON.stringify(value)}catch{throw fail(400,'컬렉션 형식이 올바르지 않습니다.')}
-    if(!raw||Buffer.byteLength(raw)>MAX_COLLECTION_BYTES)throw fail(413,'사진을 포함한 컬렉션은 10MB 이하로 저장해주세요.')
+    if(!raw||Buffer.byteLength(raw)>MAX_COLLECTION_BYTES)throw fail(413,'사진을 포함한 컬렉션은 100MB 이하로 저장해주세요.')
     const invalid=()=>{throw fail(400,'카드·바인더 데이터가 올바르지 않습니다.')}
     let nodes=0
     const validJsonText=value=>!value.includes('\0')&&value.isWellFormed()

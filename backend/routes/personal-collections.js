@@ -1,6 +1,7 @@
 const express=require('express')
 function createCollectionRouter({accounts,collections,origins,tokenForRequest,limit=300}){
     const router=express.Router(),allowed=new Set(origins),clients=new Map()
+    let occupied=false
     router.use((req,res,next)=>{
         res.set('Cache-Control','no-store')
         if(req.method!=='GET'&&(!allowed.has(req.headers.origin)||req.headers['x-pocketbook-request']!=='1'||!req.is('application/json')))return res.status(403).json({error:'허용된 화면에서 다시 요청해주세요.'})
@@ -19,9 +20,26 @@ function createCollectionRouter({accounts,collections,origins,tokenForRequest,li
             req.collectionOwner=user.id;next()
         }catch(error){next(error)}
     })
-    router.use(express.json({limit:'12mb',strict:true}))
+    router.use((req,res,next)=>{
+        if(occupied)return res.status(503).set('Retry-After','1').json({error:'다른 컬렉션을 처리 중이에요. 잠시 후 다시 시도해주세요.'})
+        occupied=true
+        let processing=false,released=false
+        const release=()=>{if(!released){released=true;occupied=false;clearTimeout(timer);res.removeListener('close',close)}}
+        const close=()=>{if(!processing)release()}
+        let timer=setTimeout(()=>{if(!processing){res.status(408).json({error:'컬렉션 전송 시간이 초과됐어요. 다시 시도해주세요.'});req.destroy();release()}},120000)
+        req.collectionStart=()=>{processing=true;clearTimeout(timer)}
+        req.collectionComplete=()=>{
+            processing=false
+            if(res.destroyed||res.writableFinished)return release()
+            timer=setTimeout(()=>{res.destroy();release()},120000)
+        }
+        res.once('close',close);res.once('finish',release)
+        next()
+    })
+    router.use(express.json({limit:'101mb',strict:true,inflate:false}))
     const handle=operation=>async(req,res,next)=>{
-        try{res.json(await operation(req))}catch(error){if(error.status)return res.status(error.status).json({error:error.message});next(error)}
+        req.collectionStart()
+        try{const result=await operation(req);if(!res.destroyed)res.json(result)}catch(error){if(res.destroyed)return;if(error.status)return res.status(error.status).json({error:error.message});next(error)}finally{req.collectionComplete()}
     }
     router.get('/',handle(req=>collections.read(req.collectionOwner)))
     router.put('/',handle(req=>collections.write(req.collectionOwner,tokenForRequest(req),req.body?.revision,req.body?.collection)))

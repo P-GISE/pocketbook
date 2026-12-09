@@ -22,7 +22,7 @@
     <form v-if="tab==='submit' && rules" @submit.prevent="submit">
      <fieldset :disabled="busy || loading"><legend>사진으로 AI 분석하기</legend><p class="grading-hint">카드의 네 면을 AI가 함께 확인해요. 분석은 수 분 걸릴 수 있어요.</p>
       <label class="manual-field">관찰 메모 (선택)<textarea v-model="notes" maxlength="1000" rows="3" placeholder="손상 위치나 손상이 없다고 판단한 근거를 적어주세요."></textarea></label>
-      <h3>네 면의 원본 사진</h3><p class="grading-hint">앞·뒤와 기울인 사진을 각각 준비해주세요. 한 장 2 MB 이하, 짧은 변 600 px 이상. 같은 사진은 제출할 수 없어요.</p>
+      <h3>네 면의 원본 사진</h3><p class="grading-hint">앞·뒤와 기울인 사진을 각각 준비해주세요. 한 장 15 MB 이하, 짧은 변 600 px 이상. 같은 사진은 제출할 수 없어요.</p>
       <div class="grading-photos"><section v-for="view in views" :key="view.id" class="grading-photo"><h4>{{ view.label }}</h4><p class="grading-hint">{{ view.hint }}</p><img v-if="photos[view.id]" :src="photos[view.id].url" :alt="view.label+' 분석용 사진 미리보기'" /><div v-else class="grading-photo-empty" aria-hidden="true"><i class="mdi mdi-image-plus"></i></div><label class="grading-file-label">{{ photos[view.id]?'교체':'사진 선택' }}<input type="file" accept="image/jpeg,image/png,image/webp" :aria-label="view.label+' 분석용 사진'" @change="selectPhoto(view.id,$event)" /></label><button v-if="photos[view.id]" type="button" :aria-label="view.label+' 사진 제거'" @click="removePhoto(view.id)">제거</button><p v-if="photos[view.id]" class="grading-filename">{{ photos[view.id].file.name }}</p></section></div>
       <p class="grading-hint">제출한 사진은 자체 서버에서 크기와 형식을 정리한 뒤 비공개 저장하고 자체 서버 AI로 분석해요. 사진은 본인만 확인할 수 있습니다.</p>
       <label class="manual-check"><input v-model="rightsConfirmed" type="checkbox" required /><span>직접 촬영했거나 제출·저장할 권한이 있는 사진입니다. <b>(필수)</b></span></label>

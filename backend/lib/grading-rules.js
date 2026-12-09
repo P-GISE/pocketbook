@@ -12,11 +12,11 @@ function text(value,max=1000,required=true){
  return value.trim()
 }
 function exact(input,keys){if(!input||Array.isArray(input)||typeof input!=='object'||Object.keys(input).some(k=>!keys.includes(k)))throw fail(400,'요청 항목을 확인해주세요.')}
-async function sanitized(dataUrl){
+async function sanitized(dataUrl,maxBytes=2*1024*1024){
  const match=typeof dataUrl==='string'&&/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(dataUrl)
- if(!match||match[2].length>Math.ceil(2097152/3)*4||match[2].length%4)throw fail(400,'2 MB 이하의 JPEG·PNG·WebP 사진을 선택해주세요.')
+ if(!match||match[2].length>Math.ceil(maxBytes/3)*4||match[2].length%4)throw fail(400,`${maxBytes/(1024*1024)} MB 이하의 JPEG·PNG·WebP 사진을 선택해주세요.`)
  const bytes=Buffer.from(match[2],'base64')
- if(!bytes.length||bytes.toString('base64')!==match[2])throw fail(400,'사진 내용을 확인해주세요.')
+ if(!bytes.length||bytes.length>maxBytes||bytes.toString('base64')!==match[2])throw fail(400,'사진 내용을 확인해주세요.')
  try{
   const pipeline=sharp(bytes,{limitInputPixels:20000000,failOn:'warning'}).timeout({seconds:10}),meta=await pipeline.metadata()
   if(meta.format!==match[1]||(meta.pages||1)!==1)throw Error('format')
@@ -29,7 +29,7 @@ async function preparePhotos(photos){
  const result=await checkPhotos({photos})
  if(result.missingViews.length||result.checks.some(c=>c.issues.length))throw fail(400,'서로 다른 네 면의 사진을 준비해주세요. 짧은 변은 600 px 이상이어야 해요.')
  const stored=[]
- for(const photo of photos)stored.push({view:photo.view,...await sanitized(photo.dataUrl)})
+ for(const photo of photos)stored.push({view:photo.view,...await sanitized(photo.dataUrl,15*1024*1024)})
  if(new Set(stored.map(p=>p.sha256)).size!==4)throw fail(400,'서로 다른 네 면의 사진을 준비해주세요.')
  if(Buffer.byteLength(JSON.stringify(stored))>2*1024*1024)throw fail(413,'저장할 사진의 전체 크기를 줄여주세요.')
  return stored

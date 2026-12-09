@@ -159,7 +159,7 @@ function parseCollection(raw) {
         }
 }
 
-export const MAX_BACKUP_BYTES = 10 * 1024 * 1024
+export const MAX_BACKUP_BYTES = 100 * 1024 * 1024
 
 export function parseCollectionBackup(raw) {
     const fail = () => { throw Error('지원하지 않거나 손상된 백업입니다. 현재 컬렉션은 변경하지 않았어요.') }

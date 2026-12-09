@@ -60,7 +60,7 @@ nodeTest('collection validation rejects broken references, dangerous images and 
     assert.throws(()=>validateCollection(broken),error=>error.status===400)
     const bad=collection();bad.cards[0].image='javascript:alert(1)'
     assert.throws(()=>validateCollection(bad),error=>error.status===400)
-    const large=collection();large.cards[0].memo='x'.repeat(11*1024*1024)
+    const large=collection();large.cards[0].image='data:image/png;base64,'+'A'.repeat(101*1024*1024)
     assert.throws(()=>validateCollection(large),error=>error.status===413)
     const duplicate=collection();duplicate.cards.push({...duplicate.cards[0]})
     assert.throws(()=>validateCollection(duplicate),error=>error.status===400)

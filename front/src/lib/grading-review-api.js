@@ -8,12 +8,12 @@ export function createGradingReviewClient({ownerId,currentOwner,fetcher=globalTh
  async function request(path,body,method=body===undefined?'GET':'POST'){
   if(disposed||!ownerId||currentOwner()!==ownerId)throw cancelled()
   const controller=new AbortController();controllers.add(controller)
-  const timer=setTimeout(()=>controller.abort(),30000)
+  const timer=setTimeout(()=>controller.abort(),180000)
   try{
    const response=await fetcher('/api/auth/grading/reviews'+path,{method,credentials:'same-origin',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal,headers:{'Content-Type':'application/json','X-Pocketbook-Account':ownerId,'X-Pocketbook-Request':'1'},...(body===undefined?{}:{body:JSON.stringify(body)})})
    if(disposed||currentOwner()!==ownerId)throw cancelled()
    let data
-   try{data=await response.json()}catch{throw Object.assign(Error(response.status===413?'사진 용량이 너무 커요. 사진 한 장을 2 MB 이하로 준비해주세요.':'서버 응답을 읽지 못했어요. 잠시 후 다시 시도해주세요.'),{status:response.status})}
+   try{data=await response.json()}catch{throw Object.assign(Error(response.status===413?(path==='/observations'?'거래 증빙 사진은 한 장 2 MB 이하로 준비해주세요.':'상태 점검 사진은 한 장 15 MB 이하로 준비해주세요.'):'서버 응답을 읽지 못했어요. 잠시 후 다시 시도해주세요.'),{status:response.status})}
    if(disposed||currentOwner()!==ownerId)throw cancelled()
    if(controller.signal.aborted)throw Error('응답이 지연되고 있어요. 다시 시도해주세요.')
    if(!response.ok)throw Object.assign(Error(data?.error||'요청을 처리하지 못했어요.'),{status:response.status})

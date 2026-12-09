@@ -71,7 +71,14 @@ test('truncated pixels and expired decode deadlines are rejected',async()=>{
 })
 test('oversized JSON and malformed JSON release the parser slot',async t=>{
  const req=await serve(t,{check:async()=>gradingStatus()})
- assert.equal((await req('/photo-check',JSON.stringify({padding:'x'.repeat(12*1024*1024)}))).status,413)
+ assert.equal((await req('/photo-check',JSON.stringify({padding:'x'.repeat(81*1024*1024)}))).status,413)
  assert.equal((await req('/photo-check','{')).status,400)
  assert.equal((await req('/photo-check',{})).status,200)
+})
+
+test('photo parser accepts four 15MiB originals including Base64 overhead',async t=>{
+ const req=await serve(t,{check:async body=>({count:body.photos.length})})
+ const dataUrl='data:image/png;base64,'+Buffer.alloc(15*1024*1024).toString('base64')
+ const response=await req('/photo-check',{photos:views.map(view=>({view,dataUrl}))})
+ assert.equal(response.status,200);assert.equal((await response.json()).count,4)
 })

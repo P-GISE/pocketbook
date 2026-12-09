@@ -168,7 +168,7 @@ test('oversized file is rejected before reading and selecting no file is a no-op
     const {ctx}=view()
     await ctx.restoreCollection({target:{value:'large.json',files:[{size:MAX_BACKUP_BYTES+1,text:async()=>{reads++;return ''}}]}})
     await ctx.restoreCollection({target:{value:'',files:[]}})
-    assert.equal(reads,0);assert.equal(writes,0);assert.match(ctx.notices[0],/10MB/)
+    assert.equal(reads,0);assert.equal(writes,0);assert.match(ctx.notices[0],/100MB/)
 })
 
 test('damaged storage can restore a valid backup atomically and repeat without duplication',async()=>{
@@ -249,4 +249,13 @@ test('same-id restore refreshes its new catalog and ignores an older pending quo
     newResolve({data:{prices:[currentQuote],checkedAt:'current'}})
     await Promise.resolve();await Promise.resolve()
     assert.deepEqual(ctx.livePrices,[currentQuote]);assert.equal(ctx.priceCheckedAt,'current');assert.equal(ctx.priceBusy,false);assert.equal(ctx.priceStale,false)
+})
+
+test('100MiB collection backups remain importable after the storage increase',()=>{
+ const value=backupFixture();value.cards=[{id:'large',name:'large',image:'data:image/png;base64,'}];value.binders[0].pages=[Array(9).fill(null),Array(9).fill(null)]
+ value.cards[0].image+='A'.repeat(100*1024*1024-new Blob([JSON.stringify(value)]).size)
+ const raw=JSON.stringify(value)
+ assert.equal(new Blob([raw]).size,100*1024*1024)
+ assert.doesNotThrow(()=>parseCollectionBackup(raw))
+ assert.throws(()=>parseCollectionBackup(raw+' '),/백업/)
 })

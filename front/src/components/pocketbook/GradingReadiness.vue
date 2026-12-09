@@ -10,7 +10,7 @@
         <p v-if="loading" role="status">점검 서비스를 확인하고 있어요…</p>
         <div v-if="statusError" class="grading-feedback" role="alert">{{ statusError }} <button type="button" :disabled="loading" @click="loadStatus">다시 확인</button></div>
         <h3>직접 촬영한 원본 사진</h3>
-        <p class="grading-hint">등록된 카드 이미지는 자동으로 사용하지 않아요. 앞·뒷면과 기울인 사진을 각각 선택해주세요. JPEG·PNG·WebP, 한 장 2 MB·2,000만 화소 이하.</p>
+        <p class="grading-hint">등록된 카드 이미지는 자동으로 사용하지 않아요. 앞·뒷면과 기울인 사진을 각각 선택해주세요. JPEG·PNG·WebP, 한 장 15 MB·2,000만 화소 이하.</p>
         <div class="grading-photos">
           <section v-for="view in views" :key="view.id" class="grading-photo">
             <h4>{{ view.label }}</h4><p class="grading-hint">{{ view.hint }}</p>

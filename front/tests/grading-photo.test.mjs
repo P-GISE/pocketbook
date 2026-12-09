@@ -51,8 +51,9 @@ test('dialog cleanup revokes originals, clears input and aborts active API and f
 test('invalid original files are rejected before reading or upload',()=>{
  assert.equal(typeof api.validatePhoto,'function')
  assert.throws(()=>api.validatePhoto({type:'image/svg+xml',size:20}),/JPEG/)
- assert.throws(()=>api.validatePhoto({type:'image/png',size:2097153}),/2 MB/)
- assert.doesNotThrow(()=>api.validatePhoto({type:'image/png',size:2097152}))
+ assert.throws(()=>api.validatePhoto({type:'image/png',size:15728641}),/15 MB/)
+ assert.doesNotThrow(()=>api.validatePhoto({type:'image/png',size:15728640}))
+ assert.throws(()=>api.validatePhoto({type:'image/png',size:2097153},2*1024*1024),/2 MB/)
 })
 test('dialog submits selected originals, exposes server issues and allows retry after failure',async()=>{
  const c=await component();const old=globalThis.FileReader

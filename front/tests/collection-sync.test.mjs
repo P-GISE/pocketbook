@@ -62,3 +62,12 @@ test('empty account opens its binder without reading or importing legacy browser
     assert.deepEqual(installed,[snapshot,null,null]);assert.equal(legacyReads,0)
     assert.doesNotMatch(vue,/이전에 등록한 카드가 있어요|이 계정으로 가져오기|새 컬렉션으로 시작/)
 })
+
+test('account collection accepts 100MiB and rejects larger drafts',async()=>{
+ const adapter=createCollectionAdapter({ownerId:'large',revision:0,currentOwner:()=> 'large',api:async()=>({ownerId:'large',revision:1})})
+ const raw=JSON.stringify({image:'A'.repeat(100*1024*1024-12)})
+ assert.equal(new Blob([raw]).size,100*1024*1024)
+ assert.doesNotThrow(()=>adapter.setItem('',raw));await adapter.flush()
+ assert.throws(()=>adapter.setItem('',raw+' '),/100MB/)
+ adapter.dispose()
+})
