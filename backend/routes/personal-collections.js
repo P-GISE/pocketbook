@@ -64,6 +64,8 @@ function createCollectionRouter({accounts,collections,origins,tokenForRequest,li
         catch(error){if(res.destroyed)return;if(error.status)return res.status(error.status).json({error:error.message});next(error)}
         finally{gate.pending=false;gate.release()}
     }
+    router.post('/images',handle(req=>collections.uploadImage(req.collectionOwner,req.body?.image)))
+    router.get('/images/:id',handle(req=>collections.readImage(req.collectionOwner,req.params.id)))
     router.get('/',handle(req=>collections.read(req.collectionOwner)))
     router.put('/',handle(req=>collections.write(req.collectionOwner,tokenForRequest(req),req.body?.revision,req.body?.collection)))
     router.use((error,req,res,next)=>{

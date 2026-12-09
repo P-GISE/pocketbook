@@ -6,17 +6,58 @@ export function readDraft(owner, storage) {
     if (pendingCollections.has(owner)) return pendingCollections.get(owner)
     try { const value = JSON.parse(storage?.getItem(draftKey(owner)) || 'null'); return value?.ownerId === owner ? value : null } catch { return null }
 }
+const collectionImageFields = ['image','scannedImage','originalImage','referenceImage','sourceImage']
+const assetPath = /^\/api\/auth\/collection\/images\/[a-f0-9]{64}$/
 export function collectionApi(ownerId, fetcher = fetch) {
-    return async (method = 'GET', body) => {
+    const uploads = new Map(), downloads = new Map()
+    async function request(path,method='GET',body) {
         const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 20000)
         try {
-            const response = await fetcher('/api/auth/collection', {method, credentials:'same-origin', cache:'no-store', signal:controller.signal,
+            const response = await fetcher(path, {method, credentials:'same-origin', cache:'no-store', signal:controller.signal,
                 headers:{'Content-Type':'application/json','X-Pocketbook-Request':'1','X-Pocketbook-Account':ownerId}, ...(body ? {body:JSON.stringify(body)} : {})})
             const value = await response.json()
             if (!response.ok) throw Object.assign(Error(value.message || value.error || '저장하지 못했어요. 다시 시도해주세요.'), {status:response.status})
             if (value.ownerId !== ownerId) throw Object.assign(Error('계정이 변경됐어요. 다시 로그인해주세요.'),{status:409})
             return value
         } finally { clearTimeout(timer) }
+    }
+    async function upload(image) {
+        if(!uploads.has(image)) {
+            const pending=request('/api/auth/collection/images','POST',{image}).then(value=>{
+                if(!assetPath.test(value.url))throw Error('사진 저장 응답이 올바르지 않아요.')
+                return value.url
+            }).catch(error=>{uploads.delete(image);throw error})
+            uploads.set(image,pending)
+        }
+        return uploads.get(image)
+    }
+    async function download(url) {
+        if(!downloads.has(url))downloads.set(url,request(url).then(value=>{
+            if(typeof value.image!=='string'||!/^data:image\/(jpeg|png|webp);base64,/.test(value.image))throw Error('사진을 불러오지 못했어요.')
+            uploads.set(value.image,Promise.resolve(url));return value.image
+        }).catch(error=>{downloads.delete(url);throw error}))
+        return downloads.get(url)
+    }
+    async function images(collection,encode) {
+        if(!collection?.cards)return collection
+        const cards=[]
+        for(const card of collection.cards) {
+            const next={...card}
+            for(const field of collectionImageFields) {
+                const value=next[field]
+                if(typeof value!=='string')continue
+                if(encode && /^data:image\/(jpeg|png|webp);base64,/.test(value))next[field]=await upload(value)
+                else if(!encode && assetPath.test(value))next[field]=await download(value)
+            }
+            cards.push(next)
+        }
+        return {...collection,cards}
+    }
+    return async (method = 'GET', body) => {
+        const sending=method==='PUT'&&body?.collection?{...body,collection:await images(body.collection,true)}:body
+        const value=await request('/api/auth/collection',method,sending)
+        if(method==='GET'&&value.collection)value.collection=await images(value.collection,false)
+        return value
     }
 }
 export function createCollectionAdapter({ownerId, revision, raw = null, savedRaw = raw, api, currentOwner, storage, onStatus = () => {}}) {

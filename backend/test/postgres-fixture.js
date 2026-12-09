@@ -26,6 +26,7 @@ async function postgresFixture(adminFile){
             await initializer.query(fs.readFileSync(path.join(__dirname,'../sql/postgres/001-schema.sql'),'utf8'))
             await initializer.query(fs.readFileSync(path.join(__dirname,'../sql/postgres/002-community.sql'),'utf8'))
             await initializer.query(fs.readFileSync(path.join(__dirname,'../sql/postgres/003-grading-reviews.sql'),'utf8'))
+            await initializer.query(fs.readFileSync(path.join(__dirname,'../sql/postgres/034-collection-images.sql'),'utf8'))
         }finally{await initializer.end()}
         const openPool=()=>createPostgresPool(settings,database)
         pool=openPool()

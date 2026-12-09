@@ -42,7 +42,7 @@ function transition(current,actor,action,input,now){
 }
 function conversation(row){return row?{id:row.id,ownerId:row.owner_id,buyerId:row.buyer_id,card:parse(row.card_summary),state:row.state,revision:Number(row.revision),amountMinor:row.amount_minor===null?null:Number(row.amount_minor),currency:row.currency,ownerConfirmedAt:row.owner_confirmed_at===null?null:Number(row.owner_confirmed_at),buyerConfirmedAt:row.buyer_confirmed_at===null?null:Number(row.buyer_confirmed_at),createdAt:Number(row.created_at)}:null}
 function createCommunityStore({pool,now=Date.now}){
- async function collection(db,owner){return parse((await one(db,'SELECT payload FROM user_collections WHERE user_id=?',[owner]))?.payload)}
+ async function collection(db,owner){const value=parse((await one(db,'SELECT payload FROM user_collections WHERE user_id=?',[owner]))?.payload);return require('./collection-images').createImageStore(db).hydrate(owner,value)}
  async function transaction(actor,token,owner,operation){
   if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token))throw fail(401,'다시 로그인해주세요.')
   const db=await pool.getConnection()

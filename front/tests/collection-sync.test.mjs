@@ -91,3 +91,38 @@ test('authenticated collection route accepts requests larger than the old 12MB c
     const response=await fetch('http://127.0.0.1:'+server.address().port+'/collection',{method:'PUT',headers:{'Content-Type':'application/json','Origin':'http://localhost:8080','X-Pocketbook-Request':'1','X-Pocketbook-Account':'owner'},body:JSON.stringify({revision:0,collection:{photo}})})
     assert.equal(response.status,200);assert.equal(saved.photo.length,photo.length)
 })
+
+ test('photo uploads are deduplicated and subsequent placement saves contain only references',async()=>{
+    const image='data:image/jpeg;base64,QUJD',url='/api/auth/collection/images/'+'a'.repeat(64),requests=[]
+    const api=collectionApi('photo-owner',async(path,options)=>{
+        const body=JSON.parse(options.body||'null');requests.push({path,body})
+        return {ok:true,json:async()=>path.endsWith('/images')?{ownerId:'photo-owner',url}:{ownerId:'photo-owner',revision:requests.length}}
+    })
+    const collection={cards:[{id:'one',image,originalImage:image,scannedImage:image}],binders:[]}
+    await api('PUT',{revision:0,collection});await api('PUT',{revision:1,collection})
+    assert.equal(requests.filter(r=>r.path.endsWith('/images')).length,1)
+    const saves=requests.filter(r=>r.path==='/api/auth/collection')
+    assert.equal(saves.length,2);assert.equal(saves[0].body.collection.cards[0].image,url)
+    assert.ok(saves.every(r=>!JSON.stringify(r.body).includes('base64')))
+    assert.equal(collection.cards[0].image,image)
+})
+ test('loading image references preserves portable UI data without uploading again',async()=>{
+    const image='data:image/png;base64,QUJD',url='/api/auth/collection/images/'+'b'.repeat(64),requests=[]
+    const api=collectionApi('reader',async(path,options)=>{requests.push({path,options});return {ok:true,json:async()=>path===url?{ownerId:'reader',image}:{ownerId:'reader',revision:1,collection:{cards:[{id:'one',image:url,originalImage:url}],binders:[]}}}})
+    const loaded=await api();assert.equal(loaded.collection.cards[0].image,image)
+    await api('PUT',{revision:1,collection:loaded.collection})
+    assert.equal(requests.filter(r=>r.path===url).length,1)
+    assert.equal(requests.filter(r=>r.path.endsWith('/images')).length,0)
+})
+
+test('failed photo upload retries without marking the collection saved or sending an invalid reference',async()=>{
+ let uploads=0,saves=0
+ const image='data:image/jpeg;base64,QUJD',url='/api/auth/collection/images/'+'c'.repeat(64)
+ const api=collectionApi('retry-photo',async(path)=>{
+  if(path.endsWith('/images')){uploads++;return {ok:uploads>1,status:503,json:async()=>uploads===1?{error:'upload failed'}:{ownerId:'retry-photo',url}}}
+  saves++;return {ok:true,json:async()=>({ownerId:'retry-photo',revision:1})}
+ })
+ const body={revision:0,collection:{cards:[{id:'one',image}],binders:[]}}
+ await assert.rejects(api('PUT',body),/upload failed/);assert.equal(saves,0)
+ await api('PUT',body);assert.equal(uploads,2);assert.equal(saves,1)
+})

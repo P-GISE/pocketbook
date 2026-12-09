@@ -29,7 +29,7 @@ if(typeof window!=='undefined') window.addEventListener('beforeunload',event=>{
 })
 export default {
   name:'CollectionWorkspace', components:{PocketbookView,AdventureLoading},
-  data:()=>({owner:null,adapter:null,status:'loading',detail:'',generation:0,stopped:false,loading:false}),
+  data:()=>({owner:null,api:null,adapter:null,status:'loading',detail:'',generation:0,stopped:false,loading:false}),
   computed:{message(){return ({loading:'컬렉션을 불러오는 중…',saving:'저장 중…',saved:'저장됨',error:this.detail||'저장하지 못했어요. 다시 시도해주세요.',conflict:'다른 곳에서 변경된 내용이 있어요. 변경 내용을 백업한 뒤 최신 자료를 불러와주세요.'})[this.status]}},
   mounted(){this.owner=accountState.user?.id;this.load();window.addEventListener('focus',this.focus)},
   beforeUnmount(){this.stopped=true;this.adapter?.dispose();window.removeEventListener('focus',this.focus)},
@@ -43,7 +43,7 @@ export default {
     install(snapshot,raw,savedRaw){
       this.adapter?.dispose();this.generation++
       this.adapter=markRaw(createCollectionAdapter({ownerId:this.owner,revision:snapshot.revision,raw,savedRaw,
-        api:collectionApi(this.owner),currentOwner:()=>accountState.user?.id,storage:this.sessionStorage(),
+        api:this.api || collectionApi(this.owner),currentOwner:()=>accountState.user?.id,storage:this.sessionStorage(),
         onStatus:(status,detail)=>{if(this.active()){this.status=status;this.detail=detail||''}}}))
       this.status='saved'
       if(typeof window!=='undefined' && typeof window.dispatchEvent==='function' && typeof CustomEvent!=='undefined') {
@@ -55,7 +55,7 @@ export default {
       if(this.loading||!this.active())return
       this.loading=true;this.status='loading';this.detail=''
       try{
-        const snapshot=await collectionApi(this.owner)();if(!this.active())return
+        const snapshot=await (this.api ||= markRaw(collectionApi(this.owner)))();if(!this.active())return
         const serverRaw=snapshot.collection===null?null:JSON.stringify(snapshot.collection)
         if(serverRaw!==null)parseCollectionBackup(serverRaw)
         const draft=readDraft(this.owner,this.sessionStorage())
@@ -87,7 +87,7 @@ export default {
       if(!this.active()||!this.adapter||this.loading||this.status==='conflict')return
       try{
         await this.adapter.flush()
-        const snapshot=await collectionApi(this.owner)()
+        const snapshot=await (this.api ||= markRaw(collectionApi(this.owner)))()
         if(this.active()&&!this.adapter.dirty&&snapshot.revision!==this.adapter.revision)await this.load()
       }catch{}
     },
