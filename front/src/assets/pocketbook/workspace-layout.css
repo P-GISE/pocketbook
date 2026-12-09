@@ -180,7 +180,7 @@
 .pocketbook .workspace > .collection #library .librarycard:focus-visible { outline:2px dashed #263c5d; outline-offset:1px; }
 .pocketbook .workspace > .collection #library .drawer-card-status { position:absolute; top:6px; right:6px; display:grid; place-items:center; width:23px; height:23px; padding:0; margin:0; border-radius:50%; background:#fff8d2; color:#263c5d; }
 .drawer-card-status svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.8; }
-.drawer-status-label { position:absolute; z-index:5; top:27px; right:-3px; width:max-content; max-width:140px; padding:5px 7px; border-radius:6px; color:#fff; background:#263c5d; font-size:11px; visibility:hidden; }
+.drawer-status-label { position:absolute;z-index:5;top:37px;left:6px;right:6px;width:auto;max-width:none;box-sizing:border-box;padding:5px 7px;border-radius:6px;color:#fff;background:#263c5d;font-size:11px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;text-align:left;visibility:hidden; }
 .librarycard:is(:hover,:focus-visible,:focus-within) .drawer-status-label { visibility:visible; }
 .pocketbook .workspace .collection .drawer-pagination { flex:none; margin-top:auto; padding-top:0; min-height:34px; gap:8px; }
 .pocketbook .workspace .collection .drawer-pagination button,.pocketbook .workspace .binderarea .toolbar-button.card-move { min-height:32px; padding:5px 10px; border:0; border-radius:999px; color:white; background:#263c5d; font-size:12px; box-shadow:0 3px 8px #52341f25; }
@@ -241,3 +241,10 @@
 @media(max-width:700px) { .pocketbook .bookmark-actions { flex-direction:row; } .pocketbook .bookmark-actions button { flex:0 0 auto; } .pocketbook .bookmark-action-spacer { display:block; flex:1; } }
 @media(pointer:coarse) { .pocketbook .bookmark-actions button,.pocketbook .bookmark-color-fieldset label { min-height:44px; } }
 @media(prefers-reduced-motion:reduce) { .librarycard.active .drawer-card-sheen::after { animation:none; } }
+
+.pocketbook .workspace > .collection .drawer-scope-toggle { display:flex;align-items:center;gap:6px;width:auto;flex:none;min-height:36px;padding:5px 9px;border:1px solid var(--trainer-line,var(--line,#dce5f4));border-radius:999px;background:var(--trainer-pastel,var(--theme-soft,#fff8d2));color:var(--trainer-navy,var(--theme-ink,#263c5d));font-size:11px;cursor:pointer; }
+.drawer-scope-toggle span:last-child { font-weight:700; }
+.drawer-scope-toggle[aria-pressed="true"] { outline:1px solid var(--trainer-navy,var(--theme-ink,#263c5d)); }
+.drawer-scope-toggle:focus-visible { outline:2px solid var(--trainer-navy,var(--theme-ink,#263c5d));outline-offset:2px; }
+.drawer-scope-caption { flex:none;margin:0;color:var(--trainer-muted,var(--muted,#687898));font-size:11px;overflow-wrap:anywhere; }
+@media(pointer:coarse) { .pocketbook .workspace > .collection .drawer-scope-toggle { min-height:44px; } }

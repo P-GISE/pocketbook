@@ -86,6 +86,17 @@ export function validateTrackerFields(record) {
     return {wishlist,trackedSets}
 }
 
+export function validPhotocardResearch(value) {
+    const object=v=>v&&typeof v==='object'&&!Array.isArray(v)
+    const link=v=>{try{const u=new URL(v),host=u.hostname.toLowerCase();return typeof v==='string'&&v.length<=2048&&u.protocol==='https:'&&!u.username&&!u.password&&host.includes('.')&&!host.includes(':')&&!/^(\d{1,3}\.){3}\d{1,3}$/.test(host)&&!/(^|\.)(localhost|local|internal)$/.test(host)}catch{return false}}
+    const title=v=>typeof v==='string'&&v.length<=200&&!/[\u0000-\u001f\u007f]/.test(v)
+    return object(value)&&Array.isArray(value.sources)&&value.sources.length<=8&&value.sources.every(s=>object(s)&&link(s.url)&&title(s.title))&&Array.isArray(value.images)&&value.images.length<=4&&value.images.every(i=>object(i)&&link(i.url)&&title(i.title)&&value.sources.some(s=>s.url===i.sourceUrl))
+}
+
+export function validRegisteredBinderId(value) {
+    return typeof value === 'string' && value.length > 0 && value.length <= 200 && !/[\u0000-\u001f\u007f]/.test(value) || Number.isSafeInteger(value) && value > 0
+}
+
 export function validCopyGroupId(value) {
     return typeof value === 'string' && value.length > 0 && value.length <= 200 && !/[\u0000-\u001f\u007f-\u009f]/.test(value)
 }
@@ -107,6 +118,8 @@ function parseCollection(raw) {
         if (raw === null) return null
         const s = JSON.parse(raw)
         if (!Array.isArray(s?.cards) || s.cards.some(c => !c || typeof c !== 'object' || Array.isArray(c))) throw Error('Invalid cards')
+        if (s.cards.some(c => c.photocardResearch != null && !validPhotocardResearch(c.photocardResearch))) throw Error('Invalid photocard research')
+        if (s.cards.some(c => c.registeredBinderId != null && !validRegisteredBinderId(c.registeredBinderId))) throw Error('Invalid registered binder')
         if (s.cards.some(c => Object.hasOwn(c,'copyGroupId') && !validCopyGroupId(c.copyGroupId))) throw Error('Invalid copy group')
         if (s.binders != null && !Array.isArray(s.binders)) throw Error('Invalid binders')
         const tracker = validateTrackerFields(s)
@@ -172,6 +185,8 @@ export function parseCollectionBackup(raw) {
     for (const card of value.cards) {
         if (!record(card) || !id(card.id) || cardKeys.has(String(card.id)) || typeof card.name !== 'string' || !card.name.trim()) fail()
         if (!link(card.source)) fail()
+        if (card.photocardResearch != null && !validPhotocardResearch(card.photocardResearch)) fail()
+        if (card.registeredBinderId != null && !validRegisteredBinderId(card.registeredBinderId)) fail()
         cardIds.add(card.id)
         cardKeys.add(String(card.id))
         for (const field of ['image', 'scannedImage', 'originalImage', 'referenceImage', 'sourceImage']) if (!image(card[field])) fail()

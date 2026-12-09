@@ -126,11 +126,20 @@ export async function matchCatalog(photo, client, rank, isCurrent=()=>true, sign
     return withWarnings(records.filter(c=>c.visualScore>=.75).sort((a,b)=>b.visualScore-a.visualScore).slice(0,3).map(c=>({...c,needsReview:true})))
 }
 
-export function registrationRecord({form,manual,match,selectedImage,scan,original,id,cardType}) {
+function normalizeResearch(sources,images) {
+    const link=value=>{try{const u=new URL(value),host=u.hostname.toLowerCase();return typeof value==='string'&&value.length<=2048&&u.protocol==='https:'&&!u.username&&!u.password&&host.includes('.')&&!host.includes(':')&&!/^(\d{1,3}\.){3}\d{1,3}$/.test(host)&&!/(^|\.)(localhost|local|internal)$/.test(host)?u.href:null}catch{return null}}
+    const cleanSources=[],seen=new Set()
+    for(const source of Array.isArray(sources)?sources:[]){const url=link(source?.url);if(!url||seen.has(url))continue;seen.add(url);cleanSources.push({url,title:String(source.title||'검색 출처').replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,200)});if(cleanSources.length===8)break}
+    const cleanImages=[],imageUrls=new Set()
+    for(const image of Array.isArray(images)?images:[]){const url=link(image?.url),sourceUrl=link(image?.sourceUrl);if(!url||!seen.has(sourceUrl)||imageUrls.has(url))continue;imageUrls.add(url);cleanImages.push({url,sourceUrl,title:String(image.title||'검색된 카드 후보').replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,200)});if(cleanImages.length===4)break}
+    return cleanSources.length?{photocardResearch:{sources:cleanSources,images:cleanImages}}:{}
+}
+
+export function registrationRecord({form,manual,match,selectedImage,scan,original,id,cardType,researchSources,researchImages}) {
     const info=manual?form:match
     if(!info?.name?.trim())throw Error('카드를 선택하거나 카드 정보 수동 입력에서 이름을 입력하세요.')
     if(selectedImage==='reference'&&!match?.image)throw Error('DB 기준 이미지가 없습니다.')
-    return {id,name:info.name.trim(),person:(info.person||'').trim(),clue:(info.clue||'').trim(),memo:(info.memo||'').trim(),cardType,...printingFields(match),
+    return {id,name:info.name.trim(),person:(info.person||'').trim(),clue:(info.clue||'').trim(),memo:(info.memo||'').trim(),cardType,...(cardType==='photo'?normalizeResearch(researchSources,researchImages):{}),...printingFields(match),
         image:selectedImage==='reference'?match.image:scan,
         scannedImage:scan,originalImage:original,referenceImage:match?.image||null,catalogId:match?.id||null,
         source:match?.source||null,sourceImage:match?.image||null,imageChoice:selectedImage,prices:match?.prices||[],sample:false}

@@ -102,7 +102,7 @@ test('detail renders meaningful terminal demand states separately from purchase 
         const {ctx,template,requests}=await fixture('../src/views/PocketbookView.vue')
         ctx.$axios.get=async()=>({data:{status:'available',totals:[],shippingUnknown:[],cashReferences:[],apiReferenceQuotes:[]}});await ctx.loadOffers();assert.equal(requests.length,1)
         requests[0].onUpdate({status,quotes:[]});requests[0].resolve();await tick()
-        const market='<section class="gallery-market"'+template.split('<section class="gallery-market"')[1].split('<div class="gallery-danger">')[0]
+        const market='<section class="gallery-market"'+template.split('<section class="gallery-market"')[1].split('<div class="gallery-danger">')[0].replace(/ v-if="selectedCard\?\.cardType !== 'photo'"/,'')
         const render=new Function('Vue',compile(market,{mode:'function'}).code)(Vue)
         const html=await renderToString(Vue.createSSRApp({render:()=>render({...ctx,auctionSales:[],currentQuote:null,quoteProviders:[],priceCheckedAt:null},[])}))
         assert.ok(html.includes(marketReferenceMessage({status})));assert.match(html,/구매 가능한 매물이 없습니다/)
