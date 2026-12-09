@@ -104,11 +104,13 @@ integration('anonymous, revoked and foreign-origin requests cannot read or overw
     assert.equal((await f.call(f.tokenOne,f.one.id)).status,401)
     await assert.rejects(f.collections.write(f.one.id,f.tokenOne,0,collection()),error=>error.status===401)
 })
-integration('concurrent revisions reject stale writes and preserve the committed photo collection',async t=>{
+integration('concurrent storage revisions reject stale writes and preserve the committed photo collection',async t=>{
     const f=await fixture(t)
+    const write=name=>f.collections.write(f.one.id,f.tokenOne,0,collection(name))
+        .then(data=>({status:200,data}),error=>({status:error.status}))
     const results=await Promise.all([
-        f.call(f.tokenOne,f.one.id,{revision:0,collection:collection('first')}),
-        f.call(f.tokenOne,f.one.id,{revision:0,collection:collection('second')})
+        write('first'),
+        write('second')
     ])
     assert.deepEqual(results.map(r=>r.status).sort(),[200,409])
     const winner=results.findIndex(r=>r.status===200)===0?'first':'second'
