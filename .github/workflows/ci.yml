@@ -51,11 +51,11 @@ jobs:
         working-directory: front
       - run: npm run build
         working-directory: front
+      - run: npm ci --omit=dev --no-audit --no-fund
+        working-directory: backend
       - name: Verify integrated card and binder flows
         run: node --test tests/*.test.mjs
         working-directory: front
-      - run: npm ci --omit=dev --no-audit --no-fund
-        working-directory: backend
       - name: Test backend with disposable MySQL, including account isolation
         env:
           POCKETBOOK_TEST_MYSQL_ADMIN: ${{ runner.temp }}/pocketbook-test-mysql.json

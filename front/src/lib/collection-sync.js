@@ -34,7 +34,6 @@ export function createCollectionAdapter({ownerId, revision, raw = null, savedRaw
         getItem: () => raw,
         setItem(key, value) {
             if (disposed || currentOwner() !== ownerId) throw Error('다시 로그인해주세요.')
-            if (new Blob([value]).size > 10 * 1024 * 1024) throw Error('사진을 포함한 컬렉션은 10MB 이하로 저장해주세요.')
             raw = value
             if (raw === savedRaw) return
             remember(); onStatus('saving'); adapter.flush().catch(() => {})

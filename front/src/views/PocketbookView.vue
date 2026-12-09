@@ -569,7 +569,6 @@ import {
     validateTrackerFields,
     validCopyGroupId,
     parseCollectionBackup,
-    MAX_BACKUP_BYTES,
     coverStyle,
     contrastColor,
     patternBackground
@@ -958,7 +957,6 @@ export default {
             this.backupBusy = true
             try {
                 const previous = (this.collectionAdapter || localStorage).getItem(STORAGE_KEY)
-                if (file.size > MAX_BACKUP_BYTES) throw Error('10MB 이하의 백업 파일을 선택해 주세요.')
                 const raw = await file.text()
                 const saved = parseCollectionBackup(raw)
                 if (!confirm(`바인더 ${saved.binders.length}개 · 카드 ${saved.cards.length}장을 복원할까요?\n현재 계정의 컬렉션 전체가 교체됩니다. 먼저 백업 파일을 저장해 주세요. 취소하면 변경하지 않습니다.`)) return
@@ -1016,8 +1014,8 @@ export default {
                     })
                 )
                 return true
-            } catch {
-                this.notify('저장 공간이 부족해 변경 사항을 저장하지 못했어요.')
+            } catch (error) {
+                this.notify(error.name === 'QuotaExceededError' ? '브라우저 저장 공간이 부족해 변경 사항을 저장하지 못했어요.' : error.message || '변경 사항을 저장하지 못했어요. 다시 시도해주세요.')
                 return false
             }
         },

@@ -5,13 +5,13 @@ import {createRequire} from 'node:module'
 const require=createRequire(import.meta.url)
 const {parse,compileTemplate}=require('@vue/compiler-sfc')
 const source=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),'utf8')
-const {newBinder,readCollection,parseCollectionBackup,STORAGE_KEY,MAX_BACKUP_BYTES,coverStyle,BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
+const {newBinder,readCollection,parseCollectionBackup,STORAGE_KEY,coverStyle,BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 const viewSource=await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8')
 const parsed=parse(viewSource)
 const script=parsed.descriptor.script.content.replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CollectionSprite = {}, CardInfoFields = {}, BinderShare = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}, JourneyBackdrop = {}, CardShowcase = {}, ThemeArtwork = {}, GYM_ROAD = []; return')
 const collection=binder=>({version:2,cards:[],binders:[binder],activeBinderId:binder.id})
 function fixture(){
- const component=new Function('BinderEditor','CardRegistration','CardReferenceEditor','CollectionTracker','coverStyle','BOOKMARK_COLORS','parseCollectionBackup','MAX_BACKUP_BYTES','STORAGE_KEY','readCollection','newBinder','setInterval',script)({}, {}, {}, {},coverStyle,BOOKMARK_COLORS,parseCollectionBackup,MAX_BACKUP_BYTES,STORAGE_KEY,readCollection,newBinder,()=>1)
+ const component=new Function('BinderEditor','CardRegistration','CardReferenceEditor','CollectionTracker','coverStyle','BOOKMARK_COLORS','parseCollectionBackup','STORAGE_KEY','readCollection','newBinder','setInterval',script)({}, {}, {}, {},coverStyle,BOOKMARK_COLORS,parseCollectionBackup,STORAGE_KEY,readCollection,newBinder,()=>1)
  const binder=newBinder('북마크 바인더'),next=newBinder('다른 바인더'),ctx={...component.data(),binders:[binder,next],activeBinderId:binder.id,notices:[],$refs:{bookmarkDialog:{open:false,showModal(){this.open=true},close(){this.open=false}},editor:{close(){}}},$nextTick:fn=>fn?.()}
  for(const [name,method] of Object.entries(component.methods))ctx[name]=method.bind(ctx)
  Object.defineProperty(ctx,'activeBinder',{get:()=>component.computed.activeBinder.call(ctx)})

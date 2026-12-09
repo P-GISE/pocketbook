@@ -5,14 +5,14 @@ import {createRequire} from 'node:module'
 const require=createRequire(import.meta.url)
 
 const librarySource=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),'utf8')
-const {readCollection,newBinder,STORAGE_KEY,coverStyle,parseCollectionBackup,MAX_BACKUP_BYTES,BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(librarySource).toString('base64')}`)
+const {readCollection,newBinder,STORAGE_KEY,coverStyle,parseCollectionBackup,BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(librarySource).toString('base64')}`)
 const detailSource=await readFile(new URL('../src/lib/cardDetail.js',import.meta.url),'utf8')
 const {priceKey,preferredPrice}=await import(`data:text/javascript;base64,${Buffer.from(detailSource).toString('base64')}`)
 const viewSource=await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8')
 const script=`const BOOKMARK_COLORS=${JSON.stringify(BOOKMARK_COLORS)};\n`+viewSource.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CollectionSprite = {}, CardInfoFields = {}, BinderShare = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}, JourneyBackdrop = {}, CardShowcase = {}, ThemeArtwork = {}, GYM_ROAD = []; return')
 
 function view(){
-    const component=new Function('readCollection','newBinder','STORAGE_KEY','coverStyle','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','setInterval','parseCollectionBackup','MAX_BACKUP_BYTES','priceKey','preferredPrice',script)(readCollection,newBinder,STORAGE_KEY,coverStyle,{}, {},{}, {},()=>1,parseCollectionBackup,MAX_BACKUP_BYTES,priceKey,preferredPrice)
+    const component=new Function('readCollection','newBinder','STORAGE_KEY','coverStyle','CardReferenceEditor','CollectionTracker','BinderEditor','CardRegistration','setInterval','parseCollectionBackup','priceKey','preferredPrice',script)(readCollection,newBinder,STORAGE_KEY,coverStyle,{}, {},{}, {},()=>1,parseCollectionBackup,priceKey,preferredPrice)
     const ctx={...component.data(),notices:[],$nextTick:async()=>{},$refs:{}}
     for(const [name,method] of Object.entries(component.methods))ctx[name]=method.bind(ctx)
     Object.defineProperty(ctx,'activeBinder',{get:()=>component.computed.activeBinder.call(ctx)})
@@ -96,7 +96,7 @@ test('storage quota failure preserves saved data and rolls back a new registrati
     globalThis.document={title:'',hidden:false}
     const binder=newBinder(),original=JSON.stringify({cards:[{id:'owned',name:'kept'}],binders:[binder],activeBinderId:binder.id})
     let raw=original
-    globalThis.localStorage={getItem:()=>raw,setItem:()=>{throw Error('QuotaExceededError')}}
+    globalThis.localStorage={getItem:()=>raw,setItem:()=>{throw new DOMException('Quota exceeded','QuotaExceededError')}}
     const {component,ctx}=view();await component.mounted.call(ctx)
     assert.equal(ctx.transaction(()=>ctx.cards.push({id:'new',name:'unsaved'})),false)
     assert.equal(raw,original);assert.deepEqual(ctx.cards,[{id:'owned',name:'kept'}]);assert.match(ctx.notices.at(-1),/저장/)
@@ -141,7 +141,6 @@ test('backup rejects malformed, unsupported, duplicate, dangling and unsafe inpu
         v=>{v.binders[0].theme.imageLayers=[{src:'file:///private/photo'}]}
     ]
     for (const mutate of mutations) { const value=backupFixture();mutate(value);assert.throws(()=>parseCollectionBackup(JSON.stringify(value)),/백업/) }
-    assert.throws(()=>parseCollectionBackup(' '.repeat(MAX_BACKUP_BYTES+1)),/백업/)
 })
 
 test('restore cancellation, invalid data and quota failure preserve saved and visible data',async()=>{
@@ -162,13 +161,9 @@ test('restore cancellation, invalid data and quota failure preserve saved and vi
     }
 })
 
-test('oversized file is rejected before reading and selecting no file is a no-op',async()=>{
-    let reads=0,writes=0
-    globalThis.localStorage={getItem:()=>'{damaged',setItem:()=>writes++}
+test('selecting no backup file is a no-op',async()=>{
     const {ctx}=view()
-    await ctx.restoreCollection({target:{value:'large.json',files:[{size:MAX_BACKUP_BYTES+1,text:async()=>{reads++;return ''}}]}})
     await ctx.restoreCollection({target:{value:'',files:[]}})
-    assert.equal(reads,0);assert.equal(writes,0);assert.match(ctx.notices[0],/10MB/)
 })
 
 test('damaged storage can restore a valid backup atomically and repeat without duplication',async()=>{
@@ -215,7 +210,6 @@ test('large bounded backups parse in linear time and keep typed pocket reference
     })
     value.activeBinderId=value.binders[0].id
     const raw=JSON.stringify(value)
-    assert.ok(new Blob([raw]).size<MAX_BACKUP_BYTES)
     const started=performance.now(),parsed=parseCollectionBackup(raw)
     assert.equal(parsed.binders.length,100)
     assert.equal(parsed.binders[99].pages[59][8],'card-24999')
