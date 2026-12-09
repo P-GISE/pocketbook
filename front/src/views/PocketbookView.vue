@@ -50,7 +50,7 @@
                         </div>
                     </section>
                     <div class="champion-road-artwork">
-                        <span class="champion-road-count" :class="{'is-long-count':cards.length>=10000}" :aria-label="'수집 카드 '+cards.length+'장'"><strong>{{ cards.length }}</strong><small>COLLECTED</small></span>
+                        <span class="champion-road-count" :class="{'is-long-count':activeBinderCardCount>=10000}" :aria-label="'현재 바인더 카드 '+activeBinderCardCount+'장'"><strong>{{ activeBinderCardCount }}</strong><small>COLLECTED</small></span>
                         <div class="champion-art" aria-hidden="true">
                             <template v-if="pocketbookTemplate === 'pokemon'">
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" />
@@ -87,8 +87,11 @@
                                 <span class="collection-kicker">{{ themePresentation.collectionKicker }}</span>
                                 <h2><span class="trainer-mark" aria-hidden="true"></span>{{ themePresentation.drawerTitle }}</h2>
                             </div>
-                            <span id="count">{{ drawerCards.length }}장</span>
+                            <button id="count" type="button" class="drawer-scope-toggle" :aria-pressed="drawerScope === 'all'" :aria-label="drawerScope === 'all' ? '현재 바인더 카드만 보기' : '전체 등록 카드 보기'" @click="drawerScope = drawerScope === 'all' ? 'binder' : 'all'">
+                                <span>{{ drawerCards.length }}장</span><span>{{ drawerScope === 'all' ? '바인더별' : '전체 보기' }}</span>
+                            </button>
                         </div>
+                        <p class="drawer-scope-caption">{{ drawerScope === 'all' ? '전체 등록 카드' : (activeBinder?.name || '선택한 바인더') + '의 카드' }}</p>
                         <div class="drawer-search">
                         <input
                             id="search"
@@ -113,7 +116,7 @@
                                 :key="c.id"
                                 class="librarycard"
                                 :aria-pressed="selectedId === c.id"
-                                :title="c.name + (placedCardIds.has(c.id) ? ' · 바인더에 배치됨' : '')"
+                                :title="c.name + ' · ' + drawerPlacementLabel(c.id)"
                                 :class="{ active: selectedId === c.id, registered: placedCardIds.has(c.id), dragging: drag?.id === c.id }"
                                 draggable="true"
                                 @click="selectedId = c.id"
@@ -128,10 +131,10 @@
                                 />
                                 <span class="drawer-card-sheen" aria-hidden="true"></span></span>
                                 <strong :title="c.name">{{ c.name }}</strong>
-                                <span v-if="placedCardIds.has(c.id)" class="drawer-card-status" aria-label="바인더에 배치됨">
+                                <span v-if="drawerPlacementNames.has(c.id)" class="drawer-card-status" :aria-label="drawerPlacementLabel(c.id)">
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 3v18M12 7h4M12 11h4" /></svg>
-                                    <span class="drawer-status-label">바인더에 배치됨</span>
                                 </span>
+                                <span v-if="drawerPlacementNames.has(c.id)" class="drawer-status-label">{{ drawerPlacementLabel(c.id) }}</span>
                             </button>
                         </div>
                         <nav class="drawer-pagination" aria-label="카드 서랍 페이지">
@@ -189,7 +192,7 @@
                             </div>
                         </div>
                         <div class="book-stage" role="region" aria-label="바인더 페이지 · 좁은 화면에서는 좌우로 이동할 수 있습니다" tabindex="0" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
-                        <JourneyBackdrop :collection-template="pocketbookTemplate" :card-count="cards.length" :closed="bookPosition === -1 || bookPosition === spreadCount" />
+                        <JourneyBackdrop :collection-template="pocketbookTemplate" :card-count="activeBinderCardCount" :closed="bookPosition === -1 || bookPosition === spreadCount" />
                         <ThemeArtwork v-if="pocketbookTemplate !== 'pokemon'" :theme="pocketbookTemplate" variant="backdrop" />
                         <CollectionSprite v-if="pocketbookTemplate === 'pokemon'" class="stage-companion" />
                         <button type="button" class="book-side-arrow book-side-prev" :disabled="bookPosition === -1 || !!pageTurn" aria-label="이전 페이지" @click="turnPage(-1)">‹</button>
@@ -312,7 +315,7 @@
                     </section>
                     <aside class="collection-sidebar" :aria-label="'카드 정보와 '+themePresentation.stageLabel">
                         <CardDetailPanel :selected-card="selectedCard" @open-detail="openImageZoom" />
-                        <GymBadgePanel :collection-template="pocketbookTemplate" :gyms="gymRoad" :card-count="cards.length"
+                        <GymBadgePanel :collection-template="pocketbookTemplate" :gyms="gymRoad" :card-count="activeBinderCardCount"
                             :next-gym="nextGym" :unlocked-gym-count="unlockedGymCount" />
                     </aside>
                 </div>
@@ -344,7 +347,7 @@
             <div v-if="zoomOpen && selectedCard" class="card-detail-grid">
                 <div class="card-detail-photo"><CardShowcase :key="selectedCard.id" :image="selectedCard.image" :name="selectedCard.name" /></div>
                 <div class="card-detail-info" tabindex="0" role="region" aria-label="카드 기록과 마켓 정보">
-                    <div class="gallery-info-heading"><div><span class="trainer-kicker">COLLECTION FILE</span><h3>{{ selectedCard.name }}</h3></div><button v-if="!detailDraft" type="button" class="trainer-button secondary" :disabled="Boolean(storageError)" @click="startDetailEdit">정보 수정</button></div>
+                    <div class="gallery-info-heading"><div><span class="trainer-kicker">COLLECTION FILE</span><h3>{{ selectedCard.name }}</h3><div class="gallery-binder-location"><span class="gallery-binder-label">배치 바인더</span><ul class="gallery-binder-tabs" aria-label="카드가 배치된 바인더"><li v-for="binder in selectedPlacementBinders" :key="binder.id" class="gallery-binder-tab" :style="{ '--placement-cover': /^#[0-9a-f]{6}$/i.test(binder.theme?.cover || '') ? binder.theme.cover : '#bc8f94' }">{{ binder.name }}</li><li v-if="!drawerPlacementNames.get(selectedCard.id)?.length" class="gallery-binder-tab is-unplaced">미배치</li></ul></div></div><button v-if="!detailDraft" type="button" class="trainer-button secondary" :disabled="Boolean(storageError)" @click="startDetailEdit">정보 수정</button></div>
                     <form v-if="detailDraft" class="detail-edit" @submit.prevent="saveDetailEdit">
                         <CardInfoFields :form="detailDraft" id-prefix="detail-" />
                         <div class="detail-edit-actions">
@@ -360,7 +363,21 @@
                         </dl>
 
                     </template>
-                <section class="gallery-market" aria-labelledby="gallery-market-title">
+                <section v-if="selectedCard.cardType === 'photo'" class="gallery-research" aria-labelledby="gallery-research-title">
+                    <div class="market-heading"><span class="trainer-kicker">CARD DISCOVERY</span><h3 id="gallery-research-title">검색한 카드 정보</h3></div>
+                    <template v-if="selectedCard.photocardResearch?.sources.length">
+                        <p class="hint">등록할 때 찾은 카드 후보입니다.</p>
+                        <div class="saved-research-images">
+                            <a v-for="candidate in selectedCard.photocardResearch.images" :key="candidate.url" :href="candidate.sourceUrl" target="_blank" rel="noopener noreferrer">
+                                <img :src="candidate.url" :alt="candidate.title" loading="lazy" referrerpolicy="no-referrer" />
+                                <span>{{ candidate.title }}</span>
+                            </a>
+                        </div>
+                        <details class="saved-research-sources"><summary>출처 링크 {{ selectedCard.photocardResearch.sources.length }}개</summary><ul><li v-for="source in selectedCard.photocardResearch.sources" :key="source.url"><a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a></li></ul></details>
+                    </template>
+                    <p v-else class="hint">등록 당시 저장된 검색 결과가 없어요.</p>
+                </section>
+                <section class="gallery-market" v-if="selectedCard?.cardType !== 'photo'" aria-labelledby="gallery-market-title">
                     <div class="market-heading"><span class="trainer-kicker">CARD MARKET</span><h3 id="gallery-market-title">카드 마켓</h3></div>
                 <section v-if="auctionSales.length" class="pricebox auction-sales" aria-labelledby="auction-sales-title">
                     <h3 id="auction-sales-title" class="price-heading">확인된 경매 거래</h3>
@@ -567,7 +584,7 @@ export default {
         return {
             cards: [],
             wishlist: [], trackedSets: [],
-            binderPage: 1, hoveredBinder: null, focusedBinder: null, drawerPage: 1, drawerPageSize: 4,
+            drawerScope: 'binder', binderPage: 1, hoveredBinder: null, focusedBinder: null, drawerPage: 1, drawerPageSize: 4,
             pageTurn:null, pageTurnTimer:null, pageTurnFrame:null, bookPosition:-1,
             bookmarkForm:{binderId:null,page:1,label:'',color:'rose'},
             bookmarkColors:Object.entries(BOOKMARK_COLORS).map(([key,value])=>({key,value,label:BOOKMARK_COLOR_LABELS[key]})),
@@ -605,8 +622,8 @@ export default {
         marketOwnerId() { return accountState.user?.id || null },
         activeBinderLabel() { return this.hoveredBinder || this.focusedBinder },
         gymRoad() { return GYM_ROAD },
-        nextGym() { return this.gymRoad.find(gym => this.cards.length < gym.threshold) },
-        unlockedGymCount() { return this.gymRoad.filter(gym => this.cards.length >= gym.threshold).length },
+        nextGym() { return this.gymRoad.find(gym => this.activeBinderCardCount < gym.threshold) },
+        unlockedGymCount() { return this.gymRoad.filter(gym => this.activeBinderCardCount >= gym.threshold).length },
         activeBinder() {
             return this.binders.find(b => b.id === this.activeBinderId)
         },
@@ -628,11 +645,24 @@ export default {
         quoteProviders(){return [...new Set(this.livePrices.map(p=>p.provider))]},
         quoteVariants(){return [...new Set(this.livePrices.filter(p=>p.provider===this.currentQuote?.provider).map(p=>p.variant))]},
         quoteTypes(){return [...new Set(this.livePrices.filter(p=>p.provider===this.currentQuote?.provider&&p.variant===this.currentQuote?.variant).map(p=>p.type))]},
+        activeBinderCardCount() { return this.cards.filter(card => this.placedCardIds.has(card.id)).length },
         placedCardIds() {
             return new Set((this.activeBinder?.pages.flat() || []).filter(Boolean))
         },
+        selectedPlacementBinders() { return this.binders.filter(binder => this.selectedCard && binder.pages.some(page => page.includes(this.selectedCard.id))) },
+        drawerPlacementNames() {
+            const names = new Map()
+            for (const binder of this.binders) for (const id of new Set(binder.pages.flat().filter(id => id !== null))) {
+                if (!names.has(id)) names.set(id, [])
+                if (!names.get(id).includes(binder.name)) names.get(id).push(binder.name)
+            }
+            return names
+        },
         drawerCards() {
-            return this.cards
+            if (this.drawerScope === 'all') return this.cards
+            return this.cards.filter(card => card.registeredBinderId != null
+                ? card.registeredBinderId === this.activeBinderId
+                : this.placedCardIds.has(card.id))
         },
         filteredCards() {
             return this.drawerCards.filter(c => c.name.includes(this.search.trim()))
@@ -697,8 +727,9 @@ export default {
         offerGrade(){this.cancelMarketReference();this.offers.apiReferenceQuotes=[]},
         offerCountry(){this.cancelMarketReference();this.offers.apiReferenceQuotes=[]},
         search() { this.drawerPage = 1 },
+        drawerScope() { this.drawerPage = 1 },
         drawerPageCount(count) { this.drawerPage = Math.min(this.drawerPage, count) },
-        activeBinderId(){this.cancelPageTurn();this.bookPosition=-1;this.bookmarkTargetPage=null;this.$refs?.bookmarkDialog?.close()},
+        activeBinderId(){this.drawerScope='binder';this.drawerPage=1;this.cancelPageTurn();this.bookPosition=-1;this.bookmarkTargetPage=null;this.$refs?.bookmarkDialog?.close()},
         collectionAdapter(){this.resetOffers()},
         selectedCatalogId(){this.resetOffers()},
         selectedId() {
@@ -762,6 +793,10 @@ export default {
         this.endDrag()
     },
     methods: {
+        drawerPlacementLabel(id) {
+            const names = this.drawerPlacementNames.get(id)
+            return names?.length ? names.join(' · ') + '에 배치됨' : '미배치'
+        },
         changeBinderPage(direction) {
             this.binderPage = Math.max(1, Math.min(this.binderPageCount, this.binderPage + direction))
             this.hoveredBinder = this.focusedBinder = null
@@ -1100,17 +1135,14 @@ export default {
         },
         async registerCard(card) {
             if (!card.name.trim() || this.registrationPending) return
-            const before = getJourney(this.cards.length)
-            if (!this.transaction(() => { this.cards.push(card); this.selectedId = card.id })) return
+            if (!this.transaction(() => { if (this.activeBinderId != null) card.registeredBinderId = this.activeBinderId; this.cards.push(card); this.selectedId = card.id })) return
             const adapter = this.collectionAdapter, token = ++this.registrationToken
             this.registrationPending = true
             this.$refs.registration.finish()
             try {
                 if (typeof adapter?.flush === 'function') await adapter.flush()
                 if (!this.registrationAlive || token !== this.registrationToken || adapter !== this.collectionAdapter) return
-                const after = getJourney(this.cards.length)
-                const message = after.isChampion && !before.isChampion ? '챔피언 달성! 나만의 모험을 완성했어요.' : after.unlockedGymCount > before.unlockedGymCount ? '새로운 체육관 배지를 획득했어요!' : '소중한 한 장이 추가되었어요.'
-                this.notify(message, true)
+                this.notify('소중한 한 장이 추가되었어요.', true)
             } catch {
                 if (this.registrationAlive && token === this.registrationToken && adapter === this.collectionAdapter) this.notify('서버 저장을 완료하지 못했어요. 저장 상태를 확인해주세요.')
             } finally {
@@ -1131,6 +1163,7 @@ export default {
                         copy.copyGroupId=card.copyGroupId
                     }
                 }
+                if (this.activeBinderId != null) copy.registeredBinderId = this.activeBinderId
                 this.cards.push(copy)
                 this.selectedId=copy.id
             })
@@ -1659,4 +1692,17 @@ header a.logo {
 <style scoped>
 .book-stage > .stage-companion { position:absolute;right:18px;bottom:18px;z-index:5;width:clamp(66px,7vw,112px);height:clamp(72px,8vw,124px); }
 @media(max-width:900px){.book-stage > .stage-companion{right:2px;bottom:4px;width:56px;height:62px;}}
+</style>
+
+<style scoped>
+.gallery-research { padding:16px;border:1px solid var(--line,#dce5f4);border-radius:16px;background:var(--surface,#fff); }
+.saved-research-images { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px; }
+.saved-research-images a { display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--ink,#263c5d);text-decoration:none; }
+.saved-research-images img { display:block;width:100%;height:120px;object-fit:contain;background:var(--surface-muted,#f4f4f2);border-radius:10px; }
+.saved-research-images span { font-size:11px;line-height:1.5;overflow-wrap:anywhere; }
+.saved-research-sources { margin-top:12px;font-size:12px; }
+.saved-research-sources summary { cursor:pointer;min-height:32px; }
+.saved-research-sources ul { margin:0;padding-left:18px; }
+.saved-research-sources li { margin:6px 0;overflow-wrap:anywhere; }
+@media(max-width:700px) { .saved-research-images { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 </style>

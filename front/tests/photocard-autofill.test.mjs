@@ -99,3 +99,10 @@ test('photo registration keeps automatic research without an extra checkbox or a
 test('explicitly choosing a new general photocard restores automatic research after Pokemon manual fallback',()=>{
  const {ctx}=setup();ctx.photocardAutoSearch=false;ctx.goStep=step=>{ctx.step=step};ctx.chooseCardType('photo');assert.equal(ctx.photocardAutoSearch,true);assert.equal(ctx.step,1);ctx.chooseCardType('pokemon');assert.equal(ctx.photocardAutoSearch,false)
 })
+
+test('photo research uses a neutral loading message with no elapsed-time timer',async()=>{
+ const {ctx,requests}=setup();const pending=ctx.findPhotocard();assert.equal(ctx.photocardStatus,'카드 정보를 찾고 있어요.');assert.equal(ctx.photocardBusy,true);assert.equal(ctx.photocardElapsedTimer,undefined);requests[0].resolve({data:{fields:{},sources:[]}});await pending;assert.equal(ctx.photocardBusy,false)
+})
+test('photo loading indicator is a rotating circle rather than elapsed seconds',()=>{
+ const text=readFileSync(new URL('../src/components/pocketbook/CardRegistration.vue',import.meta.url),'utf8');assert.match(text,/v-if="photocardBusy" class="photocard-spinner" aria-hidden="true"/);assert.match(text,/@keyframes photocard-spin/);assert.doesNotMatch(text,/photocardElapsed|초 경과/)
+})

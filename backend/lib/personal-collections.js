@@ -1,4 +1,5 @@
 const {createHash}=require('node:crypto')
+const {publicUrl}=require('./photocard-web-search')
 const MAX_COLLECTION_BYTES=10*1024*1024
 const BOOKMARK_COLORS=new Set(['rose','sage','sky','lavender','yellow'])
 const fail=(status,message)=>Object.assign(Error(message),{status})
@@ -35,6 +36,12 @@ function validateCollection(value){
         cards.add(String(card.id));cardIds.add(card.id)
         for(const field of ['image','scannedImage','originalImage','referenceImage','sourceImage'])if(!url(card[field],true))invalid()
         if(!url(card.source))invalid()
+        if(card.photocardResearch!=null){
+            const research=card.photocardResearch,link=value=>typeof value==='string'&&value.length<=2048&&Boolean(publicUrl(value))
+            const title=value=>text(value,200)&&!/[\u0000-\u001f\u007f]/.test(value)
+            if(!object(research)||!Array.isArray(research.sources)||research.sources.length>8||research.sources.some(s=>!object(s)||!link(s.url)||!title(s.title))||!Array.isArray(research.images)||research.images.length>4||research.images.some(i=>!object(i)||!link(i.url)||!title(i.title)||!research.sources.some(s=>s.url===i.sourceUrl)))invalid()
+        }
+        if(card.registeredBinderId!=null&&!validId(card.registeredBinderId))invalid()
         for(const field of ['person','clue','memo'])if(card[field]!=null&&!text(card[field],20000))invalid()
         if(card.copyGroupId!=null&&(!text(card.copyGroupId,200)||!card.copyGroupId||/[\u0000-\u001f\u007f-\u009f]/.test(card.copyGroupId)))invalid()
         if(card.prices!=null&&(!Array.isArray(card.prices)||card.prices.length>1000||card.prices.some(p=>!object(p)||!Number.isFinite(p.amount)||p.amount<0||!/^[A-Z]{3}$/.test(p.currency)||!url(p.purchaseUrl)||['provider','variant','type'].some(k=>typeof p[k]!=='string'))))invalid()

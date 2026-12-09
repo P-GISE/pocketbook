@@ -167,7 +167,7 @@
                         </figure>
                         <div class="registration-result">
                             <h3><em>{{ scanner.resultKicker }}</em>새로운 컬렉션을 확인해요.</h3>
-                            <p class="photocard-search-status" role="status" aria-live="polite" :aria-busy="photocardBusy">{{ photocardStatus }}</p>
+                            <p class="photocard-search-status" role="status" aria-live="polite" :aria-busy="photocardBusy"><span v-if="photocardBusy" class="photocard-spinner" aria-hidden="true"></span><span>{{ photocardStatus }}</span></p>
                             <div v-if="photocardImages.length" class="photocard-lens-candidates" aria-label="Lens 이미지 후보">
                                 <a v-for="candidate in photocardImages" :key="candidate.url" :href="candidate.sourceUrl" target="_blank" rel="noopener noreferrer">
                                     <img :src="candidate.url" :alt="candidate.title || '검색된 카드 후보'" loading="lazy" referrerpolicy="no-referrer" />
@@ -894,7 +894,7 @@ export default {
             this.photocardBusy = true
             this.photocardSources = []
             this.photocardImages = []
-            this.photocardStatus = 'Google Lens로 카드의 이미지 출처를 찾는 중이에요. 직접 입력해도 괜찮아요.'
+            this.photocardStatus = '카드 정보를 찾고 있어요.'
             const current = () => job === this.photocardJob && !controller.signal.aborted && this.marketOwnerId === owner && this.step === 3 && this.$refs.dialog?.open
             try {
                 const image = this.cropped(1000, 1400).toDataURL('image/jpeg', .82)
@@ -1137,7 +1137,7 @@ export default {
             if (this.step !== 3 || this.visionBusy || this.imageBusy || this.catalogBusy) return
             try {
                 const scan=this.cropped(1800,2400).toDataURL('image/jpeg',.94)
-                this.$emit('register', registrationRecord({form:this.form,manual:this.registrationMode === 'photo' || this.manualInfo,match:this.catalogMatch,selectedImage:this.selectedImage,scan,original:this.original,id:crypto.randomUUID(),cardType:this.registrationMode}))
+                this.$emit('register', registrationRecord({form:this.form,manual:this.registrationMode === 'photo' || this.manualInfo,match:this.catalogMatch,selectedImage:this.selectedImage,scan,original:this.original,id:crypto.randomUUID(),cardType:this.registrationMode,researchSources:this.photocardSources,researchImages:this.photocardImages}))
             } catch (error) {
                 this.$emit('notice', error.message)
             }
@@ -1189,7 +1189,7 @@ export default {
 
 <style scoped>
 .photocard-search-status { margin:8px 0 12px; color:var(--trainer-muted); font-size:13px; line-height:1.6; }
-.photocard-search-status[aria-busy="true"]::before { content:'◌ '; color:var(--trainer-navy); }
+.photocard-search-status { display:flex;align-items:center;gap:8px; }
 </style>
 
 <style scoped>
@@ -1210,4 +1210,10 @@ export default {
 .photocard-lens-candidates a { min-width:0; text-decoration:none; color:var(--trainer-navy); font-size:11px; }
 .photocard-lens-candidates img { display:block; width:100%; height:100px; object-fit:contain; background:var(--surface-muted); border-radius:8px; }
 .photocard-lens-candidates span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:4px; }
+</style>
+
+<style scoped>
+.photocard-spinner { display:inline-block;flex:none;width:16px;height:16px;border:2px solid var(--trainer-line,#dce5f4);border-top-color:var(--trainer-navy,#263c5d);border-radius:50%;animation:photocard-spin .8s linear infinite; }
+@keyframes photocard-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { .photocard-spinner { animation:none; } }
 </style>

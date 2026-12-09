@@ -49,14 +49,14 @@ function registrationFixture(count,adapter){
  return {component,ctx,notifications}
 }
 
-test('registration celebrates a badge only after actual collection flush completes',async()=>{
+test('registration confirms saving after flush without claiming binder placement progress',async()=>{
  let complete
  const adapter={flush:()=>new Promise(resolve=>{complete=resolve})}
  const {component,ctx,notifications}=registrationFixture(5,adapter)
  const work=component.methods.registerCard.call(ctx,{id:'new',name:'saved'})
  assert.equal(ctx.cards.length,6);assert.deepEqual(notifications,[]);assert.equal(ctx.registrationPending,true)
  complete();await work
- assert.equal(ctx.registrationPending,false);assert.match(notifications[0][0],/체육관 배지/);assert.equal(notifications[0][1],true)
+ assert.equal(ctx.registrationPending,false);assert.match(notifications[0][0],/한 장이 추가/);assert.equal(notifications[0][1],true)
 })
 
 test('failed flush never shows discovery or badge success, and stale completions stay silent',async()=>{
@@ -86,13 +86,13 @@ test('journey companions keep the same group through rerenders within each theme
  assert.deepEqual(calls,['electric','grass'])
 })
 
-test('sixty-card champion celebration waits for durable save and old adapter completions are ignored',async()=>{
+test('registration of sixty total cards does not award a binder champion and old adapters stay silent',async()=>{
  let complete
  const fixture=registrationFixture(59,{flush:()=>new Promise(resolve=>{complete=resolve})})
  const work=fixture.component.methods.registerCard.call(fixture.ctx,{id:'last',name:'champion'})
  assert.deepEqual(fixture.notifications,[])
  complete();await work
- assert.match(fixture.notifications[0][0],/챔피언 달성/)
+ assert.match(fixture.notifications[0][0],/한 장이 추가/)
  let finish
  const changed=registrationFixture(5,{flush:()=>new Promise(resolve=>{finish=resolve})})
  const pending=changed.component.methods.registerCard.call(changed.ctx,{id:'six',name:'badge'})

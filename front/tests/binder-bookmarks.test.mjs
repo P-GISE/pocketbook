@@ -196,7 +196,7 @@ test('bookmark controls coexist with the complete binder template',()=>{
 test('drawer retains registered copies with per-binder state and adaptive page sizes',()=>{
  const {component,ctx,binder,next}=fixture()
  for(const name of ['drawerCards','placedCardIds','filteredCards','drawerPageCount','drawerPageCards'])Object.defineProperty(ctx,name,{get:()=>component.computed[name].call(ctx)})
- ctx.cards=Array.from({length:11},(_,i)=>({id:'copy-'+i,name:'같은 이름'}))
+ ctx.cards=Array.from({length:11},(_,i)=>({id:'copy-'+i,name:'같은 이름',registeredBinderId:binder.id}))
  binder.pages[0][0]='copy-0'
  next.pages[0][0]='copy-1'
  assert.equal(ctx.drawerPageCount,3)
@@ -220,7 +220,7 @@ test('drawer retains registered copies with per-binder state and adaptive page s
 test('drawer shortcut uses the first visible empty pocket and returns only the selected copy',()=>{
  const {component,ctx,binder}=fixture()
  for(const name of ['drawerCards','placedCardIds','cardById','pocketCount','spreadCount','selectedPocket'])Object.defineProperty(ctx,name,{get:()=>component.computed[name].call(ctx)})
- ctx.cards=[{id:'first',name:'같은 이름'},{id:'second',name:'같은 이름'}]
+ ctx.cards=[{id:'first',name:'같은 이름',registeredBinderId:binder.id},{id:'second',name:'같은 이름',registeredBinderId:binder.id}]
  binder.pages[0][0]='first'
  ctx.selectedId='second'
  ctx.moveSelectedCard()
@@ -254,7 +254,7 @@ test('drawer adapts to available height, retains the visible card range and disc
  const library={}
  ctx.$refs.drawerLibrary=library
  const saved=collection(binder)
- saved.cards=Array.from({length:17},(_,i)=>({id:'card-'+i,name:'카드 '+i}))
+ saved.cards=Array.from({length:17},(_,i)=>({id:'card-'+i,name:'카드 '+i,registeredBinderId:binder.id}))
  ctx.collectionAdapter={getItem:()=>JSON.stringify(saved)}
  for(const name of ['drawerCards','placedCardIds','filteredCards','drawerPageCount','drawerPageCards'])Object.defineProperty(ctx,name,{get:()=>component.computed[name].call(ctx)})
  try {

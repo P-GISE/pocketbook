@@ -14,7 +14,7 @@ const script=parsed.descriptor.script.content
     .replace('export default','return')
 const dependencies=['CollectionSprite','BinderShare','BinderEditor','CardInfoFields','CardRegistration','CardReferenceEditor','CardDetailPanel','GymBadgePanel','CardShowcase','JourneyBackdrop','BinderCover','CollectionTracker','BOOKMARK_COLORS','coverStyle','ThemeArtwork']
 const component=new Function(...dependencies,script)(...dependencies.map(name=>name==='coverStyle'?()=>{}:{}))
-const marketTemplate=parsed.descriptor.template.content.split('<section class="gallery-market"')[1].split('<div class="gallery-danger">')[0]
+const marketTemplate=parsed.descriptor.template.content.split('<section class="gallery-market"')[1].split('<div class="gallery-danger">')[0].replace(/ v-if="selectedCard\?\.cardType !== 'photo'"/,'')
 const renderMarket=new Function('Vue',compile('<section class="gallery-market"'+marketTemplate,{mode:'function'}).code)(Vue)
 const quote={source:'PokéWallet',provider:'TCGplayer',sourceProductId:'sv1-001',providerProductId:'1234',finish:'일반',currency:'USD',amountMinor:1250,observedAt:'2026-12-01T00:00:00Z',url:'https://www.tcgplayer.com/product/1234',languageScope:'en',languageNote:'영문판 시장 참고가',field:'market',kind:'market_reference'}
 const payload=()=>({status:'available',totals:[],shippingUnknown:[],cashReferences:[],referenceQuotes:[],apiReferenceQuotes:[{...quote}]})
