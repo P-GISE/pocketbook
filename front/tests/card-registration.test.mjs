@@ -9,7 +9,10 @@ const detailSource=await readFile(new URL('../src/lib/cardDetail.js',import.meta
 const {catalogIdFor}=await import(`data:text/javascript;base64,${Buffer.from(detailSource).toString('base64')}`)
 const {parse,compileTemplate}=require('@vue/compiler-sfc')
 const parsed=parse(await readFile(new URL('../src/components/pocketbook/CardRegistration.vue',import.meta.url),'utf8'))
-const script=`const catalogIdFor=${catalogIdFor.toString()};\n`+parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}; return')
+const themeSource=await readFile(new URL('../src/lib/pocketbook-template.js',import.meta.url),'utf8')
+const mascots=JSON.parse(await readFile(new URL('../src/lib/theme-mascots.json',import.meta.url),'utf8'))
+const themeApi=new Function('ref','localStorage','mascots',themeSource.replace(/^import .*$/gm,'').replace(/\bexport /g,'')+';return {templatePresentation}')((value)=>({value}),{getItem:()=>null},mascots)
+const script=`const catalogIdFor=${catalogIdFor.toString()};\nconst pocketbookTemplate={value:'pokemon'},templatePresentation=()=>(${JSON.stringify(themeApi.templatePresentation('pokemon'))});\n`+parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}; return')
 
 function registrationPrices() {
     const component=new Function('priceSummary',script)(priceSummary),requests=[]

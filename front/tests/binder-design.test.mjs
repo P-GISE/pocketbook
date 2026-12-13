@@ -19,6 +19,21 @@ const accountNav=(await readFile(new URL('../src/components/account/AccountNav.v
 const workspaceView=(await readFile(new URL('../src/views/CollectionWorkspace.vue',import.meta.url),'utf8')).replace(/\s+/g,' ')
 const appView=(await readFile(new URL('../src/App.vue',import.meta.url),'utf8')).replace(/\s+/g,' ')
 
+test('a slim cover never shrinks the card pages for any supported pocket layout',()=>{
+    const body=viewSource.match(/bookStyle\(\) \{([\s\S]*?)\n        \},/)[1]
+    const style=new Function('binderStacks','contrastColor','patternBackground','return function(){'+body+'}')(binderStacks,()=>'#222',()=>'none')
+    for(const [cols,rows] of [[2,2],[3,2],[3,3]]){
+        const binder={cols,rows,pages:Array(6),theme:normalizeTheme({cover:'#304c48'})}
+        const context={activeBinder:binder,bookPosition:0,pageTurn:null}
+        const standard=style.call(context)
+        binder.theme.shape='slim'
+        const slim=style.call(context)
+        assert.equal(slim['--book-ratio'],standard['--book-ratio'])
+        assert.equal(slim['--book-rows'],rows)
+        assert.equal(slim.backgroundColor,binder.theme.cover)
+    }
+})
+
 test('the app uses one neutral background and quiet one-pixel boundaries',()=>{
     assert.match(layoutCss,/--paper:\s*#fcfdfb/)
     assert.match(layoutCss,/--surface:\s*#ffffff/)

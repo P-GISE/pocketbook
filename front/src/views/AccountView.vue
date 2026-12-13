@@ -1,24 +1,29 @@
 <template>
-    <main class="account-page" :class="{ 'account-adventure': mode !== 'mypage' }">
+    <main class="account-page" :class="{ 'account-adventure': mode !== 'mypage', 'account-page-mypage':mode==='mypage' }">
         <AdventureLoading v-if="enteringCollection" />
-        <div v-if="mode !== 'mypage'" class="account-landscape" aria-hidden="true"><span></span><img :src="ambientCompanions[2].src" alt="" /></div>
+        <div v-if="mode !== 'mypage' && pocketbookTemplate === 'pokemon'" class="account-landscape" aria-hidden="true"><span></span><img :src="ambientCompanions[2].src" alt="" /></div>
         <router-link v-if="state.user" class="account-back" to="/">← 카드북으로 돌아가기</router-link>
         <span v-else class="account-back">▦ pocketbook</span>
         <div class="account-shell" :class="{'account-shell-wide':mode==='mypage'}">
-            <section class="account-story">
-                <span class="account-eyebrow">{{ mode === 'mypage' ? 'POCKETBOOK · TRAINER PROFILE' : mode === 'signup' ? 'A NEW ADVENTURE' : 'WELCOME BACK, TRAINER!' }}</span>
+            <section v-if="mode!=='mypage'" class="account-story">
+                <span class="account-eyebrow">{{ presentation.profileKicker }}</span>
                 <h1>{{ heading }}</h1>
                 <p>{{ description }}</p>
+                <ThemeArtwork v-if="pocketbookTemplate!=='pokemon'" :theme="pocketbookTemplate" class="account-theme-art" />
                 <div class="account-art" aria-hidden="true">
                     <div class="art-orbit"></div>
                     <div class="mini-card card-one"><span>COLLECT</span><b>little<br>joys.</b></div>
                     <div class="mini-card card-two"><span>MY BINDER</span><i></i><b>나만의<br>컬렉션</b></div>
-                    <img class="story-pikachu" :src="ambientCompanions[0].src" alt="" />
-                    <img class="story-eevee" :src="ambientCompanions[1].src" alt="" />
+                    <img v-if="pocketbookTemplate === 'pokemon'" class="story-pikachu" :src="ambientCompanions[0].src" alt="" />
+                    <img v-if="pocketbookTemplate === 'pokemon'" class="story-eevee" :src="ambientCompanions[1].src" alt="" />
                     <span class="story-spark spark-one">✦</span><span class="story-spark spark-two">✧</span>
                 </div>
-                <span v-if="mode !== 'mypage'" class="account-story-footnote">COLLECT LITTLE JOYS · 나만의 모험을 한 장씩</span>
+                <span v-if="mode !== 'mypage'" class="account-story-footnote">{{ presentation.navKicker }} · {{ presentation.navTitle }}</span>
             </section>
+            <header v-else class="account-mypage-heading">
+                <h1>마이페이지</h1>
+                <ThemePicker v-if="state.user" picker-id="profile-theme-picker" />
+            </header>
             <TrainerProfileCard v-if="mode === 'mypage' && state.ready && state.user" :key="state.user.id" :user="state.user" :joined-date="joinedDate" />
             <section class="account-content" :aria-busy="busy">
                 <p v-if="error" class="account-message account-error" role="alert">{{ error }}</p>
@@ -43,7 +48,7 @@
                         </fieldset>
                     </form>
                     </section>
-                    <section>
+                    <section class="account-security-section">
                     <div class="account-section-title account-separated"><div><span class="account-section-kicker">ACCOUNT SECURITY</span><h2>계정 보안</h2></div></div>
                     <form @submit.prevent="savePassword">
                         <fieldset :disabled="busy">
@@ -57,8 +62,6 @@
                             <button class="account-secondary" type="submit">비밀번호 변경</button>
                         </fieldset>
                     </form>
-                    </section>
-                    </div>
                     <div class="account-session-actions"><button type="button" :disabled="busy" @click="logout">로그아웃</button><button type="button" class="account-text-danger" :disabled="busy" :aria-expanded="showDelete" @click="showDelete=!showDelete;deletePassword='';deleteConfirmation=''">회원 탈퇴</button></div>
                     <form v-if="showDelete" class="account-delete" @submit.prevent="deleteAccount">
                         <h2>정말 탈퇴하시겠어요?</h2>
@@ -71,6 +74,8 @@
                             <button class="account-danger" type="submit" :disabled="deleteConfirmation!==state.user.email">계정 영구 삭제</button>
                         </fieldset>
                     </form>
+                    </section>
+                    </div>
                 </template>
                 <template v-else-if="mode==='mypage'">
                     <h2>로그인이 필요해요</h2><p class="account-hint">로그인 후 내 정보를 확인하고 수정할 수 있습니다.</p>
@@ -90,7 +95,7 @@
                             <label for="accountEmail">이메일</label><input id="accountEmail" v-model="email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="254" />
                             <label for="accountPassword">비밀번호</label><input id="accountPassword" v-model="password" type="password" :autocomplete="mode==='signup'?'new-password':'current-password'" :minlength="mode==='signup'?12:undefined" required maxlength="128" :aria-describedby="mode==='signup'?'signupPasswordHint':undefined" />
                             <template v-if="mode==='signup'"><p id="signupPasswordHint" class="account-hint">비밀번호는 12~128자로 입력해주세요.</p><label for="accountPasswordConfirm">비밀번호 확인</label><input id="accountPasswordConfirm" v-model="passwordConfirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128" /></template>
-                            <button class="account-primary" type="submit">{{ busy?'처리 중…':mode==='signup'?'회원가입 · 모험 시작하기':'로그인 · 모험 이어가기' }}</button>
+                            <button class="account-primary" type="submit">{{ busy?'처리 중…':mode==='signup'?'회원가입 · 컬렉션 시작하기':presentation.loginAction }}</button>
                         </fieldset>
                     </form>
                 </template>
@@ -103,15 +108,20 @@ import {accountClient,accountState,refreshAccount,setAccount} from '@/lib/accoun
 import {communityReturnPath} from '@/lib/community-api'
 import TrainerProfileCard from '@/components/account/TrainerProfileCard.vue'
 import AdventureLoading from '@/components/account/AdventureLoading.vue'
+import ThemePicker from '@/components/account/ThemePicker.vue'
+import ThemeArtwork from '@/components/pocketbook/ThemeArtwork.vue'
 import {selectCompanions} from '@/lib/decorPokemon'
+import {pocketbookTemplate,templatePresentation} from '@/lib/pocketbook-template'
 export default {
     name:'AccountView',
-    components:{TrainerProfileCard,AdventureLoading},
+    components:{TrainerProfileCard,AdventureLoading,ThemePicker,ThemeArtwork},
     data:()=>({state:accountState,ambientCompanions:selectCompanions('grass',3),enteringCollection:false,email:'',nickname:'',password:'',passwordConfirm:'',profilePassword:'',currentPassword:'',newPassword:'',newPasswordConfirm:'',deletePassword:'',deleteConfirmation:'',showDelete:false,busy:false,error:'',notice:'',alive:true}),
     computed:{
+        pocketbookTemplate(){return pocketbookTemplate.value},
+        presentation(){return templatePresentation(this.pocketbookTemplate)},
         mode(){return this.$route.name||'login'},
-        heading(){return this.mode==='signup'?'첫 모험을 시작해요!':this.mode==='mypage'?'나의 트레이너 기록':'다시 만나 반가워요!'},
-        description(){return this.mode==='signup'?'나만의 작은 컬렉션을 만들어 보세요.':this.mode==='mypage'?'지금까지 모아온 나만의 소중한 모험':'오늘도 나만의 컬렉션을 이어가 볼까요?'},
+        heading(){return this.mode==='signup'?this.presentation.signupTitle:this.mode==='mypage'?this.presentation.profileTitle:this.presentation.loginTitle},
+        description(){return this.presentation.profileDescription},
         joinedDate(){return this.state.user?new Date(this.state.user.createdAt).toLocaleDateString('ko-KR'):''}
     },
     watch:{'$route.name'(){this.resetForm()},'state.user'(){this.fillProfile()}},

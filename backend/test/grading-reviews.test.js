@@ -43,7 +43,7 @@ test('large upload parser has one processing slot and releases malformed and ove
  assert.equal((await request('/assessments',{})).status,503)
  release();assert.equal((await first).status,200)
  assert.equal((await request('/assessments','{')).status,400)
- assert.equal((await request('/assessments',JSON.stringify({padding:'x'.repeat(12*1024*1024)}))).status,413)
+ assert.equal((await request('/assessments',JSON.stringify({padding:'x'.repeat(81*1024*1024)}))).status,413)
  assert.equal((await request('/assessments',{})).status,200)
 })
 test('account router mounts manual reviews before the existing photo router',async t=>{
@@ -59,4 +59,11 @@ test('AI route returns 202 and removed human-review routes return 410',async t=>
  const response=await request('/assessments/card/analyze',{revision:0});assert.equal(response.status,202);assert.equal((await response.json()).assessment.status,'analysis_running')
  assert.equal((await request('/queue')).status,410)
  for(const path of ['/assessments/card/review','/observations/card/review'])assert.equal((await request(path,{})).status,410)
+})
+
+test('assessment parser accepts four 15MiB originals but receipt parser keeps its smaller limit',async t=>{
+ const {request}=await serve(t)
+ const dataUrl='data:image/png;base64,'+Buffer.alloc(15*1024*1024).toString('base64')
+ assert.equal((await request('/assessments',{photos:['front','back','front_angled','back_angled'].map(view=>({view,dataUrl}))})).status,200)
+ assert.equal((await request('/observations',{receiptDataUrl:dataUrl})).status,413)
 })

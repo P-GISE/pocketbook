@@ -1,5 +1,7 @@
 # 자체 CPU 손상 크롭 학습 파일럿
 
+후속 실제 실행은 [실제 카드 이미지 학습·검증 기록](card-damage-real-training-20261204.md)에 정리했다. 기존 기본 CLI는 여전히 all-splits-training-only이며,새 `benchmark-card-damage.cjs`만 원본 파일명 그룹을 분리해 train 최적화/valid·test 진단을 수행한다. 이 구분도 실물 카드 독립 검증이나 전체 카드 감정 성능을 뜻하지 않는다. 아래의 미다운로드·합성 검사 설명은 최초 구현 시점의 기록이다.
+
 2026-12-04. **실제 카드 데이터는 아직 다운로드·학습하지 않았다.** 권한 있는 COCO 내보내기 파일을 받으면 실행할 수 있는 오프라인 도구를 구현했다. 현재 확인한 학습 실행은 단색 PNG 3장을 생성한 **SOFTWARE TESTS ONLY** 시나리오다.
 
 `backend/scripts/train-card-damage-pilot.cjs`는 기존 Node.js·sharp만 사용한다. 새 패키지 설치, 외부 AI API, 원격 가중치, 네트워크 호출이 없다. CPU에서 16×16 RGB 크롭을 입력으로 3클래스 선형 softmax 분류기의 가중치를 처음부터 실제 SGD로 갱신한다. 이는 신경망 손상 탐지기나 카드 감정 모델이 아닌 작은 고전 머신러닝 기준선이다.

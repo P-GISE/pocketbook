@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises'
 const source=await readFile(new URL('../src/views/AccountView.vue',import.meta.url),'utf8')
 const communitySource=await readFile(new URL('../src/lib/community-api.js',import.meta.url),'utf8')
 const {communityReturnPath}=await import('data:text/javascript;base64,'+Buffer.from(communitySource).toString('base64'))
-const script=source.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace('export default','const TrainerProfileCard = {}, AdventureLoading = {}, selectCompanions = () => [{},{},{}]; return')
+const script=source.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace('export default','const TrainerProfileCard = {}, AdventureLoading = {}, ThemePicker = {}, ThemeArtwork = {}, selectCompanions = () => [{},{},{}]; return')
 function accountContext(api,user=null){
     const calls=[],users=[],state={user}
     const component=new Function('accountClient','accountState','refreshAccount','setAccount','communityReturnPath',script)(api,state,()=>{},value=>{state.user=value;users.push(value)},communityReturnPath)

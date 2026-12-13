@@ -1,7 +1,7 @@
 const {createHash}=require('node:crypto')
 const sharp=require('sharp')
 const VIEWS=Object.freeze(['front','back','front_angled','back_angled'])
-const LIMITS=Object.freeze({maxPhotos:4,maxImageBytes:2*1024*1024,maxPixels:20000000,recommendedMinSide:600})
+const LIMITS=Object.freeze({maxPhotos:4,maxImageBytes:15*1024*1024,maxPixels:20000000,recommendedMinSide:600})
 const fail=(status,message)=>Object.assign(Error(message),{status})
 const cancelled=()=>new DOMException('사진 점검을 취소했습니다.','AbortError')
 function gradingStatus(){
@@ -14,11 +14,11 @@ function inputPhotos(body){
   if(!photo||Array.isArray(photo)||Object.keys(photo).some(key=>!['view','dataUrl'].includes(key))||!VIEWS.includes(photo.view)||seen.has(photo.view))throw fail(400,'사진의 촬영 면을 확인해주세요.')
   seen.add(photo.view)
   if(typeof photo.dataUrl!=='string')throw fail(400,'JPEG, PNG, WebP 사진을 선택해주세요.')
-  if(photo.dataUrl.length>Math.ceil(LIMITS.maxImageBytes/3)*4+32)throw fail(413,'사진 한 장은 2MiB 이하여야 합니다.')
+  if(photo.dataUrl.length>Math.ceil(LIMITS.maxImageBytes/3)*4+32)throw fail(413,'사진 한 장은 15MiB 이하여야 합니다.')
   const match=/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(photo.dataUrl)
   if(!match||match[2].length%4!==0)throw fail(400,'사진 파일 내용을 확인해주세요.')
   const bytes=Buffer.from(match[2],'base64')
-  if(!bytes.length||bytes.length>LIMITS.maxImageBytes)throw fail(413,'사진 한 장은 2MiB 이하여야 합니다.')
+  if(!bytes.length||bytes.length>LIMITS.maxImageBytes)throw fail(413,'사진 한 장은 15MiB 이하여야 합니다.')
   if(bytes.toString('base64')!==match[2])throw fail(400,'사진 파일 내용을 확인해주세요.')
   return {view:photo.view,format:match[1],bytes}
  })

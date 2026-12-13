@@ -35,3 +35,7 @@ npm test
 ```
 
 운영 설치·설정·복구는 [배포 문서](docs/deployment.md)를 따른다. 이 저장소의 운영 변경은 `feature/cardbook` 대상으로 검토한다.
+
+## 일반 포토카드 자동 검색
+
+일반 포토카드 편집 완료 후 Lens + Claude로 정보를 자동 입력하는 기능과 팀원용 키 입력 위치는 [설정 안내](docs/photocard-search-setup.md)를 참고하세요. 실제 API 키는 저장소에 포함하지 않습니다.

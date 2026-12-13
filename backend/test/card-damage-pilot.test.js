@@ -82,3 +82,20 @@ test('all export splits are training-only and bounds cannot be disabled',async t
  const r=await run(d);assert.equal(r.code,0,r.stderr);assert.equal(r.data.splitPolicy,'all-provided-splits-training-only');assert.equal(r.data.metrics,null)
  for(const args of [['--epochs','0'],['--epochs','101'],['--max-samples','0'],['--seconds','601'],['--unknown','2']])assert.notEqual((await run(d,'train','out',args)).code,0)
 })
+
+test('source-group benchmark trains only train and keeps diagnostic holdouts separate from physical accuracy',async t=>{
+ const {d,coco}=await fixture(t)
+ for(const [split,tint] of [['valid',220],['test',200]]){
+  await fs.mkdir(path.join(d,split));const copy=structuredClone(coco)
+  for(const image of copy.images){image.file_name=split+'-'+image.id+'.png';const rgb=[0,0,0];rgb[image.id]=tint;await sharp({create:{width:20,height:20,channels:3,background:{r:rgb[0],g:rgb[1],b:rgb[2]}}}).png().toFile(path.join(d,split,image.file_name))}
+  await fs.writeFile(path.join(d,split,'_annotations.coco.json'),JSON.stringify(copy))
+ }
+ const benchmark=path.resolve(__dirname,'../scripts/benchmark-card-damage.cjs'),out=path.join(d,'benchmark')
+ await exec(process.execPath,[benchmark,d,'license.json',out,'--epochs','5'])
+ const report=JSON.parse(await fs.readFile(path.join(out,'run.json')))
+ assert.equal(report.optimizationSteps,15);assert.equal(report.validation.crops,3);assert.equal(report.test.crops,3)
+ assert.equal(report.physicalAccuracyValidated,false);assert.equal(report.releaseReady,false);assert.equal(report.grade,null);assert.equal(report.pricing,null);assert.equal(report.dataUse,'SOFTWARE TESTS ONLY')
+ const file=path.join(d,'valid','_annotations.coco.json'),v=JSON.parse(await fs.readFile(file));await fs.rename(path.join(d,'valid',v.images[0].file_name),path.join(d,'valid','0.png'));v.images[0].file_name='0.png';await fs.writeFile(file,JSON.stringify(v))
+ await assert.rejects(exec(process.execPath,[benchmark,d,'license.json',path.join(d,'leaked')]),error=>error.stderr.includes('source_group_split_leakage'))
+ await assert.rejects(fs.stat(path.join(d,'leaked')),{code:'ENOENT'})
+})

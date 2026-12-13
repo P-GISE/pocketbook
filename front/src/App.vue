@@ -1,5 +1,5 @@
 <template>
-  <v-app :data-pocketbook-template="pocketbookTemplate">
+  <v-app :data-pocketbook-template="pocketbookTemplate" :style="themeStyle">
     <v-main>
       <AccountNav/>
       <router-view v-slot="{ Component, route }">
@@ -14,13 +14,13 @@ import AccountNav from '@/components/account/AccountNav.vue'
 import {accountState} from '@/lib/account-session'
 import '@/assets/pocketbook/trainer-theme.css'
 import '@/assets/pocketbook/collection-themes.css'
-import {pocketbookTemplate} from '@/lib/pocketbook-template'
+import {pocketbookTemplate,activeBinderColor,binderPalette,setBinderColor} from '@/lib/pocketbook-template'
 
 export default {
   name: 'App',
   components: { AccountNav },
-  computed: { pocketbookTemplate() { return pocketbookTemplate.value } },
-  watch: { 'accountState.user'(user) { if(!user && this.$route.meta.requiresAuth) this.$router.replace({name:'login',query:{redirect:this.$route.fullPath}}) } },
+  computed: { pocketbookTemplate() { return pocketbookTemplate.value }, themeStyle() { return binderPalette(activeBinderColor.value) } },
+  watch: { 'accountState.user'(user,previous) { if(user?.id !== previous?.id) setBinderColor(null); if(!user && this.$route.meta.requiresAuth) this.$router.replace({name:'login',query:{redirect:this.$route.fullPath}}) } },
 
   data: () => ({
     accountState,

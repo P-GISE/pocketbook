@@ -60,7 +60,7 @@ nodeTest('collection validation rejects broken references, dangerous images and 
     assert.throws(()=>validateCollection(broken),error=>error.status===400)
     const bad=collection();bad.cards[0].image='javascript:alert(1)'
     assert.throws(()=>validateCollection(bad),error=>error.status===400)
-    const large=collection();large.cards[0].memo='x'.repeat(11*1024*1024)
+    const large=collection();large.cards[0].image='data:image/png;base64,'+'A'.repeat(101*1024*1024)
     assert.throws(()=>validateCollection(large),error=>error.status===413)
     const duplicate=collection();duplicate.cards.push({...duplicate.cards[0]})
     assert.throws(()=>validateCollection(duplicate),error=>error.status===400)
@@ -106,10 +106,16 @@ integration('anonymous, revoked and foreign-origin requests cannot read or overw
 })
 integration('concurrent revisions reject stale writes and preserve the committed photo collection',async t=>{
     const f=await fixture(t)
-    const results=await Promise.all([
-        f.call(f.tokenOne,f.one.id,{revision:0,collection:collection('first')}),
-        f.call(f.tokenOne,f.one.id,{revision:0,collection:collection('second')})
-    ])
+    const writes=['first','second'].map(name=>({revision:0,collection:collection(name)}))
+    const save=body=>f.call(f.tokenOne,f.one.id,body)
+    const results=await Promise.all(writes.map(save))
+    const busy=results.findIndex(r=>r.status===503)
+    if(busy!==-1){
+        assert.equal(results[busy].headers.get('retry-after'),'1')
+        assert.equal(results[1-busy].status,200)
+        await new Promise(resolve=>setTimeout(resolve,1000))
+        results[busy]=await save(writes[busy])
+    }
     assert.deepEqual(results.map(r=>r.status).sort(),[200,409])
     const winner=results.findIndex(r=>r.status===200)===0?'first':'second'
     const read=await f.call(f.tokenOne,f.one.id)

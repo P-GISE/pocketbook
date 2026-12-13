@@ -29,9 +29,9 @@ function createGradingRouter({accounts,origins,tokenForRequest,now=Date.now,limi
   const controller=new AbortController();let processing=false,released=false
   const release=()=>{if(!released){released=true;occupied=false;clearTimeout(timer);res.removeListener('close',close)}}
   const close=()=>{controller.abort();if(!processing)release()}
-  const timer=setTimeout(()=>{controller.abort();if(!processing){res.status(408).json({error:'사진 전송 시간이 초과됐어요. 다시 시도해주세요.'});req.destroy();release()}},20000)
+  const timer=setTimeout(()=>{controller.abort();if(!processing){res.status(408).json({error:'사진 전송 시간이 초과됐어요. 다시 시도해주세요.'});req.destroy();release()}},120000)
   res.once('close',close)
-  express.json({limit:'12mb',strict:true,inflate:false})(req,res,async error=>{
+  express.json({limit:'81mb',strict:true,inflate:false})(req,res,async error=>{
    if(released||controller.signal.aborted)return
    if(error){release();return res.status(error.status||400).json({error:'사진 요청의 형식이나 크기를 확인해주세요.'})}
    processing=true

@@ -1,17 +1,21 @@
 <template>
-    <div class="adventure-loading" role="status" aria-live="polite" aria-label="모험하러 가는 중">
-        <div class="adventure-loading-scene" aria-hidden="true">
+    <div class="adventure-loading" role="status" aria-live="polite" aria-label="컬렉션을 준비하는 중">
+        <div v-if="pocketbookTemplate === 'pokemon'" class="adventure-loading-scene" aria-hidden="true">
             <img v-for="pokemon in companions" :key="pokemon.id" :src="pokemon.src" alt="" />
         </div>
-        <span class="trainer-kicker">ADVENTURE LOADING</span>
-        <h2>모험하러 가는 중…</h2>
+        <span class="trainer-kicker">{{ presentation.navKicker }}</span>
+        <h2>{{ pocketbookTemplate === 'pokemon' ? '모험하러 가는 중…' : '나의 컬렉션을 펼치는 중…' }}</h2>
         <p>나만의 컬렉션을 준비하고 있어요.</p>
-        <span class="loading-ball" aria-hidden="true"></span>
+        <span v-if="pocketbookTemplate === 'pokemon'" class="loading-ball" aria-hidden="true"></span>
+        <span v-else class="loading-theme-mark" aria-hidden="true">{{ presentation.navMark }}</span>
         <small>COLLECT LITTLE JOYS</small>
     </div>
 </template>
 <script setup>
 import { selectCompanions } from '@/lib/decorPokemon'
+import { computed } from 'vue'
+import {pocketbookTemplate,templatePresentation} from '@/lib/pocketbook-template'
+const presentation = computed(() => templatePresentation(pocketbookTemplate.value))
 const companions = selectCompanions('grass', 3)
 </script>
 <style scoped>

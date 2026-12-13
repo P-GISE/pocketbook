@@ -9,6 +9,7 @@ export const BOOKMARK_COLORS = Object.freeze({
 })
 const BOOKMARK_COLOR_KEYS = new Set(Object.keys(BOOKMARK_COLORS))
 
+const managedImage=value=>typeof value==='string'&&/^\/api\/auth\/collection\/images\/[a-f0-9]{64}$/.test(value)
 export function normalizeTheme(value = {}) {
     return {
         cover: /^#[0-9a-f]{6}$/i.test(value.cover) ? value.cover : '#bc8f94',
@@ -22,9 +23,9 @@ export function normalizeTheme(value = {}) {
         closure:['none','snap','zipper'].includes(value.closure)?value.closure:'none',
         cornerRadius:Math.max(4,Math.min(48,Number(value.cornerRadius)||12)),
         spineWidth:Math.max(6,Math.min(36,Number(value.spineWidth)||14)),
-        imageLayers:(Array.isArray(value.imageLayers)?value.imageLayers:[]).filter(layer=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(layer?.src||'')&&layer.src.length<350000).slice(0,6).map(layer=>({src:layer.src,x:Math.max(5,Math.min(95,Number(layer.x)||50)),y:Math.max(5,Math.min(95,Number(layer.y)||50)),width:Math.max(12,Math.min(90,Number(layer.width)||40)),rotation:Math.max(-180,Math.min(180,Number(layer.rotation)||0)),frame:['plain','round','circle','heart'].includes(layer.frame)?layer.frame:'plain'})),
+        imageLayers:(Array.isArray(value.imageLayers)?value.imageLayers:[]).filter(layer=>(managedImage(layer?.src)||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(layer?.src||''))&&layer.src.length<350000).slice(0,6).map(layer=>({src:layer.src,x:Math.max(5,Math.min(95,Number(layer.x)||50)),y:Math.max(5,Math.min(95,Number(layer.y)||50)),width:Math.max(12,Math.min(90,Number(layer.width)||40)),rotation:Math.max(-180,Math.min(180,Number(layer.rotation)||0)),frame:['plain','round','circle','heart'].includes(layer.frame)?layer.frame:'plain'})),
         image:
-            /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value.image || '') &&
+            (managedImage(value.image)||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value.image || '')) &&
             value.image.length < 1500000
                 ? value.image
                 : null,
@@ -86,6 +87,17 @@ export function validateTrackerFields(record) {
     return {wishlist,trackedSets}
 }
 
+export function validPhotocardResearch(value) {
+    const object=v=>v&&typeof v==='object'&&!Array.isArray(v)
+    const link=v=>{try{const u=new URL(v),host=u.hostname.toLowerCase();return typeof v==='string'&&v.length<=2048&&u.protocol==='https:'&&!u.username&&!u.password&&host.includes('.')&&!host.includes(':')&&!/^(\d{1,3}\.){3}\d{1,3}$/.test(host)&&!/(^|\.)(localhost|local|internal)$/.test(host)}catch{return false}}
+    const title=v=>typeof v==='string'&&v.length<=200&&!/[\u0000-\u001f\u007f]/.test(v)
+    return object(value)&&Array.isArray(value.sources)&&value.sources.length<=8&&value.sources.every(s=>object(s)&&link(s.url)&&title(s.title))&&Array.isArray(value.images)&&value.images.length<=4&&value.images.every(i=>object(i)&&link(i.url)&&title(i.title)&&value.sources.some(s=>s.url===i.sourceUrl))
+}
+
+export function validRegisteredBinderId(value) {
+    return typeof value === 'string' && value.length > 0 && value.length <= 200 && !/[\u0000-\u001f\u007f]/.test(value) || Number.isSafeInteger(value) && value > 0
+}
+
 export function validCopyGroupId(value) {
     return typeof value === 'string' && value.length > 0 && value.length <= 200 && !/[\u0000-\u001f\u007f-\u009f]/.test(value)
 }
@@ -107,6 +119,8 @@ function parseCollection(raw) {
         if (raw === null) return null
         const s = JSON.parse(raw)
         if (!Array.isArray(s?.cards) || s.cards.some(c => !c || typeof c !== 'object' || Array.isArray(c))) throw Error('Invalid cards')
+        if (s.cards.some(c => c.photocardResearch != null && !validPhotocardResearch(c.photocardResearch))) throw Error('Invalid photocard research')
+        if (s.cards.some(c => c.registeredBinderId != null && !validRegisteredBinderId(c.registeredBinderId))) throw Error('Invalid registered binder')
         if (s.cards.some(c => Object.hasOwn(c,'copyGroupId') && !validCopyGroupId(c.copyGroupId))) throw Error('Invalid copy group')
         if (s.binders != null && !Array.isArray(s.binders)) throw Error('Invalid binders')
         const tracker = validateTrackerFields(s)
@@ -146,7 +160,7 @@ function parseCollection(raw) {
         }
 }
 
-export const MAX_BACKUP_BYTES = 10 * 1024 * 1024
+export const MAX_BACKUP_BYTES = 150 * 1024 * 1024
 
 export function parseCollectionBackup(raw) {
     const fail = () => { throw Error('지원하지 않거나 손상된 백업입니다. 현재 컬렉션은 변경하지 않았어요.') }
@@ -172,6 +186,8 @@ export function parseCollectionBackup(raw) {
     for (const card of value.cards) {
         if (!record(card) || !id(card.id) || cardKeys.has(String(card.id)) || typeof card.name !== 'string' || !card.name.trim()) fail()
         if (!link(card.source)) fail()
+        if (card.photocardResearch != null && !validPhotocardResearch(card.photocardResearch)) fail()
+        if (card.registeredBinderId != null && !validRegisteredBinderId(card.registeredBinderId)) fail()
         cardIds.add(card.id)
         cardKeys.add(String(card.id))
         for (const field of ['image', 'scannedImage', 'originalImage', 'referenceImage', 'sourceImage']) if (!image(card[field])) fail()

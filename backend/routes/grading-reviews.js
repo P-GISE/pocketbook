@@ -18,14 +18,14 @@ function createGradingReviewsRouter({accounts,reviews,origins,tokenForRequest,no
   }catch(error){next(error)}
  })
  const handle=(operation,status=200)=>async(req,res,next)=>{try{const result=await operation(req);await req.reviewAuthorize();if(!res.destroyed)res.status(status).json(result)}catch(error){if(error.status)return res.status(error.status).json({error:error.message});next(error)}}
- const upload=operation=>(req,res,next)=>{
+ const upload=(operation,bodyLimit='81mb')=>(req,res,next)=>{
   if(occupied)return res.status(503).set('Retry-After','1').json({error:'다른 사진을 처리 중이에요. 잠시 후 다시 시도해주세요.'})
   occupied=true;let processing=false,released=false
   const release=()=>{if(!released){released=true;occupied=false;clearTimeout(timer);res.removeListener('close',close)}}
   const close=()=>{if(!processing)release()}
-  const timer=setTimeout(()=>{if(!processing){res.status(408).json({error:'사진 전송 시간이 초과됐어요.'});req.destroy();release()}},20000)
+  const timer=setTimeout(()=>{if(!processing){res.status(408).json({error:'사진 전송 시간이 초과됐어요.'});req.destroy();release()}},120000)
   res.once('close',close)
-  express.json({limit:'12mb',strict:true,inflate:false})(req,res,async error=>{
+  express.json({limit:bodyLimit,strict:true,inflate:false})(req,res,async error=>{
    if(released)return
    if(error){release();return res.status(error.status||400).json({error:'요청의 형식이나 크기를 확인해주세요.'})}
    processing=true
@@ -39,7 +39,7 @@ function createGradingReviewsRouter({accounts,reviews,origins,tokenForRequest,no
  router.get('/observations/:id',handle(req=>reviews.observation(req.reviewActor,req.params.id)))
  router.get('/market',handle(req=>reviews.market(req.reviewActor,req.query)))
  router.post('/assessments',upload(req=>reviews.submitAssessment(req.reviewActor,req.reviewToken,req.body)))
- router.post('/observations',upload(req=>reviews.submitObservation(req.reviewActor,req.reviewToken,req.body)))
+ router.post('/observations',upload(req=>reviews.submitObservation(req.reviewActor,req.reviewToken,req.body),'12mb'))
  router.use(express.json({limit:'4kb',strict:true,inflate:false}))
  router.post('/assessments/:id/analyze',handle(req=>reviews.analyze(req.reviewActor,req.reviewToken,req.params.id,req.body),202))
  router.post('/assessments/:id/review',handle(req=>reviews.reviewAssessment(req.reviewActor,req.reviewToken,req.params.id,req.body)))

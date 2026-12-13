@@ -3,6 +3,7 @@
         ref="dialog"
         id="modal"
         class="card-scanner"
+        :data-theme="themeKey"
         :data-step="step"
         :aria-label="'카드 등록 · ' + ['카드 종류', '촬영', '이미지 편집', '정보 입력'][step]"
         :class="{ 'info-dialog': step === 3 }"
@@ -17,9 +18,9 @@
         >
             <div class="sectiontitle">
                 <div>
-                    <p class="eyebrow">TRAINER'S CARD SCANNER</p>
-                    <h2><span class="scanner-ball" aria-hidden="true"></span>새로운 카드 발견!</h2>
-                    <p class="scanner-intro">소중한 한 장을 나만의 컬렉션에 담아보세요.</p>
+                    <p class="eyebrow">{{ scanner.kicker }}</p>
+                    <h2><span class="scanner-ball" aria-hidden="true"></span>{{ scanner.title }}</h2>
+                    <p class="scanner-intro">{{ scanner.intro }}</p>
                 </div>
                 <button
                     type="button"
@@ -47,7 +48,7 @@
                         </button>
                         <button type="button" class="card-kind-card general-kind" @click="chooseCardType('photo')">
                             <span class="kind-visual general-visual" aria-hidden="true"><i>★</i><b>PHOTO</b></span>
-                            <span class="kind-copy"><strong>일반 포토카드</strong><small>아이돌 · 야구 · 기념 카드</small><em>MY COLLECTION</em></span>
+                            <span class="kind-copy"><strong>{{ scanner.photoKind }}</strong><small>{{ scanner.photoHint }}</small><em>{{ presentation.collectionKicker }}</em></span>
                             <span class="kind-arrow" aria-hidden="true">→</span>
                         </button>
                     </div>
@@ -55,7 +56,7 @@
                 </section>
                 <section class="scan-step capture-step" :class="{ current: step === 1 }" :inert="step !== 1 ? '' : null">
                     <div class="capture-heading-row">
-                        <h3><em>SCAN YOUR CARD</em>새로운 카드를 발견해 볼까요?</h3>
+                        <h3><em>{{ scanner.captureKicker }}</em>{{ scanner.captureTitle }}</h3>
                         <button type="button" class="step-back-compact" @click="goStep(0)">← 카드 종류</button>
                     </div>
                     <div class="capturebar">
@@ -84,7 +85,7 @@
                         v-show="cameraActive"
                         id="cameraPanel"
                     >
-                        <div class="cameraView" :class="{ 'photo-camera': registrationMode === 'photo' }">
+                        <div class="cameraView">
                             <video
                                 ref="video"
                                 id="cameraVideo"
@@ -92,11 +93,10 @@
                                 muted
                                 playsinline
                             ></video>
-                            <div v-if="registrationMode === 'pokemon'" class="cameraGuide" :class="{ detected: autoProgress > 0 }"></div>
+                            <div class="cameraGuide" :class="{ detected: autoProgress > 0 }"></div>
                             <div v-if="autoProgress > 0" class="auto-capture-progress" :style="{ width: `${autoProgress * 100}%` }"></div>
                         </div>
-                        <p v-if="registrationMode === 'pokemon'" class="hint">가이드 안에 카드를 맞추고 잠시 멈추면 자동으로 촬영해요.</p>
-                        <button v-else type="button" @click="capture">사진 찍기</button>
+                        <p class="hint">가이드 안에 카드를 맞추고 잠시 멈추면 자동으로 촬영해요.</p>
                         <div class="camera-controls">
                         <button
                             id="cameraStop"
@@ -115,13 +115,13 @@
                         {{ cameraStatus }}
                     </p>
                     <div v-if="!cameraActive" class="capture-placeholder">
-                        <span class="scanner-ball" aria-hidden="true"></span><strong>카드 한 장을 준비해주세요</strong>
+                        <span class="scanner-ball" aria-hidden="true"></span><strong>{{ scanner.ready }}</strong>
                         <p>카메라를 켜거나 사진 한 장을 업로드하세요.</p>
                     </div>
                     <button v-if="photo" type="button" class="primary wide" @click="goStep(2)">이 사진 편집하기 →</button>
                 </section>
                 <section class="scan-step edit-step" :class="{ current: step === 2 }" :inert="step !== 2 ? '' : null">
-                    <h3><em>CARD WORKSHOP</em>소중한 카드를 다듬어 볼까요?</h3>
+                    <h3><em>{{ scanner.editKicker }}</em>소중한 카드를 다듬어 볼까요?</h3>
                     <div class="edit-studio">
                     <div ref="cropFrame" class="edit-preview">
                     <canvas
@@ -166,7 +166,14 @@
                             <img v-if="scanPreview" :src="scanPreview" decoding="async" alt="등록할 사진" />
                         </figure>
                         <div class="registration-result">
-                            <h3><em>CARD DISCOVERY</em>새로운 컬렉션을 확인해요.</h3>
+                            <h3><em>{{ scanner.resultKicker }}</em>새로운 컬렉션을 확인해요.</h3>
+                            <p class="photocard-search-status" role="status" aria-live="polite" :aria-busy="photocardBusy"><span v-if="photocardBusy" class="photocard-spinner" aria-hidden="true"></span><span>{{ photocardStatus }}</span></p>
+                            <div v-if="photocardImages.length" class="photocard-lens-candidates" aria-label="Lens 이미지 후보">
+                                <a v-for="candidate in photocardImages" :key="candidate.url" :href="candidate.sourceUrl" target="_blank" rel="noopener noreferrer">
+                                    <img :src="candidate.url" :alt="candidate.title || '검색된 카드 후보'" loading="lazy" referrerpolicy="no-referrer" />
+                                    <span>{{ candidate.title || '출처 확인' }}</span>
+                                </a>
+                            </div>
                             <CardInfoFields :form="form" />
                         </div>
                     </template>
@@ -195,7 +202,7 @@
                         </button>
                     </div>
                     <div class="registration-result">
-                    <h3><em>CARD DISCOVERY</em>새로운 컬렉션을 확인해요.</h3>
+                    <h3><em>{{ scanner.resultKicker }}</em>새로운 컬렉션을 확인해요.</h3>
                     <p class="hint catalog-status" :class="{ 'catalog-status-busy': catalogBusy && !catalogMatch }" role="status">{{ catalogStatus }}</p>
                     <p v-if="catalogMatch && describeRecognition(catalogMatch)" class="hint" role="status">{{ describeRecognition(catalogMatch) }}</p>
                     <fieldset v-if="catalogMatches.length > 1" class="candidate-comparison" aria-label="카드 후보 선택">
@@ -280,6 +287,7 @@ import { rankImages, straightenCard, correctCardCorners, prepareCardDetection, d
 import { createCaptureTracker } from '@/lib/cardCapture'
 import { catalogIdFor } from '@/lib/cardDetail'
 import { accountState } from '@/lib/account-session'
+import { pocketbookTemplate, templatePresentation } from '@/lib/pocketbook-template'
 import { refreshMarketReference, marketReferenceMessage } from '@/lib/market-reference-client'
 import { matchCatalog, normalizeCatalog, registrationRecord, priceSummary, printingLabel, searchCatalogPage, recognitionSummary } from '@/lib/cardCatalog'
 export default {
@@ -289,6 +297,13 @@ export default {
         return {
             step: 0,
             registrationMode: '',
+            photocardAutoSearch: true,
+            photocardBusy: false,
+            photocardStatus: '',
+            photocardSources: [],
+            photocardImages: [],
+            photocardJob: 0,
+            photocardAbort: null,
             cameraRequest: 0,
             autoTimer: null,
             autoProgress: 0,
@@ -350,7 +365,7 @@ export default {
         }
     },
     watch: {
-        marketOwnerId() { this.cancelCatalogReference() },
+        marketOwnerId() { this.cancelCatalogReference(); this.cancelPhotocard() },
         catalogBusy(busy) {
             clearInterval(this.catalogElapsedTimer)
             this.catalogElapsedTimer = null
@@ -374,6 +389,9 @@ export default {
         this.invalidate()
     },
     computed: {
+        themeKey() { return pocketbookTemplate.value },
+        presentation() { return templatePresentation(pocketbookTemplate.value) },
+        scanner() { return this.presentation.scanner },
         marketOwnerId() { return accountState.user?.id || null },
         clueLabel() { return this.registrationMode === 'pokemon' ? '확장팩' : '앨범·특전·세트' }
     },
@@ -382,6 +400,7 @@ export default {
             this.step = 0
             this.registrationMode = ''
             this.form = { name: '', person: '', clue: '', memo: '' }
+            this.photocardStatus = ''; this.photocardSources = []; this.photocardImages = []
             this.photo = this.sourcePhoto = this.original = null
             this.box = this.point = this.cornerPoints = null
             this.catalogMatch = null
@@ -396,9 +415,11 @@ export default {
         chooseCardType(type) {
             if (type !== 'pokemon' && type !== 'photo') return
             this.registrationMode = type
+            this.photocardAutoSearch = type === 'photo'
             this.goStep(1)
         },
         goStep(step) {
+            this.cancelPhotocard()
             if (step > 1 && !this.photo) return
             if (step !== 1) this.stopCamera()
             if (step <= 1) {
@@ -421,7 +442,8 @@ export default {
                     this.cancelCatalog()
                     this.scanPreview = this.cropped(1800, 2400).toDataURL('image/jpeg', .94)
                     this.manualInfo = true
-                    this.catalogStatus = '사진을 바인더에 바로 등록합니다. 이름과 메모를 적어 수집 기록을 남겨보세요.'
+                    if (this.photocardAutoSearch) this.findPhotocard()
+                    else this.photocardStatus = '외부 서비스에 사진을 전송하지 않았어요. 카드 정보를 직접 입력해주세요.'
                 }
             }
             else {this.cancelCatalog();this.cancelReferenceSearch()}
@@ -438,6 +460,7 @@ export default {
             })
         },
         finish() {
+            this.cancelPhotocard()
             this.cancelCatalog()
             this.cancelReferenceSearch()
             this.$refs.dialog.close()
@@ -462,6 +485,7 @@ export default {
             this.draw()
         },
         invalidate() {
+            this.cancelPhotocard()
             this.cancelCatalog()
             this.cancelReferenceSearch()
             this.run++
@@ -483,6 +507,11 @@ export default {
             this.selectedImage = 'scan'
             this.invalidate()
             if (!keepOriginal) {
+                this.form = { name: '', person: '', clue: '', memo: '' }
+                this.photocardStatus = ''
+                this.photocardSources = []
+                this.photocardImages = []
+                this.scanPreview = ''
                 this.sourcePhoto = markRaw(image)
                 this.original = image.toDataURL('image/jpeg', 0.92)
             }
@@ -499,7 +528,7 @@ export default {
                 accepted = true
                 this.setPhoto(image)
                 this.goStep(2)
-                if (this.registrationMode === 'pokemon') await this.straighten({ defer: true })
+                await this.straighten({ defer: true })
             } catch (error) {
                 if (accepted || (request === this.cameraRequest && this.$refs.dialog?.open))
                     this.$emit('notice', error.message)
@@ -631,7 +660,7 @@ export default {
             try {
                 if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(Error(), { name: 'NotSupportedError' })
                 const stream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1080 }, height: { ideal: 1440 }, ...(this.registrationMode === 'pokemon' ? { aspectRatio: { ideal: 0.75 } } : {}) },
+                    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1080 }, height: { ideal: 1440 }, aspectRatio: { ideal: 0.75 } },
                     audio: false
                 })
                 if (request !== this.cameraRequest || !this.$refs.dialog?.open || this.step !== 1) {
@@ -652,7 +681,7 @@ export default {
                 this.$refs.video.srcObject = stream
                 await this.$refs.video.play()
                 if (request !== this.cameraRequest) return
-                if (this.registrationMode === 'pokemon') this.startAutoCapture(request)
+                this.startAutoCapture(request)
             } catch (error) {
                 if (request !== this.cameraRequest) return
                 this.stopCamera()
@@ -736,21 +765,13 @@ export default {
             this.capturing = true
             try {
             const frame = document.createElement('canvas')
-            if (this.registrationMode === 'photo') {
-                const video = this.$refs.video
-                const scale = Math.min(1, 1800 / video.videoWidth, 2400 / video.videoHeight)
-                frame.width = Math.max(1, Math.round(video.videoWidth * scale))
-                frame.height = Math.max(1, Math.round(video.videoHeight * scale))
-                frame.getContext('2d').drawImage(video, 0, 0, frame.width, frame.height)
-            } else {
-                frame.width = Math.max(1, Math.round(Math.min(1800, this.$refs.video.videoWidth, this.$refs.video.videoHeight * 3 / 4)))
-                frame.height = Math.max(1, Math.round(frame.width * 4 / 3))
-                this.drawCameraFrame(frame)
-            }
+            frame.width = Math.max(1, Math.round(Math.min(1800, this.$refs.video.videoWidth, this.$refs.video.videoHeight * 3 / 4)))
+            frame.height = Math.max(1, Math.round(frame.width * 4 / 3))
+            this.drawCameraFrame(frame)
             this.setPhoto(frame)
             this.goStep(2)
             this.cameraStatus = ''
-            if (this.registrationMode === 'pokemon') await this.straighten()
+            await this.straighten()
             } finally {
                 this.capturing = false
             }
@@ -858,14 +879,55 @@ export default {
             }catch(error){if(current()&&!controller.signal.aborted)this.referenceStatus=error.response?.data?.error||'카드 API 검색에 실패했습니다. 다시 시도해주세요.'}
             finally{if(current()){this.referenceSearching=false;this.referenceAbort=null}}
         },
+        cancelPhotocard() {
+            this.photocardJob++
+            this.photocardAbort?.abort()
+            this.photocardAbort = null
+            this.photocardBusy = false
+        },
+        async findPhotocard() {
+            this.cancelPhotocard()
+            if (!this.photocardAutoSearch || this.registrationMode !== 'photo' || this.step !== 3 || !this.$refs.dialog?.open) return
+            const job = this.photocardJob, owner = this.marketOwnerId, controller = new AbortController()
+            const initial = {...this.form}
+            this.photocardAbort = controller
+            this.photocardBusy = true
+            this.photocardSources = []
+            this.photocardImages = []
+            this.photocardStatus = '카드 정보를 찾고 있어요.'
+            const current = () => job === this.photocardJob && !controller.signal.aborted && this.marketOwnerId === owner && this.step === 3 && this.$refs.dialog?.open
+            try {
+                const image = this.cropped(1000, 1400).toDataURL('image/jpeg', .82)
+                const {data} = await this.$axios.post('/auth/photocard-search', {image}, {
+                    signal:controller.signal, timeout:100000,
+                    headers:{'X-Pocketbook-Request':'1', 'X-Pocketbook-Account':owner}
+                })
+                if (!current()) return
+                this.photocardImages = Array.isArray(data.images) ? data.images.slice(0,4) : []
+                this.photocardSources = Array.isArray(data.sources) ? data.sources : []
+                if (this.photocardSources.length) {
+                    for (const field of ['name','person','clue','memo']) {
+                        if (!initial[field] && this.form[field] === initial[field] && typeof data.fields?.[field] === 'string') this.form[field] = data.fields[field]
+                    }
+                }
+                this.photocardStatus = data.message || (this.photocardSources.length ? '출처를 바탕으로 정보를 채웠어요. 같은 카드인지 확인하고 수정해주세요.' : '일치하는 출처를 찾지 못했어요. 직접 입력해서 등록할 수 있어요.')
+            } catch (error) {
+                if (current()) this.photocardStatus = (error.response?.data?.error || '사진 검색에 연결하지 못했어요.') + ' 직접 입력해서 등록할 수 있어요.'
+            } finally {
+                if (current()) { this.photocardBusy = false; this.photocardAbort = null }
+            }
+        },
         usePhotoRegistration() {
+            this.cancelPhotocard()
             this.registrationMode = 'photo'
+            this.photocardAutoSearch = false
             this.cancelCatalog()
             this.cancelReferenceSearch()
             this.catalogMatch = null
             this.catalogMatches = []
             this.selectedImage = 'scan'
             this.scanPreview = this.cropped().toDataURL('image/jpeg', .9)
+            this.photocardStatus = '외부 서비스에 사진을 전송하지 않았어요. 카드 정보를 직접 입력해주세요.'
             this.$nextTick(() => this.$refs.dialog.querySelector('.info-step.current input')?.focus())
         },
         async findCatalogCard(referenceId=null) {
@@ -1075,7 +1137,7 @@ export default {
             if (this.step !== 3 || this.visionBusy || this.imageBusy || this.catalogBusy) return
             try {
                 const scan=this.cropped(1800,2400).toDataURL('image/jpeg',.94)
-                this.$emit('register', registrationRecord({form:this.form,manual:this.registrationMode === 'photo' || this.manualInfo,match:this.catalogMatch,selectedImage:this.selectedImage,scan,original:this.original,id:crypto.randomUUID(),cardType:this.registrationMode}))
+                this.$emit('register', registrationRecord({form:this.form,manual:this.registrationMode === 'photo' || this.manualInfo,match:this.catalogMatch,selectedImage:this.selectedImage,scan,original:this.original,id:crypto.randomUUID(),cardType:this.registrationMode,researchSources:this.photocardSources,researchImages:this.photocardImages}))
             } catch (error) {
                 this.$emit('notice', error.message)
             }
@@ -1124,3 +1186,34 @@ export default {
 .reference-results span,.reference-results a { display:block; }
 </style>
 <style scoped src="@/assets/pocketbook/card-scanner.css"></style>
+
+<style scoped>
+.photocard-search-status { margin:8px 0 12px; color:var(--trainer-muted); font-size:13px; line-height:1.6; }
+.photocard-search-status { display:flex;align-items:center;gap:8px; }
+</style>
+
+<style scoped>
+/* Constrain the grid track as well as the image, so intrinsic photo size cannot expand it. */
+.card-scanner .info-step .photo-registration-preview {
+ height:clamp(200px,38dvh,360px); min-height:0; max-height:360px; margin:0;
+ grid-template-rows:minmax(0,1fr); overflow:hidden; background:var(--surface,#fff);
+}
+.card-scanner .info-step .photo-registration-preview img {
+ display:block; width:100%; height:100%; min-width:0; min-height:0;
+ max-width:100%; max-height:100%; object-fit:contain;
+}
+@media(max-width:700px) { .card-scanner .info-step .photo-registration-preview { height:240px; } }
+</style>
+
+<style scoped>
+.photocard-lens-candidates { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:10px 0 16px; }
+.photocard-lens-candidates a { min-width:0; text-decoration:none; color:var(--trainer-navy); font-size:11px; }
+.photocard-lens-candidates img { display:block; width:100%; height:100px; object-fit:contain; background:var(--surface-muted); border-radius:8px; }
+.photocard-lens-candidates span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:4px; }
+</style>
+
+<style scoped>
+.photocard-spinner { display:inline-block;flex:none;width:16px;height:16px;border:2px solid var(--trainer-line,#dce5f4);border-top-color:var(--trainer-navy,#263c5d);border-radius:50%;animation:photocard-spin .8s linear infinite; }
+@keyframes photocard-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { .photocard-spinner { animation:none; } }
+</style>

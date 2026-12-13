@@ -3,14 +3,15 @@ const {getPool}=require('../lib/db')
 const {createAccountStore,SESSION_MS}=require('../lib/account-store')
 const COOKIE='pocketbook_session'
 
-function createAccountRouter({store,collections,community,reviews,origins,now=Date.now,limit=30,secure=false,demand}={}) {
+function createAccountRouter({store,collections,images,community,reviews,origins,now=Date.now,limit=30,secure=false,demand}={}) {
     const router=express.Router(),allowed=new Set(origins),attempts=new Map()
     const token=req=>/(?:^|;\s*)pocketbook_session=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie||'')?.[1]
+    router.use('/photocard-search',require('./photocard-search').createPhotocardSearchRouter({accounts:store,origins,tokenForRequest:token}))
     if(reviews)router.use('/grading/reviews',require('./grading-reviews').createGradingReviewsRouter({accounts:store,reviews,origins,tokenForRequest:token}))
     router.use('/grading',require('./grading').createGradingRouter({accounts:store,origins,tokenForRequest:token}))
     if(community)router.use('/community',require('./community').createCommunityRouter({accounts:store,community,origins,tokenForRequest:token}))
     if(demand)router.use('/market-reference',require('./market-reference').createMarketReferenceRouter({accounts:store,demand,origins,tokenForRequest:token,now,limit}))
-    if(collections)router.use('/collection',require('./personal-collections').createCollectionRouter({accounts:store,collections,origins,tokenForRequest:token}))
+    if(collections)router.use('/collection',require('./personal-collections').createCollectionRouter({accounts:store,collections,images,origins,tokenForRequest:token}))
     router.use((req,res,next)=>{res.set('Cache-Control','no-store');next()})
     router.use(express.json({limit:'16kb',strict:true}))
     router.use((req,res,next)=>{
@@ -61,6 +62,7 @@ function createAccountRouter({store,collections,community,reviews,origins,now=Da
     router.delete('/me',respond(async(req,res)=>{
         const user=await requireUser(req)
         await store.remove(user.id,req.body.currentPassword,req.body.confirmation,token(req))
+        if(images)await images.retireOwner(user.id).catch(()=>console.error('collection_image_retirement_failed'))
         cookie(res,'',0);res.status(204).end()
     }))
     return router
@@ -76,7 +78,10 @@ function runtimeOptions(env=process.env) {
 let accountRouter
 function accounts(req,res,next) {
     try {
-        if(!accountRouter)accountRouter=createAccountRouter({...runtimeOptions(),reviews:require('../lib/grading-review-store').createGradingReviewStore({pool:getPool()}),community:require('../lib/community-store').createCommunityStore({pool:getPool()}),store:createAccountStore({pool:getPool()}),demand:require('../lib/pokewallet-demand').createDemandService({pool:getPool(),enabled:require('../lib/db').dialect==='postgres'&&process.env.POCKETBOOK_POKEWALLET_ON_DEMAND==='1',keyFile:process.env.POCKETBOOK_POKEWALLET_KEY_FILE}),collections:require('../lib/personal-collections').createCollectionStore({pool:getPool()})})
+        if(!accountRouter){
+            const pool=getPool(),images=process.env.POCKETBOOK_COLLECTION_IMAGES?require('../lib/collection-images').createCollectionImages({pool}):null
+            accountRouter=createAccountRouter({...runtimeOptions(),images,reviews:require('../lib/grading-review-store').createGradingReviewStore({pool}),community:require('../lib/community-store').createCommunityStore({pool,images}),store:createAccountStore({pool}),demand:require('../lib/pokewallet-demand').createDemandService({pool,enabled:require('../lib/db').dialect==='postgres'&&process.env.POCKETBOOK_POKEWALLET_ON_DEMAND==='1',keyFile:process.env.POCKETBOOK_POKEWALLET_KEY_FILE}),collections:require('../lib/personal-collections').createCollectionStore({pool,images})})
+        }
         return accountRouter(req,res,next)
     } catch(error) {res.set('Cache-Control','no-store');next(error)}
 }

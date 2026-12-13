@@ -1,35 +1,46 @@
 <template>
     <section class="trainer-profile-card" aria-labelledby="trainer-card-title" :aria-busy="status === 'loading'">
         <div class="trainer-profile-heading">
-            <div><span class="trainer-kicker">TRAINER CARD</span><h2 id="trainer-card-title">{{ user.nickname }}의 수집 기록</h2><p>가입일 {{ joinedDate }}</p></div>
-            <span class="profile-ball" aria-hidden="true"></span>
+            <div><span class="trainer-kicker">{{ presentation.profileKicker }}</span><h2 id="trainer-card-title">나의 수집 여정</h2><p>{{ user.nickname }} · 가입일 {{ joinedDate }}</p></div>
+            <span v-if="pocketbookTemplate === 'pokemon'" class="profile-ball" aria-hidden="true"></span>
+            <span v-else class="profile-theme-mark" aria-hidden="true">{{ presentation.navMark }}</span>
         </div>
-        <p v-if="status === 'loading'" role="status">모험의 기록을 불러오고 있어요…</p>
+        <p v-if="status === 'loading'" role="status">수집 기록을 불러오고 있어요…</p>
         <div v-else-if="status === 'error'" class="profile-load-error"><p role="status">수집 기록을 불러오지 못했어요. 계정 정보는 아래에서 관리할 수 있어요.</p><button type="button" class="trainer-button secondary" @click="load">다시 불러오기</button></div>
         <template v-else-if="summary && summary.owner === user.id">
             <dl class="trainer-records">
                 <div><dt>수집 카드</dt><dd>{{ summary.cards }}<small>장</small></dd></div>
                 <div><dt>나의 바인더</dt><dd>{{ summary.binders }}<small>개</small></dd></div>
-                <div><dt>체육관 배지</dt><dd>{{ journey.unlockedGymCount }}<small> / 8</small></dd></div>
+                <div><dt>{{ presentation.stageLabel }}</dt><dd>{{ journey.unlockedGymCount }}<small> / 8</small></dd></div>
             </dl>
             <div class="profile-journey">
-                <div><span class="trainer-kicker">{{ journey.isChampion ? 'CHAMPION’S RECORD' : 'CURRENT JOURNEY' }}</span><strong>{{ journey.label }}</strong><p>{{ journey.isChampion ? journey.championTarget + '장 이상의 카드를 모아 챔피언에 도달했어요.' : journey.nextGym ? '다음 배지까지 ' + journey.remaining + '장' : '챔피언까지 ' + journey.remaining + '장' }}</p></div>
+                <div><span class="trainer-kicker">CURRENT JOURNEY · {{ presentation.progressLabel }}</span><strong>{{ journeyLabel }}</strong><p>{{ journey.isChampion ? journey.championTarget + '장 수집 목표를 달성했어요.' : '다음 목표까지 ' + journey.remaining + '장' }}</p></div>
                 <span class="profile-journey-count">{{ summary.cards }} / {{ journey.target }}장</span>
             </div>
-            <progress :value="Math.min(summary.cards, journey.target)" :max="journey.target" :aria-label="journey.label + ' 수집 진행도'" />
+            <progress :value="Math.min(summary.cards, journey.target)" :max="journey.target" :aria-label="journeyLabel + ' 수집 진행도'" />
+            <GymBadgePanel class="profile-badges" :collection-template="pocketbookTemplate" :gyms="gymRoad" :card-count="summary.cards" :next-gym="journey.nextGym" :unlocked-gym-count="journey.unlockedGymCount" />
         </template>
     </section>
 </template>
 
 <script>
 import {collectionApi} from '@/lib/collection-sync'
-import {getJourney} from '@/lib/trainerJourney'
+import {getJourney,GYM_ROAD} from '@/lib/trainerJourney'
+import GymBadgePanel from '@/components/pocketbook/GymBadgePanel.vue'
+import {pocketbookTemplate,templatePresentation,templateRoute,setBinderColor} from '@/lib/pocketbook-template'
 
 export default {
     name:'TrainerProfileCard',
+    components:{GymBadgePanel},
     props:{user:{type:Object,required:true},joinedDate:{type:String,default:''}},
     data:()=>({status:'loading',summary:null,request:0,alive:true}),
-    computed:{journey(){return getJourney(this.summary?.cards || 0)}},
+    computed:{
+        journey(){return getJourney(this.summary?.cards || 0)},
+        pocketbookTemplate(){return pocketbookTemplate.value},
+        presentation(){return templatePresentation(this.pocketbookTemplate)},
+        gymRoad(){return GYM_ROAD},
+        journeyLabel(){const next=templateRoute(this.pocketbookTemplate,GYM_ROAD).find(stop=>(this.summary?.cards || 0)<stop.threshold);return next ? '다음 목표 · '+next.leader : this.presentation.finaleTitle+(this.journey.isChampion?' 달성':' 도전')}
+    },
     watch:{'user.id':{immediate:true,handler(){this.load()}}},
     beforeUnmount(){this.alive=false;this.request++;this.summary=null},
     methods:{
@@ -43,6 +54,7 @@ export default {
                 const collection=snapshot.collection
                 if(collection!==null && (!Array.isArray(collection?.cards) || !Array.isArray(collection?.binders)))throw Error('수집 기록 형식을 확인해주세요.')
                 this.summary={owner,cards:collection?.cards.length || 0,binders:collection?.binders.length || 0}
+                setBinderColor(collection?.binders.find(binder=>binder?.id===collection.activeBinderId)?.theme?.cover)
                 this.status='ready'
             }catch{
                 if(this.alive && request===this.request && owner===this.user?.id)this.status='error'

@@ -16,7 +16,6 @@ if(process.env.POCKETBOOK_COMPACT_INDEX){
     loadCv().catch(()=>{})
     prepareOcr().catch(()=>{})
     preloadPromos().catch(()=>{})
-    require('./card-keypoints').preloadKeypoints()
 }
 const conflict=card=>card.evidence?.numberConflict||card.evidence?.setConflict||card.evidence?.nameConflict
 const strong=card=>card.visualScore>=.95&&card.edgeScore>=.9&&!conflict(card)

@@ -27,11 +27,18 @@
                             <button type="button" class="champion-road-cta" :disabled="loading || Boolean(storageError)" @click="$refs.tracker.open()">수집 관리 <span aria-hidden="true">↗</span></button>
                         </div>
                     </div>
-                    <section class="champion-binders" aria-labelledby="champion-binders-title">
-                        <h2 id="champion-binders-title" class="champion-road-kicker">MY BINDERS <span>{{ binders.length }}개</span></h2>
+                    <section class="champion-binders" :style="{'--binder-shelf-count':Math.max(1,Math.min(8,binders.length))}" aria-labelledby="champion-binders-title">
+                        <div class="binder-shelf-heading">
+                            <h2 id="champion-binders-title" class="champion-road-kicker">MY BINDERS <span>{{ binders.length }}개</span></h2>
+                            <nav v-if="binders.length >= 8" class="binder-shelf-pagination" aria-label="바인더 목록 페이지">
+                                <button type="button" aria-label="바인더 이전 목록" :disabled="binderPage === 1" @click="changeBinderPage(-1)">‹</button>
+                                <span role="status">{{ binderPage }} / {{ binderPageCount }}</span>
+                                <button type="button" aria-label="바인더 다음 목록" :disabled="binderPage === binderPageCount" @click="changeBinderPage(1)">›</button>
+                            </nav>
+                        </div>
                         <div ref="binderTabs" class="champion-binders-scroll" @scroll="hoveredBinder = focusedBinder = null">
-                            <TransitionGroup id="binderTabs" tag="div" name="mini-binder" role="group" aria-label="바인더 선택">
-                                <button v-for="b in [...binders].reverse()" :key="b.id" type="button"
+                            <div id="binderTabs" :key="binderPage" class="binder-page-content" role="group" aria-label="바인더 선택">
+                                <button v-for="b in visibleBinders" :key="b.id" type="button"
                                     class="mini-binder" :data-binder-id="b.id" :data-closure="b.theme.closure" :data-shape="b.theme.shape"
                                     :style="{'--binder-cover':b.theme.cover}" :aria-label="b.name" :aria-pressed="b.id === activeBinderId"
                                     @mouseenter="hoveredBinder = binderLabel($event, b)" @mouseleave="hoveredBinder = null"
@@ -39,18 +46,18 @@
                                     @keydown.esc="hoveredBinder = focusedBinder = null" @click="openBinderReader(b.id)">
                                     <BinderCover :binder="b" miniature :style="coverStyle(b.theme)" />
                                 </button>
-                            </TransitionGroup>
+                            </div>
                         </div>
                     </section>
                     <div class="champion-road-artwork">
-                        <span class="champion-road-count"><strong>{{ cards.length }}</strong><small>COLLECTED</small></span>
+                        <span class="champion-road-count" :class="{'is-long-count':activeBinderCardCount>=10000}" :aria-label="'현재 바인더 카드 '+activeBinderCardCount+'장'"><strong>{{ activeBinderCardCount }}</strong><small>COLLECTED</small></span>
                         <div class="champion-art" aria-hidden="true">
                             <template v-if="pocketbookTemplate === 'pokemon'">
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" />
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="" />
                             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="" />
                             </template>
-                            <span v-else class="template-hero-art" :class="'template-hero-art-' + pocketbookTemplate"><i></i><i></i><i></i></span>
+                            <ThemeArtwork v-else :theme="pocketbookTemplate" class="hero-theme-art" />
                         </div>
                     </div>
                     <span class="hero-orbit hero-orbit-one" aria-hidden="true">✦</span>
@@ -77,11 +84,14 @@
                         </div>
                         <div class="sectiontitle">
                             <div>
-                                <span class="collection-kicker">MY CARD COLLECTION</span>
-                                <h2><span class="trainer-mark" aria-hidden="true"></span>내 카드 서랍</h2>
+                                <span class="collection-kicker">{{ themePresentation.collectionKicker }}</span>
+                                <h2><span class="trainer-mark" aria-hidden="true"></span>{{ themePresentation.drawerTitle }}</h2>
                             </div>
-                            <span id="count">{{ drawerCards.length }}장</span>
+                            <button id="count" type="button" class="drawer-scope-toggle" :aria-pressed="drawerScope === 'all'" :aria-label="drawerScope === 'all' ? '현재 바인더 카드만 보기' : '전체 등록 카드 보기'" @click="drawerScope = drawerScope === 'all' ? 'binder' : 'all'">
+                                <span>{{ drawerCards.length }}장</span><span>{{ drawerScope === 'all' ? '바인더별' : '전체 보기' }}</span>
+                            </button>
                         </div>
+                        <p class="drawer-scope-caption">{{ drawerScope === 'all' ? '전체 등록 카드' : (activeBinder?.name || '선택한 바인더') + '의 카드' }}</p>
                         <div class="drawer-search">
                         <input
                             id="search"
@@ -106,7 +116,7 @@
                                 :key="c.id"
                                 class="librarycard"
                                 :aria-pressed="selectedId === c.id"
-                                :title="c.name + (placedCardIds.has(c.id) ? ' · 바인더에 배치됨' : '')"
+                                :title="c.name + ' · ' + drawerPlacementLabel(c.id)"
                                 :class="{ active: selectedId === c.id, registered: placedCardIds.has(c.id), dragging: drag?.id === c.id }"
                                 draggable="true"
                                 @click="selectedId = c.id"
@@ -121,10 +131,10 @@
                                 />
                                 <span class="drawer-card-sheen" aria-hidden="true"></span></span>
                                 <strong :title="c.name">{{ c.name }}</strong>
-                                <span v-if="placedCardIds.has(c.id)" class="drawer-card-status" aria-label="바인더에 배치됨">
+                                <span v-if="drawerPlacementNames.has(c.id)" class="drawer-card-status" :aria-label="drawerPlacementLabel(c.id)">
                                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 3v18M12 7h4M12 11h4" /></svg>
-                                    <span class="drawer-status-label">바인더에 배치됨</span>
                                 </span>
+                                <span v-if="drawerPlacementNames.has(c.id)" class="drawer-status-label">{{ drawerPlacementLabel(c.id) }}</span>
                             </button>
                         </div>
                         <nav class="drawer-pagination" aria-label="카드 서랍 페이지">
@@ -146,7 +156,7 @@
                     <section class="binderarea" :class="{ 'placing-card': drag || selectedId && drawerCards.some(card => card.id === selectedId) && !placedCardIds.has(selectedId) }">
                         <div class="toolbar">
                             <div class="toolbar-title">
-                                <span class="collection-kicker">TRAINER’S COLLECTION</span>
+                                <span class="collection-kicker">{{ themePresentation.collectionKicker }}</span>
                                 <b>{{ activeBinder.name }}</b>
                                 <span>나만의 아카이브 · 바인더별 자동 저장</span>
                             </div>
@@ -182,7 +192,8 @@
                             </div>
                         </div>
                         <div class="book-stage" role="region" aria-label="바인더 페이지 · 좁은 화면에서는 좌우로 이동할 수 있습니다" tabindex="0" :class="{'has-bookmarks':activeBinder.bookmarks.length}" :style="{'--book-depth':Math.min(42,5+activeBinder.pages.length*.65)+'px'}">
-                        <JourneyBackdrop v-if="pocketbookTemplate === 'pokemon'" :card-count="cards.length" :closed="bookPosition === -1 || bookPosition === spreadCount" />
+                        <JourneyBackdrop :collection-template="pocketbookTemplate" :card-count="activeBinderCardCount" :closed="bookPosition === -1 || bookPosition === spreadCount" />
+                        <ThemeArtwork v-if="pocketbookTemplate !== 'pokemon'" :theme="pocketbookTemplate" variant="backdrop" />
                         <CollectionSprite v-if="pocketbookTemplate === 'pokemon'" class="stage-companion" />
                         <button type="button" class="book-side-arrow book-side-prev" :disabled="bookPosition === -1 || !!pageTurn" aria-label="이전 페이지" @click="turnPage(-1)">‹</button>
                         <button type="button" class="book-side-arrow book-side-next" :disabled="bookPosition === spreadCount || !!pageTurn" aria-label="다음 페이지" @click="turnPage(1)">›</button>
@@ -302,9 +313,9 @@
                         </div>
                         <p class="book-scroll-hint">바인더를 좌우로 움직이면 양쪽 페이지를 볼 수 있어요.</p>
                     </section>
-                    <aside class="collection-sidebar" aria-label="카드 정보와 체육관 배지">
+                    <aside class="collection-sidebar" :aria-label="'카드 정보와 '+themePresentation.stageLabel">
                         <CardDetailPanel :selected-card="selectedCard" @open-detail="openImageZoom" />
-                        <GymBadgePanel :collection-template="pocketbookTemplate" :gyms="gymRoad" :card-count="cards.length"
+                        <GymBadgePanel :collection-template="pocketbookTemplate" :gyms="gymRoad" :card-count="activeBinderCardCount"
                             :next-gym="nextGym" :unlocked-gym-count="unlockedGymCount" />
                     </aside>
                 </div>
@@ -330,13 +341,13 @@
         />
         <dialog ref="imageZoom" class="image-zoom" aria-labelledby="zoom-title" @click="onZoomBackdrop" @close="onImageZoomClose">
             <div class="zoom-heading">
-                <div><span class="trainer-kicker">TRAINER’S CARD GALLERY</span><h2 id="zoom-title"><span class="trainer-mark" aria-hidden="true"></span> 나의 소중한 카드</h2><p>한 장 한 장 모아온 나만의 컬렉션</p></div>
+                <div><span class="trainer-kicker">{{ themePresentation.collectionKicker }}</span><h2 id="zoom-title"><span class="trainer-mark" aria-hidden="true"></span> 나의 소중한 카드</h2><p>한 장 한 장 모아온 나만의 컬렉션</p></div>
                 <button type="button" aria-label="카드 상세보기 닫기" @click="$refs.imageZoom.close()">✕</button>
             </div>
             <div v-if="zoomOpen && selectedCard" class="card-detail-grid">
                 <div class="card-detail-photo"><CardShowcase :key="selectedCard.id" :image="selectedCard.image" :name="selectedCard.name" /></div>
                 <div class="card-detail-info" tabindex="0" role="region" aria-label="카드 기록과 마켓 정보">
-                    <div class="gallery-info-heading"><div><span class="trainer-kicker">COLLECTION FILE</span><h3>{{ selectedCard.name }}</h3></div><button v-if="!detailDraft" type="button" class="trainer-button secondary" :disabled="Boolean(storageError)" @click="startDetailEdit">정보 수정</button></div>
+                    <div class="gallery-info-heading"><div><span class="trainer-kicker">COLLECTION FILE</span><h3>{{ selectedCard.name }}</h3><div class="gallery-binder-location"><span class="gallery-binder-label">배치 바인더</span><ul class="gallery-binder-tabs" aria-label="카드가 배치된 바인더"><li v-for="binder in selectedPlacementBinders" :key="binder.id" class="gallery-binder-tab" :style="{ '--placement-cover': /^#[0-9a-f]{6}$/i.test(binder.theme?.cover || '') ? binder.theme.cover : '#bc8f94' }">{{ binder.name }}</li><li v-if="!drawerPlacementNames.get(selectedCard.id)?.length" class="gallery-binder-tab is-unplaced">미배치</li></ul></div></div><button v-if="!detailDraft" type="button" class="trainer-button secondary" :disabled="Boolean(storageError)" @click="startDetailEdit">정보 수정</button></div>
                     <form v-if="detailDraft" class="detail-edit" @submit.prevent="saveDetailEdit">
                         <CardInfoFields :form="detailDraft" id-prefix="detail-" />
                         <div class="detail-edit-actions">
@@ -352,7 +363,21 @@
                         </dl>
 
                     </template>
-                <section class="gallery-market" aria-labelledby="gallery-market-title">
+                <section v-if="selectedCard.cardType === 'photo'" class="gallery-research" aria-labelledby="gallery-research-title">
+                    <div class="market-heading"><span class="trainer-kicker">CARD DISCOVERY</span><h3 id="gallery-research-title">검색한 카드 정보</h3></div>
+                    <template v-if="selectedCard.photocardResearch?.sources.length">
+                        <p class="hint">등록할 때 찾은 카드 후보입니다.</p>
+                        <div class="saved-research-images">
+                            <a v-for="candidate in selectedCard.photocardResearch.images" :key="candidate.url" :href="candidate.sourceUrl" target="_blank" rel="noopener noreferrer">
+                                <img :src="candidate.url" :alt="candidate.title" loading="lazy" referrerpolicy="no-referrer" />
+                                <span>{{ candidate.title }}</span>
+                            </a>
+                        </div>
+                        <details class="saved-research-sources"><summary>출처 링크 {{ selectedCard.photocardResearch.sources.length }}개</summary><ul><li v-for="source in selectedCard.photocardResearch.sources" :key="source.url"><a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a></li></ul></details>
+                    </template>
+                    <p v-else class="hint">등록 당시 저장된 검색 결과가 없어요.</p>
+                </section>
+                <section class="gallery-market" v-if="selectedCard?.cardType !== 'photo'" aria-labelledby="gallery-market-title">
                     <div class="market-heading"><span class="trainer-kicker">CARD MARKET</span><h3 id="gallery-market-title">카드 마켓</h3></div>
                 <section v-if="auctionSales.length" class="pricebox auction-sales" aria-labelledby="auction-sales-title">
                     <h3 id="auction-sales-title" class="price-heading">확인된 경매 거래</h3>
@@ -524,16 +549,18 @@ import CardDetailPanel from '@/components/pocketbook/CardDetailPanel.vue'
 import GymBadgePanel from '@/components/pocketbook/GymBadgePanel.vue'
 import CardShowcase from '@/components/pocketbook/CardShowcase.vue'
 import JourneyBackdrop from '@/components/pocketbook/JourneyBackdrop.vue'
+import ThemeArtwork from '@/components/pocketbook/ThemeArtwork.vue'
 import { GYM_ROAD, getJourney } from '@/lib/trainerJourney'
 import BinderCover from '@/components/pocketbook/BinderCover.vue'
 import CollectionTracker from '@/components/pocketbook/CollectionTracker.vue'
 import CollectionSprite from '@/components/CollectionSprite.vue'
-import {pocketbookTemplate,templatePresentation} from '@/lib/pocketbook-template'
+import {pocketbookTemplate,templatePresentation,setBinderColor} from '@/lib/pocketbook-template'
 import {correctCardReference} from '@/lib/cardCatalog'
 import {catalogKey,copiesFor,locationsByCard} from '@/lib/collectionTools'
 import { auctionRegister, verifiedAuctions } from '@/lib/verifiedAuctions'
 import { catalogIdFor, priceKey, preferredPrice } from '@/lib/cardDetail'
 import { accountState } from '@/lib/account-session'
+import { materializeCollectionImages, collectionBackupMetadata, restoreCollectionImages } from '@/lib/collection-sync'
 import { refreshMarketReference, marketReferenceMessage } from '@/lib/market-reference-client'
 import {
     STORAGE_KEY,
@@ -553,12 +580,12 @@ const BOOKMARK_COLOR_LABELS={rose:'로즈',sage:'세이지',sky:'스카이',lave
 export default {
     name: 'PocketbookView',
     props: { collectionAdapter: { type: Object, default: null } },
-    components: { CollectionSprite, BinderEditor, BinderShare, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker, BinderCover, CardDetailPanel, GymBadgePanel, CardShowcase, JourneyBackdrop },
+    components: { CollectionSprite, BinderEditor, BinderShare, CardRegistration, CardInfoFields, CardReferenceEditor, CollectionTracker, BinderCover, CardDetailPanel, GymBadgePanel, CardShowcase, JourneyBackdrop, ThemeArtwork },
     data() {
         return {
             cards: [],
             wishlist: [], trackedSets: [],
-            hoveredBinder: null, focusedBinder: null, drawerPage: 1, drawerPageSize: 4,
+            drawerScope: 'binder', binderPage: 1, hoveredBinder: null, focusedBinder: null, drawerPage: 1, drawerPageSize: 4,
             pageTurn:null, pageTurnTimer:null, pageTurnFrame:null, bookPosition:-1,
             bookmarkForm:{binderId:null,page:1,label:'',color:'rose'},
             bookmarkColors:Object.entries(BOOKMARK_COLORS).map(([key,value])=>({key,value,label:BOOKMARK_COLOR_LABELS[key]})),
@@ -589,13 +616,15 @@ export default {
         }
     },
     computed: {
+        binderPageCount() { return Math.max(1, Math.ceil(this.binders.length / 8)) },
+        visibleBinders() { return this.binders.slice((this.binderPage - 1) * 8, this.binderPage * 8) },
         pocketbookTemplate() { return pocketbookTemplate.value },
         themePresentation() { return templatePresentation(this.pocketbookTemplate) },
         marketOwnerId() { return accountState.user?.id || null },
         activeBinderLabel() { return this.hoveredBinder || this.focusedBinder },
         gymRoad() { return GYM_ROAD },
-        nextGym() { return this.gymRoad.find(gym => this.cards.length < gym.threshold) },
-        unlockedGymCount() { return this.gymRoad.filter(gym => this.cards.length >= gym.threshold).length },
+        nextGym() { return this.gymRoad.find(gym => this.activeBinderCardCount < gym.threshold) },
+        unlockedGymCount() { return this.gymRoad.filter(gym => this.activeBinderCardCount >= gym.threshold).length },
         activeBinder() {
             return this.binders.find(b => b.id === this.activeBinderId)
         },
@@ -617,11 +646,24 @@ export default {
         quoteProviders(){return [...new Set(this.livePrices.map(p=>p.provider))]},
         quoteVariants(){return [...new Set(this.livePrices.filter(p=>p.provider===this.currentQuote?.provider).map(p=>p.variant))]},
         quoteTypes(){return [...new Set(this.livePrices.filter(p=>p.provider===this.currentQuote?.provider&&p.variant===this.currentQuote?.variant).map(p=>p.type))]},
+        activeBinderCardCount() { return this.cards.filter(card => this.placedCardIds.has(card.id)).length },
         placedCardIds() {
             return new Set((this.activeBinder?.pages.flat() || []).filter(Boolean))
         },
+        selectedPlacementBinders() { return this.binders.filter(binder => this.selectedCard && binder.pages.some(page => page.includes(this.selectedCard.id))) },
+        drawerPlacementNames() {
+            const names = new Map()
+            for (const binder of this.binders) for (const id of new Set(binder.pages.flat().filter(id => id !== null))) {
+                if (!names.has(id)) names.set(id, [])
+                if (!names.get(id).includes(binder.name)) names.get(id).push(binder.name)
+            }
+            return names
+        },
         drawerCards() {
-            return this.cards
+            if (this.drawerScope === 'all') return this.cards
+            return this.cards.filter(card => card.registeredBinderId != null
+                ? card.registeredBinderId === this.activeBinderId
+                : this.placedCardIds.has(card.id))
         },
         filteredCards() {
             return this.drawerCards.filter(c => c.name.includes(this.search.trim()))
@@ -658,7 +700,7 @@ export default {
             const t = this.activeBinder.theme
             const stack=binderStacks(this.activeBinder.pages.length,this.pageTurn?this.pageTurn.from+this.pageTurn.direction*.5:this.bookPosition)
             const visualPosition=this.pageTurn?(this.pageTurn.started?this.pageTurn.to:this.pageTurn.from):this.bookPosition
-            const ratio=2*this.activeBinder.cols/(this.activeBinder.rows/0.715+.55)*(t.shape==='slim'?.82:1)
+            const ratio=2*this.activeBinder.cols/(this.activeBinder.rows/0.715+.22)
             return {
                 '--binder-page': t.page,
                 '--binder-cover': t.cover,
@@ -680,12 +722,15 @@ export default {
         },
     },
     watch: {
+        binderPageCount(count) { this.binderPage = Math.min(this.binderPage, count) },
+        'activeBinder.theme.cover': {immediate:true,handler(color){setBinderColor(color)}},
         marketOwnerId(){this.resetOffers()},
         offerGrade(){this.cancelMarketReference();this.offers.apiReferenceQuotes=[]},
         offerCountry(){this.cancelMarketReference();this.offers.apiReferenceQuotes=[]},
         search() { this.drawerPage = 1 },
+        drawerScope() { this.drawerPage = 1 },
         drawerPageCount(count) { this.drawerPage = Math.min(this.drawerPage, count) },
-        activeBinderId(){this.cancelPageTurn();this.bookPosition=-1;this.bookmarkTargetPage=null;this.$refs?.bookmarkDialog?.close()},
+        activeBinderId(){this.drawerScope='binder';this.drawerPage=1;this.cancelPageTurn();this.bookPosition=-1;this.bookmarkTargetPage=null;this.$refs?.bookmarkDialog?.close()},
         collectionAdapter(){this.resetOffers()},
         selectedCatalogId(){this.resetOffers()},
         selectedId() {
@@ -749,6 +794,14 @@ export default {
         this.endDrag()
     },
     methods: {
+        drawerPlacementLabel(id) {
+            const names = this.drawerPlacementNames.get(id)
+            return names?.length ? names.join(' · ') + '에 배치됨' : '미배치'
+        },
+        changeBinderPage(direction) {
+            this.binderPage = Math.max(1, Math.min(this.binderPageCount, this.binderPage + direction))
+            this.hoveredBinder = this.focusedBinder = null
+        },
         sheetsAt(position){const blank={kind:'blank',cards:[]};if(position<0)return [blank,{kind:'cover',back:false,cards:[]}];if(position>=Math.ceil(this.activeBinder.pages.length/2))return [{kind:'cover',back:true,cards:[]},blank];return [0,1].map(side=>({kind:'page',cards:this.activeBinder.pages[position*2+side]||[],number:position*2+side+1}))},
         providerLabel(value){return ({cardmarket:'Cardmarket',tcgplayer:'TCGplayer'})[value]||''},
         compactPriceTime(value){return new Date(value).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})},
@@ -886,10 +939,16 @@ export default {
             clearTimeout(this.toastTimer)
             this.toastTimer = setTimeout(() => (this.toast = ''), 2800)
         },
-        exportCollection() {
+        async exportCollection() {
+            if(this.backupBusy)return
+            this.backupBusy=true
             try {
-                const raw = (this.collectionAdapter || localStorage).getItem(STORAGE_KEY)
+                let raw = (this.collectionAdapter || localStorage).getItem(STORAGE_KEY)
                 if (raw === null) throw Error('저장된 컬렉션이 없어요.')
+                if(!this.storageError){
+                    const ownerId=accountState.user?.id
+                    raw=await materializeCollectionImages(raw,{ownerId,currentOwner:()=>accountState.user?.id})
+                }
                 const url = URL.createObjectURL(new Blob([raw], { type: 'application/json' }))
                 const link = document.createElement('a')
                 link.href = url
@@ -898,6 +957,7 @@ export default {
                 setTimeout(() => URL.revokeObjectURL(url), 1000)
                 this.notify(this.storageError ? '손상된 저장 원문을 파일로 보존했어요. 정상 백업으로 복원해 주세요.' : '사진을 포함한 컬렉션 백업 파일을 저장했어요.')
             } catch (error) { this.notify(error.message || '백업 파일을 저장하지 못했어요.') }
+            finally{this.backupBusy=false}
         },
         async restoreCollection(event) {
             const input = event.target, file = input.files?.[0]
@@ -906,10 +966,13 @@ export default {
             this.backupBusy = true
             try {
                 const previous = (this.collectionAdapter || localStorage).getItem(STORAGE_KEY)
-                if (file.size > MAX_BACKUP_BYTES) throw Error('10MB 이하의 백업 파일을 선택해 주세요.')
-                const raw = await file.text()
-                const saved = parseCollectionBackup(raw)
+                if (file.size > MAX_BACKUP_BYTES) throw Error('150MB 이하의 백업 파일을 선택해 주세요.')
+                let raw = await file.text()
+                const saved = parseCollectionBackup(collectionBackupMetadata(raw))
                 if (!confirm(`바인더 ${saved.binders.length}개 · 카드 ${saved.cards.length}장을 복원할까요?\n현재 계정의 컬렉션 전체가 교체됩니다. 먼저 백업 파일을 저장해 주세요. 취소하면 변경하지 않습니다.`)) return
+                if ((this.collectionAdapter || localStorage).getItem(STORAGE_KEY) !== previous) throw Error('다른 창에서 컬렉션이 변경됐어요. 최신 백업을 저장한 뒤 다시 시도해 주세요.')
+                const ownerId=accountState.user?.id
+                raw=await restoreCollectionImages(raw,{ownerId,currentOwner:()=>accountState.user?.id})
                 if ((this.collectionAdapter || localStorage).getItem(STORAGE_KEY) !== previous) throw Error('다른 창에서 컬렉션이 변경됐어요. 최신 백업을 저장한 뒤 다시 시도해 주세요.')
                 ;(this.collectionAdapter || localStorage).setItem(STORAGE_KEY, raw)
                 if (this.collectionAdapter) await this.collectionAdapter.flush()
@@ -1076,32 +1139,21 @@ export default {
             if (success) {
                 this.bookmarkTargetPage = null
                 this.$refs.editor.close()
-                this.$nextTick(() => {
-                    const tabs = this.$refs.binderTabs
-                    const item = Array.from(tabs?.querySelectorAll('.mini-binder') || [])
-                        .find(node => node.dataset.binderId === this.activeBinderId)
-                    if (item && tabs.scrollWidth > tabs.clientWidth) {
-                        const shelf = tabs.getBoundingClientRect()
-                        const cover = item.getBoundingClientRect()
-                        tabs.scrollLeft += Math.min(0, cover.left - shelf.left) + Math.max(0, cover.right - shelf.right)
-                    }
-                })
+                this.binderPage = Math.max(1, Math.floor(this.binders.findIndex(b => b.id === this.activeBinderId) / 8) + 1)
+                this.hoveredBinder = this.focusedBinder = null
                 this.notify('바인더를 저장했어요.')
             }
         },
         async registerCard(card) {
             if (!card.name.trim() || this.registrationPending) return
-            const before = getJourney(this.cards.length)
-            if (!this.transaction(() => { this.cards.push(card); this.selectedId = card.id })) return
+            if (!this.transaction(() => { if (this.activeBinderId != null) card.registeredBinderId = this.activeBinderId; this.cards.push(card); this.selectedId = card.id })) return
             const adapter = this.collectionAdapter, token = ++this.registrationToken
             this.registrationPending = true
             this.$refs.registration.finish()
             try {
                 if (typeof adapter?.flush === 'function') await adapter.flush()
                 if (!this.registrationAlive || token !== this.registrationToken || adapter !== this.collectionAdapter) return
-                const after = getJourney(this.cards.length)
-                const message = after.isChampion && !before.isChampion ? '챔피언 달성! 나만의 모험을 완성했어요.' : after.unlockedGymCount > before.unlockedGymCount ? '새로운 체육관 배지를 획득했어요!' : '소중한 한 장이 추가되었어요.'
-                this.notify(message, true)
+                this.notify('소중한 한 장이 추가되었어요.', true)
             } catch {
                 if (this.registrationAlive && token === this.registrationToken && adapter === this.collectionAdapter) this.notify('서버 저장을 완료하지 못했어요. 저장 상태를 확인해주세요.')
             } finally {
@@ -1122,6 +1174,7 @@ export default {
                         copy.copyGroupId=card.copyGroupId
                     }
                 }
+                if (this.activeBinderId != null) copy.registeredBinderId = this.activeBinderId
                 this.cards.push(copy)
                 this.selectedId=copy.id
             })
@@ -1650,4 +1703,17 @@ header a.logo {
 <style scoped>
 .book-stage > .stage-companion { position:absolute;right:18px;bottom:18px;z-index:5;width:clamp(66px,7vw,112px);height:clamp(72px,8vw,124px); }
 @media(max-width:900px){.book-stage > .stage-companion{right:2px;bottom:4px;width:56px;height:62px;}}
+</style>
+
+<style scoped>
+.gallery-research { padding:16px;border:1px solid var(--line,#dce5f4);border-radius:16px;background:var(--surface,#fff); }
+.saved-research-images { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px; }
+.saved-research-images a { display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--ink,#263c5d);text-decoration:none; }
+.saved-research-images img { display:block;width:100%;height:120px;object-fit:contain;background:var(--surface-muted,#f4f4f2);border-radius:10px; }
+.saved-research-images span { font-size:11px;line-height:1.5;overflow-wrap:anywhere; }
+.saved-research-sources { margin-top:12px;font-size:12px; }
+.saved-research-sources summary { cursor:pointer;min-height:32px; }
+.saved-research-sources ul { margin:0;padding-left:18px; }
+.saved-research-sources li { margin:6px 0;overflow-wrap:anywhere; }
+@media(max-width:700px) { .saved-research-images { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 </style>

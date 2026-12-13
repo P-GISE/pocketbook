@@ -25,7 +25,7 @@ test('registration renders the three comparison choices with printing details an
     const Vue=require('vue'),{renderToString}=require('@vue/server-renderer')
     const parsed=parse(file)
     const script=parsed.descriptor.script.content.replace(/^import .*$/gm,'').replace('export default','const CardInfoFields = {}; return')
-    const component=new Function(...Object.keys(catalog),script)(...Object.values(catalog))
+    const component=new Function('pocketbookTemplate','templatePresentation',...Object.keys(catalog),script)({value:'pokemon'},()=>({scanner:{}}),...Object.values(catalog))
     component.render=new Function('Vue',compile(parsed.descriptor.template.content,{mode:'function',prefixIdentifiers:true}).code)(Vue)
     const initial=component.data
     const matches=['002','003','004','005'].map((number,index)=>({...reference,id:'edition-'+index,number}))

@@ -6,12 +6,14 @@ const require=createRequire(import.meta.url)
 const {parse,compileTemplate}=require('@vue/compiler-sfc')
 const source=await readFile(new URL('../src/lib/pocketbook.js',import.meta.url),'utf8')
 const {newBinder,readCollection,parseCollectionBackup,STORAGE_KEY,MAX_BACKUP_BYTES,coverStyle,BOOKMARK_COLORS}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
+const syncSource=await readFile(new URL('../src/lib/collection-sync.js',import.meta.url),'utf8')
+const {collectionBackupMetadata,restoreCollectionImages}=await import(`data:text/javascript;base64,${Buffer.from(syncSource).toString('base64')}`)
 const viewSource=await readFile(new URL('../src/views/PocketbookView.vue',import.meta.url),'utf8')
 const parsed=parse(viewSource)
-const script=parsed.descriptor.script.content.replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CollectionSprite = {}, CardInfoFields = {}, BinderShare = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}, JourneyBackdrop = {}, CardShowcase = {}, GYM_ROAD = []; return')
+const script=parsed.descriptor.script.content.replace(/^import[\s\S]*?from\s+['"][^'"]+['"]\s*/gm,'').replace('export default','const CollectionSprite = {}, CardInfoFields = {}, BinderShare = {}, BinderCover = {}, CardDetailPanel = {}, GymBadgePanel = {}, JourneyBackdrop = {}, CardShowcase = {}, ThemeArtwork = {}, GYM_ROAD = []; return')
 const collection=binder=>({version:2,cards:[],binders:[binder],activeBinderId:binder.id})
 function fixture(){
- const component=new Function('BinderEditor','CardRegistration','CardReferenceEditor','CollectionTracker','coverStyle','BOOKMARK_COLORS','parseCollectionBackup','MAX_BACKUP_BYTES','STORAGE_KEY','readCollection','newBinder','setInterval',script)({}, {}, {}, {},coverStyle,BOOKMARK_COLORS,parseCollectionBackup,MAX_BACKUP_BYTES,STORAGE_KEY,readCollection,newBinder,()=>1)
+ const component=new Function('BinderEditor','CardRegistration','CardReferenceEditor','CollectionTracker','coverStyle','BOOKMARK_COLORS','parseCollectionBackup','MAX_BACKUP_BYTES','STORAGE_KEY','readCollection','newBinder','setInterval','collectionBackupMetadata','restoreCollectionImages','accountState',script)({}, {}, {}, {},coverStyle,BOOKMARK_COLORS,parseCollectionBackup,MAX_BACKUP_BYTES,STORAGE_KEY,readCollection,newBinder,()=>1,collectionBackupMetadata,restoreCollectionImages,{user:{id:'bookmark-owner'}})
  const binder=newBinder('북마크 바인더'),next=newBinder('다른 바인더'),ctx={...component.data(),binders:[binder,next],activeBinderId:binder.id,notices:[],$refs:{bookmarkDialog:{open:false,showModal(){this.open=true},close(){this.open=false}},editor:{close(){}}},$nextTick:fn=>fn?.()}
  for(const [name,method] of Object.entries(component.methods))ctx[name]=method.bind(ctx)
  Object.defineProperty(ctx,'activeBinder',{get:()=>component.computed.activeBinder.call(ctx)})
@@ -196,7 +198,7 @@ test('bookmark controls coexist with the complete binder template',()=>{
 test('drawer retains registered copies with per-binder state and adaptive page sizes',()=>{
  const {component,ctx,binder,next}=fixture()
  for(const name of ['drawerCards','placedCardIds','filteredCards','drawerPageCount','drawerPageCards'])Object.defineProperty(ctx,name,{get:()=>component.computed[name].call(ctx)})
- ctx.cards=Array.from({length:11},(_,i)=>({id:'copy-'+i,name:'같은 이름'}))
+ ctx.cards=Array.from({length:11},(_,i)=>({id:'copy-'+i,name:'같은 이름',registeredBinderId:binder.id}))
  binder.pages[0][0]='copy-0'
  next.pages[0][0]='copy-1'
  assert.equal(ctx.drawerPageCount,3)
@@ -220,7 +222,7 @@ test('drawer retains registered copies with per-binder state and adaptive page s
 test('drawer shortcut uses the first visible empty pocket and returns only the selected copy',()=>{
  const {component,ctx,binder}=fixture()
  for(const name of ['drawerCards','placedCardIds','cardById','pocketCount','spreadCount','selectedPocket'])Object.defineProperty(ctx,name,{get:()=>component.computed[name].call(ctx)})
- ctx.cards=[{id:'first',name:'같은 이름'},{id:'second',name:'같은 이름'}]
+ ctx.cards=[{id:'first',name:'같은 이름',registeredBinderId:binder.id},{id:'second',name:'같은 이름',registeredBinderId:binder.id}]
  binder.pages[0][0]='first'
  ctx.selectedId='second'
  ctx.moveSelectedCard()
@@ -254,7 +256,7 @@ test('drawer adapts to available height, retains the visible card range and disc
  const library={}
  ctx.$refs.drawerLibrary=library
  const saved=collection(binder)
- saved.cards=Array.from({length:17},(_,i)=>({id:'card-'+i,name:'카드 '+i}))
+ saved.cards=Array.from({length:17},(_,i)=>({id:'card-'+i,name:'카드 '+i,registeredBinderId:binder.id}))
  ctx.collectionAdapter={getItem:()=>JSON.stringify(saved)}
  for(const name of ['drawerCards','placedCardIds','filteredCards','drawerPageCount','drawerPageCards'])Object.defineProperty(ctx,name,{get:()=>component.computed[name].call(ctx)})
  try {
