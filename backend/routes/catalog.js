@@ -98,8 +98,9 @@ for(const kind of ['image','edges'])router.get('/:id/'+kind,handle(async(req,res
 })))
 router.post('/match',handle(withHeavyWork(async(req,res)=>forResponse(res,async signal=>{
  const match=/^data:image\/(?:jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(req.body?.image||'')
- if(!match||match[1].length>2500000)return res.status(400).json({error:'2MB 이하 카드 이미지를 보내주세요.'})
- const image=Buffer.from(match[1],'base64');try{await fingerprint(image)}catch{return res.status(400).json({error:'이미지를 읽지 못했습니다.'})}
+ const image=match&&Buffer.from(match[1],'base64')
+ if(!image||image.length>2*1024*1024)return res.status(400).json({error:'2MB 이하 카드 이미지를 보내주세요.'})
+ try{await fingerprint(image)}catch{return res.status(400).json({error:'이미지를 읽지 못했습니다.'})}
  let selectedReference,indexResult
  if(typeof req.body.referenceId==='string'&&req.body.referenceId.length<=160){
   const {compareCatalogIndex}=require('../lib/catalog-photo-index')
