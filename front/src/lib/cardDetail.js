@@ -4,7 +4,7 @@ export function catalogIdFor(card) {
     if(/^\d+$/.test(id)||remote.test(id))return id
     for(const image of [card?.referenceImage,card?.sourceImage,card?.image]){
         if(typeof image!=='string'||!image.startsWith('/api/cards/catalog/'))continue
-        const match=/^\/api\/cards\/catalog\/(?:(\d+)|remote\/([^/?#]+))\/image(?:\?|$)/.exec(image)
+        const match=/^\/api\/cards\/catalog\/(?:(\d+)|remote\/([^/?#]+))\/image(?:[?#]|$)/.exec(image)
         if(match?.[1])return match[1]
         if(match?.[2]){
             try{

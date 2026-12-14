@@ -56,8 +56,14 @@ jobs:
         working-directory: front
       - run: npm ci --omit=dev --no-audit --no-fund
         working-directory: backend
+      - name: Install isolated Chrome test driver
+        working-directory: tests/browser
+        run: |
+          google-chrome --version
+          npm ci --ignore-scripts --no-audit --no-fund
       - name: Test backend with disposable MySQL, including account isolation
         env:
+          POCKETBOOK_TEST_CHROME: '1'
           POCKETBOOK_TEST_MYSQL_ADMIN: ${{ runner.temp }}/pocketbook-test-mysql.json
         run: |
           node -e "require('node:fs').writeFileSync(process.env.POCKETBOOK_TEST_MYSQL_ADMIN, JSON.stringify({host:'127.0.0.1',port:3306,user:'root',password:''}), {mode:0o600})"

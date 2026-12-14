@@ -47,7 +47,25 @@ async function fixture(t){
         const response=await fetch(base+extra,{method:body===undefined?'GET':'PUT',headers:{'Content-Type':'application/json',Origin:origin,'X-Pocketbook-Request':'1','X-Pocketbook-Account':owner||'',cookie:token?'pocketbook_session='+token:''},body:body===undefined?undefined:JSON.stringify(body)})
         return {status:response.status,data:await response.json(),headers:response.headers}
     }
-    return {accounts,collections,one,two,tokenOne,tokenTwo,call}
+    return {accounts,collections,one,two,tokenOne,tokenTwo,call,app,origin:new URL(base).origin}
+}
+if(process.env.POCKETBOOK_TEST_CHROME==='1'){
+    nodeTest('Chrome opens a MySQL-backed saved card and requests the matching catalog price',async t=>{
+        assert.ok(enabled,'disposable database required')
+        const {checkCard}=require('../../tests/browser/catalog-image.cjs')
+        const f=await fixture(t)
+        const saved=collection('회귀 검사 카드')
+        saved.cards[0].referenceImage='/api/cards/catalog/618/image#preview'
+        const response=await f.call(f.tokenOne,f.one.id,{revision:0,collection:saved})
+        assert.equal(response.status,200)
+        const dist=path.resolve(__dirname,'../../front/dist')
+        f.app.use(express.static(dist))
+        f.app.get('/cards',(_req,res)=>res.sendFile(path.join(dist,'index.html')))
+        // The session, collection API and saved card are real. Only the market
+        // provider is replaced to keep the test independent of external prices.
+        f.app.get('/api/cards/catalog/618/prices',(_req,res)=>res.json({prices:[]}))
+        await checkCard(f.origin,f.tokenOne,saved.cards[0].name)
+    })
 }
 nodeTest('collection validation rejects broken references, dangerous images and oversized documents',()=>{
     assert.doesNotThrow(()=>validateCollection(collection()))
