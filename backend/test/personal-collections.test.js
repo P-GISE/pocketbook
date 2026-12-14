@@ -50,7 +50,7 @@ async function fixture(t){
     return {accounts,collections,one,two,tokenOne,tokenTwo,call,app,origin:new URL(base).origin}
 }
 if(process.env.POCKETBOOK_TEST_CHROME==='1'){
-    nodeTest('Chrome opens a MySQL-backed saved card and requests the matching catalog price',async t=>{
+    nodeTest('Chrome opens a database-backed saved card and requests the matching catalog price',async t=>{
         assert.ok(enabled,'disposable database required')
         const {checkCard}=require('../../tests/browser/catalog-image.cjs')
         const f=await fixture(t)
