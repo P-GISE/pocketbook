@@ -15,6 +15,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
+      postgres:
+        image: pgvector/pgvector@sha256:7d0a41464797aeb9862dfdc0bbf1526b82cfd324cdd8036df19e3545f4a9ccb8
+        env:
+          POSTGRES_USER: pocketbook_ci
+          POSTGRES_PASSWORD: ci-${{ github.run_id }}-${{ github.run_attempt }}
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd="pg_isready -U pocketbook_ci"
+          --health-interval=5s --health-timeout=5s --health-retries=30
       mysql:
         image: mysql:8.4
         env:
@@ -56,13 +66,27 @@ jobs:
         working-directory: front
       - run: npm ci --omit=dev --no-audit --no-fund
         working-directory: backend
+      - name: Install isolated Chrome test driver
+        working-directory: tests/browser
+        run: |
+          google-chrome --version
+          npm ci --ignore-scripts --no-audit --no-fund
       - name: Test backend with disposable MySQL, including account isolation
         env:
+          POCKETBOOK_TEST_CHROME: '1'
           POCKETBOOK_TEST_MYSQL_ADMIN: ${{ runner.temp }}/pocketbook-test-mysql.json
         run: |
           node -e "require('node:fs').writeFileSync(process.env.POCKETBOOK_TEST_MYSQL_ADMIN, JSON.stringify({host:'127.0.0.1',port:3306,user:'root',password:''}), {mode:0o600})"
           npm test
         working-directory: backend
+      - name: Test saved cards in Chrome and production-dialect PostgreSQL
+        env:
+          POCKETBOOK_TEST_CHROME: '1'
+          POCKETBOOK_TEST_POSTGRES_ADMIN: ${{ runner.temp }}/pocketbook-test-postgres.json
+        working-directory: backend
+        run: |
+          node -e "require('node:fs').writeFileSync(process.env.POCKETBOOK_TEST_POSTGRES_ADMIN, JSON.stringify({host:'127.0.0.1',port:5432,user:'pocketbook_ci',password:'ci-'+process.env.GITHUB_RUN_ID+'-'+process.env.GITHUB_RUN_ATTEMPT}), {mode:0o600})"
+          node --test --test-timeout=180000 test/personal-collections.test.js test/local-auth.test.js test/collection-images-integration.test.js test/community-integration.test.js test/grading-reviews-integration.test.js
       - name: Build image and verify same-origin serving
         env:
           IMAGE_TAG: ci
